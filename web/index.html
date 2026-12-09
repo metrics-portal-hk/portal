@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#003366" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003366' stroke='%23D4AF37' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='14' font-weight='bold' fill='%23D4AF37' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261210b" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261210d" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -86,11 +86,21 @@
         </div>
       </div>
 
-      <!-- 3 組固定模型權重預設模式與唯讀權重明細 -->
+      <!-- 3 組固定模型權重預設模式 + 獨立 30% 臨場落飛與分段時間模組開關 -->
       <div id="weightsPanel" class="preset-panel">
         <div class="preset-panel-top">
-          <span class="scenario-label">模型權重模式</span>
+          <span class="scenario-label">恆常權重模式</span>
           <div id="weightPresetButtons" class="segmented preset-segmented" role="radiogroup" aria-label="模型權重預設模式"></div>
+          <button
+            id="dynamicModuleToggle"
+            type="button"
+            class="btn btn-dynamic-toggle"
+            aria-pressed="false"
+            title="開啟後採用：70% 恆常基礎模型分 ＋ 30% 臨場落飛與末段 400 米分段時間分"
+          >
+            <span class="toggle-dot"></span>
+            <span>啟用臨場落飛＋分段時間模組（30% 動態權重）</span>
+          </button>
         </div>
         <div id="presetWeightsBar" class="preset-weights-bar" aria-label="目前模式權重明細"></div>
       </div>
@@ -126,14 +136,11 @@
               <option value="rating_desc">現時評分（高至低）</option>
             </select>
           </label>
-          <button id="resetOddsBtn" class="btn btn-secondary btn-sm" type="button" title="還原所有手動修改的獨贏賠率">
-            還原賠率
-          </button>
         </div>
       </div>
 
       <div class="table-hint">
-        提示：點選左側核取方塊選擇 <strong>2 至 4 匹馬</strong> 展開並排深度對比；直接點擊「獨贏賠率」數值即可手動即時修改並重算值博率。
+        提示：點選左側核取方塊選擇 <strong>2 至 4 匹馬</strong> 展開並排深度對比；所有獨贏與位置賠率均為香港賽馬會官方唯讀數據。
       </div>
 
       <div class="table-scroll">
@@ -202,6 +209,12 @@
         </div>
       </div>
 
+      <!-- 臨場落飛賠率軌跡與近仗末段 400 米分段時間對比 -->
+      <div class="sub-block">
+        <h4>臨場落飛賠率軌跡與近仗末段 400 米分段時間</h4>
+        <div id="liveSectionalCompareGrid" class="workouts-grid"></div>
+      </div>
+
       <!-- 配備歷史與同場步速形勢適應度評估 -->
       <div class="sub-block">
         <h4>配備變動歷史與同場步速形勢適應度評估</h4>
@@ -262,6 +275,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261210c"></script>
+  <script type="module" src="./js/app.js?v=20261210d"></script>
 </body>
 </html>

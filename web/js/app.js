@@ -10,15 +10,15 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210c";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210c";
-import { renderComparePanel } from "./compare_panel.js?v=20261210c";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210c";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210c";
+} from "./ev_engine.js?v=20261210d";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210d";
+import { renderComparePanel } from "./compare_panel.js?v=20261210d";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210d";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210d";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
-  manualOdds: "hkjc_manual_odds_v1",
+  dynamicModule: "hkjc_dynamic_module_v1",
 };
 
 function loadInitialPresetKey() {
@@ -33,8 +33,8 @@ const state = {
   currentRaceNo: 1,
   goingOverride: null, // null = 依該場官方場地，或 'fast' / 'slow'
   presetKey: loadInitialPresetKey(),
+  useDynamicModule: Boolean(loadJsonStorage(STORAGE_KEYS.dynamicModule, false)),
   temperature: DEFAULT_TEMPERATURE,
-  manualOddsAll: loadJsonStorage(STORAGE_KEYS.manualOdds, {}), // { [racedayId]: { [raceNo_saddle]: odds } }
   filterMode: "all",
   sortMode: "saddle_no",
   selectedSaddles: new Set(),
@@ -76,18 +76,9 @@ function showBanner(msg, type = "info") {
   el.classList.remove("hidden");
 }
 
-function getRacedayKey() {
-  const rd = state.dataset?.raceday;
-  return rd ? `${rd.date}_${rd.venue_code}` : "default";
-}
-
 function getCurrentRace() {
   const races = state.dataset?.races || [];
   return races.find((r) => r.race_no === state.currentRaceNo) || races[0] || null;
-}
-
-function getManualOddsForCurrentRaceday() {
-  return state.manualOddsAll[getRacedayKey()] || {};
 }
 
 async function fetchJsonNoCache(url) {
@@ -267,7 +258,13 @@ function renderWeightsPanel() {
     });
   });
 
-  tagsBar.innerHTML = WEIGHT_DEFINITIONS.map((def) => {
+  const dynBtn = document.getElementById("dynamicModuleToggle");
+  if (dynBtn) {
+    dynBtn.classList.toggle("active", state.useDynamicModule);
+    dynBtn.setAttribute("aria-pressed", String(state.useDynamicModule));
+  }
+
+  const basePills = WEIGHT_DEFINITIONS.map((def) => {
     const pct = activePreset.weights[def.key] ?? 0;
     const isHigh = pct >= 25;
     return `
@@ -277,6 +274,12 @@ function renderWeightsPanel() {
       </span>
     `;
   }).join("");
+
+  const dynTag = state.useDynamicModule
+    ? `<span class="weight-pill weight-pill-dyn"><strong>70% 恆常基礎 ＋ 30% 臨場落飛與末段 400m（已啟用）</strong></span>`
+    : "";
+
+  tagsBar.innerHTML = dynTag + basePills;
 }
 
 function renderCompareDock(evaluatedList) {
@@ -395,37 +398,39 @@ function renderAllForCurrentRace() {
     sigPill.textContent = `有異動訊號馬匹 (${signalCount})`;
   }
 
-  // 執行值博率評估
-  const manualOddsMap = getManualOddsForCurrentRaceday();
+  // 執行值博率評估（純馬會官方唯讀賠率，支援 30% 臨場落飛與分段時間動態模組開關）
   const activeWeights = getActiveWeights();
+  const activePreset = getPresetByKey(state.presetKey);
+  const modeDisplayName = state.useDynamicModule
+    ? `${activePreset.label}＋臨場30%`
+    : activePreset.label;
+
   const evaluated = evaluateRace(
     race,
     activeWeights,
     state.temperature,
     activeGoingCat,
-    manualOddsMap
+    state.useDynamicModule
   );
 
   renderKpis(document.getElementById("kpiGrid"), evaluated);
 
-  const activePreset = getPresetByKey(state.presetKey);
   const daySummary = computeRacedayReviewSummary(
     state.dataset.races || [],
     activeWeights,
     state.temperature,
-    manualOddsMap
+    state.useDynamicModule
   );
   renderReviewPanel(
     document.getElementById("reviewSection"),
     race,
     evaluated,
     daySummary,
-    activePreset.label
+    modeDisplayName
   );
 
   renderRaceTable({
     tbody: document.getElementById("raceTableBody"),
-    raceNo: race.race_no,
     evaluatedList: evaluated,
     selectedSaddles: state.selectedSaddles,
     filterMode: state.filterMode,
@@ -438,18 +443,6 @@ function renderAllForCurrentRace() {
       }
       renderAllForCurrentRace();
     },
-    onOddsChange: (saddle, newOdds) => {
-      const rdKey = getRacedayKey();
-      if (!state.manualOddsAll[rdKey]) state.manualOddsAll[rdKey] = {};
-      const key = `${race.race_no}_${saddle}`;
-      if (newOdds === null || Number.isNaN(newOdds) || newOdds <= 1.0) {
-        delete state.manualOddsAll[rdKey][key];
-      } else {
-        state.manualOddsAll[rdKey][key] = Number(newOdds.toFixed(1));
-      }
-      saveJsonStorage(STORAGE_KEYS.manualOdds, state.manualOddsAll);
-      renderAllForCurrentRace();
-    },
   });
 
   renderCompareDock(evaluated);
@@ -460,7 +453,7 @@ function renderAllForCurrentRace() {
     selectedItems,
     matrixMetric: state.matrixMetric,
     paceForecast: pf,
-    presetLabel: activePreset.label,
+    presetLabel: modeDisplayName,
   });
 }
 
@@ -494,12 +487,15 @@ function bindGlobalEvents() {
     renderAllForCurrentRace();
   });
 
-  document.getElementById("resetOddsBtn").addEventListener("click", () => {
-    const rdKey = getRacedayKey();
-    delete state.manualOddsAll[rdKey];
-    saveJsonStorage(STORAGE_KEYS.manualOdds, state.manualOddsAll);
-    renderAllForCurrentRace();
-  });
+  const dynToggleBtn = document.getElementById("dynamicModuleToggle");
+  if (dynToggleBtn) {
+    dynToggleBtn.addEventListener("click", () => {
+      state.useDynamicModule = !state.useDynamicModule;
+      saveJsonStorage(STORAGE_KEYS.dynamicModule, state.useDynamicModule);
+      renderWeightsPanel();
+      renderAllForCurrentRace();
+    });
+  }
 
   document.querySelectorAll("#matrixMetricSwitch .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {

@@ -135,6 +135,27 @@ function renderSignalBadges(horse) {
   const badges = [];
   const clsDist = horse.class_distance_changes || {};
   const gearChg = horse.gear_changes || {};
+  const liveMod = horse.live_sectional_module || {};
+
+  // 臨場落飛與末段分段徽章
+  for (const ms of liveMod.market_signals || []) {
+    const cls =
+      ms.kind === "steamer"
+        ? "badge-steamer"
+        : ms.kind === "mild_steamer"
+          ? "badge-mild-steamer"
+          : "badge-place-money";
+    const tip =
+      liveMod.opening_win_odds && liveMod.latest_win_odds
+        ? ` title="初賠 ${liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}"`
+        : "";
+    badges.push(`<span class="sig-badge ${cls}"${tip}>${escapeHtml(ms.label)}</span>`);
+  }
+
+  for (const ss of liveMod.sectional_signals || []) {
+    const tip = ss.detail ? ` title="${escapeHtml(ss.detail)}"` : "";
+    badges.push(`<span class="sig-badge badge-strong-finish"${tip}>${escapeHtml(ss.label)}</span>`);
+  }
 
   if (clsDist.is_class_drop) {
     const tip = clsDist.class_change_detail ? ` title="${escapeHtml(clsDist.class_change_detail)}"` : "";
@@ -157,17 +178,15 @@ function renderSignalBadges(horse) {
 }
 
 /**
- * 渲染主排位與值博率表格
+ * 渲染主排位與值博率表格（獨贏與位置賠率皆為馬會官方唯讀顯示）
  */
 export function renderRaceTable({
   tbody,
-  raceNo,
   evaluatedList,
   selectedSaddles,
   filterMode,
   sortMode,
   onToggleCompare,
-  onOddsChange,
 }) {
   let rows = [...evaluatedList];
 
@@ -284,22 +303,9 @@ export function renderRaceTable({
           </td>
           <td class="cell-going" data-label="擅長場地">${renderGoingCell(h.going_stats)}</td>
           <td class="col-odds cell-odds" data-label="獨贏／位置">
-            <div class="odds-input-wrap">
-              <span class="odds-prefix">獨</span>
-              <input
-                type="number"
-                class="odds-input ${item.hasManualOdds ? "manual" : ""}"
-                data-race="${raceNo}"
-                data-saddle="${h.saddle_no}"
-                min="1.1"
-                max="999"
-                step="0.1"
-                placeholder="輸入"
-                value="${oddsVal}"
-                ${h.scratched ? "disabled" : ""}
-                aria-label="${escapeHtml(h.horse_name)} 獨贏賠率"
-              />
-              ${item.hasManualOdds ? `<span class="manual-dot" title="手動修改賠率">改</span>` : ""}
+            <div class="odds-readonly-win num">
+              <span class="odds-prefix">獨贏</span>
+              <strong class="odds-win-val">${oddsVal !== "" ? Number(oddsVal).toFixed(oddsVal < 20 ? 1 : 0) : "--"}</strong>
             </div>
             <div class="pla-odds-line num">
               位置 <strong>${plaVal ?? "--"}</strong>
@@ -330,16 +336,6 @@ export function renderRaceTable({
     cb.addEventListener("change", (e) => {
       const saddle = Number(e.target.dataset.saddle);
       onToggleCompare(saddle, e.target.checked);
-    });
-  });
-
-  // 綁定即時獨贏賠率輸入事件
-  tbody.querySelectorAll(".odds-input").forEach((inp) => {
-    inp.addEventListener("change", (e) => {
-      const saddle = Number(e.target.dataset.saddle);
-      const raw = e.target.value.trim();
-      const parsed = raw === "" ? null : Number(raw);
-      onOddsChange(saddle, parsed);
     });
   });
 }

@@ -2,7 +2,7 @@
  * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
  */
 
-import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210c";
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210d";
 
 const HORSE_COLORS = [
   { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },
@@ -156,6 +156,86 @@ export function renderComparePanel({
     </thead>
     <tbody>${bodyRows}</tbody>
   `;
+
+  // 3.4 臨場落飛賠率軌跡與近仗末段 400 米分段時間
+  const liveSecEl = document.getElementById("liveSectionalCompareGrid");
+  if (liveSecEl) {
+    liveSecEl.innerHTML = selectedItems
+      .map((item, idx) => {
+        const h = item.horse;
+        const color = HORSE_COLORS[idx % HORSE_COLORS.length].border;
+        const mod = h.live_sectional_module || {};
+        const hist = h.odds_history || [];
+        const secs = mod.recent_sectionals || [];
+
+        const openOdds = mod.opening_win_odds ?? (hist[0]?.win_odds ?? h.win_odds);
+        const curOdds = mod.latest_win_odds ?? h.win_odds;
+        const dropPct = mod.odds_drop_pct;
+        const dropText =
+          typeof dropPct === "number" && dropPct > 0
+            ? `<span class="ev-neg">▼ ${dropPct.toFixed(1)}%</span>`
+            : typeof dropPct === "number" && dropPct < 0
+              ? `<span style="color:#64748b;">▲ ${Math.abs(dropPct).toFixed(1)}%</span>`
+              : `<span style="color:#64748b;">持平</span>`;
+
+        const ratioText =
+          typeof mod.place_win_ratio === "number"
+            ? `${(mod.place_win_ratio * 100).toFixed(1)}%${mod.has_place_money ? "（位置有飛）" : ""}`
+            : "--";
+
+        const trajPoints = hist
+          .slice(-5)
+          .map((p) => `${p.win_odds}`)
+          .join(" → ");
+
+        const secRows =
+          secs.length > 0
+            ? secs
+                .map((s) => {
+                  const diffCls = s.diff_sec <= -0.35 ? "fast-split" : "";
+                  const diffStr = `${s.diff_sec >= 0 ? "+" : ""}${s.diff_sec.toFixed(2)}s`;
+                  return `
+                    <tr>
+                      <td>${esc((s.date || "").slice(5))}</td>
+                      <td>${esc(s.venue)}${s.distance_m}m</td>
+                      <td>第${s.rank ?? "-"}名</td>
+                      <td><strong class="${diffCls}">${s.last_400m_sec.toFixed(2)}s</strong> (${diffStr})</td>
+                      <td>${s.last_400m_rank ? `第${s.last_400m_rank}/${s.field_size || 12}快` : "-"}</td>
+                    </tr>
+                  `;
+                })
+                .join("")
+            : `<tr><td colspan="5" style="color:#94a3b8;">暫無官方末段 400 米分段時間紀錄</td></tr>`;
+
+        return `
+          <div class="detail-col">
+            <div class="detail-col-title">
+              <span><span style="color:${color};">●</span> ${h.saddle_no}號 ${esc(h.horse_name)}</span>
+              <span class="horse-sub-line num">動態模組分：<strong>${mod.module_score ?? 50}</strong></span>
+            </div>
+            <div class="compare-kv" style="margin-bottom:8px;">
+              <div class="compare-kv-item">
+                <span>賠率變化（初賠 → 現賠）</span>
+                <strong>${openOdds ?? "--"} → ${curOdds ?? "--"} ${dropText}</strong>
+              </div>
+              <div class="compare-kv-item">
+                <span>位置／獨贏賠率比</span>
+                <strong>${ratioText}</strong>
+              </div>
+            </div>
+            ${trajPoints ? `<div class="horse-sub-line num" style="margin-bottom:8px;">快照軌跡：${esc(trajPoints)}</div>` : ""}
+            <div class="workout-group-label">近 3 仗末段 400 米分段時間（對比班次標準）</div>
+            <table class="mini-runs-table">
+              <thead>
+                <tr><th>日期</th><th>路程</th><th>名次</th><th>末段400m(差值)</th><th>全場末段</th></tr>
+              </thead>
+              <tbody>${secRows}</tbody>
+            </table>
+          </div>
+        `;
+      })
+      .join("");
+  }
 
   // 3.5 配備變動歷史與同場步速形勢適應度評估
   const signalsEl = document.getElementById("signalsCompareGrid");

@@ -3,7 +3,7 @@
  * 對比模型預測首選、正值博率（EV > 0）與冷門高值博策略對實際前 3 名與馬會獨贏派彩的理論回報與命中率。
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261210c";
+import { evaluateRace } from "./ev_engine.js?v=20261210d";
 
 const STAKE_PER_BET = 10; // 香港賽馬會每注 $10 標準單位
 
@@ -141,7 +141,7 @@ function evaluateBasket(items, winnerSaddles, top3Saddles, winPayoutMap) {
 /**
  * 彙總該賽馬日所有已完賽場次的模型覆盤累計績效
  */
-export function computeRacedayReviewSummary(races, weights, temperature, manualOddsMap) {
+export function computeRacedayReviewSummary(races, weights, temperature, useDynamicModule = false) {
   let finishedCount = 0;
   let topPickWinHits = 0;
   let topPickTop3Hits = 0;
@@ -165,7 +165,7 @@ export function computeRacedayReviewSummary(races, weights, temperature, manualO
       weights,
       temperature,
       race.going_category || "fast",
-      manualOddsMap
+      useDynamicModule
     );
     const rev = computeRaceReview(race, evaluated);
     if (!rev) continue;

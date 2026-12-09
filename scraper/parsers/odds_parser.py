@@ -72,9 +72,10 @@ def _parse_int(raw: Any) -> Optional[int]:
 
 
 def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
-    """從 sp4e_racing_pmPool 回應解析 WIN / PLA 賠率、大熱標記與最後更新時間。"""
+    """從 sp4e_racing_pmPool 回應解析 WIN / PLA 賠率、官方落飛指標（oddsDropValue）、大熱標記與最後更新時間。"""
     win_odds: dict[int, float] = {}
     place_odds: dict[int, float] = {}
+    win_odds_drop: dict[int, float] = {}
     hot_favourites: set[int] = set()
     odds_updated_at: Optional[str] = None
 
@@ -98,6 +99,9 @@ def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
                     continue
                 if otype == "WIN":
                     win_odds[saddle] = val
+                    drop_val = _parse_float(node.get("oddsDropValue"))
+                    if drop_val is not None:
+                        win_odds_drop[saddle] = round(drop_val, 2)
                     if node.get("hotFavourite"):
                         hot_favourites.add(saddle)
                 elif otype == "PLA":
@@ -106,6 +110,7 @@ def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
     return {
         "win_odds": win_odds,
         "place_odds": place_odds,
+        "win_odds_drop": win_odds_drop,
         "hot_favourites": sorted(hot_favourites),
         "odds_updated_at": odds_updated_at,
     }
@@ -283,6 +288,7 @@ def _fetch_via_playwright(
     merged: dict[str, Any] = {
         "win_odds": {},
         "place_odds": {},
+        "win_odds_drop": {},
         "hot_favourites": [],
         "win_pool_investment": None,
         "place_pool_investment": None,
@@ -295,6 +301,7 @@ def _fetch_via_playwright(
         p = _parse_pm_pools_payload(payload)
         merged["win_odds"].update(p["win_odds"])
         merged["place_odds"].update(p["place_odds"])
+        merged["win_odds_drop"].update(p.get("win_odds_drop") or {})
         if p["hot_favourites"]:
             merged["hot_favourites"] = p["hot_favourites"]
         if p["odds_updated_at"]:
@@ -340,6 +347,7 @@ def fetch_race_wp_odds(
     return {
         "win_odds": {},
         "place_odds": {},
+        "win_odds_drop": {},
         "hot_favourites": [],
         "win_pool_investment": None,
         "place_pool_investment": None,

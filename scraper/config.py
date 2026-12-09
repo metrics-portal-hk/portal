@@ -15,6 +15,7 @@ HISTORY_RETENTION_DAYS = 7
 BASE_URL = "https://racing.hkjc.com"
 RACECARD_URL = f"{BASE_URL}/zh-hk/local/information/racecard"
 LOCAL_RESULTS_URL = f"{BASE_URL}/zh-hk/local/information/localresults"
+SECTIONAL_TIME_URL = f"{BASE_URL}/zh-hk/local/information/displaysectionaltime"
 SELECT_HORSE_URL = f"{BASE_URL}/zh-hk/local/information/selecthorse"
 HORSE_DETAIL_URL = f"{BASE_URL}/zh-hk/local/information/horse"
 BARRIER_TRIAL_URL = f"{BASE_URL}/zh-hk/local/information/btresult"
@@ -39,6 +40,7 @@ CACHE_TTL = {
     "barrier_trial": 12 * 3600,        # 12 小時
     "racecard": 2 * 3600,              # 2 小時
     "results": 120,                    # 2 分鐘
+    "sectional": 30 * 24 * 3600,       # 30 天（過往賽事分段時間不變）
     "odds": 60,                        # 60 秒
 }
 

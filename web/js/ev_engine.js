@@ -107,14 +107,15 @@ export function extractActiveFeatureScores(horse, goingCategory) {
 
 /**
  * 計算單場賽事所有馬匹的綜合評分、模型勝率 (%)、合理賠率與值博率
+ * 嚴格依據馬會官方唯讀賠率計算；支援獨立開關「臨場落飛＋末段 400 米分段時間模組（30% 動態權重）」。
  *
  * @param {object} race - 場次物件
- * @param {object} weights - 6 項權重
- * @param {number} temperature - Softmax 溫度參數 τ
+ * @param {object} weights - 6 項恆常基礎權重
+ * @param {number} temperature - Softmax 溫度參數 τ (6.5)
  * @param {string} goingCategory - 'fast' 或 'slow'
- * @param {object} manualOddsMap - { [horseKey]: number } 手動覆寫的獨贏賠率
+ * @param {boolean} useDynamicModule - 是否啟用 30% 臨場落飛與分段時間獨立模組
  */
-export function evaluateRace(race, weights, temperature, goingCategory, manualOddsMap = {}) {
+export function evaluateRace(race, weights, temperature, goingCategory, useDynamicModule = false) {
   const normW = normalizeWeights(weights);
   const tau = Math.max(4.0, Number(temperature) || DEFAULT_TEMPERATURE);
   const horses = race.horses || [];
@@ -124,7 +125,7 @@ export function evaluateRace(race, weights, temperature, goingCategory, manualOd
 
   for (const h of horses) {
     const scores = extractActiveFeatureScores(h, goingCategory);
-    const composite =
+    const baseComposite =
       scores.rating * normW.rating +
       scores.form * normW.form +
       scores.going * normW.going +
@@ -132,16 +133,19 @@ export function evaluateRace(race, weights, temperature, goingCategory, manualOd
       scores.trackwork * normW.trackwork +
       scores.draw_distance * normW.draw_distance;
 
-    const oddsKey = `${race.race_no}_${h.saddle_no}`;
-    const hasManualOdds = Object.prototype.hasOwnProperty.call(manualOddsMap, oddsKey);
-    const effectiveOdds = hasManualOdds ? manualOddsMap[oddsKey] : h.win_odds;
+    const dynMod = h.live_sectional_module || null;
+    const dynScore = typeof dynMod?.module_score === "number" ? dynMod.module_score : 50.0;
+    const composite = useDynamicModule ? 0.70 * baseComposite + 0.30 * dynScore : baseComposite;
+
+    const effectiveOdds = typeof h.win_odds === "number" && h.win_odds > 1.0 ? h.win_odds : null;
 
     const item = {
       horse: h,
       scores,
+      baseComposite: Number(baseComposite.toFixed(2)),
+      dynamicScore: Number(dynScore.toFixed(2)),
       composite: Number(composite.toFixed(2)),
-      effectiveOdds: typeof effectiveOdds === "number" && effectiveOdds > 1.0 ? effectiveOdds : null,
-      hasManualOdds,
+      effectiveOdds,
       winProb: null,
       fairOdds: null,
       ev: null,

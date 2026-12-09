@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from typing import Any, Optional
+from urllib.parse import parse_qs, urlparse
 
 from bs4 import BeautifulSoup
 
@@ -188,6 +189,16 @@ def parse_horse_profile_html(html: str) -> dict[str, Any]:
                 if gear in ("-", "--"):
                     gear = ""
 
+                # 從場次連結擷取精確 RaceNo（供抓取 displaysectionaltime 末段 400 米分段時間）
+                run_race_no: Optional[int] = None
+                for a in row.find_all("a", href=True):
+                    if "localresults" in a["href"].lower() and "raceno=" in a["href"].lower():
+                        qs = parse_qs(urlparse(a["href"]).query)
+                        rn = (qs.get("RaceNo") or qs.get("raceno") or [""])[0]
+                        if rn.isdigit():
+                            run_race_no = int(rn)
+                        break
+
                 # 估計出馬匹數（香港草地沙田多為 14 匹、跑馬地 12 匹；若名次或走位大於預設則動態上調）
                 default_field = 12 if venue_code == "HV" else 14
                 max_seen = max(running_positions + ([rank] if rank else [0]))
@@ -196,6 +207,7 @@ def parse_horse_profile_html(html: str) -> dict[str, Any]:
                 past_runs.append(
                     {
                         "date": date_str,
+                        "race_no": run_race_no,
                         "venue": venue_name,
                         "venue_code": venue_code,
                         "surface": surface,

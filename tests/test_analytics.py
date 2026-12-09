@@ -13,6 +13,10 @@ from scraper.analytics.feature_scorer import (
     recalculate_race_ev,
 )
 from scraper.analytics.going_analyzer import analyze_going_stats
+from scraper.analytics.live_sectional_analyzer import (
+    analyze_live_market_and_sectionals,
+    update_horse_odds_history,
+)
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
 from scraper.analytics.pace_style_analyzer import (
     analyze_running_style,
@@ -32,6 +36,7 @@ from scraper.parsers.horse_parser import (
 from scraper.parsers.odds_parser import _parse_pm_pools_payload, _parse_pool_inv_payload
 from scraper.parsers.racecard_parser import normalize_going
 from scraper.parsers.results_parser import parse_local_results_html
+from scraper.parsers.sectional_parser import parse_sectional_html
 from scraper.parsers.standard_time_parser import StandardTimeTable
 from scraper.run import evaluate_raceday_window, prune_and_rebuild_history_index
 from server import ALLOWED_MODES, FetchJobManager
@@ -380,6 +385,50 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         fit_closer = evaluate_horse_pace_fit({"running_style": {"code": "closer", "label": "後追"}}, solo_pf, "fast")
         self.assertEqual(fit_leader["level"], "great")
         self.assertEqual(fit_closer["level"], "poor")
+
+    def test_sectional_parser_and_live_30pct_module(self) -> None:
+        sec_html = """
+        <html><body>
+          <table class="table_bd f_tac race_table">
+            <tr><th>過終點次序</th><th>馬號</th><th>馬名</th><th>沿途走位</th><th>完成時間</th></tr>
+            <tr><th colspan="6">分段時間</th></tr>
+            <tr><th>第1段</th><th>第2段</th><th>第3段</th><th>第4段</th><th>第5段</th><th>第6段</th></tr>
+            <tr><td>1</td><td>8</td><td>勝在當下 (K532)</td><td>1 SH 23.50</td><td>1 3/4 22.16 10.80 11.36</td><td>1 1-1/2 23.33 11.25 12.08</td><td></td><td></td><td></td><td>1:08.99</td></tr>
+            <tr><td>5</td><td>10</td><td>猛將兄 (K089)</td><td>8 4-1/4 24.18</td><td>7 5-1/4 22.32 10.92 11.40</td><td>5 2-1/2 22.52 11.00 11.52</td><td></td><td></td><td></td><td>1:09.02</td></tr>
+          </table>
+        </body></html>
+        """
+        parsed = parse_sectional_html(sec_html)
+        self.assertEqual(parsed["K089"]["last_400m_sec"], 22.52)
+        self.assertEqual(parsed["K089"]["last_400m_rank"], 1)
+        self.assertEqual(parsed["K532"]["last_400m_rank"], 2)
+
+        # 測試賠率急跌 >= 20% + 位置有飛 (< 22%) + 上仗第 5 名但全場第 1 快末段
+        hist = update_horse_odds_history([], 12.0, 2.8, "2026-12-09T18:00:00+08:00")
+        hist = update_horse_odds_history(hist, 9.0, 1.8, "2026-12-09T19:00:00+08:00")
+        horse = {"win_odds": 9.0, "place_odds": 1.8, "odds_history": hist}
+        mod = analyze_live_market_and_sectionals(
+            horse,
+            recent_sectionals=[
+                {
+                    "date": "2026-11-25",
+                    "venue": "跑馬地",
+                    "venue_code": "HV",
+                    "surface": "草地",
+                    "distance_m": 1200,
+                    "race_class": "第三班",
+                    "rank": 5,
+                    "last_400m_sec": 22.52,
+                    "last_400m_rank": 1,
+                    "field_size": 12,
+                }
+            ],
+        )
+        self.assertEqual(mod["odds_drop_pct"], 25.0)
+        self.assertTrue(any("急跌落飛 (-25%)" in s["label"] for s in mod["market_signals"]))
+        self.assertTrue(any("位置有飛" in s["label"] for s in mod["market_signals"]))
+        self.assertTrue(any("末段強勁（輸形勢）" in s["label"] for s in mod["sectional_signals"]))
+        self.assertGreater(mod["module_score"], 75.0)
 
 
 if __name__ == "__main__":

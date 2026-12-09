@@ -19,6 +19,10 @@ from typing import Any, Optional
 
 from scraper.analytics.feature_scorer import compute_race_model_features, recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
+from scraper.analytics.live_sectional_analyzer import (
+    analyze_live_market_and_sectionals,
+    update_horse_odds_history,
+)
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
 from scraper.analytics.pace_style_analyzer import (
     analyze_running_style,
@@ -45,6 +49,7 @@ from scraper.parsers.racecard_parser import (
     fetch_racecard,
 )
 from scraper.parsers.results_parser import fetch_race_result
+from scraper.parsers.sectional_parser import fetch_race_sectionals
 from scraper.parsers.standard_time_parser import fetch_standard_times
 from scraper.parsers.workout_parser import fetch_horse_workouts
 
@@ -238,6 +243,31 @@ def run_live_scrape(
 
         races_out: list[dict[str, Any]] = []
         horse_cache_mem: dict[str, dict[str, Any]] = {}
+        sectional_cache_mem: dict[tuple[str, int], dict[str, dict[str, Any]]] = {}
+
+        # 若本賽馬日已有舊檔，保留歷史賠率快照（供追蹤初賠 → 現賠之臨場落飛）
+        existing_odds_history: dict[tuple[int, int], list[dict[str, Any]]] = {}
+        existing_file = HISTORY_DIR / f"{rd_date}.json"
+        if existing_file.exists():
+            try:
+                old_ds = json.loads(existing_file.read_text(encoding="utf-8"))
+                for old_r in old_ds.get("races") or []:
+                    old_rno = old_r.get("race_no")
+                    for old_h in old_r.get("horses") or []:
+                        old_sno = old_h.get("saddle_no")
+                        hist = old_h.get("odds_history") or []
+                        if not hist and isinstance(old_h.get("win_odds"), (int, float)):
+                            hist = [
+                                {
+                                    "ts": old_h.get("odds_updated_at") or "",
+                                    "win_odds": old_h["win_odds"],
+                                    "place_odds": old_h.get("place_odds"),
+                                }
+                            ]
+                        if old_rno and old_sno and hist:
+                            existing_odds_history[(int(old_rno), int(old_sno))] = hist
+            except Exception:
+                pass
 
         for rp in race_params_list:
             rno = int(rp["RaceNo"])
@@ -251,6 +281,7 @@ def run_live_scrape(
             wp_info = fetch_race_wp_odds(client, rd_date, rd_venue, rno)
             win_odds_map = wp_info.get("win_odds") or {}
             place_odds_map = wp_info.get("place_odds") or {}
+            win_drop_map = wp_info.get("win_odds_drop") or {}
             hot_favs = set(wp_info.get("hot_favourites") or [])
             odds_ts = wp_info.get("odds_updated_at")
 
@@ -332,45 +363,104 @@ def run_live_scrape(
                     or cls_dist_changes["distance_change_type"] is not None
                 )
 
-                horses_out.append(
-                    {
-                        "saddle_no": h["saddle_no"],
-                        "horse_id": hid,
-                        "horse_name": hname,
-                        "draw": h.get("draw"),
-                        "weight_lb": h.get("weight_lb"),
-                        "jockey": h.get("jockey") or "",
-                        "trainer": h.get("trainer") or "",
-                        "gear": h.get("gear") or "",
-                        "gear_changes": gear_changes,
-                        "class_distance_changes": cls_dist_changes,
-                        "has_change_signal": has_change_signal,
-                        "pace_fit": None,
-                        "scratched": bool(h.get("scratched")),
-                        "win_odds": win_odds_map.get(h["saddle_no"]),
-                        "place_odds": place_odds_map.get(h["saddle_no"]),
-                        "hot_favourite": h["saddle_no"] in hot_favs,
-                        "odds_updated_at": odds_ts,
-                        "actual_result": None,
-                        "rating": {
-                            "current": cur_rtg,
-                            "season_start": prof.get("season_start_rating"),
-                            "rating_change": h.get("rating_change"),
-                            "last_win_rating": last_win_rtg,
-                            "diff_from_last_win": diff_last_win,
-                        },
-                        "running_style": running_style,
-                        "going_stats": going_stats,
-                        "going_pace_matrix": going_pace_matrix,
-                        "recent_runs": enriched_runs[:6],
-                        "barrier_trials": wk.get("barrier_trials") or [],
-                        "fast_gallops": wk.get("fast_gallops") or [],
-                        "model_features": {},
-                    }
+                # 解析近 3 仗末段 400 米官方分段時間（同場共享 30 天本地快取）
+                brand_no = h.get("brand_no") or (hid.split("_")[-1] if "_" in hid else "")
+                recent_sectionals: list[dict[str, Any]] = []
+                for run_item in enriched_runs[:3]:
+                    run_dt = run_item.get("date")
+                    run_rno = run_item.get("race_no")
+                    if not run_dt or not run_rno:
+                        continue
+                    sec_key = (run_dt, int(run_rno))
+                    if sec_key not in sectional_cache_mem:
+                        sectional_cache_mem[sec_key] = fetch_race_sectionals(client, run_dt, int(run_rno))
+                    sec_map = sectional_cache_mem[sec_key]
+                    matched = sec_map.get(brand_no) or sec_map.get(hname)
+                    if matched:
+                        recent_sectionals.append(
+                            {
+                                "date": run_dt,
+                                "venue": run_item.get("venue") or "",
+                                "venue_code": run_item.get("venue_code") or "ST",
+                                "surface": run_item.get("surface") or "草地",
+                                "distance_m": run_item.get("distance_m"),
+                                "race_class": run_item.get("race_class") or "第三班",
+                                "rank": run_item.get("rank"),
+                                "last_400m_sec": matched["last_400m_sec"],
+                                "last_400m_rank": matched["last_400m_rank"],
+                                "field_size": matched["field_size"],
+                            }
+                        )
+
+                cur_win_odds = win_odds_map.get(h["saddle_no"])
+                cur_place_odds = place_odds_map.get(h["saddle_no"])
+                odds_history = update_horse_odds_history(
+                    existing_odds_history.get((rno, h["saddle_no"])),
+                    cur_win_odds,
+                    cur_place_odds,
+                    odds_ts,
                 )
+
+                horse_obj: dict[str, Any] = {
+                    "saddle_no": h["saddle_no"],
+                    "horse_id": hid,
+                    "horse_name": hname,
+                    "draw": h.get("draw"),
+                    "weight_lb": h.get("weight_lb"),
+                    "jockey": h.get("jockey") or "",
+                    "trainer": h.get("trainer") or "",
+                    "gear": h.get("gear") or "",
+                    "gear_changes": gear_changes,
+                    "class_distance_changes": cls_dist_changes,
+                    "has_change_signal": has_change_signal,
+                    "pace_fit": None,
+                    "scratched": bool(h.get("scratched")),
+                    "win_odds": cur_win_odds,
+                    "place_odds": cur_place_odds,
+                    "odds_history": odds_history,
+                    "hot_favourite": h["saddle_no"] in hot_favs,
+                    "odds_updated_at": odds_ts,
+                    "live_sectional_module": None,
+                    "actual_result": None,
+                    "rating": {
+                        "current": cur_rtg,
+                        "season_start": prof.get("season_start_rating"),
+                        "rating_change": h.get("rating_change"),
+                        "last_win_rating": last_win_rtg,
+                        "diff_from_last_win": diff_last_win,
+                    },
+                    "running_style": running_style,
+                    "going_stats": going_stats,
+                    "going_pace_matrix": going_pace_matrix,
+                    "recent_runs": enriched_runs[:6],
+                    "barrier_trials": wk.get("barrier_trials") or [],
+                    "fast_gallops": wk.get("fast_gallops") or [],
+                    "model_features": {},
+                }
+                horse_obj["_recent_sectionals_tmp"] = recent_sectionals
+                horses_out.append(horse_obj)
 
             if is_finished:
                 _apply_race_result_to_horses(horses_out, race_result)
+
+            # 計算獨立「臨場落飛＋末段 400 米分段時間」模組（30% 動態權重）
+            for h_obj in horses_out:
+                secs_tmp = h_obj.pop("_recent_sectionals_tmp", [])
+                if not h_obj.get("odds_history") and h_obj.get("win_odds"):
+                    h_obj["odds_history"] = update_horse_odds_history(
+                        [],
+                        h_obj.get("win_odds"),
+                        h_obj.get("place_odds"),
+                        h_obj.get("odds_updated_at") or odds_ts,
+                    )
+                mod = analyze_live_market_and_sectionals(
+                    h_obj,
+                    recent_sectionals=secs_tmp,
+                    hkjc_odds_drop_value=win_drop_map.get(h_obj["saddle_no"]),
+                )
+                h_obj["live_sectional_module"] = mod
+                if mod["market_signals"] or mod["sectional_signals"]:
+                    h_obj["has_change_signal"] = True
 
             pace_forecast = forecast_race_pace(horses_out)
             going_cat_now = rc.get("going_category") or "fast"
@@ -484,6 +574,7 @@ def run_odds_only_update(
             wp = fetch_race_wp_odds(client, rd_date, rd_venue, rno, include_pool_investment=True)
             win_map = wp.get("win_odds") or {}
             pla_map = wp.get("place_odds") or {}
+            win_drop_map = wp.get("win_odds_drop") or {}
             hot_favs = set(wp.get("hot_favourites") or [])
             odds_ts = wp.get("odds_updated_at")
 
@@ -509,6 +600,21 @@ def run_odds_only_update(
                     h["hot_favourite"] = sno in hot_favs
                     if odds_ts:
                         h["odds_updated_at"] = odds_ts
+                    h["odds_history"] = update_horse_odds_history(
+                        h.get("odds_history"),
+                        h.get("win_odds"),
+                        h.get("place_odds"),
+                        odds_ts,
+                    )
+                    existing_secs = (h.get("live_sectional_module") or {}).get("recent_sectionals") or []
+                    mod = analyze_live_market_and_sectionals(
+                        h,
+                        recent_sectionals=existing_secs,
+                        hkjc_odds_drop_value=win_drop_map.get(sno),
+                    )
+                    h["live_sectional_module"] = mod
+                    if mod["market_signals"] or mod["sectional_signals"]:
+                        h["has_change_signal"] = True
 
                 logger.info(
                     "第 %d 場即時賠率更新完成（來源：%s，獨贏 %d 匹 / 位置 %d 匹）",
