@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T15:58:06.786152+00:00",
+  "updated_at": "2026-12-09T16:03:54.403272+00:00",
   "retention_days": 7,
   "latest_file": "latest_raceday.json",
   "racedays": [
@@ -13,7 +13,7 @@
       "finished_races": 9,
       "data_mode": "live",
       "file": "history/2026-12-09.json",
-      "generated_at": "2026-12-09T15:58:06.624862+00:00"
+      "generated_at": "2026-12-09T16:03:54.314691+00:00"
     }
   ]
 }
