@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23059669'/><text x='16' y='22' text-anchor='middle' font-size='15' font-weight='bold' fill='white' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261209" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261209d" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -25,6 +25,20 @@
           <span class="control-label">賽馬日</span>
           <select id="racedaySelect" class="select-input"></select>
         </label>
+
+        <div class="fetch-control-group">
+          <select id="fetchModeSelect" class="select-input select-fetch-mode" aria-label="數據提取模式">
+            <option value="odds-only" selected>更新即時賠率</option>
+            <option value="results-only">更新賽後覆盤</option>
+            <option value="full">抓取完整排位</option>
+          </select>
+          <button id="manualFetchBtn" class="btn btn-fetch" type="button" title="手動觸發本地或雲端爬蟲更新數據">
+            手動提取數據
+          </button>
+          <button id="ghTokenBtn" class="btn btn-ghost-dark hidden" type="button" title="管理本機瀏覽器儲存的 GitHub Token">
+            設定 Token
+          </button>
+        </div>
 
         <div class="meta-pill" id="dataModeBadge">載入中...</div>
         <div class="meta-pill meta-odds-time num" id="oddsUpdatedBadge">賠率更新：--</div>
@@ -213,11 +227,34 @@
     </div>
   </div>
 
+  <!-- GitHub Personal Access Token 設定彈窗（僅存於本機 localStorage，不寫入原始碼） -->
+  <div id="tokenModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle">
+    <div class="modal-box">
+      <h3 id="tokenModalTitle">設定 GitHub Personal Access Token</h3>
+      <p class="modal-desc">
+        在 GitHub Pages 線上版觸發雲端爬蟲需要具備 <code>Actions (Read &amp; Write)</code> 權限的 Personal Access Token。
+        Token 僅會儲存在您目前瀏覽器的 <code>localStorage (gh_pat)</code>，不會上傳至任何第三方伺服器。
+      </p>
+      <label class="modal-field" for="ghTokenInput">
+        <span>GitHub Token (ghp_... / github_pat_...)</span>
+        <input id="ghTokenInput" type="password" class="modal-input" placeholder="貼上您的 GitHub Personal Access Token" autocomplete="off" />
+      </label>
+      <p id="tokenModalError" class="modal-error hidden"></p>
+      <div class="modal-actions">
+        <button id="tokenClearBtn" type="button" class="btn btn-secondary btn-sm">清除 Token</button>
+        <div class="modal-actions-right">
+          <button id="tokenCancelBtn" type="button" class="btn btn-outline btn-sm">取消</button>
+          <button id="tokenSaveBtn" type="button" class="btn btn-primary btn-sm">儲存並套用</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
     <span id="footerSource">HKJC 賽馬賠率與值博率分析系統・數據來源：data/latest_raceday.json・僅供量化數據研究與參考</span>
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261209"></script>
+  <script type="module" src="./js/app.js?v=20261209d"></script>
 </body>
 </html>

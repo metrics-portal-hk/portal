@@ -39,11 +39,14 @@ py -m scraper.run --date 2026-12-09 --venue HV
 ## 本地啟動與單元測試
 
 ```powershell
-py -m http.server 8000
+# 啟動本地儀表板伺服器（支援網頁頂部「手動提取數據」POST /api/fetch）
+py server.py
 # 瀏覽器開啟：http://localhost:8000/web/
 
 py -m unittest discover -s tests -v
 ```
+
+> **線上版（GitHub Pages）手動提取數據**：在 `github.io` 網頁頂部點擊「手動提取數據」時，可貼上具備 `Actions (Read & Write)` 權限的 GitHub Personal Access Token（僅儲存於本機瀏覽器 `localStorage` 的 `gh_pat`，支援隨時重設／清除），即可直接觸發雲端 `hkjc-auto-update.yml` 並於完成後自動重載最新賽馬數據。
 
 ## 部署與更新 GitHub Pages
 

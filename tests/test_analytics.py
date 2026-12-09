@@ -21,6 +21,7 @@ from scraper.parsers.racecard_parser import normalize_going
 from scraper.parsers.results_parser import parse_local_results_html
 from scraper.parsers.standard_time_parser import StandardTimeTable
 from scraper.run import evaluate_raceday_window, prune_and_rebuild_history_index
+from server import ALLOWED_MODES, FetchJobManager
 
 
 class TestHKJCComplianceAndAnalytics(unittest.TestCase):
@@ -316,6 +317,13 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertFalse(res_overseas_odds["should_run"])
         res_overseas_full = evaluate_raceday_window(overseas, mode="full", today_hk=date(2026, 12, 12))
         self.assertFalse(res_overseas_full["should_run"])
+
+    def test_local_fetch_server_mode_validation(self) -> None:
+        self.assertEqual(set(ALLOWED_MODES.keys()), {"odds-only", "results-only", "full"})
+        mgr = FetchJobManager()
+        self.assertEqual(mgr.get_status()["status"], "idle")
+        with self.assertRaises(ValueError):
+            mgr.start_job("invalid-mode")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-09T14:58:15.807521+00:00",
+  "generated_at": "2026-12-09T15:20:02.365768+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-09",
@@ -11,9 +11,9 @@
     "going_forecast": "好至黏地",
     "going_category": "slow",
     "total_races": 9,
-    "finished_races": 8,
-    "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-    "total_investment": 1205262476
+    "finished_races": 9,
+    "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+    "total_investment": 1252304010
   },
   "races": [
     {
@@ -33994,8 +33994,76 @@
         "stalker_count": 2,
         "closer_count": 1
       },
-      "is_finished": false,
-      "actual_result": null,
+      "is_finished": true,
+      "actual_result": {
+        "top3": [
+          {
+            "rank": 1,
+            "rank_text": "1",
+            "saddle_no": 5,
+            "horse_name": "天道鐵驥",
+            "jockey": "梁家俊",
+            "trainer": "甘敏斯",
+            "beaten_lengths": 0.0,
+            "finish_time": "1:49.67",
+            "win_odds": 5.4
+          },
+          {
+            "rank": 2,
+            "rank_text": "2",
+            "saddle_no": 4,
+            "horse_name": "幸運派彩",
+            "jockey": "巴度",
+            "trainer": "徐雨石",
+            "beaten_lengths": 0.75,
+            "finish_time": "1:49.80",
+            "win_odds": 5.2
+          },
+          {
+            "rank": 3,
+            "rank_text": "3",
+            "saddle_no": 9,
+            "horse_name": "一定超",
+            "jockey": "田泰安",
+            "trainer": "游達榮",
+            "beaten_lengths": 2.75,
+            "finish_time": "1:50.12",
+            "win_odds": 4.7
+          }
+        ],
+        "dividends": {
+          "win": [
+            {
+              "saddle_no": 5,
+              "combination": "5",
+              "payout_per_10": 54.0
+            }
+          ],
+          "place": [
+            {
+              "saddle_no": 5,
+              "combination": "5",
+              "payout_per_10": 23.0
+            },
+            {
+              "saddle_no": 4,
+              "combination": "4",
+              "payout_per_10": 18.5
+            },
+            {
+              "saddle_no": 9,
+              "combination": "9",
+              "payout_per_10": 18.0
+            }
+          ],
+          "quinella": [
+            {
+              "combination": "4,5",
+              "payout_per_10": 149.0
+            }
+          ]
+        }
+      },
       "horses": [
         {
           "saddle_no": 1,
@@ -34007,9 +34075,15 @@
           "trainer": "大衛希斯",
           "gear": "H/TT",
           "scratched": false,
-          "win_odds": 15.0,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 16.0,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 12,
+            "rank_text": "12",
+            "beaten_lengths": 10.0,
+            "finish_time": "1:51.29",
+            "win_odds": 16.0
+          },
           "rating": {
             "current": 99,
             "season_start": 102,
@@ -34340,13 +34414,13 @@
             "trackwork_score": 76.0,
             "draw_distance_score": 65.0
           },
-          "place_odds": 4.0,
+          "place_odds": 4.3,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 66.19,
             "model_win_prob": 0.1787,
             "fair_odds": 5.6,
-            "expected_value": 1.6809
+            "expected_value": 1.8596
           }
         },
         {
@@ -34359,9 +34433,15 @@
           "trainer": "伍鵬志",
           "gear": "TT",
           "scratched": false,
-          "win_odds": 5.0,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 5.9,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 4,
+            "rank_text": "4",
+            "beaten_lengths": 3.5,
+            "finish_time": "1:50.23",
+            "win_odds": 5.9
+          },
           "rating": {
             "current": 90,
             "season_start": 82,
@@ -34696,13 +34776,13 @@
             "trackwork_score": 67.0,
             "draw_distance_score": 71.3
           },
-          "place_odds": 1.9,
+          "place_odds": 2.0,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 56.64,
             "model_win_prob": 0.0806,
             "fair_odds": 12.4,
-            "expected_value": -0.5968
+            "expected_value": -0.5242
           }
         },
         {
@@ -34716,8 +34796,14 @@
           "gear": "XB",
           "scratched": false,
           "win_odds": 10.0,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 8,
+            "rank_text": "8",
+            "beaten_lengths": 5.75,
+            "finish_time": "1:50.59",
+            "win_odds": 10.0
+          },
           "rating": {
             "current": 84,
             "season_start": 79,
@@ -35047,7 +35133,7 @@
             "trackwork_score": 66.0,
             "draw_distance_score": 45.0
           },
-          "place_odds": 2.6,
+          "place_odds": 2.8,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 55.16,
@@ -35066,9 +35152,15 @@
           "trainer": "徐雨石",
           "gear": "TT",
           "scratched": false,
-          "win_odds": 4.7,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 5.2,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 2,
+            "rank_text": "2",
+            "beaten_lengths": 0.75,
+            "finish_time": "1:49.80",
+            "win_odds": 5.2
+          },
           "rating": {
             "current": 84,
             "season_start": 71,
@@ -35401,12 +35493,12 @@
             "draw_distance_score": 72.0
           },
           "place_odds": 1.8,
-          "hot_favourite": true,
+          "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 55.4,
             "model_win_prob": 0.0728,
             "fair_odds": 13.74,
-            "expected_value": -0.658
+            "expected_value": -0.6217
           }
         },
         {
@@ -35419,9 +35511,15 @@
           "trainer": "甘敏斯",
           "gear": "",
           "scratched": false,
-          "win_odds": 5.3,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 5.4,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 1,
+            "rank_text": "1",
+            "beaten_lengths": 0.0,
+            "finish_time": "1:49.67",
+            "win_odds": 5.4
+          },
           "rating": {
             "current": 83,
             "season_start": 83,
@@ -35606,13 +35704,13 @@
             "trackwork_score": 71.0,
             "draw_distance_score": 52.0
           },
-          "place_odds": 2.2,
+          "place_odds": 2.3,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 58.22,
             "model_win_prob": 0.092,
             "fair_odds": 10.87,
-            "expected_value": -0.5124
+            "expected_value": -0.5032
           }
         },
         {
@@ -35625,9 +35723,15 @@
           "trainer": "姚本輝",
           "gear": "B/TT",
           "scratched": false,
-          "win_odds": 31.0,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 35.0,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 5,
+            "rank_text": "5",
+            "beaten_lengths": 4.25,
+            "finish_time": "1:50.37",
+            "win_odds": 35.0
+          },
           "rating": {
             "current": 82,
             "season_start": 86,
@@ -35953,13 +36057,13 @@
             "trackwork_score": 81.0,
             "draw_distance_score": 57.0
           },
-          "place_odds": 7.1,
+          "place_odds": 7.8,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 63.63,
             "model_win_prob": 0.1445,
             "fair_odds": 6.92,
-            "expected_value": 3.478
+            "expected_value": 4.0558
           }
         },
         {
@@ -35972,9 +36076,15 @@
           "trainer": "告東尼",
           "gear": "B/TT",
           "scratched": false,
-          "win_odds": 8.6,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 8.8,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 7,
+            "rank_text": "7",
+            "beaten_lengths": 5.5,
+            "finish_time": "1:50.55",
+            "win_odds": 8.8
+          },
           "rating": {
             "current": 82,
             "season_start": 88,
@@ -36306,13 +36416,13 @@
             "trackwork_score": 67.0,
             "draw_distance_score": 67.9
           },
-          "place_odds": 2.7,
+          "place_odds": 2.8,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 56.55,
             "model_win_prob": 0.0801,
             "fair_odds": 12.49,
-            "expected_value": -0.3114
+            "expected_value": -0.2954
           }
         },
         {
@@ -36325,9 +36435,15 @@
           "trainer": "蔡約翰",
           "gear": "H1",
           "scratched": false,
-          "win_odds": 38.0,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 46.0,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 11,
+            "rank_text": "11",
+            "beaten_lengths": 9.0,
+            "finish_time": "1:51.09",
+            "win_odds": 46.0
+          },
           "rating": {
             "current": 82,
             "season_start": 84,
@@ -36632,13 +36748,13 @@
             "trackwork_score": 62.0,
             "draw_distance_score": 55.0
           },
-          "place_odds": 11.0,
+          "place_odds": 13.0,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 46.66,
             "model_win_prob": 0.0351,
             "fair_odds": 28.47,
-            "expected_value": 0.3346
+            "expected_value": 0.6155
           }
         },
         {
@@ -36651,9 +36767,15 @@
           "trainer": "游達榮",
           "gear": "CP1",
           "scratched": false,
-          "win_odds": 5.9,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 4.7,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 3,
+            "rank_text": "3",
+            "beaten_lengths": 2.75,
+            "finish_time": "1:50.12",
+            "win_odds": 4.7
+          },
           "rating": {
             "current": 81,
             "season_start": 80,
@@ -36986,13 +37108,13 @@
             "trackwork_score": 78.0,
             "draw_distance_score": 59.0
           },
-          "place_odds": 2.2,
-          "hot_favourite": false,
+          "place_odds": 1.8,
+          "hot_favourite": true,
           "ev_snapshot": {
             "composite_score": 55.93,
             "model_win_prob": 0.076,
             "fair_odds": 13.16,
-            "expected_value": -0.5517
+            "expected_value": -0.6429
           }
         },
         {
@@ -37005,9 +37127,15 @@
           "trainer": "沈集成",
           "gear": "TT",
           "scratched": false,
-          "win_odds": 20.0,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 12.0,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 10,
+            "rank_text": "10",
+            "beaten_lengths": 7.0,
+            "finish_time": "1:50.79",
+            "win_odds": 12.0
+          },
           "rating": {
             "current": 81,
             "season_start": 83,
@@ -37222,13 +37350,13 @@
             "trackwork_score": 71.0,
             "draw_distance_score": 44.0
           },
-          "place_odds": 5.5,
+          "place_odds": 3.9,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 53.41,
             "model_win_prob": 0.0616,
             "fair_odds": 16.24,
-            "expected_value": 0.2317
+            "expected_value": -0.261
           }
         },
         {
@@ -37241,9 +37369,15 @@
           "trainer": "巫偉傑",
           "gear": "XB2/TT",
           "scratched": false,
-          "win_odds": 27.0,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 30.0,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 9,
+            "rank_text": "9",
+            "beaten_lengths": 6.0,
+            "finish_time": "1:50.61",
+            "win_odds": 30.0
+          },
           "rating": {
             "current": 80,
             "season_start": 65,
@@ -37583,7 +37717,7 @@
             "composite_score": 54.17,
             "model_win_prob": 0.0656,
             "fair_odds": 15.23,
-            "expected_value": 0.7723
+            "expected_value": 0.9692
           }
         },
         {
@@ -37596,9 +37730,15 @@
           "trainer": "方嘉柏",
           "gear": "TT",
           "scratched": false,
-          "win_odds": 44.0,
-          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
-          "actual_result": null,
+          "win_odds": 53.0,
+          "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+          "actual_result": {
+            "rank": 6,
+            "rank_text": "6",
+            "beaten_lengths": 5.0,
+            "finish_time": "1:50.47",
+            "win_odds": 53.0
+          },
           "rating": {
             "current": 80,
             "season_start": 80,
@@ -37771,20 +37911,20 @@
             "trackwork_score": 66.0,
             "draw_distance_score": 44.0
           },
-          "place_odds": 12.0,
+          "place_odds": 13.0,
           "hot_favourite": false,
           "ev_snapshot": {
             "composite_score": 48.74,
             "model_win_prob": 0.0417,
             "fair_odds": 23.95,
-            "expected_value": 0.837
+            "expected_value": 1.2127
           }
         }
       ],
-      "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
+      "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
       "odds_source": "graphql",
-      "win_pool_investment": 26628886,
-      "place_pool_investment": 23333035
+      "win_pool_investment": 33106940,
+      "place_pool_investment": 31593344
     }
   ]
 }

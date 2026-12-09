@@ -11,9 +11,10 @@ import {
   evaluateRace,
   getPresetByKey,
 } from "./ev_engine.js?v=20261209";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261209";
-import { renderComparePanel } from "./compare_panel.js?v=20261209";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261209";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261209d";
+import { renderComparePanel } from "./compare_panel.js?v=20261209d";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261209d";
+import { initManualFetchController } from "./manual_fetch.js?v=20261209d";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v2",
@@ -61,14 +62,17 @@ function saveJsonStorage(key, value) {
   }
 }
 
-function showBanner(msg, isError = false) {
+function showBanner(msg, type = "info") {
   const el = document.getElementById("statusBanner");
   if (!msg) {
     el.classList.add("hidden");
     return;
   }
+  const normalizedType = type === true ? "error" : type === false ? "info" : type;
   el.textContent = msg;
-  el.classList.toggle("error", isError);
+  el.classList.remove("error", "success");
+  if (normalizedType === "error") el.classList.add("error");
+  else if (normalizedType === "success") el.classList.add("success");
   el.classList.remove("hidden");
 }
 
@@ -484,4 +488,25 @@ function bindGlobalEvents() {
 // 初始化應用程式
 renderWeightsPanel();
 bindGlobalEvents();
+initManualFetchController({
+  modeSelectEl: document.getElementById("fetchModeSelect"),
+  fetchBtnEl: document.getElementById("manualFetchBtn"),
+  tokenBtnEl: document.getElementById("ghTokenBtn"),
+  modalEl: document.getElementById("tokenModal"),
+  tokenInputEl: document.getElementById("ghTokenInput"),
+  tokenSaveBtnEl: document.getElementById("tokenSaveBtn"),
+  tokenClearBtnEl: document.getElementById("tokenClearBtn"),
+  tokenCancelBtnEl: document.getElementById("tokenCancelBtn"),
+  tokenErrorEl: document.getElementById("tokenModalError"),
+  onStatus: (msg, type) => showBanner(msg, type),
+  onDataUpdated: async () => {
+    const keepRace = state.currentRaceNo;
+    await loadIndexAndDataset(null);
+    if ((state.dataset?.races || []).some((r) => r.race_no === keepRace)) {
+      state.currentRaceNo = keepRace;
+      renderRaceTabs();
+      renderAllForCurrentRace();
+    }
+  },
+});
 loadIndexAndDataset();

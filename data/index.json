@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T15:09:29.676657+00:00",
+  "updated_at": "2026-12-09T15:20:02.489364+00:00",
   "retention_days": 7,
   "latest_file": "latest_raceday.json",
   "racedays": [
@@ -10,10 +10,10 @@
       "venue_name": "跑馬地",
       "meeting_type": "夜賽",
       "total_races": 9,
-      "finished_races": 8,
+      "finished_races": 9,
       "data_mode": "live",
       "file": "history/2026-12-09.json",
-      "generated_at": "2026-12-09T14:58:15.807521+00:00"
+      "generated_at": "2026-12-09T15:20:02.365768+00:00"
     }
   ]
 }
