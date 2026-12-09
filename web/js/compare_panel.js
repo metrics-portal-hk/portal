@@ -2,7 +2,7 @@
  * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
  */
 
-import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210f";
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210g";
 
 const HORSE_COLORS = [
   { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },
@@ -247,18 +247,18 @@ export function renderComparePanel({
       .join("");
   }
 
-  // 3.4 臨場落飛賠率軌跡與近仗末段 400 米分段時間
-  const liveSecEl = document.getElementById("liveSectionalCompareGrid");
-  if (liveSecEl) {
-    liveSecEl.innerHTML = selectedItems
+  // 3.4 臨場落飛賠率軌跡與資金異動（開售初賠 → 前次賠率 → 最新即時賠率）
+  const liveOddsEl = document.getElementById("liveOddsCompareGrid");
+  if (liveOddsEl) {
+    liveOddsEl.innerHTML = selectedItems
       .map((item, idx) => {
         const h = item.horse;
         const color = HORSE_COLORS[idx % HORSE_COLORS.length].border;
-        const mod = h.live_sectional_module || {};
+        const mod = h.live_odds_module || h.live_sectional_module || {};
         const hist = h.odds_history || [];
-        const secs = mod.recent_sectionals || [];
 
         const openOdds = mod.opening_win_odds ?? (hist[0]?.win_odds ?? h.win_odds);
+        const prevOdds = mod.prev_win_odds ?? (hist.length >= 2 ? hist[hist.length - 2].win_odds : openOdds);
         const curOdds = mod.latest_win_odds ?? h.win_odds;
         const dropPct = mod.odds_drop_pct;
         const dropText =
@@ -266,60 +266,74 @@ export function renderComparePanel({
             ? `<span class="ev-neg">▼ ${dropPct.toFixed(1)}%</span>`
             : typeof dropPct === "number" && dropPct < 0
               ? `<span style="color:#64748b;">▲ ${Math.abs(dropPct).toFixed(1)}%</span>`
-              : `<span style="color:#64748b;">持平</span>`;
+              : `<span style="color:#64748b;">持平 (0.0%)</span>`;
 
         const ratioText =
           typeof mod.place_win_ratio === "number"
             ? `${(mod.place_win_ratio * 100).toFixed(1)}%${mod.has_place_money ? "（位置有飛）" : ""}`
             : "--";
 
-        const trajPoints = hist
-          .slice(-5)
-          .map((p) => `${p.win_odds}`)
-          .join(" → ");
+        const sigBadges = (mod.market_signals || [])
+          .map((ms) => {
+            const cls =
+              ms.kind === "steamer"
+                ? "badge-steamer"
+                : ms.kind === "mild_steamer"
+                  ? "badge-mild-steamer"
+                  : "badge-place-money";
+            return `<span class="sig-badge ${cls}">${esc(ms.label)}</span>`;
+          })
+          .join("");
 
-        const secRows =
-          secs.length > 0
-            ? secs
-                .map((s) => {
-                  const diffCls = s.diff_sec <= -0.35 ? "fast-split" : "";
-                  const diffStr = `${s.diff_sec >= 0 ? "+" : ""}${s.diff_sec.toFixed(2)}s`;
+        const snapRows =
+          hist.length > 0
+            ? hist
+                .slice(-6)
+                .map((p, sIdx) => {
+                  const rawTs = p.ts || "";
+                  let timeLabel = sIdx === 0 ? "初賠快照" : `快照 #${sIdx + 1}`;
+                  const mTm = rawTs.match(/T(\d{2}:\d{2})/);
+                  if (mTm) timeLabel = mTm[1];
                   return `
                     <tr>
-                      <td>${esc((s.date || "").slice(5))}</td>
-                      <td>${esc(s.venue)}${s.distance_m}m</td>
-                      <td>第${s.rank ?? "-"}名</td>
-                      <td><strong class="${diffCls}">${s.last_400m_sec.toFixed(2)}s</strong> (${diffStr})</td>
-                      <td>${s.last_400m_rank ? `第${s.last_400m_rank}/${s.field_size || 12}快` : "-"}</td>
+                      <td>${esc(timeLabel)}</td>
+                      <td><strong class="num">${p.win_odds ?? "--"}</strong></td>
+                      <td class="num">${p.place_odds ?? "--"}</td>
                     </tr>
                   `;
                 })
                 .join("")
-            : `<tr><td colspan="5" style="color:#94a3b8;">暫無官方末段 400 米分段時間紀錄</td></tr>`;
+            : `<tr><td colspan="3" style="color:#94a3b8;">暫無賠率變化快照</td></tr>`;
 
         return `
           <div class="detail-col">
             <div class="detail-col-title">
               <span><span style="color:${color};">●</span> ${h.saddle_no}號 ${esc(h.horse_name)}</span>
-              <span class="horse-sub-line num">動態模組分：<strong>${mod.module_score ?? 50}</strong></span>
+              <span class="horse-sub-line num">臨場落飛分：<strong>${mod.module_score ?? 50}</strong></span>
+            </div>
+            <div class="signal-tags-row" style="margin-bottom:8px;">
+              ${sigBadges || `<span class="horse-sub-line">賠率走勢平穩，暫無顯著落飛異動</span>`}
             </div>
             <div class="compare-kv" style="margin-bottom:8px;">
+              <div class="compare-kv-item compare-kv-full">
+                <span>賠率變化（初賠 → 前次 → 最新）</span>
+                <strong class="num">${openOdds ?? "--"} → ${prevOdds ?? "--"} → ${curOdds ?? "--"} ${dropText}</strong>
+              </div>
               <div class="compare-kv-item">
-                <span>賠率變化（初賠 → 現賠）</span>
-                <strong>${openOdds ?? "--"} → ${curOdds ?? "--"} ${dropText}</strong>
+                <span>跌幅百分比</span>
+                <strong class="num">${typeof dropPct === "number" ? `${dropPct > 0 ? "-" : dropPct < 0 ? "+" : ""}${Math.abs(dropPct).toFixed(1)}%` : "--"}</strong>
               </div>
               <div class="compare-kv-item">
                 <span>位置／獨贏賠率比</span>
-                <strong>${ratioText}</strong>
+                <strong class="num">${ratioText}</strong>
               </div>
             </div>
-            ${trajPoints ? `<div class="horse-sub-line num" style="margin-bottom:8px;">快照軌跡：${esc(trajPoints)}</div>` : ""}
-            <div class="workout-group-label">近 3 仗末段 400 米分段時間（對比班次標準）</div>
+            <div class="workout-group-label">臨場賠率快照軌跡（最近 6 筆）</div>
             <table class="mini-runs-table">
               <thead>
-                <tr><th>日期</th><th>路程</th><th>名次</th><th>末段400m(差值)</th><th>全場末段</th></tr>
+                <tr><th>快照時間</th><th>獨贏賠率</th><th>位置賠率</th></tr>
               </thead>
-              <tbody>${secRows}</tbody>
+              <tbody>${snapRows}</tbody>
             </table>
           </div>
         `;

@@ -107,13 +107,13 @@ export function extractActiveFeatureScores(horse, goingCategory) {
 
 /**
  * 計算單場賽事所有馬匹的綜合評分、模型勝率 (%)、合理賠率與值博率
- * 嚴格依據馬會官方唯讀賠率計算；支援獨立開關「臨場落飛＋末段 400 米分段時間模組（30% 動態權重）」。
+ * 嚴格依據馬會官方唯讀賠率計算；支援獨立開關「臨場落飛模組（30% 動態權重）」。
  *
  * @param {object} race - 場次物件
  * @param {object} weights - 6 項恆常基礎權重
  * @param {number} temperature - Softmax 溫度參數 τ (6.5)
  * @param {string} goingCategory - 'fast' 或 'slow'
- * @param {boolean} useDynamicModule - 是否啟用 30% 臨場落飛與分段時間獨立模組
+ * @param {boolean} useDynamicModule - 是否啟用 30% 臨場落飛獨立模組
  */
 export function evaluateRace(race, weights, temperature, goingCategory, useDynamicModule = false) {
   const normW = normalizeWeights(weights);
@@ -133,7 +133,7 @@ export function evaluateRace(race, weights, temperature, goingCategory, useDynam
       scores.trackwork * normW.trackwork +
       scores.draw_distance * normW.draw_distance;
 
-    const dynMod = h.live_sectional_module || null;
+    const dynMod = h.live_odds_module || h.live_sectional_module || null;
     const dynScore = typeof dynMod?.module_score === "number" ? dynMod.module_score : 50.0;
     const composite = useDynamicModule ? 0.70 * baseComposite + 0.30 * dynScore : baseComposite;
 

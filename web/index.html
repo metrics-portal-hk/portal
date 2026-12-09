@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#003366" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003366' stroke='%23D4AF37' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='14' font-weight='bold' fill='%23D4AF37' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261210f" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261210g" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -87,7 +87,7 @@
         </div>
       </div>
 
-      <!-- 3 組固定模型權重預設模式 + 獨立 30% 臨場落飛與分段時間模組開關 -->
+      <!-- 3 組固定模型權重預設模式 + 獨立 30% 臨場落飛模組開關 -->
       <div id="weightsPanel" class="preset-panel">
         <div class="preset-panel-top">
           <span class="scenario-label">恆常權重模式</span>
@@ -97,10 +97,10 @@
             type="button"
             class="btn btn-dynamic-toggle"
             aria-pressed="false"
-            title="開啟後採用：70% 恆常基礎模型分 ＋ 30% 臨場落飛與末段 400 米分段時間分"
+            title="開啟後採用：70% 恆常基礎模型分 ＋ 30% 臨場落飛異動分"
           >
             <span class="toggle-dot"></span>
-            <span>啟用臨場落飛＋分段時間模組（30% 動態權重）</span>
+            <span>啟用臨場落飛模組（30% 動態權重）</span>
           </button>
         </div>
         <div id="presetWeightsBar" class="preset-weights-bar" aria-label="目前模式權重明細"></div>
@@ -216,10 +216,10 @@
         <div id="connectionsCompareGrid" class="workouts-grid"></div>
       </div>
 
-      <!-- 臨場落飛賠率軌跡與近仗末段 400 米分段時間對比 -->
+      <!-- 臨場落飛賠率軌跡與資金異動對比 -->
       <div class="sub-block">
-        <h4>臨場落飛賠率軌跡與近仗末段 400 米分段時間</h4>
-        <div id="liveSectionalCompareGrid" class="workouts-grid"></div>
+        <h4>臨場落飛賠率軌跡與資金異動（開售初賠 → 前次賠率 → 最新即時賠率）</h4>
+        <div id="liveOddsCompareGrid" class="workouts-grid"></div>
       </div>
 
       <!-- 配備歷史與同場步速形勢適應度評估 -->
@@ -282,6 +282,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261210f"></script>
+  <script type="module" src="./js/app.js?v=20261210g"></script>
 </body>
 </html>

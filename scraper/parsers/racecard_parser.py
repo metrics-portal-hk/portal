@@ -237,9 +237,9 @@ def parse_racecard_html(html: str) -> dict[str, Any]:
             venue_code = code
             break
 
-    m_time = re.search(r"(\d{1,2}:\d{2})", info_text)
+    m_time = re.search(r"(\d{1,2}):(\d{2})", info_text)
     if m_time:
-        start_time = m_time.group(1)
+        start_time = f"{int(m_time.group(1)):02d}:{int(m_time.group(2)):02d}"
 
     if "全天候" in info_text or "泥地" in info_text:
         surface = "全天候"
@@ -356,6 +356,7 @@ def parse_racecard_html(html: str) -> dict[str, Any]:
         "venue_code": venue_code,
         "venue_name": venue_name,
         "start_time": start_time,
+        "post_time": start_time,
         "surface": surface,
         "rail_code": rail_code,
         "rail_config": rail_config,

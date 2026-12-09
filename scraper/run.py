@@ -1,9 +1,9 @@
-"""HKJC 真實賽馬數據爬蟲與分析主入口 CLI（支援即時 WIN/PLA 賠率快速更新、已完賽覆盤與 7 天滾動歷史）。
+"""HKJC 真實賽馬數據爬蟲與分析主入口 CLI（支援即時 WIN/PLA 賠率快速更新、臨場最後 5 分鐘每分鐘監控、已完賽覆盤與 16 天滾動歷史）。
 
 使用方式：
     py -m scraper.run                             # 完整抓取最新真實賽馬日（排位、往績、試閘快跳、WIN/PLA 賠率與賽果）
     py scraper/fetch_hkjc.py --odds-only          # 快速模式：只更新 WIN/PLA 即時賠率、彩池與重算 EV
-    py scraper/fetch_hkjc.py --odds-only --races 9
+    py -m scraper.run --live-window               # 臨場高頻監控：開跑前 5 分鐘內每 60 秒更新直至開跑，否則單次更新即退出
     py -m scraper.run --results-only              # 刷新已完賽賽果、派彩與賠率
 """
 
@@ -13,6 +13,8 @@ import argparse
 import json
 import logging
 import os
+import subprocess
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
@@ -25,7 +27,7 @@ from scraper.analytics.connections_analyzer import (
 from scraper.analytics.feature_scorer import compute_race_model_features, recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.live_sectional_analyzer import (
-    analyze_live_market_and_sectionals,
+    analyze_live_odds_movement,
     update_horse_odds_history,
 )
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
@@ -44,6 +46,7 @@ from scraper.config import (
     HISTORY_RETENTION_DAYS,
     INDEX_PATH,
     LATEST_RACEDAY_PATH,
+    PROJECT_ROOT,
 )
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import fetch_horse_profile
@@ -54,7 +57,6 @@ from scraper.parsers.racecard_parser import (
     fetch_racecard,
 )
 from scraper.parsers.results_parser import fetch_race_result
-from scraper.parsers.sectional_parser import fetch_race_sectionals
 from scraper.parsers.standard_time_parser import fetch_standard_times
 from scraper.parsers.workout_parser import fetch_horse_workouts
 
@@ -249,7 +251,6 @@ def run_live_scrape(
 
         races_out: list[dict[str, Any]] = []
         horse_cache_mem: dict[str, dict[str, Any]] = {}
-        sectional_cache_mem: dict[tuple[str, int], dict[str, dict[str, Any]]] = {}
         all_past_runs_pool: list[dict[str, Any]] = []
         past_runs_by_race_horse: dict[tuple[int, str], list[dict[str, Any]]] = {}
 
@@ -383,35 +384,6 @@ def run_live_scrape(
                     or cls_dist_changes["distance_change_type"] is not None
                 )
 
-                # 解析近 3 仗末段 400 米官方分段時間（同場共享 30 天本地快取）
-                brand_no = h.get("brand_no") or (hid.split("_")[-1] if "_" in hid else "")
-                recent_sectionals: list[dict[str, Any]] = []
-                for run_item in enriched_runs[:3]:
-                    run_dt = run_item.get("date")
-                    run_rno = run_item.get("race_no")
-                    if not run_dt or not run_rno:
-                        continue
-                    sec_key = (run_dt, int(run_rno))
-                    if sec_key not in sectional_cache_mem:
-                        sectional_cache_mem[sec_key] = fetch_race_sectionals(client, run_dt, int(run_rno))
-                    sec_map = sectional_cache_mem[sec_key]
-                    matched = sec_map.get(brand_no) or sec_map.get(hname)
-                    if matched:
-                        recent_sectionals.append(
-                            {
-                                "date": run_dt,
-                                "venue": run_item.get("venue") or "",
-                                "venue_code": run_item.get("venue_code") or "ST",
-                                "surface": run_item.get("surface") or "草地",
-                                "distance_m": run_item.get("distance_m"),
-                                "race_class": run_item.get("race_class") or "第三班",
-                                "rank": run_item.get("rank"),
-                                "last_400m_sec": matched["last_400m_sec"],
-                                "last_400m_rank": matched["last_400m_rank"],
-                                "field_size": matched["field_size"],
-                            }
-                        )
-
                 cur_win_odds = win_odds_map.get(h["saddle_no"])
                 cur_place_odds = place_odds_map.get(h["saddle_no"])
                 odds_history = update_horse_odds_history(
@@ -454,7 +426,7 @@ def run_live_scrape(
                     "odds_history": odds_history,
                     "hot_favourite": h["saddle_no"] in hot_favs,
                     "odds_updated_at": odds_ts,
-                    "live_sectional_module": None,
+                    "live_odds_module": None,
                     "actual_result": None,
                     "rating": {
                         "current": cur_rtg,
@@ -471,15 +443,13 @@ def run_live_scrape(
                     "fast_gallops": wk.get("fast_gallops") or [],
                     "model_features": {},
                 }
-                horse_obj["_recent_sectionals_tmp"] = recent_sectionals
                 horses_out.append(horse_obj)
 
             if is_finished:
                 _apply_race_result_to_horses(horses_out, race_result)
 
-            # 計算獨立「臨場落飛＋末段 400 米分段時間」模組（30% 動態權重）
+            # 計算獨立「臨場落飛」模組（30% 動態權重，100% 專注臨場賠率落飛與資金異動）
             for h_obj in horses_out:
-                secs_tmp = h_obj.pop("_recent_sectionals_tmp", [])
                 if not h_obj.get("odds_history") and h_obj.get("win_odds"):
                     h_obj["odds_history"] = update_horse_odds_history(
                         [],
@@ -487,13 +457,12 @@ def run_live_scrape(
                         h_obj.get("place_odds"),
                         h_obj.get("odds_updated_at") or odds_ts,
                     )
-                mod = analyze_live_market_and_sectionals(
+                mod = analyze_live_odds_movement(
                     h_obj,
-                    recent_sectionals=secs_tmp,
                     hkjc_odds_drop_value=win_drop_map.get(h_obj["saddle_no"]),
                 )
-                h_obj["live_sectional_module"] = mod
-                if mod["market_signals"] or mod["sectional_signals"]:
+                h_obj["live_odds_module"] = mod
+                if mod["market_signals"]:
                     h_obj["has_change_signal"] = True
 
             pace_forecast = forecast_race_pace(horses_out)
@@ -526,7 +495,8 @@ def run_live_scrape(
                 "rail_config": rc.get("rail_config") or "",
                 "going": rc.get("going") or "好地",
                 "going_category": rc.get("going_category") or "fast",
-                "start_time": rc.get("start_time") or "",
+                "post_time": rc.get("post_time") or rc.get("start_time") or "",
+                "start_time": rc.get("post_time") or rc.get("start_time") or "",
                 "standard_time_sec": std_sec,
                 "pace_forecast": pace_forecast,
                 "odds_updated_at": odds_ts,
@@ -674,14 +644,13 @@ def run_odds_only_update(
                         h.get("place_odds"),
                         odds_ts,
                     )
-                    existing_secs = (h.get("live_sectional_module") or {}).get("recent_sectionals") or []
-                    mod = analyze_live_market_and_sectionals(
+                    mod = analyze_live_odds_movement(
                         h,
-                        recent_sectionals=existing_secs,
                         hkjc_odds_drop_value=win_drop_map.get(sno),
                     )
-                    h["live_sectional_module"] = mod
-                    if mod["market_signals"] or mod["sectional_signals"]:
+                    h["live_odds_module"] = mod
+                    h.pop("live_sectional_module", None)
+                    if mod["market_signals"]:
                         h["has_change_signal"] = True
 
                 logger.info(
@@ -818,6 +787,194 @@ def run_check_raceday(
     return decision
 
 
+def _parse_post_time_hk(rd_date: str, post_time_str: str) -> Optional[datetime]:
+    """將賽馬日日期與 HH:MM 開跑時間轉換為香港時間（HKT）timezone-aware datetime。"""
+    if not rd_date or not post_time_str:
+        return None
+    parts = post_time_str.strip().split(":")
+    if len(parts) != 2 or not (parts[0].isdigit() and parts[1].isdigit()):
+        return None
+    d = _parse_iso_date(rd_date)
+    if d is None:
+        return None
+    hh, mm = int(parts[0]), int(parts[1])
+    if not (0 <= hh <= 23 and 0 <= mm <= 59):
+        return None
+    return datetime(d.year, d.month, d.day, hh, mm, tzinfo=HK_TZ)
+
+
+def evaluate_live_window_state(
+    dataset: dict[str, Any],
+    now_hk: Optional[datetime] = None,
+) -> dict[str, Any]:
+    """判斷目前香港時間是否處於任何一場未開跑賽事的「開跑前 5 分鐘內（T-5 至 T+1 分鐘）」。"""
+    now_dt = now_hk.astimezone(HK_TZ) if now_hk else datetime.now(HK_TZ)
+    rd = dataset.get("raceday") or {}
+    rd_date = rd.get("date") or ""
+    today_str = now_dt.strftime("%Y-%m-%d")
+
+    if rd_date != today_str:
+        return {
+            "in_final_window": False,
+            "reason": f"資料檔日期（{rd_date}）非香港今日（{today_str}），不啟動高頻迴圈。",
+            "active_race_no": None,
+            "post_time": "",
+            "minutes_to_post": None,
+            "t_label": "",
+            "next_race_no": None,
+            "next_post_time": "",
+            "minutes_to_next": None,
+        }
+
+    upcoming: list[tuple[float, int, str]] = []
+    for race in dataset.get("races") or []:
+        if race.get("is_finished"):
+            continue
+        pt_str = (race.get("post_time") or race.get("start_time") or "").strip()
+        post_dt = _parse_post_time_hk(rd_date, pt_str)
+        if post_dt is None:
+            continue
+        mins = (post_dt - now_dt).total_seconds() / 60.0
+        rno = int(race["race_no"])
+        if -1.0 <= mins <= 5.0:
+            rounded = int(round(mins))
+            if rounded > 0:
+                t_label = f"T-{rounded}min"
+            elif rounded == 0:
+                t_label = "T-0min"
+            else:
+                t_label = f"T+{abs(rounded)}min"
+            return {
+                "in_final_window": True,
+                "reason": f"第 {rno} 場（{pt_str} HKT）進入開跑前最後 5 分鐘（剩餘 {mins:.1f} 分鐘，{t_label}）。",
+                "active_race_no": rno,
+                "post_time": pt_str,
+                "minutes_to_post": round(mins, 2),
+                "t_label": t_label,
+                "next_race_no": rno,
+                "next_post_time": pt_str,
+                "minutes_to_next": round(mins, 2),
+            }
+        if mins > 5.0:
+            upcoming.append((mins, rno, pt_str))
+
+    if upcoming:
+        upcoming.sort(key=lambda x: x[0])
+        mins_next, next_rno, next_pt = upcoming[0]
+        return {
+            "in_final_window": False,
+            "reason": f"距離第 {next_rno} 場（{next_pt} HKT）尚餘 {mins_next:.1f} 分鐘（超過 5 分鐘），執行單次賠率更新後安全結束。",
+            "active_race_no": None,
+            "post_time": "",
+            "minutes_to_post": None,
+            "t_label": "",
+            "next_race_no": next_rno,
+            "next_post_time": next_pt,
+            "minutes_to_next": round(mins_next, 2),
+        }
+
+    return {
+        "in_final_window": False,
+        "reason": "今日已無即將開跑場次，執行單次更新後安全結束。",
+        "active_race_no": None,
+        "post_time": "",
+        "minutes_to_post": None,
+        "t_label": "",
+        "next_race_no": None,
+        "next_post_time": "",
+        "minutes_to_next": None,
+    }
+
+
+def git_sync_live_odds(commit_msg: str) -> bool:
+    """將 data/ 變更即時提交並推送至 GitHub（含 git pull --rebase 防衝突）。"""
+    try:
+        subprocess.run(["git", "add", "data/"], cwd=PROJECT_ROOT, check=True)
+        diff_res = subprocess.run(["git", "diff", "--staged", "--quiet"], cwd=PROJECT_ROOT)
+        if diff_res.returncode == 0:
+            logger.info("data/ 無實際變動，略過本次提交：%s", commit_msg)
+            return False
+
+        subprocess.run(["git", "commit", "-m", commit_msg], cwd=PROJECT_ROOT, check=True)
+        subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=PROJECT_ROOT, check=True)
+        subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=PROJECT_ROOT, check=True)
+        logger.info("已即時推送至 GitHub：%s", commit_msg)
+        return True
+    except Exception as exc:
+        logger.warning("即時推送 GitHub 失敗（將於下次週期重試）：%s", exc)
+        return False
+
+
+def run_live_window(
+    race_date: Optional[str] = None,
+    auto_push: bool = False,
+    interval_sec: int = 60,
+    max_loops: int = 8,
+) -> dict[str, Any]:
+    """臨場高頻監控模式（--live-window）：
+    - 若處於任一場次開跑前 5 分鐘內（T-5 至 T+1 分鐘）：每 60 秒執行一次輕量 --odds-only 並即時推送，直至該場開跑。
+    - 若距離下一場開跑超過 5 分鐘：執行單次 --odds-only 更新快照後立即退出，不浪費雲端時數。
+    """
+    source_path = (HISTORY_DIR / f"{race_date}.json") if race_date else LATEST_RACEDAY_PATH
+    if not source_path.exists():
+        raise FileNotFoundError(f"找不到 {source_path}，請先執行完整抓取 py -m scraper.run。")
+
+    dataset = json.loads(source_path.read_text(encoding="utf-8"))
+    state = evaluate_live_window_state(dataset)
+    logger.info("[live-window] %s", state["reason"])
+
+    if not state["in_final_window"]:
+        updated = run_odds_only_update(race_date=race_date, check_results=True)
+        if auto_push:
+            hk_hm = datetime.now(HK_TZ).strftime("%H:%M")
+            git_sync_live_odds(f"chore: live odds snapshot ({hk_hm} HKT)")
+        return {"mode": "single_snapshot", "loops": 1, "state": state, "dataset": updated}
+
+    target_rno = state["active_race_no"]
+    loops = 0
+    latest_ds = dataset
+
+    while loops < max_loops:
+        loop_start = time.monotonic()
+        loops += 1
+        cur_state = evaluate_live_window_state(latest_ds)
+        t_label = cur_state.get("t_label") or state.get("t_label") or "T-0min"
+        logger.info(
+            "[live-window] 第 %d 次高頻提取（第 %s 場 %s）...",
+            loops,
+            target_rno,
+            t_label,
+        )
+
+        # 僅刷新目標場次與尚未完賽場次的即時賠率，確保 60 秒內快速完成
+        pending_races = [
+            int(r["race_no"])
+            for r in (latest_ds.get("races") or [])
+            if not r.get("is_finished")
+        ]
+        latest_ds = run_odds_only_update(
+            race_date=race_date,
+            target_races=pending_races or None,
+            check_results=True,
+        )
+
+        if auto_push:
+            git_sync_live_odds(f"chore: live odds R{target_rno} {t_label}")
+
+        # 檢查該場是否已正式開跑（> T+1 分鐘或已完賽）
+        after_state = evaluate_live_window_state(latest_ds)
+        if not after_state["in_final_window"] or after_state["active_race_no"] != target_rno:
+            logger.info("[live-window] 第 %s 場已開跑或離開最後 5 分鐘窗口，安全結束高頻迴圈。", target_rno)
+            break
+
+        elapsed = time.monotonic() - loop_start
+        sleep_sec = max(5.0, float(interval_sec) - elapsed)
+        logger.info("[live-window] 本輪耗時 %.1f 秒，將於 %.1f 秒後進行下一次提取...", elapsed, sleep_sec)
+        time.sleep(sleep_sec)
+
+    return {"mode": "high_freq_window", "loops": loops, "race_no": target_rno, "dataset": latest_ds}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="HKJC 香港賽馬真實數據、即時賠率與賽後覆盤爬蟲")
     parser.add_argument(
@@ -828,9 +985,9 @@ def main() -> None:
     parser.add_argument(
         "--mode",
         type=str,
-        choices=["full", "odds-only", "results-only"],
+        choices=["full", "odds-only", "results-only", "live-window"],
         default="odds-only",
-        help="配合 --check-raceday 使用之檢測模式（full / odds-only / results-only）",
+        help="配合 --check-raceday 使用之檢測模式（full / odds-only / results-only / live-window）",
     )
     parser.add_argument(
         "--today",
@@ -843,6 +1000,16 @@ def main() -> None:
         action="store_true",
         help="快速模式：僅更新 WIN/PLA 即時賠率、彩池與重算值博率（不重抓馬匹往績）",
     )
+    parser.add_argument(
+        "--live-window",
+        action="store_true",
+        help="臨場高頻監控模式：開跑前 5 分鐘內每 60 秒提取一次賠率直至開跑，其餘時段單次抓取後安全結束",
+    )
+    parser.add_argument(
+        "--auto-push",
+        action="store_true",
+        help="配合 --live-window 使用：每次提取完畢自動 git pull --rebase 並推送 data/ 至 GitHub",
+    )
     parser.add_argument("--results-only", action="store_true", help="更新現有賽馬日的賽果、派彩與賠率")
     parser.add_argument("--date", type=str, default=None, help="指定賽馬日期（YYYY-MM-DD）")
     parser.add_argument("--venue", type=str, default=None, help="指定馬場代碼（ST 或 HV）")
@@ -853,7 +1020,12 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.check_raceday:
-        run_check_raceday(mode=args.mode, today_override=args.today)
+        check_mode = "odds-only" if args.mode == "live-window" else args.mode
+        run_check_raceday(mode=check_mode, today_override=args.today)
+        return
+
+    if args.live_window:
+        run_live_window(race_date=args.date, auto_push=args.auto_push)
         return
 
     target_races = [int(x.strip()) for x in args.races.split(",") if x.strip().isdigit()] if args.races else None

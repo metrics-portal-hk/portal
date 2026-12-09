@@ -10,11 +10,11 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210f";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210f";
-import { renderComparePanel } from "./compare_panel.js?v=20261210f";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210f";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210f";
+} from "./ev_engine.js?v=20261210g";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210g";
+import { renderComparePanel } from "./compare_panel.js?v=20261210g";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210g";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210g";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -277,7 +277,7 @@ function renderWeightsPanel() {
   }).join("");
 
   const dynTag = state.useDynamicModule
-    ? `<span class="weight-pill weight-pill-dyn"><strong>70% 恆常基礎 ＋ 30% 臨場落飛與末段 400m（已啟用）</strong></span>`
+    ? `<span class="weight-pill weight-pill-dyn"><strong>70% 恆常基礎 ＋ 30% 臨場落飛異動（已啟用）</strong></span>`
     : "";
 
   tagsBar.innerHTML = dynTag + basePills;
@@ -377,12 +377,13 @@ function renderAllForCurrentRace() {
       ? `<span>彩池：<strong class="num">獨贏 ${winPoolStr || "--"} / 位置 ${plaPoolStr || "--"}</strong></span>`
       : "";
 
+  const postTime = race.post_time || race.start_time || "";
   document.getElementById("raceMetaRow").innerHTML = `
     <span>馬場：<strong>${rd.venue_name}</strong>（${race.surface}${race.rail_config || rd.rail_config ? `・${race.rail_config || rd.rail_config}` : ""}）</span>
     <span>途程：<strong>${race.distance_m} 米</strong></span>
     <span>官方場地：<strong>${race.going}</strong></span>
     <span>標準時間：<strong class="num">${stdStr}</strong></span>
-    ${race.start_time ? `<span>開跑時間：<strong class="num">${race.start_time}</strong></span>` : ""}
+    ${postTime ? `<span>開跑時間：<strong class="num">${postTime} HKT</strong></span>` : ""}
     ${poolHtml}
   `;
   renderOddsTimestamp(race);

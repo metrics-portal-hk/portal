@@ -135,7 +135,7 @@ function renderSignalBadges(horse) {
   const badges = [];
   const clsDist = horse.class_distance_changes || {};
   const gearChg = horse.gear_changes || {};
-  const liveMod = horse.live_sectional_module || {};
+  const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
   const conn = horse.connections || {};
   const rl = horse.rail_layoff || {};
 
@@ -159,7 +159,7 @@ function renderSignalBadges(horse) {
     badges.push(`<span class="sig-badge badge-layoff"${tip}>${escapeHtml(rl.layoff_badge)}</span>`);
   }
 
-  // 臨場落飛與末段分段徽章
+  // 臨場落飛與資金異動徽章（純賠率落飛與位置資金比）
   for (const ms of liveMod.market_signals || []) {
     const cls =
       ms.kind === "steamer"
@@ -169,14 +169,9 @@ function renderSignalBadges(horse) {
           : "badge-place-money";
     const tip =
       liveMod.opening_win_odds && liveMod.latest_win_odds
-        ? ` title="初賠 ${liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}"`
+        ? ` title="初賠 ${liveMod.opening_win_odds} → 前次 ${liveMod.prev_win_odds ?? liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}"`
         : "";
     badges.push(`<span class="sig-badge ${cls}"${tip}>${escapeHtml(ms.label)}</span>`);
-  }
-
-  for (const ss of liveMod.sectional_signals || []) {
-    const tip = ss.detail ? ` title="${escapeHtml(ss.detail)}"` : "";
-    badges.push(`<span class="sig-badge badge-strong-finish"${tip}>${escapeHtml(ss.label)}</span>`);
   }
 
   if (clsDist.is_class_drop) {

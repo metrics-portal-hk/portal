@@ -4,30 +4,31 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "執行模式（full：完整排位與往績 / odds-only：快速即時賠率 / results-only：賽果覆盤）"
+        description: "執行模式（full：完整排位與往績 / odds-only：快速即時賠率 / live-window：臨場高頻監控 / results-only：賽果覆盤）"
         required: true
         default: "odds-only"
         type: choice
         options:
           - full
           - odds-only
+          - live-window
           - results-only
 
   schedule:
-    # 1. 完整排位、往績與分段時間（full）：
-    #    - 逢星期二、五 21:00 HKT（UTC 13:00）：排位公布後抓取首版排位、往績與開售初賠快照
+    # 1. 完整排位、往績與開售初賠（full）：
+    #    - 逢星期二、五 21:00 HKT（UTC 13:00）
     - cron: "0 13 * * 2,5"
-    #    - 逢星期三、六、日 10:00 HKT（UTC 02:00）：賽日早上校對最新排位異動、配備與退出馬匹
+    #    - 逢星期三、六、日 10:00 HKT（UTC 02:00）：賽日早上校對排位異動、配備與退出馬匹
     - cron: "0 2 * * 3,6,0"
 
-    # 2. 即時賠率與落飛快照（odds-only）：
-    #    - 逢星期三夜賽 18:30–23:15 HKT（UTC 10:00–15:45）每 15 分鐘更新獨贏／位置賠率與落飛快照
-    - cron: "*/15 10-15 * * 3"
-    #    - 逢星期六、日日賽 12:15–18:15 HKT（UTC 04:00–10:45）每 15 分鐘更新（無本地賽時 15 秒內自動跳過）
-    - cron: "*/15 4-10 * * 6,0"
+    # 2. 盤中即時賠率與開跑前最後 5 分鐘高頻監控（live-window，每 5 分鐘觸發；進入 T-5 分鐘自動每 60 秒抓一次直至開跑）：
+    #    - 逢星期三夜賽 18:00–23:55 HKT（UTC 10:00–15:55）每 5 分鐘觸發
+    - cron: "*/5 10-15 * * 3"
+    #    - 逢星期六、日日賽 12:00–18:55 HKT（UTC 04:00–10:55）每 5 分鐘觸發（無本地賽時 15 秒內安全跳過）
+    - cron: "*/5 4-10 * * 6,0"
 
-    # 3. 賽後覆盤與最終派彩（results-only）：
-    #    - 逢星期三 23:30 HKT（UTC 15:30）及星期六、日 18:45 HKT（UTC 10:45），維持 16 天滾動歷史存檔
+    # 3. 賽後覆盤與最終派彩（results-only，維持 16 天滾動歷史存檔）：
+    #    - 逢星期三 23:30 HKT（UTC 15:30）及星期六、日 18:45 HKT（UTC 10:45）
     - cron: "30 15 * * 3"
     - cron: "45 10 * * 6,0"
 
@@ -39,13 +40,98 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-hkjc-data:
+  # Job 1: 臨場高頻監控與即時賠率更新（timeout-minutes: 10，每 5 分鐘排程；進入開跑前 5 分鐘內每 60 秒自動提取並即時推送直至開跑）
+  live-odds-window:
+    if: >-
+      (github.event_name == 'schedule' && (github.event.schedule == '*/5 10-15 * * 3' || github.event.schedule == '*/5 4-10 * * 6,0')) ||
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.mode == 'odds-only' || github.event.inputs.mode == 'live-window'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install lightweight HTTP dependencies for raceday check
+        run: python -m pip install --upgrade pip && pip install httpx beautifulsoup4 lxml
+
+      - name: Check HKJC local raceday (before Playwright install)
+        id: check
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "手動觸發 workflow_dispatch（mode=${{ github.event.inputs.mode }}），強制放行執行"
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            python -m scraper.run --check-raceday --mode live-window
+          fi
+
+      - name: Skip notice when no local raceday
+        if: steps.check.outputs.should_run != 'true'
+        run: echo "今日無香港本地賽馬賽事，已安全跳過後續安裝與賠率提取。"
+
+      - name: Install Playwright & Chromium (fallback engine)
+        if: steps.check.outputs.should_run == 'true'
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install chromium
+
+      - name: Configure git bot identity
+        if: steps.check.outputs.should_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run live odds window / fast odds update
+        if: steps.check.outputs.should_run == 'true'
+        shell: bash
+        run: |
+          RD_DATE="${{ steps.check.outputs.raceday_date }}"
+          if [ -n "$RD_DATE" ] && [ ! -f "data/history/${RD_DATE}.json" ]; then
+            echo "尚未建立 ${RD_DATE} 完整排位檔，自動先執行完整排位抓取（full）..."
+            python -m scraper.run
+            git add data/
+            if ! git diff --staged --quiet; then
+              git commit -m "chore: initial raceday ${RD_DATE}"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.mode }}" = "odds-only" ]; then
+            python scraper/fetch_hkjc.py --odds-only
+            git add data/
+            if ! git diff --staged --quiet; then
+              HK_TIME=$(TZ="Asia/Hong_Kong" date "+%Y-%m-%d %H:%M HKT")
+              git commit -m "Auto update HKJC (odds-only) - ${HK_TIME}"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          else
+            python -m scraper.run --live-window --auto-push
+          fi
+
+  # Job 2: 完整排位與往績抓取（full）及賽後最終覆盤結算（results-only）
+  scheduled-full-or-results:
+    if: >-
+      (github.event_name == 'schedule' && (github.event.schedule == '0 13 * * 2,5' || github.event.schedule == '0 2 * * 3,6,0' || github.event.schedule == '30 15 * * 3' || github.event.schedule == '45 10 * * 6,0')) ||
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.mode == 'full' || github.event.inputs.mode == 'results-only'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -68,11 +154,8 @@ jobs:
               "0 13 * * 2,5"|"0 2 * * 3,6,0")
                 RUN_MODE="full"
                 ;;
-              "30 15 * * 3"|"45 10 * * 6,0")
-                RUN_MODE="results-only"
-                ;;
               *)
-                RUN_MODE="odds-only"
+                RUN_MODE="results-only"
                 ;;
             esac
           fi
@@ -84,7 +167,7 @@ jobs:
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "手動觸發 workflow_dispatch，強制放行執行（mode=${{ steps.mode.outputs.run_mode }}）"
+            echo "手動觸發 workflow_dispatch（mode=${{ steps.mode.outputs.run_mode }}），強制放行執行"
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             python -m scraper.run --check-raceday --mode "${{ steps.mode.outputs.run_mode }}"
@@ -108,13 +191,6 @@ jobs:
           RD_DATE="${{ steps.check.outputs.raceday_date }}"
           if [ "$MODE" = "full" ]; then
             python -m scraper.run
-          elif [ "$MODE" = "odds-only" ]; then
-            if [ -n "$RD_DATE" ] && [ ! -f "data/history/${RD_DATE}.json" ]; then
-              echo "尚未建立 ${RD_DATE} 完整排位檔，自動改為執行完整排位與賠率抓取（full）..."
-              python -m scraper.run
-            else
-              python scraper/fetch_hkjc.py --odds-only
-            fi
           elif [ "$MODE" = "results-only" ]; then
             if [ -n "$RD_DATE" ] && [ ! -f "data/history/${RD_DATE}.json" ]; then
               echo "尚未建立 ${RD_DATE} 完整排位檔，自動改為執行完整排位與賽果抓取（full）..."
@@ -137,4 +213,5 @@ jobs:
           fi
           HK_TIME=$(TZ="Asia/Hong_Kong" date "+%Y-%m-%d %H:%M HKT")
           git commit -m "Auto update HKJC (${{ steps.mode.outputs.run_mode }}) - ${HK_TIME}"
+          git pull --rebase origin main
           git push origin HEAD:main

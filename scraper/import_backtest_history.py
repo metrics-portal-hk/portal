@@ -28,7 +28,7 @@ from scraper.analytics.feature_scorer import (
 )
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.live_sectional_analyzer import (
-    analyze_live_market_and_sectionals,
+    analyze_live_odds_movement,
     update_horse_odds_history,
 )
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
@@ -341,7 +341,7 @@ def enrich_and_import_cached_raceday(
                     and abs(float(cur_win_odds) - min_win_odds) < 1e-6
                 ),
                 "odds_updated_at": odds_ts_fallback,
-                "live_sectional_module": None,
+                "live_odds_module": None,
                 "actual_result": h.get("actual_result"),
                 "rating": h.get("rating") or {
                     "current": None,
@@ -359,9 +359,9 @@ def enrich_and_import_cached_raceday(
                 "model_features": {},
             }
 
-            mod = analyze_live_market_and_sectionals(horse_obj, recent_sectionals=recent_sectionals)
-            horse_obj["live_sectional_module"] = mod
-            if mod["market_signals"] or mod["sectional_signals"]:
+            mod = analyze_live_odds_movement(horse_obj)
+            horse_obj["live_odds_module"] = mod
+            if mod["market_signals"]:
                 horse_obj["has_change_signal"] = True
 
             horses_out.append(horse_obj)
@@ -383,7 +383,8 @@ def enrich_and_import_cached_raceday(
                 "rail_config": rail_config,
                 "going": going,
                 "going_category": going_cat,
-                "start_time": rr.get("start_time") or "",
+                "post_time": rr.get("post_time") or rr.get("start_time") or "",
+                "start_time": rr.get("post_time") or rr.get("start_time") or "",
                 "prize_hkd": rr.get("prize_hkd"),
                 "standard_time_sec": std_sec,
                 "pace_forecast": pace_forecast,

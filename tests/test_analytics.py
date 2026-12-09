@@ -3,7 +3,7 @@
 import json
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from scraper.analytics.connections_analyzer import (
@@ -20,7 +20,7 @@ from scraper.analytics.feature_scorer import (
 )
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.live_sectional_analyzer import (
-    analyze_live_market_and_sectionals,
+    analyze_live_odds_movement,
     update_horse_odds_history,
 )
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
@@ -43,9 +43,13 @@ from scraper.parsers.horse_parser import (
 from scraper.parsers.odds_parser import _parse_pm_pools_payload, _parse_pool_inv_payload
 from scraper.parsers.racecard_parser import normalize_going
 from scraper.parsers.results_parser import parse_local_results_html
-from scraper.parsers.sectional_parser import parse_sectional_html
 from scraper.parsers.standard_time_parser import StandardTimeTable
-from scraper.run import evaluate_raceday_window, prune_and_rebuild_history_index
+from scraper.run import (
+    HK_TZ,
+    evaluate_live_window_state,
+    evaluate_raceday_window,
+    prune_and_rebuild_history_index,
+)
 from server import ALLOWED_MODES, FetchJobManager
 
 
@@ -396,49 +400,63 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertEqual(fit_leader["level"], "great")
         self.assertEqual(fit_closer["level"], "poor")
 
-    def test_sectional_parser_and_live_30pct_module(self) -> None:
-        sec_html = """
-        <html><body>
-          <table class="table_bd f_tac race_table">
-            <tr><th>過終點次序</th><th>馬號</th><th>馬名</th><th>沿途走位</th><th>完成時間</th></tr>
-            <tr><th colspan="6">分段時間</th></tr>
-            <tr><th>第1段</th><th>第2段</th><th>第3段</th><th>第4段</th><th>第5段</th><th>第6段</th></tr>
-            <tr><td>1</td><td>8</td><td>勝在當下 (K532)</td><td>1 SH 23.50</td><td>1 3/4 22.16 10.80 11.36</td><td>1 1-1/2 23.33 11.25 12.08</td><td></td><td></td><td></td><td>1:08.99</td></tr>
-            <tr><td>5</td><td>10</td><td>猛將兄 (K089)</td><td>8 4-1/4 24.18</td><td>7 5-1/4 22.32 10.92 11.40</td><td>5 2-1/2 22.52 11.00 11.52</td><td></td><td></td><td></td><td>1:09.02</td></tr>
-          </table>
-        </body></html>
-        """
-        parsed = parse_sectional_html(sec_html)
-        self.assertEqual(parsed["K089"]["last_400m_sec"], 22.52)
-        self.assertEqual(parsed["K089"]["last_400m_rank"], 1)
-        self.assertEqual(parsed["K532"]["last_400m_rank"], 2)
-
-        # 測試賠率急跌 >= 20% + 位置有飛 (< 22%) + 上仗第 5 名但全場第 1 快末段
+    def test_pure_live_odds_30pct_module_and_live_window(self) -> None:
+        # 1. 測試純「臨場落飛」30% 獨立模組（急跌 >= 20% + 位置有飛 < 22%，且完全不含分段時間欄位）
         hist = update_horse_odds_history([], 12.0, 2.8, "2026-12-09T18:00:00+08:00")
+        hist = update_horse_odds_history(hist, 10.5, 2.3, "2026-12-09T18:30:00+08:00")
         hist = update_horse_odds_history(hist, 9.0, 1.8, "2026-12-09T19:00:00+08:00")
         horse = {"win_odds": 9.0, "place_odds": 1.8, "odds_history": hist}
-        mod = analyze_live_market_and_sectionals(
-            horse,
-            recent_sectionals=[
-                {
-                    "date": "2026-11-25",
-                    "venue": "跑馬地",
-                    "venue_code": "HV",
-                    "surface": "草地",
-                    "distance_m": 1200,
-                    "race_class": "第三班",
-                    "rank": 5,
-                    "last_400m_sec": 22.52,
-                    "last_400m_rank": 1,
-                    "field_size": 12,
-                }
-            ],
-        )
+        mod = analyze_live_odds_movement(horse)
+        self.assertEqual(mod["opening_win_odds"], 12.0)
+        self.assertEqual(mod["prev_win_odds"], 10.5)
+        self.assertEqual(mod["latest_win_odds"], 9.0)
         self.assertEqual(mod["odds_drop_pct"], 25.0)
+        self.assertEqual(mod["module_score"], mod["odds_drop_score"])
+        self.assertNotIn("sectional_signals", mod)
+        self.assertNotIn("recent_sectionals", mod)
         self.assertTrue(any("急跌落飛 (-25%)" in s["label"] for s in mod["market_signals"]))
         self.assertTrue(any("位置有飛" in s["label"] for s in mod["market_signals"]))
-        self.assertTrue(any("末段強勁（輸形勢）" in s["label"] for s in mod["sectional_signals"]))
-        self.assertGreater(mod["module_score"], 75.0)
+        self.assertGreater(mod["module_score"], 80.0)
+
+        # 10%-19% 中幅落飛 -> 「有飛到 (-15%)」
+        hist_mild = update_horse_odds_history([], 10.0, 2.9, "2026-12-09T18:00:00+08:00")
+        hist_mild = update_horse_odds_history(hist_mild, 8.5, 2.5, "2026-12-09T18:45:00+08:00")
+        mod_mild = analyze_live_odds_movement({"win_odds": 8.5, "place_odds": 2.5, "odds_history": hist_mild})
+        self.assertTrue(any("有飛到 (-15%)" in s["label"] for s in mod_mild["market_signals"]))
+
+        # 2. 測試 --live-window 時間窗口判斷（T-5 分鐘至 T+1 分鐘）
+        sample_ds = {
+            "raceday": {"date": "2026-12-13", "venue_code": "ST"},
+            "races": [
+                {"race_no": 1, "post_time": "13:00", "is_finished": True},
+                {"race_no": 2, "post_time": "13:30", "is_finished": False},
+                {"race_no": 3, "post_time": "14:00", "is_finished": False},
+            ],
+        }
+        # T-12 分鐘（13:18）-> 尚未進入最後 5 分鐘 -> 單次抓取即退出
+        st_far = evaluate_live_window_state(sample_ds, now_hk=datetime(2026, 12, 13, 13, 18, tzinfo=HK_TZ))
+        self.assertFalse(st_far["in_final_window"])
+        self.assertEqual(st_far["next_race_no"], 2)
+
+        # T-4 分鐘（13:26）-> 進入第 2 場最後 5 分鐘高頻監控
+        st_in = evaluate_live_window_state(sample_ds, now_hk=datetime(2026, 12, 13, 13, 26, tzinfo=HK_TZ))
+        self.assertTrue(st_in["in_final_window"])
+        self.assertEqual(st_in["active_race_no"], 2)
+        self.assertEqual(st_in["t_label"], "T-4min")
+
+        # T+0.5 分鐘（13:30:30）-> 仍在寬限 1 分鐘內
+        st_post = evaluate_live_window_state(sample_ds, now_hk=datetime(2026, 12, 13, 13, 30, 30, tzinfo=HK_TZ))
+        self.assertTrue(st_post["in_final_window"])
+        self.assertEqual(st_post["active_race_no"], 2)
+
+        # T+2 分鐘（13:32）-> 第 2 場已過開跑時間且距第 3 場 28 分鐘 -> 退出高頻迴圈
+        st_after = evaluate_live_window_state(sample_ds, now_hk=datetime(2026, 12, 13, 13, 32, tzinfo=HK_TZ))
+        self.assertFalse(st_after["in_final_window"])
+        self.assertEqual(st_after["next_race_no"], 3)
+
+        # 非今日賽事日期 -> 不啟動高頻迴圈
+        st_other_day = evaluate_live_window_state(sample_ds, now_hk=datetime(2026, 12, 10, 13, 26, tzinfo=HK_TZ))
+        self.assertFalse(st_other_day["in_final_window"])
 
     def test_connections_rail_draw_and_layoff_analyzer(self) -> None:
         self.assertEqual(clean_person_name("周俊樂 (-2)"), "周俊樂")
