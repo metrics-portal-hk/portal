@@ -139,14 +139,21 @@ function renderSignalBadges(horse) {
   const conn = horse.connections || {};
   const rl = horse.rail_layoff || {};
 
-  // 人馬合作與強配升級徽章
-  if (conn.horse_jockey?.has_won && conn.horse_jockey?.badge) {
-    const tip = conn.horse_jockey.tooltip ? ` title="${escapeHtml(conn.horse_jockey.tooltip)}"` : "";
-    badges.push(`<span class="sig-badge badge-jh-win"${tip}>${escapeHtml(conn.horse_jockey.badge)}</span>`);
+  // 人馬合作（人馬曾勝 / 人馬合拍）與強配升級徽章
+  if (conn.horse_jockey?.badge) {
+    const jhCls = conn.horse_jockey.has_won ? "badge-jh-win" : "badge-jh-synergy";
+    const tipText = conn.horse_jockey.tooltip || "";
+    const tipAttrs = tipText
+      ? ` title="${escapeHtml(tipText)}" data-tooltip="${escapeHtml(tipText)}" tabindex="0" role="button"`
+      : "";
+    badges.push(`<span class="sig-badge ${jhCls}"${tipAttrs}>${escapeHtml(conn.horse_jockey.badge)}</span>`);
   }
   if (conn.jockey_upgrade?.is_upgrade && conn.jockey_upgrade?.badge) {
-    const tip = conn.jockey_upgrade.tooltip ? ` title="${escapeHtml(conn.jockey_upgrade.tooltip)}"` : "";
-    badges.push(`<span class="sig-badge badge-jockey-up"${tip}>${escapeHtml(conn.jockey_upgrade.badge)}</span>`);
+    const tipText = conn.jockey_upgrade.tooltip || "";
+    const tipAttrs = tipText
+      ? ` title="${escapeHtml(tipText)}" data-tooltip="${escapeHtml(tipText)}" tabindex="0" role="button"`
+      : "";
+    badges.push(`<span class="sig-badge badge-jockey-up"${tipAttrs}>${escapeHtml(conn.jockey_upgrade.badge)}</span>`);
   }
 
   // 跑道窄欄利內檔與久休復出提示
@@ -281,9 +288,10 @@ export function renderRaceTable({
           : "待輸入賠率";
 
       const jtAce = h.connections?.jockey_trainer;
+      const jtAceTip = jtAce?.tooltip || "";
       const jtAceHtml =
         jtAce?.is_ace && jtAce?.badge
-          ? ` <span class="sig-badge badge-jt-ace" title="${escapeHtml(jtAce.tooltip || "")}">${escapeHtml(jtAce.badge)}</span>`
+          ? ` <span class="sig-badge badge-jt-ace" title="${escapeHtml(jtAceTip)}" data-tooltip="${escapeHtml(jtAceTip)}" tabindex="0" role="button">${escapeHtml(jtAce.badge)}</span>`
           : "";
 
       return `

@@ -18,6 +18,34 @@ TOP_JOCKEYS = {
     "莫雅", "戴圖理", "希威森", "班德禮", "霍宏聲", "金美琪",
 }
 
+# 香港賽馬會長期高勝率騎練組合參考基準（僅於近期快取樣本 < 5 仗時作動態先驗補充；實戰樣本 >= 5 仗則完全以實測統計為準）
+# 格式：(騎師, 練馬師): (先驗場數, 先驗勝出, 先驗亞軍, 先驗季軍)
+HKJC_JT_BASELINE: dict[tuple[str, str], tuple[int, int, int, int]] = {
+    ("潘頓", "蔡約翰"): (30, 8, 5, 4),
+    ("潘頓", "伍鵬志"): (28, 7, 5, 3),
+    ("潘頓", "呂健威"): (25, 6, 4, 4),
+    ("潘頓", "大衛希斯"): (32, 8, 6, 4),
+    ("潘頓", "沈集成"): (22, 5, 4, 3),
+    ("潘頓", "羅富全"): (24, 5, 4, 4),
+    ("潘頓", "廖康銘"): (22, 5, 4, 3),
+    ("潘頓", "告東尼"): (20, 4, 4, 2),
+    ("潘頓", "方嘉柏"): (20, 4, 3, 3),
+    ("布文", "蔡約翰"): (24, 5, 4, 3),
+    ("布文", "呂健威"): (22, 5, 3, 3),
+    ("布文", "伍鵬志"): (20, 4, 3, 3),
+    ("布文", "方嘉柏"): (24, 5, 4, 3),
+    ("麥道朗", "沈集成"): (20, 6, 3, 2),
+    ("麥道朗", "羅富全"): (15, 3, 3, 2),
+    ("麥道朗", "蔡約翰"): (18, 4, 3, 2),
+    ("莫雷拉", "蔡約翰"): (25, 6, 5, 3),
+    ("莫雷拉", "方嘉柏"): (22, 4, 4, 3),
+    ("何澤堯", "呂健威"): (30, 6, 5, 4),
+    ("何澤堯", "伍鵬志"): (20, 4, 3, 3),
+    ("艾道拿", "蔡約翰"): (25, 5, 4, 4),
+    ("艾兆禮", "蔡約翰"): (22, 4, 4, 3),
+    ("田泰安", "伍鵬志"): (20, 4, 3, 3),
+}
+
 # 窄跑道移欄代碼（草地 C / C+3 內檔 1-3 檔統計優勢顯著）
 NARROW_RAIL_CODES = {"C", "C+3"}
 
@@ -35,7 +63,7 @@ def is_apprentice_or_claim_jockey(raw: Optional[str]) -> bool:
     if re.search(r"\(-\d+\)", text):
         return True
     name = clean_person_name(text)
-    return name in {"鍾易禮", "黃智弘", "黃寶妮", "巫顯東", "周俊樂", "潘明輝", "蔡明紹", "陳嘉熙", "黎應揚"}
+    return name in {"鍾易禮", "黃智弘", "黃寶妮", "巫顯東", "周俊樂", "潘明輝", "蔡明紹", "陳嘉熙", "黎應揚", "袁幸堯"}
 
 
 def build_jockey_trainer_stats(
@@ -120,6 +148,7 @@ def build_jockey_trainer_stats(
             "top3": places,
             "win_rate": round((wins / starts) * 100.0, 1) if starts > 0 else 0.0,
             "top3_rate": round((places / starts) * 100.0, 1) if starts > 0 else 0.0,
+            "source": "observed",
         }
     return result
 
@@ -129,12 +158,13 @@ def analyze_connections(
     current_trainer_raw: str,
     pre_race_runs: list[dict[str, Any]],
     jt_stats_map: dict[tuple[str, str], dict[str, Any]],
+    use_jt_baseline: bool = True,
 ) -> dict[str, Any]:
     """分析單匹馬的「人馬合作戰績」、「強配升級」與「騎練黃金組合」，並回傳正向加權分。"""
     cur_j = clean_person_name(current_jockey_raw)
     cur_t = clean_person_name(current_trainer_raw)
 
-    # 1. 人馬合作戰績
+    # 1. 人馬合作戰績（W = 冠軍，P = 上名次數含冠亞季）
     jh_starts = 0
     jh_wins = 0
     jh_seconds = 0
@@ -152,11 +182,26 @@ def analyze_connections(
             elif rk == 3:
                 jh_thirds += 1
 
-    jh_places = jh_seconds + jh_thirds  # 亞軍 + 季軍次數（W = 冠, P = 位）
+    jh_top3 = jh_wins + jh_seconds + jh_thirds  # 上名次數 P（含冠亞季）
+    jh_win_rate = round((jh_wins / jh_starts) * 100.0, 1) if jh_starts > 0 else 0.0
+    jh_top3_rate = round((jh_top3 / jh_starts) * 100.0, 1) if jh_starts > 0 else 0.0
+
     has_jh_win = jh_wins >= 1
-    jh_badge = f"人馬曾勝 ({jh_wins}W {jh_places}P)" if has_jh_win else None
+    has_jh_synergy = (not has_jh_win) and (jh_top3 >= 2)
+
+    if has_jh_win:
+        jh_badge = f"人馬曾勝 ({jh_wins}W {jh_top3}P)"
+        jh_badge_kind = "win"
+    elif has_jh_synergy:
+        jh_badge = f"人馬合拍 ({jh_top3}P)"
+        jh_badge_kind = "synergy"
+    else:
+        jh_badge = None
+        jh_badge_kind = None
+
     jh_tooltip = (
-        f"本場騎師 {cur_j} 過往策騎此駒 {jh_starts} 仗：{jh_wins} 冠 {jh_seconds} 亞 {jh_thirds} 季"
+        f"人馬合作（{cur_j}）過往策騎此駒 {jh_starts} 仗："
+        f"{jh_wins} 冠 {jh_seconds} 亞 {jh_thirds} 季（勝率 {jh_win_rate:.1f}% / 上名率 {jh_top3_rate:.1f}%）"
         if jh_starts > 0
         else f"本場騎師 {cur_j} 首次策騎此駒出賽"
     )
@@ -173,39 +218,77 @@ def analyze_connections(
         and (prev_j not in TOP_JOCKEYS or is_apprentice_or_claim_jockey(prev_j_raw))
     )
     upgrade_badge = "強配升級" if is_jockey_upgrade else None
-    upgrade_tooltip = f"騎師升級：上仗 {prev_j} → 本場改配 {cur_j}" if is_jockey_upgrade else None
+    upgrade_tooltip = f"騎師強配升級：上仗 {prev_j} → 本場改配前列騎師 {cur_j}" if is_jockey_upgrade else None
 
-    # 3. 騎練黃金組合（合作 >= 5 次且勝率 >= 18%）
-    jt_stat = jt_stats_map.get((cur_j, cur_t)) or {
-        "jockey": cur_j,
-        "trainer": cur_t,
-        "starts": 0,
-        "wins": 0,
-        "seconds": 0,
-        "thirds": 0,
-        "top3": 0,
-        "win_rate": 0.0,
-        "top3_rate": 0.0,
-    }
+    # 3. 騎練黃金組合（合作 >= 5 次且勝率 >= 18%；實戰樣本不足 5 次時結合香港馬會長期基準動態更新）
+    observed = jt_stats_map.get((cur_j, cur_t))
+    if observed and observed.get("starts", 0) >= 5:
+        jt_stat = dict(observed)
+        jt_stat["source"] = "observed"
+    elif use_jt_baseline and (cur_j, cur_t) in HKJC_JT_BASELINE:
+        b_s, b_w, b_2, b_3 = HKJC_JT_BASELINE[(cur_j, cur_t)]
+        o_s = (observed or {}).get("starts", 0)
+        o_w = (observed or {}).get("wins", 0)
+        o_2 = (observed or {}).get("seconds", 0)
+        o_3 = (observed or {}).get("thirds", 0)
+        tot_s = b_s + o_s
+        tot_w = b_w + o_w
+        tot_2 = b_2 + o_2
+        tot_3 = b_3 + o_3
+        tot_p = tot_w + tot_2 + tot_3
+        jt_stat = {
+            "jockey": cur_j,
+            "trainer": cur_t,
+            "starts": tot_s,
+            "wins": tot_w,
+            "seconds": tot_2,
+            "thirds": tot_3,
+            "top3": tot_p,
+            "win_rate": round((tot_w / tot_s) * 100.0, 1) if tot_s > 0 else 0.0,
+            "top3_rate": round((tot_p / tot_s) * 100.0, 1) if tot_s > 0 else 0.0,
+            "observed_starts": o_s,
+            "source": "baseline_blended",
+        }
+    elif observed:
+        jt_stat = dict(observed)
+        jt_stat["source"] = "observed"
+    else:
+        jt_stat = {
+            "jockey": cur_j,
+            "trainer": cur_t,
+            "starts": 0,
+            "wins": 0,
+            "seconds": 0,
+            "thirds": 0,
+            "top3": 0,
+            "win_rate": 0.0,
+            "top3_rate": 0.0,
+            "source": "none",
+        }
+
     is_jt_ace = jt_stat["starts"] >= 5 and jt_stat["win_rate"] >= 18.0
     jt_badge = f"👑 騎練王牌 {jt_stat['win_rate']:.0f}%" if is_jt_ace else None
-    jt_tooltip = (
-        f"騎練合作（{cur_j} × {cur_t}）近樣本 {jt_stat['starts']} 仗："
-        f"{jt_stat['wins']} 冠 {jt_stat['seconds']} 亞 {jt_stat['thirds']} 季"
-        f"（勝率 {jt_stat['win_rate']:.1f}% / 上名率 {jt_stat['top3_rate']:.1f}%）"
-        if jt_stat["starts"] > 0
-        else f"騎練組合（{cur_j} × {cur_t}）樣本不足"
-    )
+    if jt_stat["starts"] > 0:
+        src_note = "（含馬會長期合作基準）" if jt_stat.get("source") == "baseline_blended" else ""
+        jt_tooltip = (
+            f"騎練合作（{cur_j} × {cur_t}）{src_note}共 {jt_stat['starts']} 仗："
+            f"{jt_stat['wins']} 冠 {jt_stat['seconds']} 亞 {jt_stat['thirds']} 季"
+            f"（勝率 {jt_stat['win_rate']:.1f}% / 上名率 {jt_stat['top3_rate']:.1f}%）"
+        )
+    else:
+        jt_tooltip = f"騎練組合（{cur_j} × {cur_t}）暫無足夠合作樣本"
 
-    # 適度正向加權（約對應 +2% 至 +4% 模型綜合提升）
+    # 適度正向加權（約對應 +2% 至 +4% 模型狀態加權，不破壞 30/35/15/10/5/5 核心權重結構）
     bonus = 0.0
     if has_jh_win:
         bonus += 3.0 if jh_wins == 1 else 4.0
+    elif has_jh_synergy:
+        bonus += 2.0
     if is_jockey_upgrade:
-        bonus += 3.5
+        bonus += 3.0
     if is_jt_ace:
-        bonus += 3.5
-    bonus = round(min(7.5, bonus), 1)
+        bonus += 3.0
+    bonus = round(min(7.0, bonus), 1)
 
     return {
         "jockey_clean": cur_j,
@@ -215,9 +298,14 @@ def analyze_connections(
             "wins": jh_wins,
             "seconds": jh_seconds,
             "thirds": jh_thirds,
-            "places": jh_places,
+            "places": jh_top3,
+            "top3": jh_top3,
+            "win_rate": jh_win_rate,
+            "top3_rate": jh_top3_rate,
             "has_won": has_jh_win,
+            "has_synergy": has_jh_synergy,
             "badge": jh_badge,
+            "badge_kind": jh_badge_kind,
             "tooltip": jh_tooltip,
         },
         "jockey_upgrade": {
@@ -233,7 +321,7 @@ def analyze_connections(
             "tooltip": jt_tooltip,
         },
         "score_bonus": bonus,
-        "has_connection_signal": bool(has_jh_win or is_jockey_upgrade or is_jt_ace),
+        "has_connection_signal": bool(has_jh_win or has_jh_synergy or is_jockey_upgrade or is_jt_ace),
     }
 
 

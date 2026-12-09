@@ -677,6 +677,34 @@ body {
   border: 1px solid #0055A5;
 }
 
+.badge-jh-synergy {
+  background: #F0F9FF;
+  color: #0369A1;
+  border: 1px solid #7DD3FC;
+}
+
+.sig-badge[data-tooltip] {
+  cursor: pointer;
+}
+
+.sig-badge[data-tooltip]:hover {
+  filter: brightness(0.96);
+}
+
+.conn-tooltip-popover {
+  position: absolute;
+  z-index: 1200;
+  background: #00264D;
+  color: #FFFFFF;
+  border: 1px solid #D4AF37;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 6px 18px rgba(0, 38, 77, 0.24);
+  pointer-events: auto;
+}
+
 .badge-jockey-up {
   background: #FEF9E7;
   color: #8A6508;

@@ -476,7 +476,7 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertEqual(jt_stats[("潘頓", "蔡約翰")]["wins"], 2)
         self.assertEqual(jt_stats[("潘頓", "蔡約翰")]["win_rate"], 40.0)
 
-        # 上仗見習生周俊樂 (-2)，本場改配潘頓（曾合作贏 1 次、入位 1 次）+ 蔡約翰（王牌組合）
+        # 上仗見習生周俊樂 (-2)，本場改配潘頓（曾合作贏 1 次、季軍 1 次 -> 1W 2P）+ 蔡約翰（王牌組合）
         pre_runs = [
             {"date": "2026-09-20", "jockey": "周俊樂 (-2)", "trainer": "蔡約翰", "rank": 6},
             {"date": "2026-06-15", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 1},
@@ -484,12 +484,24 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         ]
         conn = analyze_connections("潘頓", "蔡約翰", pre_runs, jt_stats)
         self.assertTrue(conn["horse_jockey"]["has_won"])
-        self.assertEqual(conn["horse_jockey"]["badge"], "人馬曾勝 (1W 1P)")
+        self.assertEqual(conn["horse_jockey"]["badge"], "人馬曾勝 (1W 2P)")
         self.assertTrue(conn["jockey_upgrade"]["is_upgrade"])
         self.assertEqual(conn["jockey_upgrade"]["badge"], "強配升級")
         self.assertTrue(conn["jockey_trainer"]["is_ace"])
         self.assertEqual(conn["jockey_trainer"]["badge"], "👑 騎練王牌 40%")
         self.assertGreater(conn["score_bonus"], 0.0)
+
+        # 未曾贏馬但曾合作上名 2 次（亞軍 + 季軍）-> 「人馬合拍 (2P)」淺藍徽章，並驗證馬會基準騎練組合動態補充
+        synergy_runs = [
+            {"date": "2026-10-10", "jockey": "布文", "trainer": "呂健威", "rank": 2},
+            {"date": "2026-09-12", "jockey": "布文", "trainer": "呂健威", "rank": 3},
+        ]
+        conn_syn = analyze_connections("布文", "呂健威", synergy_runs, {}, use_jt_baseline=True)
+        self.assertFalse(conn_syn["horse_jockey"]["has_won"])
+        self.assertTrue(conn_syn["horse_jockey"]["has_synergy"])
+        self.assertEqual(conn_syn["horse_jockey"]["badge"], "人馬合拍 (2P)")
+        self.assertTrue(conn_syn["jockey_trainer"]["is_ace"])
+        self.assertGreaterEqual(conn_syn["score_bonus"], 5.0)
 
         # C+3 窄跑道排 2 檔 + 休戰 80 日且只試閘 1 次 -> 窄欄利內檔 + 久休復出 (80日)
         rl_warn = analyze_rail_and_layoff(

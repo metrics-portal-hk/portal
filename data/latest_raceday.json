@@ -211,9 +211,14 @@
               "seconds": 1,
               "thirds": 1,
               "places": 2,
+              "top3": 2,
+              "win_rate": 0.0,
+              "top3_rate": 100.0,
               "has_won": false,
-              "badge": null,
-              "tooltip": "本場騎師 艾道拿 過往策騎此駒 2 仗：0 冠 1 亞 1 季"
+              "has_synergy": true,
+              "badge": "人馬合拍 (2P)",
+              "badge_kind": "synergy",
+              "tooltip": "人馬合作（艾道拿）過往策騎此駒 2 仗：0 冠 1 亞 1 季（勝率 0.0% / 上名率 100.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -231,12 +236,13 @@
               "top3": 2,
               "win_rate": 0.0,
               "top3_rate": 66.7,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（艾道拿 × 鄭俊偉）近樣本 3 仗：0 冠 1 亞 1 季（勝率 0.0% / 上名率 66.7%）"
+              "tooltip": "騎練合作（艾道拿 × 鄭俊偉）共 3 仗：0 冠 1 亞 1 季（勝率 0.0% / 上名率 66.7%）"
             },
-            "score_bonus": 0.0,
-            "has_connection_signal": false
+            "score_bonus": 2.0,
+            "has_connection_signal": true
           },
           "rail_layoff": {
             "rail_code": "B",
@@ -611,7 +617,7 @@
           ],
           "model_features": {
             "rating_score": 50.1,
-            "form_score": 72.2,
+            "form_score": 74.2,
             "going_fast_score": 46.9,
             "going_slow_score": 45.5,
             "pace_matrix_fast_going_score": 43.8,
@@ -620,10 +626,10 @@
             "draw_distance_score": 56.2
           },
           "ev_snapshot": {
-            "composite_score": 58.09,
-            "model_win_prob": 0.1583,
-            "fair_odds": 6.32,
-            "expected_value": -0.4778,
+            "composite_score": 58.79,
+            "model_win_prob": 0.1735,
+            "fair_odds": 5.76,
+            "expected_value": -0.4276,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -735,9 +741,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 莫雷拉 過往策騎此駒 1 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（莫雷拉）過往策騎此駒 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -748,19 +759,20 @@
             "jockey_trainer": {
               "jockey": "莫雷拉",
               "trainer": "方嘉柏",
-              "starts": 43,
+              "starts": 45,
               "wins": 8,
               "seconds": 4,
               "thirds": 5,
               "top3": 17,
-              "win_rate": 18.6,
-              "top3_rate": 39.5,
-              "is_ace": true,
-              "badge": "👑 騎練王牌 19%",
-              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）近樣本 43 仗：8 冠 4 亞 5 季（勝率 18.6% / 上名率 39.5%）"
+              "win_rate": 17.8,
+              "top3_rate": 37.8,
+              "source": "observed",
+              "is_ace": false,
+              "badge": null,
+              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）共 45 仗：8 冠 4 亞 5 季（勝率 17.8% / 上名率 37.8%）"
             },
-            "score_bonus": 3.5,
-            "has_connection_signal": true
+            "score_bonus": 0.0,
+            "has_connection_signal": false
           },
           "rail_layoff": {
             "rail_code": "B",
@@ -1136,7 +1148,7 @@
           ],
           "model_features": {
             "rating_score": 56.6,
-            "form_score": 44.0,
+            "form_score": 40.5,
             "going_fast_score": 25.3,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 22.9,
@@ -1145,10 +1157,10 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 51.43,
-            "model_win_prob": 0.0568,
-            "fair_odds": 17.59,
-            "expected_value": -0.4429,
+            "composite_score": 50.21,
+            "model_win_prob": 0.0463,
+            "fair_odds": 21.58,
+            "expected_value": -0.5459,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -1245,10 +1257,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 0,
-              "places": 0,
+              "places": 1,
+              "top3": 1,
+              "win_rate": 50.0,
+              "top3_rate": 50.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 0P)",
-              "tooltip": "本場騎師 麥道朗 過往策騎此駒 2 仗：1 冠 0 亞 0 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 1P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（麥道朗）過往策騎此駒 2 仗：1 冠 0 亞 0 季（勝率 50.0% / 上名率 50.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -1266,9 +1283,10 @@
               "top3": 2,
               "win_rate": 16.7,
               "top3_rate": 33.3,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（麥道朗 × 沈集成）近樣本 6 仗：1 冠 1 亞 0 季（勝率 16.7% / 上名率 33.3%）"
+              "tooltip": "騎練合作（麥道朗 × 沈集成）共 6 仗：1 冠 1 亞 0 季（勝率 16.7% / 上名率 33.3%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -1656,9 +1674,9 @@
           },
           "ev_snapshot": {
             "composite_score": 57.18,
-            "model_win_prob": 0.1378,
-            "fair_odds": 7.26,
-            "expected_value": 1.3425,
+            "model_win_prob": 0.1356,
+            "fair_odds": 7.37,
+            "expected_value": 1.3054,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -1756,9 +1774,14 @@
               "seconds": 0,
               "thirds": 1,
               "places": 1,
+              "top3": 1,
+              "win_rate": 0.0,
+              "top3_rate": 50.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 巴度 過往策騎此駒 2 仗：0 冠 0 亞 1 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（巴度）過往策騎此駒 2 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 50.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -1776,9 +1799,10 @@
               "top3": 10,
               "win_rate": 9.1,
               "top3_rate": 45.5,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（巴度 × 廖康銘）近樣本 22 仗：2 冠 5 亞 3 季（勝率 9.1% / 上名率 45.5%）"
+              "tooltip": "騎練合作（巴度 × 廖康銘）共 22 仗：2 冠 5 亞 3 季（勝率 9.1% / 上名率 45.5%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -2168,9 +2192,9 @@
           },
           "ev_snapshot": {
             "composite_score": 56.01,
-            "model_win_prob": 0.115,
-            "fair_odds": 8.7,
-            "expected_value": -0.2065,
+            "model_win_prob": 0.1132,
+            "fair_odds": 8.83,
+            "expected_value": -0.219,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -2268,9 +2292,14 @@
               "seconds": 0,
               "thirds": 2,
               "places": 2,
+              "top3": 2,
+              "win_rate": 0.0,
+              "top3_rate": 40.0,
               "has_won": false,
-              "badge": null,
-              "tooltip": "本場騎師 何澤堯 過往策騎此駒 5 仗：0 冠 0 亞 2 季"
+              "has_synergy": true,
+              "badge": "人馬合拍 (2P)",
+              "badge_kind": "synergy",
+              "tooltip": "人馬合作（何澤堯）過往策騎此駒 5 仗：0 冠 0 亞 2 季（勝率 0.0% / 上名率 40.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -2281,19 +2310,20 @@
             "jockey_trainer": {
               "jockey": "何澤堯",
               "trainer": "呂健威",
-              "starts": 34,
+              "starts": 36,
               "wins": 2,
               "seconds": 2,
               "thirds": 8,
               "top3": 12,
-              "win_rate": 5.9,
-              "top3_rate": 35.3,
+              "win_rate": 5.6,
+              "top3_rate": 33.3,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（何澤堯 × 呂健威）近樣本 34 仗：2 冠 2 亞 8 季（勝率 5.9% / 上名率 35.3%）"
+              "tooltip": "騎練合作（何澤堯 × 呂健威）共 36 仗：2 冠 2 亞 8 季（勝率 5.6% / 上名率 33.3%）"
             },
-            "score_bonus": 0.0,
-            "has_connection_signal": false
+            "score_bonus": 2.0,
+            "has_connection_signal": true
           },
           "rail_layoff": {
             "rail_code": "B",
@@ -2670,7 +2700,7 @@
           ],
           "model_features": {
             "rating_score": 48.0,
-            "form_score": 60.4,
+            "form_score": 62.4,
             "going_fast_score": 37.5,
             "going_slow_score": 40.0,
             "pace_matrix_fast_going_score": 32.4,
@@ -2679,10 +2709,10 @@
             "draw_distance_score": 49.7
           },
           "ev_snapshot": {
-            "composite_score": 52.67,
-            "model_win_prob": 0.0688,
-            "fair_odds": 14.52,
-            "expected_value": -0.4079,
+            "composite_score": 53.37,
+            "model_win_prob": 0.0755,
+            "fair_odds": 13.25,
+            "expected_value": -0.351,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -2786,8 +2816,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥文堅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -2806,9 +2841,10 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 25.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（麥文堅 × 黎昭昇）近樣本 4 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 25.0%）"
+              "tooltip": "騎練合作（麥文堅 × 黎昭昇）共 4 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 25.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -3197,9 +3233,9 @@
           },
           "ev_snapshot": {
             "composite_score": 56.26,
-            "model_win_prob": 0.1195,
-            "fair_odds": 8.37,
-            "expected_value": 4.8562,
+            "model_win_prob": 0.1176,
+            "fair_odds": 8.5,
+            "expected_value": 4.7637,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -3311,8 +3347,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 黎應揚 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -3331,9 +3372,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（黎應揚 × 伍鵬志）樣本不足"
+              "tooltip": "騎練組合（黎應揚 × 伍鵬志）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -3724,9 +3766,9 @@
           },
           "ev_snapshot": {
             "composite_score": 43.02,
-            "model_win_prob": 0.0156,
-            "fair_odds": 64.1,
-            "expected_value": -0.7816,
+            "model_win_prob": 0.0154,
+            "fair_odds": 65.13,
+            "expected_value": -0.785,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -3830,9 +3872,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 周俊樂 過往策騎此駒 2 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（周俊樂）過往策騎此駒 2 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -3850,9 +3897,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（周俊樂 × 葉楚航）近樣本 8 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（周俊樂 × 葉楚航）共 8 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -4241,9 +4289,9 @@
           },
           "ev_snapshot": {
             "composite_score": 47.5,
-            "model_win_prob": 0.0311,
-            "fair_odds": 32.2,
-            "expected_value": 0.0248,
+            "model_win_prob": 0.0306,
+            "fair_odds": 32.72,
+            "expected_value": 0.0086,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -4349,8 +4397,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 艾兆禮 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -4369,9 +4422,10 @@
               "top3": 5,
               "win_rate": 0.0,
               "top3_rate": 38.5,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（艾兆禮 × 告東尼）近樣本 13 仗：0 冠 3 亞 2 季（勝率 0.0% / 上名率 38.5%）"
+              "tooltip": "騎練合作（艾兆禮 × 告東尼）共 13 仗：0 冠 3 亞 2 季（勝率 0.0% / 上名率 38.5%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -4760,9 +4814,9 @@
           },
           "ev_snapshot": {
             "composite_score": 48.34,
-            "model_win_prob": 0.0353,
-            "fair_odds": 28.3,
-            "expected_value": -0.2226,
+            "model_win_prob": 0.0348,
+            "fair_odds": 28.75,
+            "expected_value": -0.2348,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -4865,10 +4919,15 @@
               "wins": 1,
               "seconds": 1,
               "thirds": 0,
-              "places": 1,
+              "places": 2,
+              "top3": 2,
+              "win_rate": 14.3,
+              "top3_rate": 28.6,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 1P)",
-              "tooltip": "本場騎師 奧爾民 過往策騎此駒 7 仗：1 冠 1 亞 0 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 2P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（奧爾民）過往策騎此駒 7 仗：1 冠 1 亞 0 季（勝率 14.3% / 上名率 28.6%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -4886,9 +4945,10 @@
               "top3": 6,
               "win_rate": 7.1,
               "top3_rate": 21.4,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（奧爾民 × 徐雨石）近樣本 28 仗：2 冠 2 亞 2 季（勝率 7.1% / 上名率 21.4%）"
+              "tooltip": "騎練合作（奧爾民 × 徐雨石）共 28 仗：2 冠 2 亞 2 季（勝率 7.1% / 上名率 21.4%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -5277,9 +5337,9 @@
           },
           "ev_snapshot": {
             "composite_score": 48.25,
-            "model_win_prob": 0.0349,
-            "fair_odds": 28.69,
-            "expected_value": -0.2332,
+            "model_win_prob": 0.0343,
+            "fair_odds": 29.15,
+            "expected_value": -0.2454,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -5377,8 +5437,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 巴米高 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -5397,9 +5462,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（巴米高 × 蘇偉賢）樣本不足"
+              "tooltip": "騎練組合（巴米高 × 蘇偉賢）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -5788,9 +5854,9 @@
           },
           "ev_snapshot": {
             "composite_score": 55.79,
-            "model_win_prob": 0.1112,
-            "fair_odds": 8.99,
-            "expected_value": -0.4997,
+            "model_win_prob": 0.1094,
+            "fair_odds": 9.14,
+            "expected_value": -0.5076,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -5894,9 +5960,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 潘明輝 過往策騎此駒 2 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（潘明輝）過往策騎此駒 2 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -5914,9 +5985,10 @@
               "top3": 10,
               "win_rate": 6.2,
               "top3_rate": 31.2,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（潘明輝 × 羅富全）近樣本 32 仗：2 冠 4 亞 4 季（勝率 6.2% / 上名率 31.2%）"
+              "tooltip": "騎練合作（潘明輝 × 羅富全）共 32 仗：2 冠 4 亞 4 季（勝率 6.2% / 上名率 31.2%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -6304,9 +6376,9 @@
           },
           "ev_snapshot": {
             "composite_score": 56.05,
-            "model_win_prob": 0.1157,
-            "fair_odds": 8.64,
-            "expected_value": 1.0829,
+            "model_win_prob": 0.1139,
+            "fair_odds": 8.78,
+            "expected_value": 1.05,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -6531,16 +6603,21 @@
               "wins": 2,
               "seconds": 2,
               "thirds": 1,
-              "places": 3,
+              "places": 5,
+              "top3": 5,
+              "win_rate": 11.8,
+              "top3_rate": 29.4,
               "has_won": true,
-              "badge": "人馬曾勝 (2W 3P)",
-              "tooltip": "本場騎師 艾兆禮 過往策騎此駒 17 仗：2 冠 2 亞 1 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (2W 5P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（艾兆禮）過往策騎此駒 17 仗：2 冠 2 亞 1 季（勝率 11.8% / 上名率 29.4%）"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "蔡明紹",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 蔡明紹 → 本場改配 艾兆禮"
+              "tooltip": "騎師強配升級：上仗 蔡明紹 → 本場改配前列騎師 艾兆禮"
             },
             "jockey_trainer": {
               "jockey": "艾兆禮",
@@ -6552,11 +6629,12 @@
               "top3": 26,
               "win_rate": 15.1,
               "top3_rate": 35.6,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（艾兆禮 × 蔡約翰）近樣本 73 仗：11 冠 10 亞 5 季（勝率 15.1% / 上名率 35.6%）"
+              "tooltip": "騎練合作（艾兆禮 × 蔡約翰）共 73 仗：11 冠 10 亞 5 季（勝率 15.1% / 上名率 35.6%）"
             },
-            "score_bonus": 7.5,
+            "score_bonus": 7.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -6937,7 +7015,7 @@
           ],
           "model_features": {
             "rating_score": 81.8,
-            "form_score": 60.2,
+            "form_score": 59.7,
             "going_fast_score": 43.7,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 44.3,
@@ -6946,10 +7024,10 @@
             "draw_distance_score": 62.4
           },
           "ev_snapshot": {
-            "composite_score": 64.48,
-            "model_win_prob": 0.3098,
+            "composite_score": 64.31,
+            "model_win_prob": 0.3094,
             "fair_odds": 3.23,
-            "expected_value": 2.4081,
+            "expected_value": 2.4038,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -7046,10 +7124,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 1,
-              "places": 1,
+              "places": 2,
+              "top3": 2,
+              "win_rate": 50.0,
+              "top3_rate": 100.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 1P)",
-              "tooltip": "本場騎師 周俊樂 過往策騎此駒 2 仗：1 冠 0 亞 1 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 2P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（周俊樂）過往策騎此駒 2 仗：1 冠 0 亞 1 季（勝率 50.0% / 上名率 100.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -7067,9 +7150,10 @@
               "top3": 3,
               "win_rate": 14.3,
               "top3_rate": 42.9,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（周俊樂 × 羅富全）近樣本 7 仗：1 冠 0 亞 2 季（勝率 14.3% / 上名率 42.9%）"
+              "tooltip": "騎練合作（周俊樂 × 羅富全）共 7 仗：1 冠 0 亞 2 季（勝率 14.3% / 上名率 42.9%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -7459,9 +7543,9 @@
           },
           "ev_snapshot": {
             "composite_score": 57.74,
-            "model_win_prob": 0.1099,
-            "fair_odds": 9.1,
-            "expected_value": -0.3404,
+            "model_win_prob": 0.1128,
+            "fair_odds": 8.87,
+            "expected_value": -0.3233,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -7559,8 +7643,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 紀仁安 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -7579,9 +7668,10 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 33.3,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（紀仁安 × 徐雨石）近樣本 3 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 33.3%）"
+              "tooltip": "騎練合作（紀仁安 × 徐雨石）共 3 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 33.3%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -7969,9 +8059,9 @@
           },
           "ev_snapshot": {
             "composite_score": 54.46,
-            "model_win_prob": 0.0664,
-            "fair_odds": 15.07,
-            "expected_value": -0.1372,
+            "model_win_prob": 0.0681,
+            "fair_odds": 14.69,
+            "expected_value": -0.1148,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -8074,10 +8164,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 0,
-              "places": 0,
+              "places": 1,
+              "top3": 1,
+              "win_rate": 50.0,
+              "top3_rate": 50.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 0P)",
-              "tooltip": "本場騎師 霍宏聲 過往策騎此駒 2 仗：1 冠 0 亞 0 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 1P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（霍宏聲）過往策騎此駒 2 仗：1 冠 0 亞 0 季（勝率 50.0% / 上名率 50.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -8095,11 +8190,12 @@
               "top3": 1,
               "win_rate": 20.0,
               "top3_rate": 20.0,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 20%",
-              "tooltip": "騎練合作（霍宏聲 × 巫偉傑）近樣本 5 仗：1 冠 0 亞 0 季（勝率 20.0% / 上名率 20.0%）"
+              "tooltip": "騎練合作（霍宏聲 × 巫偉傑）共 5 仗：1 冠 0 亞 0 季（勝率 20.0% / 上名率 20.0%）"
             },
-            "score_bonus": 6.5,
+            "score_bonus": 6.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -8481,7 +8577,7 @@
           ],
           "model_features": {
             "rating_score": 41.4,
-            "form_score": 66.6,
+            "form_score": 66.1,
             "going_fast_score": 29.2,
             "going_slow_score": 34.4,
             "pace_matrix_fast_going_score": 34.2,
@@ -8490,10 +8586,10 @@
             "draw_distance_score": 45.7
           },
           "ev_snapshot": {
-            "composite_score": 50.17,
+            "composite_score": 50.0,
             "model_win_prob": 0.0343,
-            "fair_odds": 29.15,
-            "expected_value": -0.6227,
+            "fair_odds": 29.19,
+            "expected_value": -0.6231,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -8605,15 +8701,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 奧爾民 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "梁家俊",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 梁家俊 → 本場改配 奧爾民"
+              "tooltip": "騎師強配升級：上仗 梁家俊 → 本場改配前列騎師 奧爾民"
             },
             "jockey_trainer": {
               "jockey": "奧爾民",
@@ -8625,11 +8726,12 @@
               "top3": 9,
               "win_rate": 3.1,
               "top3_rate": 28.1,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（奧爾民 × 賀賢）近樣本 32 仗：1 冠 6 亞 2 季（勝率 3.1% / 上名率 28.1%）"
+              "tooltip": "騎練合作（奧爾民 × 賀賢）共 32 仗：1 冠 6 亞 2 季（勝率 3.1% / 上名率 28.1%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -9011,7 +9113,7 @@
           ],
           "model_features": {
             "rating_score": 64.9,
-            "form_score": 41.0,
+            "form_score": 40.5,
             "going_fast_score": 33.9,
             "going_slow_score": 40.0,
             "pace_matrix_fast_going_score": 34.2,
@@ -9020,10 +9122,10 @@
             "draw_distance_score": 56.0
           },
           "ev_snapshot": {
-            "composite_score": 50.12,
+            "composite_score": 49.95,
             "model_win_prob": 0.034,
-            "fair_odds": 29.4,
-            "expected_value": -0.3537,
+            "fair_odds": 29.44,
+            "expected_value": -0.3545,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -9092,15 +9194,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 希威森 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "周俊樂",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 周俊樂 → 本場改配 希威森"
+              "tooltip": "騎師強配升級：上仗 周俊樂 → 本場改配前列騎師 希威森"
             },
             "jockey_trainer": {
               "jockey": "希威森",
@@ -9112,11 +9219,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（希威森 × 游達榮）近樣本 4 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（希威森 × 游達榮）共 4 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -9338,7 +9446,7 @@
           ],
           "model_features": {
             "rating_score": 47.7,
-            "form_score": 41.7,
+            "form_score": 41.2,
             "going_fast_score": 41.0,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 39.2,
@@ -9347,10 +9455,10 @@
             "draw_distance_score": 61.0
           },
           "ev_snapshot": {
-            "composite_score": 48.16,
+            "composite_score": 47.98,
             "model_win_prob": 0.0251,
-            "fair_odds": 39.78,
-            "expected_value": 0.2067,
+            "fair_odds": 39.83,
+            "expected_value": 0.2052,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -9461,10 +9569,15 @@
               "wins": 2,
               "seconds": 1,
               "thirds": 0,
-              "places": 1,
+              "places": 3,
+              "top3": 3,
+              "win_rate": 33.3,
+              "top3_rate": 50.0,
               "has_won": true,
-              "badge": "人馬曾勝 (2W 1P)",
-              "tooltip": "本場騎師 莫雷拉 過往策騎此駒 6 仗：2 冠 1 亞 0 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (2W 3P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（莫雷拉）過往策騎此駒 6 仗：2 冠 1 亞 0 季（勝率 33.3% / 上名率 50.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -9475,18 +9588,19 @@
             "jockey_trainer": {
               "jockey": "莫雷拉",
               "trainer": "方嘉柏",
-              "starts": 43,
+              "starts": 45,
               "wins": 8,
               "seconds": 4,
               "thirds": 5,
               "top3": 17,
-              "win_rate": 18.6,
-              "top3_rate": 39.5,
-              "is_ace": true,
-              "badge": "👑 騎練王牌 19%",
-              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）近樣本 43 仗：8 冠 4 亞 5 季（勝率 18.6% / 上名率 39.5%）"
+              "win_rate": 17.8,
+              "top3_rate": 37.8,
+              "source": "observed",
+              "is_ace": false,
+              "badge": null,
+              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）共 45 仗：8 冠 4 亞 5 季（勝率 17.8% / 上名率 37.8%）"
             },
-            "score_bonus": 7.5,
+            "score_bonus": 4.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -9868,7 +9982,7 @@
           ],
           "model_features": {
             "rating_score": 41.5,
-            "form_score": 77.2,
+            "form_score": 73.7,
             "going_fast_score": 50.6,
             "going_slow_score": 38.2,
             "pace_matrix_fast_going_score": 53.7,
@@ -9877,10 +9991,10 @@
             "draw_distance_score": 67.3
           },
           "ev_snapshot": {
-            "composite_score": 55.62,
-            "model_win_prob": 0.0793,
-            "fair_odds": 12.6,
-            "expected_value": -0.8096,
+            "composite_score": 54.4,
+            "model_win_prob": 0.0674,
+            "fair_odds": 14.83,
+            "expected_value": -0.8382,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -9985,10 +10099,15 @@
               "wins": 1,
               "seconds": 1,
               "thirds": 2,
-              "places": 3,
+              "places": 4,
+              "top3": 4,
+              "win_rate": 10.0,
+              "top3_rate": 40.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 3P)",
-              "tooltip": "本場騎師 楊明綸 過往策騎此駒 10 仗：1 冠 1 亞 2 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 4P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（楊明綸）過往策騎此駒 10 仗：1 冠 1 亞 2 季（勝率 10.0% / 上名率 40.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -10006,9 +10125,10 @@
               "top3": 12,
               "win_rate": 13.8,
               "top3_rate": 41.4,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（楊明綸 × 鄭俊偉）近樣本 29 仗：4 冠 3 亞 5 季（勝率 13.8% / 上名率 41.4%）"
+              "tooltip": "騎練合作（楊明綸 × 鄭俊偉）共 29 仗：4 冠 3 亞 5 季（勝率 13.8% / 上名率 41.4%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -10396,9 +10516,9 @@
           },
           "ev_snapshot": {
             "composite_score": 61.79,
-            "model_win_prob": 0.205,
-            "fair_odds": 4.88,
-            "expected_value": 0.9064,
+            "model_win_prob": 0.2103,
+            "fair_odds": 4.75,
+            "expected_value": 0.9559,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -10490,8 +10610,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 巴米高 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -10510,9 +10635,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（巴米高 × 黎昭昇）樣本不足"
+              "tooltip": "騎練組合（巴米高 × 黎昭昇）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -10840,9 +10966,9 @@
           },
           "ev_snapshot": {
             "composite_score": 54.64,
-            "model_win_prob": 0.0682,
-            "fair_odds": 14.67,
-            "expected_value": -0.4068,
+            "model_win_prob": 0.07,
+            "fair_odds": 14.3,
+            "expected_value": -0.3914,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -10939,10 +11065,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 0,
-              "places": 0,
+              "places": 1,
+              "top3": 1,
+              "win_rate": 16.7,
+              "top3_rate": 16.7,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 0P)",
-              "tooltip": "本場騎師 班德禮 過往策騎此駒 6 仗：1 冠 0 亞 0 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 1P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（班德禮）過往策騎此駒 6 仗：1 冠 0 亞 0 季（勝率 16.7% / 上名率 16.7%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -10960,9 +11091,10 @@
               "top3": 13,
               "win_rate": 14.6,
               "top3_rate": 31.7,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（班德禮 × 大衛希斯）近樣本 41 仗：6 冠 2 亞 5 季（勝率 14.6% / 上名率 31.7%）"
+              "tooltip": "騎練合作（班德禮 × 大衛希斯）共 41 仗：6 冠 2 亞 5 季（勝率 14.6% / 上名率 31.7%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -11359,9 +11491,9 @@
           },
           "ev_snapshot": {
             "composite_score": 49.46,
-            "model_win_prob": 0.0307,
-            "fair_odds": 32.57,
-            "expected_value": 0.4432,
+            "model_win_prob": 0.0315,
+            "fair_odds": 31.74,
+            "expected_value": 0.4807,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -11478,9 +11610,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 袁幸堯 過往策騎此駒 1 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（袁幸堯）過往策騎此駒 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -11498,11 +11635,12 @@
               "top3": 9,
               "win_rate": 20.0,
               "top3_rate": 45.0,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 20%",
-              "tooltip": "騎練合作（袁幸堯 × 伍鵬志）近樣本 20 仗：4 冠 2 亞 3 季（勝率 20.0% / 上名率 45.0%）"
+              "tooltip": "騎練合作（袁幸堯 × 伍鵬志）共 20 仗：4 冠 2 亞 3 季（勝率 20.0% / 上名率 45.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -11889,7 +12027,7 @@
           ],
           "model_features": {
             "rating_score": 45.3,
-            "form_score": 55.5,
+            "form_score": 55.0,
             "going_fast_score": 56.4,
             "going_slow_score": 33.0,
             "pace_matrix_fast_going_score": 60.0,
@@ -11898,10 +12036,10 @@
             "draw_distance_score": 37.0
           },
           "ev_snapshot": {
-            "composite_score": 46.69,
-            "model_win_prob": 0.0201,
-            "fair_odds": 49.83,
-            "expected_value": -0.699,
+            "composite_score": 46.52,
+            "model_win_prob": 0.02,
+            "fair_odds": 49.9,
+            "expected_value": -0.6994,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -12020,15 +12158,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 杜苑欣 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "金誠剛",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 金誠剛 → 本場改配 杜苑欣"
+              "tooltip": "騎師強配升級：上仗 金誠剛 → 本場改配前列騎師 杜苑欣"
             },
             "jockey_trainer": {
               "jockey": "杜苑欣",
@@ -12040,11 +12183,12 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 50.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（杜苑欣 × 韋達）近樣本 2 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 50.0%）"
+              "tooltip": "騎練合作（杜苑欣 × 韋達）共 2 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 50.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -12391,7 +12535,7 @@
           ],
           "model_features": {
             "rating_score": 42.1,
-            "form_score": 45.2,
+            "form_score": 44.7,
             "going_fast_score": 32.6,
             "going_slow_score": 43.5,
             "pace_matrix_fast_going_score": 32.9,
@@ -12400,10 +12544,10 @@
             "draw_distance_score": 45.0
           },
           "ev_snapshot": {
-            "composite_score": 45.66,
+            "composite_score": 45.49,
             "model_win_prob": 0.0171,
-            "fair_odds": 58.34,
-            "expected_value": 0.5426,
+            "fair_odds": 58.42,
+            "expected_value": 0.5406,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -12640,9 +12784,14 @@
               "seconds": 0,
               "thirds": 1,
               "places": 1,
+              "top3": 1,
+              "win_rate": 0.0,
+              "top3_rate": 100.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 潘頓 過往策騎此駒 1 仗：0 冠 0 亞 1 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（潘頓）過往策騎此駒 1 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 100.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -12653,16 +12802,17 @@
             "jockey_trainer": {
               "jockey": "潘頓",
               "trainer": "廖康銘",
-              "starts": 19,
+              "starts": 20,
               "wins": 2,
               "seconds": 5,
-              "thirds": 2,
-              "top3": 9,
-              "win_rate": 10.5,
-              "top3_rate": 47.4,
+              "thirds": 3,
+              "top3": 10,
+              "win_rate": 10.0,
+              "top3_rate": 50.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（潘頓 × 廖康銘）近樣本 19 仗：2 冠 5 亞 2 季（勝率 10.5% / 上名率 47.4%）"
+              "tooltip": "騎練合作（潘頓 × 廖康銘）共 20 仗：2 冠 5 亞 3 季（勝率 10.0% / 上名率 50.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -13051,9 +13201,9 @@
           },
           "ev_snapshot": {
             "composite_score": 57.74,
-            "model_win_prob": 0.0722,
-            "fair_odds": 13.85,
-            "expected_value": -0.5378,
+            "model_win_prob": 0.0732,
+            "fair_odds": 13.67,
+            "expected_value": -0.5318,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -13151,8 +13301,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 黎應揚 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -13171,9 +13326,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（黎應揚 × 姚本輝）近樣本 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（黎應揚 × 姚本輝）共 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -13561,9 +13717,9 @@
           },
           "ev_snapshot": {
             "composite_score": 49.69,
-            "model_win_prob": 0.0209,
-            "fair_odds": 47.78,
-            "expected_value": -0.686,
+            "model_win_prob": 0.0212,
+            "fair_odds": 47.17,
+            "expected_value": -0.682,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -13669,8 +13825,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥文堅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -13689,9 +13850,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（麥文堅 × 大衛希斯）近樣本 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（麥文堅 × 大衛希斯）共 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -14079,9 +14241,9 @@
           },
           "ev_snapshot": {
             "composite_score": 54.29,
-            "model_win_prob": 0.0425,
-            "fair_odds": 23.54,
-            "expected_value": -0.2354,
+            "model_win_prob": 0.043,
+            "fair_odds": 23.24,
+            "expected_value": -0.2256,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -14179,15 +14341,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 紀仁安 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "楊明綸",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 楊明綸 → 本場改配 紀仁安"
+              "tooltip": "騎師強配升級：上仗 楊明綸 → 本場改配前列騎師 紀仁安"
             },
             "jockey_trainer": {
               "jockey": "紀仁安",
@@ -14199,11 +14366,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（紀仁安 × 韋達）近樣本 2 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（紀仁安 × 韋達）共 2 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -14580,7 +14748,7 @@
           ],
           "model_features": {
             "rating_score": 53.0,
-            "form_score": 48.4,
+            "form_score": 47.9,
             "going_fast_score": 35.2,
             "going_slow_score": 54.7,
             "pace_matrix_fast_going_score": 36.4,
@@ -14589,10 +14757,10 @@
             "draw_distance_score": 66.4
           },
           "ev_snapshot": {
-            "composite_score": 54.1,
-            "model_win_prob": 0.0413,
-            "fair_odds": 24.24,
-            "expected_value": -0.34,
+            "composite_score": 53.93,
+            "model_win_prob": 0.0407,
+            "fair_odds": 24.58,
+            "expected_value": -0.3492,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -14689,10 +14857,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 1,
-              "places": 1,
+              "places": 2,
+              "top3": 2,
+              "win_rate": 12.5,
+              "top3_rate": 25.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 1P)",
-              "tooltip": "本場騎師 艾道拿 過往策騎此駒 8 仗：1 冠 0 亞 1 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 2P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（艾道拿）過往策騎此駒 8 仗：1 冠 0 亞 1 季（勝率 12.5% / 上名率 25.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -14710,9 +14883,10 @@
               "top3": 5,
               "win_rate": 4.3,
               "top3_rate": 21.7,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（艾道拿 × 蔡約翰）近樣本 23 仗：1 冠 0 亞 4 季（勝率 4.3% / 上名率 21.7%）"
+              "tooltip": "騎練合作（艾道拿 × 蔡約翰）共 23 仗：1 冠 0 亞 4 季（勝率 4.3% / 上名率 21.7%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -15100,9 +15274,9 @@
           },
           "ev_snapshot": {
             "composite_score": 53.41,
-            "model_win_prob": 0.0371,
-            "fair_odds": 26.98,
-            "expected_value": 1.7431,
+            "model_win_prob": 0.0375,
+            "fair_odds": 26.63,
+            "expected_value": 1.7786,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -15205,32 +15379,38 @@
               "wins": 1,
               "seconds": 1,
               "thirds": 1,
-              "places": 2,
+              "places": 3,
+              "top3": 3,
+              "win_rate": 33.3,
+              "top3_rate": 100.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 2P)",
-              "tooltip": "本場騎師 莫雷拉 過往策騎此駒 3 仗：1 冠 1 亞 1 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 3P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（莫雷拉）過往策騎此駒 3 仗：1 冠 1 亞 1 季（勝率 33.3% / 上名率 100.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "黃智弘",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 黃智弘 → 本場改配 莫雷拉"
+              "tooltip": "騎師強配升級：上仗 黃智弘 → 本場改配前列騎師 莫雷拉"
             },
             "jockey_trainer": {
               "jockey": "莫雷拉",
               "trainer": "方嘉柏",
-              "starts": 43,
+              "starts": 45,
               "wins": 8,
               "seconds": 4,
               "thirds": 5,
               "top3": 17,
-              "win_rate": 18.6,
-              "top3_rate": 39.5,
-              "is_ace": true,
-              "badge": "👑 騎練王牌 19%",
-              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）近樣本 43 仗：8 冠 4 亞 5 季（勝率 18.6% / 上名率 39.5%）"
+              "win_rate": 17.8,
+              "top3_rate": 37.8,
+              "source": "observed",
+              "is_ace": false,
+              "badge": null,
+              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）共 45 仗：8 冠 4 亞 5 季（勝率 17.8% / 上名率 37.8%）"
             },
-            "score_bonus": 7.5,
+            "score_bonus": 6.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -15620,9 +15800,9 @@
           },
           "ev_snapshot": {
             "composite_score": 63.75,
-            "model_win_prob": 0.1819,
-            "fair_odds": 5.5,
-            "expected_value": -0.4179,
+            "model_win_prob": 0.1843,
+            "fair_odds": 5.43,
+            "expected_value": -0.4103,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -15720,8 +15900,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 袁幸堯 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -15740,9 +15925,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（袁幸堯 × 甘敏斯）近樣本 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（袁幸堯 × 甘敏斯）共 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -16130,9 +16316,9 @@
           },
           "ev_snapshot": {
             "composite_score": 46.15,
-            "model_win_prob": 0.0121,
-            "fair_odds": 82.43,
-            "expected_value": -0.6846,
+            "model_win_prob": 0.0123,
+            "fair_odds": 81.37,
+            "expected_value": -0.6805,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -16195,9 +16381,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 梁家俊 過往策騎此駒 1 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（梁家俊）過往策騎此駒 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -16208,16 +16399,17 @@
             "jockey_trainer": {
               "jockey": "梁家俊",
               "trainer": "巫偉傑",
-              "starts": 26,
+              "starts": 28,
               "wins": 1,
-              "seconds": 1,
+              "seconds": 2,
               "thirds": 1,
-              "top3": 3,
-              "win_rate": 3.8,
-              "top3_rate": 11.5,
+              "top3": 4,
+              "win_rate": 3.6,
+              "top3_rate": 14.3,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（梁家俊 × 巫偉傑）近樣本 26 仗：1 冠 1 亞 1 季（勝率 3.8% / 上名率 11.5%）"
+              "tooltip": "騎練合作（梁家俊 × 巫偉傑）共 28 仗：1 冠 2 亞 1 季（勝率 3.6% / 上名率 14.3%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -16450,9 +16642,9 @@
           },
           "ev_snapshot": {
             "composite_score": 42.22,
-            "model_win_prob": 0.0066,
-            "fair_odds": 150.88,
-            "expected_value": -0.4632,
+            "model_win_prob": 0.0067,
+            "fair_odds": 148.96,
+            "expected_value": -0.4562,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -16550,15 +16742,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥道朗 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "麥文堅",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 麥文堅 → 本場改配 麥道朗"
+              "tooltip": "騎師強配升級：上仗 麥文堅 → 本場改配前列騎師 麥道朗"
             },
             "jockey_trainer": {
               "jockey": "麥道朗",
@@ -16570,11 +16767,12 @@
               "top3": 1,
               "win_rate": 50.0,
               "top3_rate": 50.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（麥道朗 × 黎昭昇）近樣本 2 仗：1 冠 0 亞 0 季（勝率 50.0% / 上名率 50.0%）"
+              "tooltip": "騎練合作（麥道朗 × 黎昭昇）共 2 仗：1 冠 0 亞 0 季（勝率 50.0% / 上名率 50.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -16953,7 +17151,7 @@
           ],
           "model_features": {
             "rating_score": 50.4,
-            "form_score": 90.0,
+            "form_score": 89.5,
             "going_fast_score": 63.6,
             "going_slow_score": 62.2,
             "pace_matrix_fast_going_score": 68.2,
@@ -16962,10 +17160,10 @@
             "draw_distance_score": 70.8
           },
           "ev_snapshot": {
-            "composite_score": 69.48,
-            "model_win_prob": 0.4393,
-            "fair_odds": 2.28,
-            "expected_value": 0.0981,
+            "composite_score": 69.31,
+            "model_win_prob": 0.4331,
+            "fair_odds": 2.31,
+            "expected_value": 0.0828,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -17068,10 +17266,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 3,
-              "places": 3,
+              "places": 4,
+              "top3": 4,
+              "win_rate": 10.0,
+              "top3_rate": 40.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 3P)",
-              "tooltip": "本場騎師 田泰安 過往策騎此駒 10 仗：1 冠 0 亞 3 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 4P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（田泰安）過往策騎此駒 10 仗：1 冠 0 亞 3 季（勝率 10.0% / 上名率 40.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -17082,16 +17285,17 @@
             "jockey_trainer": {
               "jockey": "田泰安",
               "trainer": "桂福特",
-              "starts": 32,
+              "starts": 36,
               "wins": 1,
-              "seconds": 2,
-              "thirds": 5,
-              "top3": 8,
-              "win_rate": 3.1,
-              "top3_rate": 25.0,
+              "seconds": 3,
+              "thirds": 7,
+              "top3": 11,
+              "win_rate": 2.8,
+              "top3_rate": 30.6,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（田泰安 × 桂福特）近樣本 32 仗：1 冠 2 亞 5 季（勝率 3.1% / 上名率 25.0%）"
+              "tooltip": "騎練合作（田泰安 × 桂福特）共 36 仗：1 冠 3 亞 7 季（勝率 2.8% / 上名率 30.6%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -17481,9 +17685,9 @@
           },
           "ev_snapshot": {
             "composite_score": 60.27,
-            "model_win_prob": 0.1066,
-            "fair_odds": 9.38,
-            "expected_value": 0.3856,
+            "model_win_prob": 0.108,
+            "fair_odds": 9.26,
+            "expected_value": 0.4035,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -17587,9 +17791,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 楊明綸 過往策騎此駒 2 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（楊明綸）過往策騎此駒 2 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -17607,9 +17816,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（楊明綸 × 蘇偉賢）近樣本 7 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（楊明綸 × 蘇偉賢）共 7 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -17997,9 +18207,9 @@
           },
           "ev_snapshot": {
             "composite_score": 47.91,
-            "model_win_prob": 0.0159,
-            "fair_odds": 62.83,
-            "expected_value": -0.2519,
+            "model_win_prob": 0.0161,
+            "fair_odds": 62.02,
+            "expected_value": -0.2422,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -18102,10 +18312,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 2,
-              "places": 2,
+              "places": 3,
+              "top3": 3,
+              "win_rate": 7.1,
+              "top3_rate": 21.4,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 2P)",
-              "tooltip": "本場騎師 班德禮 過往策騎此駒 14 仗：1 冠 0 亞 2 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 3P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（班德禮）過往策騎此駒 14 仗：1 冠 0 亞 2 季（勝率 7.1% / 上名率 21.4%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -18123,9 +18338,10 @@
               "top3": 3,
               "win_rate": 6.7,
               "top3_rate": 20.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（班德禮 × 羅富全）近樣本 15 仗：1 冠 0 亞 2 季（勝率 6.7% / 上名率 20.0%）"
+              "tooltip": "騎練合作（班德禮 × 羅富全）共 15 仗：1 冠 0 亞 2 季（勝率 6.7% / 上名率 20.0%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -18513,9 +18729,9 @@
           },
           "ev_snapshot": {
             "composite_score": 50.48,
-            "model_win_prob": 0.0236,
-            "fair_odds": 42.34,
-            "expected_value": 1.0784,
+            "model_win_prob": 0.0239,
+            "fair_odds": 41.8,
+            "expected_value": 1.1053,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -18753,15 +18969,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 何澤堯 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "袁幸堯",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 袁幸堯 → 本場改配 何澤堯"
+              "tooltip": "騎師強配升級：上仗 袁幸堯 → 本場改配前列騎師 何澤堯"
             },
             "jockey_trainer": {
               "jockey": "何澤堯",
@@ -18773,11 +18994,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（何澤堯 × 大衛希斯）近樣本 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（何澤堯 × 大衛希斯）共 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -19091,7 +19313,7 @@
           ],
           "model_features": {
             "rating_score": 52.5,
-            "form_score": 83.3,
+            "form_score": 82.8,
             "going_fast_score": 50.0,
             "going_slow_score": 68.1,
             "pace_matrix_fast_going_score": 41.8,
@@ -19100,10 +19322,10 @@
             "draw_distance_score": 86.0
           },
           "ev_snapshot": {
-            "composite_score": 69.8,
-            "model_win_prob": 0.3611,
-            "fair_odds": 2.77,
-            "expected_value": 0.0833,
+            "composite_score": 69.62,
+            "model_win_prob": 0.344,
+            "fair_odds": 2.91,
+            "expected_value": 0.0321,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -19207,8 +19429,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥文堅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -19227,9 +19454,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（麥文堅 × 呂健威）樣本不足"
+              "tooltip": "騎練組合（麥文堅 × 呂健威）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -19617,9 +19845,9 @@
           },
           "ev_snapshot": {
             "composite_score": 60.43,
-            "model_win_prob": 0.0855,
-            "fair_odds": 11.7,
-            "expected_value": -0.4785,
+            "model_win_prob": 0.0837,
+            "fair_odds": 11.95,
+            "expected_value": -0.4896,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -19723,8 +19951,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 莫雅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -19743,9 +19976,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（莫雅 × 伍鵬志）樣本不足"
+              "tooltip": "騎練組合（莫雅 × 伍鵬志）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -20133,9 +20367,9 @@
           },
           "ev_snapshot": {
             "composite_score": 56.76,
-            "model_win_prob": 0.0486,
-            "fair_odds": 20.59,
-            "expected_value": 0.5542,
+            "model_win_prob": 0.0475,
+            "fair_odds": 21.04,
+            "expected_value": 0.5212,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -20239,8 +20473,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 李慕華 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -20259,9 +20498,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（李慕華 × 文家良）樣本不足"
+              "tooltip": "騎練組合（李慕華 × 文家良）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -20649,9 +20889,9 @@
           },
           "ev_snapshot": {
             "composite_score": 59.9,
-            "model_win_prob": 0.0787,
-            "fair_odds": 12.7,
-            "expected_value": -0.4961,
+            "model_win_prob": 0.0771,
+            "fair_odds": 12.98,
+            "expected_value": -0.5068,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -20764,31 +21004,38 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 潘頓 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "黃智弘",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 黃智弘 → 本場改配 潘頓"
+              "tooltip": "騎師強配升級：上仗 黃智弘 → 本場改配前列騎師 潘頓"
             },
             "jockey_trainer": {
               "jockey": "潘頓",
               "trainer": "方嘉柏",
-              "starts": 0,
-              "wins": 0,
-              "seconds": 0,
-              "thirds": 0,
-              "top3": 0,
-              "win_rate": 0.0,
-              "top3_rate": 0.0,
-              "is_ace": false,
-              "badge": null,
-              "tooltip": "騎練組合（潘頓 × 方嘉柏）樣本不足"
+              "starts": 20,
+              "wins": 4,
+              "seconds": 3,
+              "thirds": 3,
+              "top3": 10,
+              "win_rate": 20.0,
+              "top3_rate": 50.0,
+              "observed_starts": 0,
+              "source": "baseline_blended",
+              "is_ace": true,
+              "badge": "👑 騎練王牌 20%",
+              "tooltip": "騎練合作（潘頓 × 方嘉柏）（含馬會長期合作基準）共 20 仗：4 冠 3 亞 3 季（勝率 20.0% / 上名率 50.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 6.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -21164,7 +21411,7 @@
           ],
           "model_features": {
             "rating_score": 37.6,
-            "form_score": 60.2,
+            "form_score": 62.7,
             "going_fast_score": 51.9,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 57.1,
@@ -21173,10 +21420,10 @@
             "draw_distance_score": 53.2
           },
           "ev_snapshot": {
-            "composite_score": 51.76,
-            "model_win_prob": 0.0225,
-            "fair_odds": 44.43,
-            "expected_value": -0.2573,
+            "composite_score": 52.63,
+            "model_win_prob": 0.0252,
+            "fair_odds": 39.68,
+            "expected_value": -0.1684,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -21274,15 +21521,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 布宜學 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "金誠剛",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 金誠剛 → 本場改配 布宜學"
+              "tooltip": "騎師強配升級：上仗 金誠剛 → 本場改配前列騎師 布宜學"
             },
             "jockey_trainer": {
               "jockey": "布宜學",
@@ -21294,11 +21546,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（布宜學 × 伍鵬志）樣本不足"
+              "tooltip": "騎練組合（布宜學 × 伍鵬志）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -21674,7 +21927,7 @@
           ],
           "model_features": {
             "rating_score": 67.0,
-            "form_score": 53.3,
+            "form_score": 52.8,
             "going_fast_score": 32.4,
             "going_slow_score": 40.0,
             "pace_matrix_fast_going_score": 23.1,
@@ -21683,10 +21936,10 @@
             "draw_distance_score": 63.3
           },
           "ev_snapshot": {
-            "composite_score": 56.52,
-            "model_win_prob": 0.0468,
-            "fair_odds": 21.36,
-            "expected_value": 0.4511,
+            "composite_score": 56.34,
+            "model_win_prob": 0.0446,
+            "fair_odds": 22.42,
+            "expected_value": 0.3825,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -21784,8 +22037,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 莫雷拉 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -21797,19 +22055,21 @@
             "jockey_trainer": {
               "jockey": "莫雷拉",
               "trainer": "蔡約翰",
-              "starts": 0,
-              "wins": 0,
-              "seconds": 0,
-              "thirds": 0,
-              "top3": 0,
-              "win_rate": 0.0,
-              "top3_rate": 0.0,
-              "is_ace": false,
-              "badge": null,
-              "tooltip": "騎練組合（莫雷拉 × 蔡約翰）樣本不足"
+              "starts": 25,
+              "wins": 6,
+              "seconds": 5,
+              "thirds": 3,
+              "top3": 14,
+              "win_rate": 24.0,
+              "top3_rate": 56.0,
+              "observed_starts": 0,
+              "source": "baseline_blended",
+              "is_ace": true,
+              "badge": "👑 騎練王牌 24%",
+              "tooltip": "騎練合作（莫雷拉 × 蔡約翰）（含馬會長期合作基準）共 25 仗：6 冠 5 亞 3 季（勝率 24.0% / 上名率 56.0%）"
             },
-            "score_bonus": 0.0,
-            "has_connection_signal": false
+            "score_bonus": 3.0,
+            "has_connection_signal": true
           },
           "rail_layoff": {
             "rail_code": "B",
@@ -21826,7 +22086,7 @@
             "layoff_status": "黃金出賽間隔 (21日)",
             "layoff_tooltip": "距上仗 21 日，處於 14–28 天黃金間隔期"
           },
-          "has_change_signal": false,
+          "has_change_signal": true,
           "pace_fit": {
             "level": "neutral",
             "rating_label": "步速中性",
@@ -22184,7 +22444,7 @@
           ],
           "model_features": {
             "rating_score": 46.9,
-            "form_score": 80.2,
+            "form_score": 83.2,
             "going_fast_score": 63.1,
             "going_slow_score": 59.8,
             "pace_matrix_fast_going_score": 66.0,
@@ -22193,10 +22453,10 @@
             "draw_distance_score": 73.0
           },
           "ev_snapshot": {
-            "composite_score": 64.43,
-            "model_win_prob": 0.1581,
-            "fair_odds": 6.33,
-            "expected_value": -0.3203,
+            "composite_score": 65.48,
+            "model_win_prob": 0.1818,
+            "fair_odds": 5.5,
+            "expected_value": -0.2181,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -22294,31 +22554,38 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥道朗 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "潘明輝",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 潘明輝 → 本場改配 麥道朗"
+              "tooltip": "騎師強配升級：上仗 潘明輝 → 本場改配前列騎師 麥道朗"
             },
             "jockey_trainer": {
               "jockey": "麥道朗",
               "trainer": "羅富全",
-              "starts": 0,
-              "wins": 0,
-              "seconds": 0,
-              "thirds": 0,
-              "top3": 0,
-              "win_rate": 0.0,
-              "top3_rate": 0.0,
-              "is_ace": false,
-              "badge": null,
-              "tooltip": "騎練組合（麥道朗 × 羅富全）樣本不足"
+              "starts": 15,
+              "wins": 3,
+              "seconds": 3,
+              "thirds": 2,
+              "top3": 8,
+              "win_rate": 20.0,
+              "top3_rate": 53.3,
+              "observed_starts": 0,
+              "source": "baseline_blended",
+              "is_ace": true,
+              "badge": "👑 騎練王牌 20%",
+              "tooltip": "騎練合作（麥道朗 × 羅富全）（含馬會長期合作基準）共 15 仗：3 冠 3 亞 2 季（勝率 20.0% / 上名率 53.3%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 6.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -22694,7 +22961,7 @@
           ],
           "model_features": {
             "rating_score": 45.5,
-            "form_score": 61.3,
+            "form_score": 63.8,
             "going_fast_score": 46.6,
             "going_slow_score": 42.3,
             "pace_matrix_fast_going_score": 36.9,
@@ -22703,10 +22970,10 @@
             "draw_distance_score": 44.6
           },
           "ev_snapshot": {
-            "composite_score": 51.13,
-            "model_win_prob": 0.0204,
-            "fair_odds": 48.95,
-            "expected_value": -0.7957,
+            "composite_score": 52.0,
+            "model_win_prob": 0.0229,
+            "fair_odds": 43.72,
+            "expected_value": -0.7713,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -22810,8 +23077,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 巴米高 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -22830,9 +23102,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（巴米高 × 葉楚航）樣本不足"
+              "tooltip": "騎練組合（巴米高 × 葉楚航）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -23220,9 +23493,9 @@
           },
           "ev_snapshot": {
             "composite_score": 55.57,
-            "model_win_prob": 0.0405,
-            "fair_odds": 24.71,
-            "expected_value": 0.2143,
+            "model_win_prob": 0.0396,
+            "fair_odds": 25.24,
+            "expected_value": 0.1884,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -23320,8 +23593,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 周俊樂 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -23340,9 +23618,10 @@
               "top3": 3,
               "win_rate": 0.0,
               "top3_rate": 42.9,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（周俊樂 × 韋達）近樣本 7 仗：0 冠 2 亞 1 季（勝率 0.0% / 上名率 42.9%）"
+              "tooltip": "騎練合作（周俊樂 × 韋達）共 7 仗：0 冠 2 亞 1 季（勝率 0.0% / 上名率 42.9%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -23730,9 +24009,9 @@
           },
           "ev_snapshot": {
             "composite_score": 59.53,
-            "model_win_prob": 0.0744,
-            "fair_odds": 13.43,
-            "expected_value": 1.1586,
+            "model_win_prob": 0.0729,
+            "fair_odds": 13.73,
+            "expected_value": 1.1127,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -23836,8 +24115,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 奧璇璧 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -23856,9 +24140,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（奧璇璧 × 告東尼）樣本不足"
+              "tooltip": "騎練組合（奧璇璧 × 告東尼）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -24246,9 +24531,9 @@
           },
           "ev_snapshot": {
             "composite_score": 48.22,
-            "model_win_prob": 0.0131,
-            "fair_odds": 76.54,
-            "expected_value": -0.6995,
+            "model_win_prob": 0.0128,
+            "fair_odds": 78.2,
+            "expected_value": -0.7059,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -24346,15 +24631,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 金美琪 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "周俊樂",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 周俊樂 → 本場改配 金美琪"
+              "tooltip": "騎師強配升級：上仗 周俊樂 → 本場改配前列騎師 金美琪"
             },
             "jockey_trainer": {
               "jockey": "金美琪",
@@ -24366,11 +24656,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（金美琪 × 丁冠豪）樣本不足"
+              "tooltip": "騎練組合（金美琪 × 丁冠豪）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -24746,7 +25037,7 @@
           ],
           "model_features": {
             "rating_score": 33.6,
-            "form_score": 76.4,
+            "form_score": 75.9,
             "going_fast_score": 42.4,
             "going_slow_score": 47.5,
             "pace_matrix_fast_going_score": 40.3,
@@ -24755,10 +25046,10 @@
             "draw_distance_score": 63.5
           },
           "ev_snapshot": {
-            "composite_score": 56.99,
-            "model_win_prob": 0.0503,
-            "fair_odds": 19.87,
-            "expected_value": 0.258,
+            "composite_score": 56.81,
+            "model_win_prob": 0.0479,
+            "fair_odds": 20.86,
+            "expected_value": 0.1985,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -24994,15 +25285,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 何澤堯 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "潘明輝",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 潘明輝 → 本場改配 何澤堯"
+              "tooltip": "騎師強配升級：上仗 潘明輝 → 本場改配前列騎師 何澤堯"
             },
             "jockey_trainer": {
               "jockey": "何澤堯",
@@ -25014,11 +25310,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（何澤堯 × 沈集成）樣本不足"
+              "tooltip": "騎練組合（何澤堯 × 沈集成）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -25400,7 +25697,7 @@
           ],
           "model_features": {
             "rating_score": 47.3,
-            "form_score": 72.3,
+            "form_score": 71.8,
             "going_fast_score": 45.0,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 45.8,
@@ -25409,10 +25706,10 @@
             "draw_distance_score": 69.0
           },
           "ev_snapshot": {
-            "composite_score": 59.24,
-            "model_win_prob": 0.1135,
-            "fair_odds": 8.81,
-            "expected_value": 0.1006,
+            "composite_score": 59.07,
+            "model_win_prob": 0.1092,
+            "fair_odds": 9.16,
+            "expected_value": 0.0593,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -25525,9 +25822,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 周俊樂 過往策騎此駒 1 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（周俊樂）過往策騎此駒 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -25545,9 +25847,10 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 33.3,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（周俊樂 × 方嘉柏）近樣本 3 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 33.3%）"
+              "tooltip": "騎練合作（周俊樂 × 方嘉柏）共 3 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 33.3%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -25942,9 +26245,9 @@
           },
           "ev_snapshot": {
             "composite_score": 60.95,
-            "model_win_prob": 0.1476,
-            "fair_odds": 6.77,
-            "expected_value": 0.4761,
+            "model_win_prob": 0.1459,
+            "fair_odds": 6.85,
+            "expected_value": 0.4595,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -26048,8 +26351,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥道朗 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -26061,19 +26369,21 @@
             "jockey_trainer": {
               "jockey": "麥道朗",
               "trainer": "羅富全",
-              "starts": 0,
-              "wins": 0,
-              "seconds": 0,
-              "thirds": 0,
-              "top3": 0,
-              "win_rate": 0.0,
-              "top3_rate": 0.0,
-              "is_ace": false,
-              "badge": null,
-              "tooltip": "騎練組合（麥道朗 × 羅富全）樣本不足"
+              "starts": 15,
+              "wins": 3,
+              "seconds": 3,
+              "thirds": 2,
+              "top3": 8,
+              "win_rate": 20.0,
+              "top3_rate": 53.3,
+              "observed_starts": 0,
+              "source": "baseline_blended",
+              "is_ace": true,
+              "badge": "👑 騎練王牌 20%",
+              "tooltip": "騎練合作（麥道朗 × 羅富全）（含馬會長期合作基準）共 15 仗：3 冠 3 亞 2 季（勝率 20.0% / 上名率 53.3%）"
             },
-            "score_bonus": 0.0,
-            "has_connection_signal": false
+            "score_bonus": 3.0,
+            "has_connection_signal": true
           },
           "rail_layoff": {
             "rail_code": "B",
@@ -26090,7 +26400,7 @@
             "layoff_status": "距上仗 38 日",
             "layoff_tooltip": "距上仗 38 日，期間試閘 0 次"
           },
-          "has_change_signal": false,
+          "has_change_signal": true,
           "pace_fit": {
             "level": "good",
             "rating_label": "走位主動",
@@ -26457,7 +26767,7 @@
           ],
           "model_features": {
             "rating_score": 40.9,
-            "form_score": 76.9,
+            "form_score": 79.9,
             "going_fast_score": 40.4,
             "going_slow_score": 45.1,
             "pace_matrix_fast_going_score": 42.7,
@@ -26466,10 +26776,10 @@
             "draw_distance_score": 74.0
           },
           "ev_snapshot": {
-            "composite_score": 58.23,
-            "model_win_prob": 0.0971,
-            "fair_odds": 10.3,
-            "expected_value": 0.8442,
+            "composite_score": 59.28,
+            "model_win_prob": 0.1128,
+            "fair_odds": 8.87,
+            "expected_value": 1.1431,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -26567,8 +26877,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 李慕華 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -26587,9 +26902,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（李慕華 × 方嘉柏）樣本不足"
+              "tooltip": "騎練組合（李慕華 × 方嘉柏）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -26985,9 +27301,9 @@
           },
           "ev_snapshot": {
             "composite_score": 57.23,
-            "model_win_prob": 0.0833,
-            "fair_odds": 12.01,
-            "expected_value": -0.2005,
+            "model_win_prob": 0.0823,
+            "fair_odds": 12.14,
+            "expected_value": -0.2095,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -27085,8 +27401,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 莫雷拉 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -27105,9 +27426,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（莫雷拉 × 大衛希斯）樣本不足"
+              "tooltip": "騎練組合（莫雷拉 × 大衛希斯）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -27501,9 +27823,9 @@
           },
           "ev_snapshot": {
             "composite_score": 55.34,
-            "model_win_prob": 0.0623,
-            "fair_odds": 16.06,
-            "expected_value": -0.0037,
+            "model_win_prob": 0.0616,
+            "fair_odds": 16.24,
+            "expected_value": -0.0149,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -27601,8 +27923,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 莫雅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -27621,9 +27948,10 @@
               "top3": 1,
               "win_rate": 100.0,
               "top3_rate": 100.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（莫雅 × 大衛希斯）近樣本 1 仗：1 冠 0 亞 0 季（勝率 100.0% / 上名率 100.0%）"
+              "tooltip": "騎練合作（莫雅 × 大衛希斯）共 1 仗：1 冠 0 亞 0 季（勝率 100.0% / 上名率 100.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -28020,9 +28348,9 @@
           },
           "ev_snapshot": {
             "composite_score": 54.85,
-            "model_win_prob": 0.0577,
-            "fair_odds": 17.32,
-            "expected_value": -0.4225,
+            "model_win_prob": 0.0571,
+            "fair_odds": 17.51,
+            "expected_value": -0.429,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -28120,8 +28448,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 布宜學 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -28140,9 +28473,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（布宜學 × 韋達）樣本不足"
+              "tooltip": "騎練組合（布宜學 × 韋達）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -28536,9 +28870,9 @@
           },
           "ev_snapshot": {
             "composite_score": 58.3,
-            "model_win_prob": 0.098,
-            "fair_odds": 10.2,
-            "expected_value": 0.9607,
+            "model_win_prob": 0.0969,
+            "fair_odds": 10.32,
+            "expected_value": 0.9387,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -28636,8 +28970,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥文堅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -28656,9 +28995,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（麥文堅 × 鄭俊偉）樣本不足"
+              "tooltip": "騎練組合（麥文堅 × 鄭俊偉）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -29052,9 +29392,9 @@
           },
           "ev_snapshot": {
             "composite_score": 57.99,
-            "model_win_prob": 0.0935,
-            "fair_odds": 10.69,
-            "expected_value": -0.5229,
+            "model_win_prob": 0.0925,
+            "fair_odds": 10.81,
+            "expected_value": -0.5283,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -29158,15 +29498,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 巴米高 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "袁幸堯",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 袁幸堯 → 本場改配 巴米高"
+              "tooltip": "騎師強配升級：上仗 袁幸堯 → 本場改配前列騎師 巴米高"
             },
             "jockey_trainer": {
               "jockey": "巴米高",
@@ -29178,11 +29523,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（巴米高 × 伍鵬志）樣本不足"
+              "tooltip": "騎練組合（巴米高 × 伍鵬志）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -29564,7 +29910,7 @@
           ],
           "model_features": {
             "rating_score": 31.9,
-            "form_score": 92.9,
+            "form_score": 92.4,
             "going_fast_score": 35.7,
             "going_slow_score": 36.8,
             "pace_matrix_fast_going_score": 37.5,
@@ -29573,10 +29919,10 @@
             "draw_distance_score": 66.8
           },
           "ev_snapshot": {
-            "composite_score": 58.36,
-            "model_win_prob": 0.0989,
-            "fair_odds": 10.11,
-            "expected_value": -0.4558,
+            "composite_score": 58.18,
+            "model_win_prob": 0.0952,
+            "fair_odds": 10.5,
+            "expected_value": -0.4762,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -29674,8 +30020,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 潘頓 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -29694,9 +30045,10 @@
               "top3": 1,
               "win_rate": 16.7,
               "top3_rate": 16.7,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（潘頓 × 告東尼）近樣本 6 仗：1 冠 0 亞 0 季（勝率 16.7% / 上名率 16.7%）"
+              "tooltip": "騎練合作（潘頓 × 告東尼）共 6 仗：1 冠 0 亞 0 季（勝率 16.7% / 上名率 16.7%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -30090,9 +30442,9 @@
           },
           "ev_snapshot": {
             "composite_score": 56.16,
-            "model_win_prob": 0.0705,
-            "fair_odds": 14.18,
-            "expected_value": 0.5518,
+            "model_win_prob": 0.0697,
+            "fair_odds": 14.34,
+            "expected_value": 0.5343,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -30190,8 +30542,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 奧璇璧 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -30210,9 +30567,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（奧璇璧 × 賀賢）樣本不足"
+              "tooltip": "騎練組合（奧璇璧 × 賀賢）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -30606,9 +30964,9 @@
           },
           "ev_snapshot": {
             "composite_score": 48.22,
-            "model_win_prob": 0.0208,
-            "fair_odds": 48.06,
-            "expected_value": -0.1885,
+            "model_win_prob": 0.0206,
+            "fair_odds": 48.6,
+            "expected_value": -0.1976,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -30728,8 +31086,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 金美琪 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -30748,9 +31111,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（金美琪 × 游達榮）樣本不足"
+              "tooltip": "騎練組合（金美琪 × 游達榮）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -31144,9 +31508,9 @@
           },
           "ev_snapshot": {
             "composite_score": 54.73,
-            "model_win_prob": 0.0567,
-            "fair_odds": 17.64,
-            "expected_value": -0.7222,
+            "model_win_prob": 0.0561,
+            "fair_odds": 17.84,
+            "expected_value": -0.7253,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -31378,9 +31742,14 @@
               "seconds": 1,
               "thirds": 0,
               "places": 1,
+              "top3": 1,
+              "win_rate": 0.0,
+              "top3_rate": 100.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 袁幸堯 過往策騎此駒 1 仗：0 冠 1 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（袁幸堯）過往策騎此駒 1 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 100.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -31398,9 +31767,10 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 100.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（袁幸堯 × 黎昭昇）近樣本 1 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 100.0%）"
+              "tooltip": "騎練合作（袁幸堯 × 黎昭昇）共 1 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 100.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -31788,9 +32158,9 @@
           },
           "ev_snapshot": {
             "composite_score": 63.8,
-            "model_win_prob": 0.2201,
-            "fair_odds": 4.54,
-            "expected_value": 1.6417,
+            "model_win_prob": 0.2187,
+            "fair_odds": 4.57,
+            "expected_value": 1.6246,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -31888,9 +32258,14 @@
               "seconds": 2,
               "thirds": 0,
               "places": 2,
+              "top3": 2,
+              "win_rate": 0.0,
+              "top3_rate": 66.7,
               "has_won": false,
-              "badge": null,
-              "tooltip": "本場騎師 潘頓 過往策騎此駒 3 仗：0 冠 2 亞 0 季"
+              "has_synergy": true,
+              "badge": "人馬合拍 (2P)",
+              "badge_kind": "synergy",
+              "tooltip": "人馬合作（潘頓）過往策騎此駒 3 仗：0 冠 2 亞 0 季（勝率 0.0% / 上名率 66.7%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -31901,19 +32276,20 @@
             "jockey_trainer": {
               "jockey": "潘頓",
               "trainer": "廖康銘",
-              "starts": 19,
+              "starts": 20,
               "wins": 2,
               "seconds": 5,
-              "thirds": 2,
-              "top3": 9,
-              "win_rate": 10.5,
-              "top3_rate": 47.4,
+              "thirds": 3,
+              "top3": 10,
+              "win_rate": 10.0,
+              "top3_rate": 50.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（潘頓 × 廖康銘）近樣本 19 仗：2 冠 5 亞 2 季（勝率 10.5% / 上名率 47.4%）"
+              "tooltip": "騎練合作（潘頓 × 廖康銘）共 20 仗：2 冠 5 亞 3 季（勝率 10.0% / 上名率 50.0%）"
             },
-            "score_bonus": 0.0,
-            "has_connection_signal": false
+            "score_bonus": 2.0,
+            "has_connection_signal": true
           },
           "rail_layoff": {
             "rail_code": "B",
@@ -31930,7 +32306,7 @@
             "layoff_status": "黃金出賽間隔 (28日)",
             "layoff_tooltip": "距上仗 28 日，處於 14–28 天黃金間隔期"
           },
-          "has_change_signal": false,
+          "has_change_signal": true,
           "pace_fit": {
             "level": "good",
             "rating_label": "走位主動",
@@ -32288,7 +32664,7 @@
           ],
           "model_features": {
             "rating_score": 50.5,
-            "form_score": 74.8,
+            "form_score": 76.8,
             "going_fast_score": 59.1,
             "going_slow_score": 40.0,
             "pace_matrix_fast_going_score": 65.8,
@@ -32297,10 +32673,10 @@
             "draw_distance_score": 68.0
           },
           "ev_snapshot": {
-            "composite_score": 58.28,
-            "model_win_prob": 0.0942,
-            "fair_odds": 10.61,
-            "expected_value": -0.4723,
+            "composite_score": 58.98,
+            "model_win_prob": 0.1043,
+            "fair_odds": 9.59,
+            "expected_value": -0.4161,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -32398,8 +32774,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 田泰安 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -32418,9 +32799,10 @@
               "top3": 5,
               "win_rate": 11.8,
               "top3_rate": 29.4,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（田泰安 × 蔡約翰）近樣本 17 仗：2 冠 2 亞 1 季（勝率 11.8% / 上名率 29.4%）"
+              "tooltip": "騎練合作（田泰安 × 蔡約翰）共 17 仗：2 冠 2 亞 1 季（勝率 11.8% / 上名率 29.4%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -32808,9 +33190,9 @@
           },
           "ev_snapshot": {
             "composite_score": 60.5,
-            "model_win_prob": 0.1326,
-            "fair_odds": 7.54,
-            "expected_value": 0.989,
+            "model_win_prob": 0.1317,
+            "fair_odds": 7.59,
+            "expected_value": 0.9761,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -32907,10 +33289,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 2,
-              "places": 2,
+              "places": 3,
+              "top3": 3,
+              "win_rate": 14.3,
+              "top3_rate": 42.9,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 2P)",
-              "tooltip": "本場騎師 周俊樂 過往策騎此駒 7 仗：1 冠 0 亞 2 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 3P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（周俊樂）過往策騎此駒 7 仗：1 冠 0 亞 2 季（勝率 14.3% / 上名率 42.9%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -32928,9 +33315,10 @@
               "top3": 5,
               "win_rate": 15.4,
               "top3_rate": 38.5,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（周俊樂 × 沈集成）近樣本 13 仗：2 冠 1 亞 2 季（勝率 15.4% / 上名率 38.5%）"
+              "tooltip": "騎練合作（周俊樂 × 沈集成）共 13 仗：2 冠 1 亞 2 季（勝率 15.4% / 上名率 38.5%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -33318,9 +33706,9 @@
           },
           "ev_snapshot": {
             "composite_score": 62.06,
-            "model_win_prob": 0.1686,
-            "fair_odds": 5.93,
-            "expected_value": 1.0228,
+            "model_win_prob": 0.1675,
+            "fair_odds": 5.97,
+            "expected_value": 1.0097,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -33418,9 +33806,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 艾兆禮 過往策騎此駒 2 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（艾兆禮）過往策騎此駒 2 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -33438,9 +33831,10 @@
               "top3": 2,
               "win_rate": 0.0,
               "top3_rate": 15.4,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（艾兆禮 × 羅富全）近樣本 13 仗：0 冠 1 亞 1 季（勝率 0.0% / 上名率 15.4%）"
+              "tooltip": "騎練合作（艾兆禮 × 羅富全）共 13 仗：0 冠 1 亞 1 季（勝率 0.0% / 上名率 15.4%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -33828,9 +34222,9 @@
           },
           "ev_snapshot": {
             "composite_score": 50.73,
-            "model_win_prob": 0.0295,
-            "fair_odds": 33.9,
-            "expected_value": -0.4396,
+            "model_win_prob": 0.0293,
+            "fair_odds": 34.12,
+            "expected_value": -0.4432,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -33907,9 +34301,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 莫雷拉 過往策騎此駒 1 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（莫雷拉）過往策騎此駒 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -33920,19 +34319,20 @@
             "jockey_trainer": {
               "jockey": "莫雷拉",
               "trainer": "方嘉柏",
-              "starts": 43,
+              "starts": 45,
               "wins": 8,
               "seconds": 4,
               "thirds": 5,
               "top3": 17,
-              "win_rate": 18.6,
-              "top3_rate": 39.5,
-              "is_ace": true,
-              "badge": "👑 騎練王牌 19%",
-              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）近樣本 43 仗：8 冠 4 亞 5 季（勝率 18.6% / 上名率 39.5%）"
+              "win_rate": 17.8,
+              "top3_rate": 37.8,
+              "source": "observed",
+              "is_ace": false,
+              "badge": null,
+              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）共 45 仗：8 冠 4 亞 5 季（勝率 17.8% / 上名率 37.8%）"
             },
-            "score_bonus": 3.5,
-            "has_connection_signal": true
+            "score_bonus": 0.0,
+            "has_connection_signal": false
           },
           "rail_layoff": {
             "rail_code": "B",
@@ -34152,7 +34552,7 @@
           ],
           "model_features": {
             "rating_score": 49.1,
-            "form_score": 22.6,
+            "form_score": 19.1,
             "going_fast_score": 48.0,
             "going_slow_score": 40.0,
             "pace_matrix_fast_going_score": 50.0,
@@ -34161,10 +34561,10 @@
             "draw_distance_score": 61.0
           },
           "ev_snapshot": {
-            "composite_score": 38.84,
-            "model_win_prob": 0.0047,
-            "fair_odds": 211.18,
-            "expected_value": -0.9848,
+            "composite_score": 37.61,
+            "model_win_prob": 0.0039,
+            "fair_odds": 256.64,
+            "expected_value": -0.9875,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -34267,10 +34667,15 @@
               "wins": 1,
               "seconds": 1,
               "thirds": 0,
-              "places": 1,
+              "places": 2,
+              "top3": 2,
+              "win_rate": 11.1,
+              "top3_rate": 22.2,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 1P)",
-              "tooltip": "本場騎師 霍宏聲 過往策騎此駒 9 仗：1 冠 1 亞 0 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 2P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（霍宏聲）過往策騎此駒 9 仗：1 冠 1 亞 0 季（勝率 11.1% / 上名率 22.2%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -34281,16 +34686,17 @@
             "jockey_trainer": {
               "jockey": "霍宏聲",
               "trainer": "游達榮",
-              "starts": 27,
+              "starts": 28,
               "wins": 3,
               "seconds": 2,
               "thirds": 2,
               "top3": 7,
-              "win_rate": 11.1,
-              "top3_rate": 25.9,
+              "win_rate": 10.7,
+              "top3_rate": 25.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（霍宏聲 × 游達榮）近樣本 27 仗：3 冠 2 亞 2 季（勝率 11.1% / 上名率 25.9%）"
+              "tooltip": "騎練合作（霍宏聲 × 游達榮）共 28 仗：3 冠 2 亞 2 季（勝率 10.7% / 上名率 25.0%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -34680,9 +35086,9 @@
           },
           "ev_snapshot": {
             "composite_score": 59.94,
-            "model_win_prob": 0.1217,
-            "fair_odds": 8.21,
-            "expected_value": 1.6784,
+            "model_win_prob": 0.121,
+            "fair_odds": 8.27,
+            "expected_value": 1.6611,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -34780,8 +35186,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 奧爾民 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -34800,9 +35211,10 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 16.7,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（奧爾民 × 韋達）近樣本 6 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 16.7%）"
+              "tooltip": "騎練合作（奧爾民 × 韋達）共 6 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 16.7%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -35190,9 +35602,9 @@
           },
           "ev_snapshot": {
             "composite_score": 57.23,
-            "model_win_prob": 0.0802,
-            "fair_odds": 12.46,
-            "expected_value": -0.1174,
+            "model_win_prob": 0.0797,
+            "fair_odds": 12.54,
+            "expected_value": -0.1231,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -35290,15 +35702,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 杜苑欣 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "黃寶妮",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 黃寶妮 → 本場改配 杜苑欣"
+              "tooltip": "騎師強配升級：上仗 黃寶妮 → 本場改配前列騎師 杜苑欣"
             },
             "jockey_trainer": {
               "jockey": "杜苑欣",
@@ -35310,11 +35727,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（杜苑欣 × 告東尼）近樣本 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（杜苑欣 × 告東尼）共 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -35691,7 +36109,7 @@
           ],
           "model_features": {
             "rating_score": 44.9,
-            "form_score": 47.0,
+            "form_score": 46.5,
             "going_fast_score": 36.6,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 36.4,
@@ -35700,10 +36118,10 @@
             "draw_distance_score": 50.6
           },
           "ev_snapshot": {
-            "composite_score": 47.95,
-            "model_win_prob": 0.0192,
-            "fair_odds": 52.0,
-            "expected_value": -0.5577,
+            "composite_score": 47.77,
+            "model_win_prob": 0.0186,
+            "fair_odds": 53.76,
+            "expected_value": -0.5722,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -35801,9 +36219,14 @@
               "seconds": 0,
               "thirds": 1,
               "places": 1,
+              "top3": 1,
+              "win_rate": 0.0,
+              "top3_rate": 50.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 巴度 過往策騎此駒 2 仗：0 冠 0 亞 1 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（巴度）過往策騎此駒 2 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 50.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -35821,11 +36244,12 @@
               "top3": 6,
               "win_rate": 18.2,
               "top3_rate": 54.5,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 18%",
-              "tooltip": "騎練合作（巴度 × 徐雨石）近樣本 11 仗：2 冠 2 亞 2 季（勝率 18.2% / 上名率 54.5%）"
+              "tooltip": "騎練合作（巴度 × 徐雨石）共 11 仗：2 冠 2 亞 2 季（勝率 18.2% / 上名率 54.5%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -36202,7 +36626,7 @@
           ],
           "model_features": {
             "rating_score": 37.9,
-            "form_score": 83.0,
+            "form_score": 82.5,
             "going_fast_score": 39.2,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 39.6,
@@ -36211,10 +36635,10 @@
             "draw_distance_score": 49.0
           },
           "ev_snapshot": {
-            "composite_score": 58.62,
-            "model_win_prob": 0.0993,
-            "fair_odds": 10.07,
-            "expected_value": -0.3943,
+            "composite_score": 58.45,
+            "model_win_prob": 0.096,
+            "fair_odds": 10.41,
+            "expected_value": -0.4142,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -36304,9 +36728,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 何澤堯 過往策騎此駒 2 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（何澤堯）過往策騎此駒 2 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -36324,11 +36753,12 @@
               "top3": 10,
               "win_rate": 21.7,
               "top3_rate": 43.5,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 22%",
-              "tooltip": "騎練合作（何澤堯 × 伍鵬志）近樣本 23 仗：5 冠 2 亞 3 季（勝率 21.7% / 上名率 43.5%）"
+              "tooltip": "騎練合作（何澤堯 × 伍鵬志）共 23 仗：5 冠 2 亞 3 季（勝率 21.7% / 上名率 43.5%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -36642,7 +37072,7 @@
           ],
           "model_features": {
             "rating_score": 44.9,
-            "form_score": 32.2,
+            "form_score": 31.7,
             "going_fast_score": 30.2,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 28.8,
@@ -36651,10 +37081,10 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 43.19,
-            "model_win_prob": 0.0092,
-            "fair_odds": 108.15,
-            "expected_value": -0.7688,
+            "composite_score": 43.02,
+            "model_win_prob": 0.0089,
+            "fair_odds": 111.82,
+            "expected_value": -0.7764,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -36752,9 +37182,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 希威森 過往策騎此駒 1 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（希威森）過往策騎此駒 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -36772,9 +37207,10 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 12.5,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（希威森 × 呂健威）近樣本 8 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 12.5%）"
+              "tooltip": "騎練合作（希威森 × 呂健威）共 8 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 12.5%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -37163,9 +37599,9 @@
           },
           "ev_snapshot": {
             "composite_score": 48.35,
-            "model_win_prob": 0.0205,
-            "fair_odds": 48.86,
-            "expected_value": -0.7544,
+            "model_win_prob": 0.0203,
+            "fair_odds": 49.17,
+            "expected_value": -0.756,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -37402,8 +37838,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 潘頓 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -37422,9 +37863,10 @@
               "top3": 1,
               "win_rate": 100.0,
               "top3_rate": 100.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（潘頓 × 姚本輝）近樣本 1 仗：1 冠 0 亞 0 季（勝率 100.0% / 上名率 100.0%）"
+              "tooltip": "騎練合作（潘頓 × 姚本輝）共 1 仗：1 冠 0 亞 0 季（勝率 100.0% / 上名率 100.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -37818,9 +38260,9 @@
           },
           "ev_snapshot": {
             "composite_score": 62.57,
-            "model_win_prob": 0.1465,
-            "fair_odds": 6.82,
-            "expected_value": 0.9048,
+            "model_win_prob": 0.1455,
+            "fair_odds": 6.87,
+            "expected_value": 0.8911,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -37933,15 +38375,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 莫雅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "周俊樂",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 周俊樂 → 本場改配 莫雅"
+              "tooltip": "騎師強配升級：上仗 周俊樂 → 本場改配前列騎師 莫雅"
             },
             "jockey_trainer": {
               "jockey": "莫雅",
@@ -37953,11 +38400,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（莫雅 × 游達榮）樣本不足"
+              "tooltip": "騎練組合（莫雅 × 游達榮）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -38340,7 +38788,7 @@
           ],
           "model_features": {
             "rating_score": 45.7,
-            "form_score": 75.9,
+            "form_score": 75.4,
             "going_fast_score": 40.9,
             "going_slow_score": 40.0,
             "pace_matrix_fast_going_score": 44.9,
@@ -38349,10 +38797,10 @@
             "draw_distance_score": 51.2
           },
           "ev_snapshot": {
-            "composite_score": 56.91,
-            "model_win_prob": 0.0613,
-            "fair_odds": 16.32,
-            "expected_value": 1.2678,
+            "composite_score": 56.73,
+            "model_win_prob": 0.0592,
+            "fair_odds": 16.88,
+            "expected_value": 1.1917,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -38450,8 +38898,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 何澤堯 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -38470,9 +38923,10 @@
               "top3": 2,
               "win_rate": 0.0,
               "top3_rate": 20.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（何澤堯 × 葉楚航）近樣本 10 仗：0 冠 2 亞 0 季（勝率 0.0% / 上名率 20.0%）"
+              "tooltip": "騎練合作（何澤堯 × 葉楚航）共 10 仗：0 冠 2 亞 0 季（勝率 0.0% / 上名率 20.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -38864,9 +39318,9 @@
           },
           "ev_snapshot": {
             "composite_score": 60.32,
-            "model_win_prob": 0.1037,
-            "fair_odds": 9.64,
-            "expected_value": 2.6305,
+            "model_win_prob": 0.103,
+            "fair_odds": 9.71,
+            "expected_value": 2.6045,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -38964,8 +39418,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 布宜學 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -38984,9 +39443,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（布宜學 × 告東尼）樣本不足"
+              "tooltip": "騎練組合（布宜學 × 告東尼）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -39376,9 +39836,9 @@
           },
           "ev_snapshot": {
             "composite_score": 54.59,
-            "model_win_prob": 0.043,
-            "fair_odds": 23.28,
-            "expected_value": -0.7251,
+            "model_win_prob": 0.0427,
+            "fair_odds": 23.45,
+            "expected_value": -0.727,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -39475,10 +39935,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 1,
-              "places": 1,
+              "places": 2,
+              "top3": 2,
+              "win_rate": 50.0,
+              "top3_rate": 100.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 1P)",
-              "tooltip": "本場騎師 周俊樂 過往策騎此駒 2 仗：1 冠 0 亞 1 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 2P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（周俊樂）過往策騎此駒 2 仗：1 冠 0 亞 1 季（勝率 50.0% / 上名率 100.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -39496,9 +39961,10 @@
               "top3": 7,
               "win_rate": 7.7,
               "top3_rate": 53.8,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（周俊樂 × 呂健威）近樣本 13 仗：1 冠 3 亞 3 季（勝率 7.7% / 上名率 53.8%）"
+              "tooltip": "騎練合作（周俊樂 × 呂健威）共 13 仗：1 冠 3 亞 3 季（勝率 7.7% / 上名率 53.8%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -39892,9 +40358,9 @@
           },
           "ev_snapshot": {
             "composite_score": 60.62,
-            "model_win_prob": 0.1085,
-            "fair_odds": 9.22,
-            "expected_value": 0.6269,
+            "model_win_prob": 0.1077,
+            "fair_odds": 9.29,
+            "expected_value": 0.6152,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -40000,8 +40466,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥道朗 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -40020,9 +40491,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（麥道朗 × 賀賢）樣本不足"
+              "tooltip": "騎練組合（麥道朗 × 賀賢）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -40411,9 +40883,9 @@
           },
           "ev_snapshot": {
             "composite_score": 58.46,
-            "model_win_prob": 0.0779,
-            "fair_odds": 12.83,
-            "expected_value": -0.7117,
+            "model_win_prob": 0.0774,
+            "fair_odds": 12.93,
+            "expected_value": -0.7138,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -40517,8 +40989,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥文堅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -40537,11 +41014,12 @@
               "top3": 1,
               "win_rate": 20.0,
               "top3_rate": 20.0,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 20%",
-              "tooltip": "騎練合作（麥文堅 × 方嘉柏）近樣本 5 仗：1 冠 0 亞 0 季（勝率 20.0% / 上名率 20.0%）"
+              "tooltip": "騎練合作（麥文堅 × 方嘉柏）共 5 仗：1 冠 0 亞 0 季（勝率 20.0% / 上名率 20.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -40926,7 +41404,7 @@
           ],
           "model_features": {
             "rating_score": 37.9,
-            "form_score": 79.8,
+            "form_score": 79.3,
             "going_fast_score": 62.7,
             "going_slow_score": 42.3,
             "pace_matrix_fast_going_score": 66.4,
@@ -40935,10 +41413,10 @@
             "draw_distance_score": 73.7
           },
           "ev_snapshot": {
-            "composite_score": 56.87,
-            "model_win_prob": 0.061,
-            "fair_odds": 16.4,
-            "expected_value": -0.5916,
+            "composite_score": 56.7,
+            "model_win_prob": 0.0589,
+            "fair_odds": 16.97,
+            "expected_value": -0.6053,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -41036,8 +41514,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 莫雷拉 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -41049,19 +41532,21 @@
             "jockey_trainer": {
               "jockey": "莫雷拉",
               "trainer": "蔡約翰",
-              "starts": 0,
-              "wins": 0,
-              "seconds": 0,
-              "thirds": 0,
-              "top3": 0,
-              "win_rate": 0.0,
-              "top3_rate": 0.0,
-              "is_ace": false,
-              "badge": null,
-              "tooltip": "騎練組合（莫雷拉 × 蔡約翰）樣本不足"
+              "starts": 25,
+              "wins": 6,
+              "seconds": 5,
+              "thirds": 3,
+              "top3": 14,
+              "win_rate": 24.0,
+              "top3_rate": 56.0,
+              "observed_starts": 0,
+              "source": "baseline_blended",
+              "is_ace": true,
+              "badge": "👑 騎練王牌 24%",
+              "tooltip": "騎練合作（莫雷拉 × 蔡約翰）（含馬會長期合作基準）共 25 仗：6 冠 5 亞 3 季（勝率 24.0% / 上名率 56.0%）"
             },
-            "score_bonus": 0.0,
-            "has_connection_signal": false
+            "score_bonus": 3.0,
+            "has_connection_signal": true
           },
           "rail_layoff": {
             "rail_code": "B",
@@ -41078,7 +41563,7 @@
             "layoff_status": "黃金出賽間隔 (14日)",
             "layoff_tooltip": "距上仗 14 日，處於 14–28 天黃金間隔期"
           },
-          "has_change_signal": false,
+          "has_change_signal": true,
           "pace_fit": {
             "level": "neutral",
             "rating_label": "步速均勢",
@@ -41444,7 +41929,7 @@
           ],
           "model_features": {
             "rating_score": 37.9,
-            "form_score": 78.5,
+            "form_score": 81.5,
             "going_fast_score": 67.0,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 72.3,
@@ -41453,10 +41938,10 @@
             "draw_distance_score": 63.0
           },
           "ev_snapshot": {
-            "composite_score": 57.7,
-            "model_win_prob": 0.0692,
-            "fair_odds": 14.45,
-            "expected_value": -0.557,
+            "composite_score": 58.74,
+            "model_win_prob": 0.0808,
+            "fair_odds": 12.38,
+            "expected_value": -0.4831,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -41554,8 +42039,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 巴米高 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -41574,9 +42064,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（巴米高 × 韋達）樣本不足"
+              "tooltip": "騎練組合（巴米高 × 韋達）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -41972,9 +42463,9 @@
           },
           "ev_snapshot": {
             "composite_score": 54.01,
-            "model_win_prob": 0.0393,
-            "fair_odds": 25.47,
-            "expected_value": -0.6309,
+            "model_win_prob": 0.039,
+            "fair_odds": 25.65,
+            "expected_value": -0.6336,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -42078,8 +42569,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 李慕華 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -42098,9 +42594,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（李慕華 × 大衛希斯）樣本不足"
+              "tooltip": "騎練組合（李慕華 × 大衛希斯）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -42494,9 +42991,9 @@
           },
           "ev_snapshot": {
             "composite_score": 51.03,
-            "model_win_prob": 0.0248,
-            "fair_odds": 40.25,
-            "expected_value": -0.5032,
+            "model_win_prob": 0.0247,
+            "fair_odds": 40.54,
+            "expected_value": -0.5067,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -42600,8 +43097,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 奧璇璧 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -42620,9 +43122,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（奧璇璧 × 巫偉傑）樣本不足"
+              "tooltip": "騎練組合（奧璇璧 × 巫偉傑）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -43016,9 +43519,9 @@
           },
           "ev_snapshot": {
             "composite_score": 64.67,
-            "model_win_prob": 0.2026,
-            "fair_odds": 4.94,
-            "expected_value": 5.0767,
+            "model_win_prob": 0.2011,
+            "fair_odds": 4.97,
+            "expected_value": 5.033,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -43116,15 +43619,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 金美琪 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "楊明綸",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 楊明綸 → 本場改配 金美琪"
+              "tooltip": "騎師強配升級：上仗 楊明綸 → 本場改配前列騎師 金美琪"
             },
             "jockey_trainer": {
               "jockey": "金美琪",
@@ -43136,11 +43644,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（金美琪 × 大衛希斯）樣本不足"
+              "tooltip": "騎練組合（金美琪 × 大衛希斯）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -43522,7 +44031,7 @@
           ],
           "model_features": {
             "rating_score": 35.2,
-            "form_score": 79.5,
+            "form_score": 79.0,
             "going_fast_score": 61.1,
             "going_slow_score": 44.3,
             "pace_matrix_fast_going_score": 66.5,
@@ -43531,10 +44040,10 @@
             "draw_distance_score": 63.0
           },
           "ev_snapshot": {
-            "composite_score": 57.01,
-            "model_win_prob": 0.0623,
-            "fair_odds": 16.05,
-            "expected_value": -0.3833,
+            "composite_score": 56.84,
+            "model_win_prob": 0.0602,
+            "fair_odds": 16.61,
+            "expected_value": -0.404,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -43755,15 +44264,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 布宜學 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "巫顯東",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 巫顯東 → 本場改配 布宜學"
+              "tooltip": "騎師強配升級：上仗 巫顯東 → 本場改配前列騎師 布宜學"
             },
             "jockey_trainer": {
               "jockey": "布宜學",
@@ -43775,11 +44289,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（布宜學 × 徐雨石）樣本不足"
+              "tooltip": "騎練組合（布宜學 × 徐雨石）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -44062,7 +44577,7 @@
           ],
           "model_features": {
             "rating_score": 44.6,
-            "form_score": 74.4,
+            "form_score": 73.9,
             "going_fast_score": 53.9,
             "going_slow_score": 42.5,
             "pace_matrix_fast_going_score": 57.1,
@@ -44071,10 +44586,10 @@
             "draw_distance_score": 58.3
           },
           "ev_snapshot": {
-            "composite_score": 56.34,
-            "model_win_prob": 0.0448,
-            "fair_odds": 22.32,
-            "expected_value": -0.5743,
+            "composite_score": 56.17,
+            "model_win_prob": 0.044,
+            "fair_odds": 22.71,
+            "expected_value": -0.5817,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -44178,8 +44693,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥文堅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -44198,11 +44718,12 @@
               "top3": 1,
               "win_rate": 20.0,
               "top3_rate": 20.0,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 20%",
-              "tooltip": "騎練合作（麥文堅 × 方嘉柏）近樣本 5 仗：1 冠 0 亞 0 季（勝率 20.0% / 上名率 20.0%）"
+              "tooltip": "騎練合作（麥文堅 × 方嘉柏）共 5 仗：1 冠 0 亞 0 季（勝率 20.0% / 上名率 20.0%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -44578,7 +45099,7 @@
           ],
           "model_features": {
             "rating_score": 36.4,
-            "form_score": 75.2,
+            "form_score": 74.7,
             "going_fast_score": 60.2,
             "going_slow_score": 41.3,
             "pace_matrix_fast_going_score": 66.3,
@@ -44587,10 +45108,10 @@
             "draw_distance_score": 69.0
           },
           "ev_snapshot": {
-            "composite_score": 55.55,
-            "model_win_prob": 0.0397,
-            "fair_odds": 25.22,
-            "expected_value": -0.0483,
+            "composite_score": 55.37,
+            "model_win_prob": 0.039,
+            "fair_odds": 25.66,
+            "expected_value": -0.0648,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -44688,8 +45209,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 麥道朗 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -44708,9 +45234,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（麥道朗 × 韋達）樣本不足"
+              "tooltip": "騎練組合（麥道朗 × 韋達）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -45098,9 +45625,9 @@
           },
           "ev_snapshot": {
             "composite_score": 64.51,
-            "model_win_prob": 0.1575,
-            "fair_odds": 6.35,
-            "expected_value": 1.8349,
+            "model_win_prob": 0.159,
+            "fair_odds": 6.29,
+            "expected_value": 1.8618,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -45198,15 +45725,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 莫雅 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "周俊樂",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 周俊樂 → 本場改配 莫雅"
+              "tooltip": "騎師強配升級：上仗 周俊樂 → 本場改配前列騎師 莫雅"
             },
             "jockey_trainer": {
               "jockey": "莫雅",
@@ -45218,11 +45750,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（莫雅 × 沈集成）樣本不足"
+              "tooltip": "騎練組合（莫雅 × 沈集成）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -45608,9 +46141,9 @@
           },
           "ev_snapshot": {
             "composite_score": 64.9,
-            "model_win_prob": 0.1672,
-            "fair_odds": 5.98,
-            "expected_value": 0.4382,
+            "model_win_prob": 0.1688,
+            "fair_odds": 5.92,
+            "expected_value": 0.4519,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -45701,15 +46234,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 潘頓 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "鍾易禮",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 鍾易禮 → 本場改配 潘頓"
+              "tooltip": "騎師強配升級：上仗 鍾易禮 → 本場改配前列騎師 潘頓"
             },
             "jockey_trainer": {
               "jockey": "潘頓",
@@ -45721,11 +46259,12 @@
               "top3": 1,
               "win_rate": 16.7,
               "top3_rate": 16.7,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（潘頓 × 告東尼）近樣本 6 仗：1 冠 0 亞 0 季（勝率 16.7% / 上名率 16.7%）"
+              "tooltip": "騎練合作（潘頓 × 告東尼）共 6 仗：1 冠 0 亞 0 季（勝率 16.7% / 上名率 16.7%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -46070,7 +46609,7 @@
           ],
           "model_features": {
             "rating_score": 35.3,
-            "form_score": 84.3,
+            "form_score": 83.8,
             "going_fast_score": 65.4,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 71.7,
@@ -46079,10 +46618,10 @@
             "draw_distance_score": 76.7
           },
           "ev_snapshot": {
-            "composite_score": 60.23,
-            "model_win_prob": 0.0815,
-            "fair_odds": 12.27,
-            "expected_value": -0.7717,
+            "composite_score": 60.05,
+            "model_win_prob": 0.0801,
+            "fair_odds": 12.48,
+            "expected_value": -0.7757,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -46179,32 +46718,38 @@
               "wins": 2,
               "seconds": 0,
               "thirds": 2,
-              "places": 2,
+              "places": 4,
+              "top3": 4,
+              "win_rate": 33.3,
+              "top3_rate": 66.7,
               "has_won": true,
-              "badge": "人馬曾勝 (2W 2P)",
-              "tooltip": "本場騎師 莫雷拉 過往策騎此駒 6 仗：2 冠 0 亞 2 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (2W 4P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（莫雷拉）過往策騎此駒 6 仗：2 冠 0 亞 2 季（勝率 33.3% / 上名率 66.7%）"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "黃智弘",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 黃智弘 → 本場改配 莫雷拉"
+              "tooltip": "騎師強配升級：上仗 黃智弘 → 本場改配前列騎師 莫雷拉"
             },
             "jockey_trainer": {
               "jockey": "莫雷拉",
               "trainer": "方嘉柏",
-              "starts": 43,
+              "starts": 45,
               "wins": 8,
               "seconds": 4,
               "thirds": 5,
               "top3": 17,
-              "win_rate": 18.6,
-              "top3_rate": 39.5,
-              "is_ace": true,
-              "badge": "👑 騎練王牌 19%",
-              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）近樣本 43 仗：8 冠 4 亞 5 季（勝率 18.6% / 上名率 39.5%）"
+              "win_rate": 17.8,
+              "top3_rate": 37.8,
+              "source": "observed",
+              "is_ace": false,
+              "badge": null,
+              "tooltip": "騎練合作（莫雷拉 × 方嘉柏）共 45 仗：8 冠 4 亞 5 季（勝率 17.8% / 上名率 37.8%）"
             },
-            "score_bonus": 7.5,
+            "score_bonus": 7.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -46580,7 +47125,7 @@
           ],
           "model_features": {
             "rating_score": 35.0,
-            "form_score": 81.1,
+            "form_score": 80.6,
             "going_fast_score": 54.2,
             "going_slow_score": 62.5,
             "pace_matrix_fast_going_score": 57.4,
@@ -46589,10 +47134,10 @@
             "draw_distance_score": 71.8
           },
           "ev_snapshot": {
-            "composite_score": 62.13,
-            "model_win_prob": 0.1092,
-            "fair_odds": 9.16,
-            "expected_value": 0.4197,
+            "composite_score": 61.95,
+            "model_win_prob": 0.1073,
+            "fair_odds": 9.32,
+            "expected_value": 0.3951,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -46690,8 +47235,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 奧璇璧 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -46710,9 +47260,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（奧璇璧 × 文家良）近樣本 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（奧璇璧 × 文家良）共 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -47100,9 +47651,9 @@
           },
           "ev_snapshot": {
             "composite_score": 63.11,
-            "model_win_prob": 0.127,
-            "fair_odds": 7.88,
-            "expected_value": -0.2762,
+            "model_win_prob": 0.1282,
+            "fair_odds": 7.8,
+            "expected_value": -0.2694,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -47206,8 +47757,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 何澤堯 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -47226,9 +47782,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（何澤堯 × 蔡約翰）樣本不足"
+              "tooltip": "騎練組合（何澤堯 × 蔡約翰）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -47616,9 +48173,9 @@
           },
           "ev_snapshot": {
             "composite_score": 50.01,
-            "model_win_prob": 0.0169,
-            "fair_odds": 59.09,
-            "expected_value": -0.2893,
+            "model_win_prob": 0.0171,
+            "fair_odds": 58.54,
+            "expected_value": -0.2825,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -47716,8 +48273,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 李慕華 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -47736,9 +48298,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（李慕華 × 羅富全）樣本不足"
+              "tooltip": "騎練組合（李慕華 × 羅富全）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -48128,9 +48691,9 @@
           },
           "ev_snapshot": {
             "composite_score": 51.0,
-            "model_win_prob": 0.0197,
-            "fair_odds": 50.74,
-            "expected_value": -0.8207,
+            "model_win_prob": 0.0199,
+            "fair_odds": 50.27,
+            "expected_value": -0.819,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -48234,8 +48797,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 周俊樂 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -48254,9 +48822,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（周俊樂 × 黎昭昇）近樣本 3 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（周俊樂 × 黎昭昇）共 3 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -48645,9 +49214,9 @@
           },
           "ev_snapshot": {
             "composite_score": 56.22,
-            "model_win_prob": 0.044,
-            "fair_odds": 22.71,
-            "expected_value": 0.4969,
+            "model_win_prob": 0.0444,
+            "fair_odds": 22.5,
+            "expected_value": 0.5111,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -48751,8 +49320,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 巴米高 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -48771,9 +49345,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（巴米高 × 賀賢）樣本不足"
+              "tooltip": "騎練組合（巴米高 × 賀賢）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -49161,9 +49736,9 @@
           },
           "ev_snapshot": {
             "composite_score": 62.41,
-            "model_win_prob": 0.1141,
-            "fair_odds": 8.76,
-            "expected_value": 0.141,
+            "model_win_prob": 0.1152,
+            "fair_odds": 8.68,
+            "expected_value": 0.1518,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -49267,15 +49842,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 金美琪 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "楊明綸",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 楊明綸 → 本場改配 金美琪"
+              "tooltip": "騎師強配升級：上仗 楊明綸 → 本場改配前列騎師 金美琪"
             },
             "jockey_trainer": {
               "jockey": "金美琪",
@@ -49287,11 +49867,12 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（金美琪 × 鄭俊偉）樣本不足"
+              "tooltip": "騎練組合（金美琪 × 鄭俊偉）暫無足夠合作樣本"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -49667,7 +50248,7 @@
           ],
           "model_features": {
             "rating_score": 28.7,
-            "form_score": 90.5,
+            "form_score": 90.0,
             "going_fast_score": 58.5,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 64.6,
@@ -49676,10 +50257,10 @@
             "draw_distance_score": 75.7
           },
           "ev_snapshot": {
-            "composite_score": 59.97,
-            "model_win_prob": 0.0783,
-            "fair_odds": 12.77,
-            "expected_value": 1.2716,
+            "composite_score": 59.8,
+            "model_win_prob": 0.077,
+            "fair_odds": 12.99,
+            "expected_value": 1.2322,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -49900,10 +50481,15 @@
               "wins": 1,
               "seconds": 0,
               "thirds": 0,
-              "places": 0,
+              "places": 1,
+              "top3": 1,
+              "win_rate": 100.0,
+              "top3_rate": 100.0,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 0P)",
-              "tooltip": "本場騎師 莫雅 過往策騎此駒 1 仗：1 冠 0 亞 0 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 1P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（莫雅）過往策騎此駒 1 仗：1 冠 0 亞 0 季（勝率 100.0% / 上名率 100.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -49921,9 +50507,10 @@
               "top3": 1,
               "win_rate": 100.0,
               "top3_rate": 100.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（莫雅 × 大衛希斯）近樣本 1 仗：1 冠 0 亞 0 季（勝率 100.0% / 上名率 100.0%）"
+              "tooltip": "騎練合作（莫雅 × 大衛希斯）共 1 仗：1 冠 0 亞 0 季（勝率 100.0% / 上名率 100.0%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -50318,9 +50905,9 @@
           },
           "ev_snapshot": {
             "composite_score": 67.85,
-            "model_win_prob": 0.253,
-            "fair_odds": 3.95,
-            "expected_value": 3.0475,
+            "model_win_prob": 0.2555,
+            "fair_odds": 3.91,
+            "expected_value": 3.0883,
             "is_positive_ev": true,
             "is_strong_value": true
           },
@@ -50417,16 +51004,21 @@
               "wins": 3,
               "seconds": 0,
               "thirds": 0,
-              "places": 0,
+              "places": 3,
+              "top3": 3,
+              "win_rate": 75.0,
+              "top3_rate": 75.0,
               "has_won": true,
-              "badge": "人馬曾勝 (3W 0P)",
-              "tooltip": "本場騎師 何澤堯 過往策騎此駒 4 仗：3 冠 0 亞 0 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (3W 3P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（何澤堯）過往策騎此駒 4 仗：3 冠 0 亞 0 季（勝率 75.0% / 上名率 75.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "金誠剛",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 金誠剛 → 本場改配 何澤堯"
+              "tooltip": "騎師強配升級：上仗 金誠剛 → 本場改配前列騎師 何澤堯"
             },
             "jockey_trainer": {
               "jockey": "何澤堯",
@@ -50438,11 +51030,12 @@
               "top3": 10,
               "win_rate": 21.7,
               "top3_rate": 43.5,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 22%",
-              "tooltip": "騎練合作（何澤堯 × 伍鵬志）近樣本 23 仗：5 冠 2 亞 3 季（勝率 21.7% / 上名率 43.5%）"
+              "tooltip": "騎練合作（何澤堯 × 伍鵬志）共 23 仗：5 冠 2 亞 3 季（勝率 21.7% / 上名率 43.5%）"
             },
-            "score_bonus": 7.5,
+            "score_bonus": 7.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -50829,7 +51422,7 @@
           ],
           "model_features": {
             "rating_score": 47.3,
-            "form_score": 92.4,
+            "form_score": 91.9,
             "going_fast_score": 45.3,
             "going_slow_score": 43.3,
             "pace_matrix_fast_going_score": 55.1,
@@ -50838,10 +51431,10 @@
             "draw_distance_score": 71.3
           },
           "ev_snapshot": {
-            "composite_score": 63.91,
-            "model_win_prob": 0.138,
-            "fair_odds": 7.25,
-            "expected_value": -0.1859,
+            "composite_score": 63.73,
+            "model_win_prob": 0.1357,
+            "fair_odds": 7.37,
+            "expected_value": -0.1995,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -50938,10 +51531,15 @@
               "wins": 4,
               "seconds": 1,
               "thirds": 1,
-              "places": 2,
+              "places": 6,
+              "top3": 6,
+              "win_rate": 40.0,
+              "top3_rate": 60.0,
               "has_won": true,
-              "badge": "人馬曾勝 (4W 2P)",
-              "tooltip": "本場騎師 周俊樂 過往策騎此駒 10 仗：4 冠 1 亞 1 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (4W 6P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（周俊樂）過往策騎此駒 10 仗：4 冠 1 亞 1 季（勝率 40.0% / 上名率 60.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -50959,11 +51557,12 @@
               "top3": 6,
               "win_rate": 28.6,
               "top3_rate": 42.9,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 29%",
-              "tooltip": "騎練合作（周俊樂 × 廖康銘）近樣本 14 仗：4 冠 1 亞 1 季（勝率 28.6% / 上名率 42.9%）"
+              "tooltip": "騎練合作（周俊樂 × 廖康銘）共 14 仗：4 冠 1 亞 1 季（勝率 28.6% / 上名率 42.9%）"
             },
-            "score_bonus": 7.5,
+            "score_bonus": 7.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -51345,7 +51944,7 @@
           ],
           "model_features": {
             "rating_score": 41.0,
-            "form_score": 93.9,
+            "form_score": 93.4,
             "going_fast_score": 59.0,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 47.2,
@@ -51354,10 +51953,10 @@
             "draw_distance_score": 45.0
           },
           "ev_snapshot": {
-            "composite_score": 62.76,
-            "model_win_prob": 0.1157,
-            "fair_odds": 8.64,
-            "expected_value": 0.157,
+            "composite_score": 62.59,
+            "model_win_prob": 0.1138,
+            "fair_odds": 8.79,
+            "expected_value": 0.1376,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -51454,10 +52053,15 @@
               "wins": 2,
               "seconds": 1,
               "thirds": 1,
-              "places": 2,
+              "places": 4,
+              "top3": 4,
+              "win_rate": 40.0,
+              "top3_rate": 80.0,
               "has_won": true,
-              "badge": "人馬曾勝 (2W 2P)",
-              "tooltip": "本場騎師 巴度 過往策騎此駒 5 仗：2 冠 1 亞 1 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (2W 4P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（巴度）過往策騎此駒 5 仗：2 冠 1 亞 1 季（勝率 40.0% / 上名率 80.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -51475,11 +52079,12 @@
               "top3": 6,
               "win_rate": 18.2,
               "top3_rate": 54.5,
+              "source": "observed",
               "is_ace": true,
               "badge": "👑 騎練王牌 18%",
-              "tooltip": "騎練合作（巴度 × 徐雨石）近樣本 11 仗：2 冠 2 亞 2 季（勝率 18.2% / 上名率 54.5%）"
+              "tooltip": "騎練合作（巴度 × 徐雨石）共 11 仗：2 冠 2 亞 2 季（勝率 18.2% / 上名率 54.5%）"
             },
-            "score_bonus": 7.5,
+            "score_bonus": 7.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -51873,9 +52478,9 @@
           },
           "ev_snapshot": {
             "composite_score": 62.18,
-            "model_win_prob": 0.1057,
-            "fair_odds": 9.46,
-            "expected_value": -0.4502,
+            "model_win_prob": 0.1068,
+            "fair_odds": 9.36,
+            "expected_value": -0.4446,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -51944,8 +52549,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 梁家俊 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -51964,9 +52574,10 @@
               "top3": 2,
               "win_rate": 0.0,
               "top3_rate": 22.2,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（梁家俊 × 甘敏斯）近樣本 9 仗：0 冠 1 亞 1 季（勝率 0.0% / 上名率 22.2%）"
+              "tooltip": "騎練合作（梁家俊 × 甘敏斯）共 9 仗：0 冠 1 亞 1 季（勝率 0.0% / 上名率 22.2%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -52200,9 +52811,9 @@
           },
           "ev_snapshot": {
             "composite_score": 63.25,
-            "model_win_prob": 0.1247,
-            "fair_odds": 8.02,
-            "expected_value": -0.3268,
+            "model_win_prob": 0.1259,
+            "fair_odds": 7.94,
+            "expected_value": -0.3201,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -52299,16 +52910,21 @@
               "wins": 1,
               "seconds": 1,
               "thirds": 3,
-              "places": 4,
+              "places": 5,
+              "top3": 5,
+              "win_rate": 11.1,
+              "top3_rate": 55.6,
               "has_won": true,
-              "badge": "人馬曾勝 (1W 4P)",
-              "tooltip": "本場騎師 艾兆禮 過往策騎此駒 9 仗：1 冠 1 亞 3 季"
+              "has_synergy": false,
+              "badge": "人馬曾勝 (1W 5P)",
+              "badge_kind": "win",
+              "tooltip": "人馬合作（艾兆禮）過往策騎此駒 9 仗：1 冠 1 亞 3 季（勝率 11.1% / 上名率 55.6%）"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "奧璇璧",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 奧璇璧 → 本場改配 艾兆禮"
+              "tooltip": "騎師強配升級：上仗 奧璇璧 → 本場改配前列騎師 艾兆禮"
             },
             "jockey_trainer": {
               "jockey": "艾兆禮",
@@ -52320,11 +52936,12 @@
               "top3": 8,
               "win_rate": 6.2,
               "top3_rate": 50.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（艾兆禮 × 姚本輝）近樣本 16 仗：1 冠 3 亞 4 季（勝率 6.2% / 上名率 50.0%）"
+              "tooltip": "騎練合作（艾兆禮 × 姚本輝）共 16 仗：1 冠 3 亞 4 季（勝率 6.2% / 上名率 50.0%）"
             },
-            "score_bonus": 6.5,
+            "score_bonus": 6.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -52702,7 +53319,7 @@
           ],
           "model_features": {
             "rating_score": 57.2,
-            "form_score": 54.6,
+            "form_score": 54.1,
             "going_fast_score": 39.9,
             "going_slow_score": 67.1,
             "pace_matrix_fast_going_score": 55.6,
@@ -52711,10 +53328,10 @@
             "draw_distance_score": 57.0
           },
           "ev_snapshot": {
-            "composite_score": 60.53,
-            "model_win_prob": 0.0821,
-            "fair_odds": 12.18,
-            "expected_value": 1.8733,
+            "composite_score": 60.36,
+            "model_win_prob": 0.0807,
+            "fair_odds": 12.39,
+            "expected_value": 1.8252,
             "is_positive_ev": true,
             "is_strong_value": false
           },
@@ -52812,8 +53429,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 杜苑欣 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -52832,9 +53454,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（杜苑欣 × 告東尼）近樣本 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（杜苑欣 × 告東尼）共 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -53230,9 +53853,9 @@
           },
           "ev_snapshot": {
             "composite_score": 60.05,
-            "model_win_prob": 0.0762,
-            "fair_odds": 13.12,
-            "expected_value": -0.3295,
+            "model_win_prob": 0.077,
+            "fair_odds": 12.99,
+            "expected_value": -0.3227,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -53337,9 +53960,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 楊明綸 過往策騎此駒 2 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（楊明綸）過往策騎此駒 2 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -53357,9 +53985,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（楊明綸 × 蔡約翰）近樣本 3 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
+              "tooltip": "騎練合作（楊明綸 × 蔡約翰）共 3 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -53725,9 +54354,9 @@
           },
           "ev_snapshot": {
             "composite_score": 44.66,
-            "model_win_prob": 0.0071,
-            "fair_odds": 140.18,
-            "expected_value": -0.6719,
+            "model_win_prob": 0.0072,
+            "fair_odds": 138.78,
+            "expected_value": -0.6685,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -53833,15 +54462,20 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 田泰安 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": true,
               "prev_jockey": "周俊樂",
               "badge": "強配升級",
-              "tooltip": "騎師升級：上仗 周俊樂 → 本場改配 田泰安"
+              "tooltip": "騎師強配升級：上仗 周俊樂 → 本場改配前列騎師 田泰安"
             },
             "jockey_trainer": {
               "jockey": "田泰安",
@@ -53853,11 +54487,12 @@
               "top3": 2,
               "win_rate": 0.0,
               "top3_rate": 28.6,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（田泰安 × 游達榮）近樣本 7 仗：0 冠 2 亞 0 季（勝率 0.0% / 上名率 28.6%）"
+              "tooltip": "騎練合作（田泰安 × 游達榮）共 7 仗：0 冠 2 亞 0 季（勝率 0.0% / 上名率 28.6%）"
             },
-            "score_bonus": 3.5,
+            "score_bonus": 3.0,
             "has_connection_signal": true
           },
           "rail_layoff": {
@@ -54242,7 +54877,7 @@
           ],
           "model_features": {
             "rating_score": 34.1,
-            "form_score": 75.9,
+            "form_score": 75.4,
             "going_fast_score": 63.0,
             "going_slow_score": 48.0,
             "pace_matrix_fast_going_score": 75.6,
@@ -54251,10 +54886,10 @@
             "draw_distance_score": 59.0
           },
           "ev_snapshot": {
-            "composite_score": 55.9,
-            "model_win_prob": 0.0402,
-            "fair_odds": 24.87,
-            "expected_value": -0.811,
+            "composite_score": 55.72,
+            "model_win_prob": 0.0395,
+            "fair_odds": 25.29,
+            "expected_value": -0.8142,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -54330,9 +54965,14 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 潘明輝 過往策騎此駒 1 仗：0 冠 0 亞 0 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（潘明輝）過往策騎此駒 1 仗：0 冠 0 亞 0 季（勝率 0.0% / 上名率 0.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -54350,9 +54990,10 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 7.7,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（潘明輝 × 沈集成）近樣本 13 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 7.7%）"
+              "tooltip": "騎練合作（潘明輝 × 沈集成）共 13 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 7.7%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -54619,9 +55260,9 @@
           },
           "ev_snapshot": {
             "composite_score": 52.39,
-            "model_win_prob": 0.0234,
-            "fair_odds": 42.65,
-            "expected_value": -0.7186,
+            "model_win_prob": 0.0237,
+            "fair_odds": 42.22,
+            "expected_value": -0.7158,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -54733,9 +55374,14 @@
               "seconds": 0,
               "thirds": 1,
               "places": 1,
+              "top3": 1,
+              "win_rate": 0.0,
+              "top3_rate": 50.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
-              "tooltip": "本場騎師 班德禮 過往策騎此駒 2 仗：0 冠 0 亞 1 季"
+              "badge_kind": null,
+              "tooltip": "人馬合作（班德禮）過往策騎此駒 2 仗：0 冠 0 亞 1 季（勝率 0.0% / 上名率 50.0%）"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
@@ -54753,9 +55399,10 @@
               "top3": 1,
               "win_rate": 0.0,
               "top3_rate": 16.7,
+              "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（班德禮 × 巫偉傑）近樣本 6 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 16.7%）"
+              "tooltip": "騎練合作（班德禮 × 巫偉傑）共 6 仗：0 冠 1 亞 0 季（勝率 0.0% / 上名率 16.7%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -55153,9 +55800,9 @@
           },
           "ev_snapshot": {
             "composite_score": 53.11,
-            "model_win_prob": 0.0262,
-            "fair_odds": 38.17,
-            "expected_value": -0.2141,
+            "model_win_prob": 0.0265,
+            "fair_odds": 37.79,
+            "expected_value": -0.2062,
             "is_positive_ev": false,
             "is_strong_value": false
           },
@@ -55218,8 +55865,13 @@
               "seconds": 0,
               "thirds": 0,
               "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
               "has_won": false,
+              "has_synergy": false,
               "badge": null,
+              "badge_kind": null,
               "tooltip": "本場騎師 蔡明紹 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
@@ -55238,9 +55890,10 @@
               "top3": 0,
               "win_rate": 0.0,
               "top3_rate": 0.0,
+              "source": "none",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練組合（蔡明紹 × 方嘉柏）樣本不足"
+              "tooltip": "騎練組合（蔡明紹 × 方嘉柏）暫無足夠合作樣本"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -55462,9 +56115,9 @@
           },
           "ev_snapshot": {
             "composite_score": 45.14,
-            "model_win_prob": 0.0077,
-            "fair_odds": 130.1,
-            "expected_value": -0.5926,
+            "model_win_prob": 0.0078,
+            "fair_odds": 128.8,
+            "expected_value": -0.5885,
             "is_positive_ev": false,
             "is_strong_value": false
           },

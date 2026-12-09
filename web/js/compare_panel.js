@@ -2,7 +2,7 @@
  * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
  */
 
-import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210g";
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210h";
 
 const HORSE_COLORS = [
   { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },
@@ -171,14 +171,15 @@ export function renderComparePanel({
         const rl = h.rail_layoff || {};
 
         const connBadges = [];
-        if (jh.has_won && jh.badge) {
-          connBadges.push(`<span class="sig-badge badge-jh-win" title="${esc(jh.tooltip || "")}">${esc(jh.badge)}</span>`);
+        if (jh.badge) {
+          const jhCls = jh.has_won ? "badge-jh-win" : "badge-jh-synergy";
+          connBadges.push(`<span class="sig-badge ${jhCls}" title="${esc(jh.tooltip || "")}" data-tooltip="${esc(jh.tooltip || "")}" tabindex="0" role="button">${esc(jh.badge)}</span>`);
         }
         if (upg.is_upgrade && upg.badge) {
-          connBadges.push(`<span class="sig-badge badge-jockey-up" title="${esc(upg.tooltip || "")}">${esc(upg.badge)}</span>`);
+          connBadges.push(`<span class="sig-badge badge-jockey-up" title="${esc(upg.tooltip || "")}" data-tooltip="${esc(upg.tooltip || "")}" tabindex="0" role="button">${esc(upg.badge)}</span>`);
         }
         if (jt.is_ace && jt.badge) {
-          connBadges.push(`<span class="sig-badge badge-jt-ace" title="${esc(jt.tooltip || "")}">${esc(jt.badge)}</span>`);
+          connBadges.push(`<span class="sig-badge badge-jt-ace" title="${esc(jt.tooltip || "")}" data-tooltip="${esc(jt.tooltip || "")}" tabindex="0" role="button">${esc(jt.badge)}</span>`);
         }
         if (rl.is_narrow_inner_draw && rl.rail_badge) {
           connBadges.push(`<span class="sig-badge badge-rail-draw" title="${esc(rl.rail_tooltip || "")}">${esc(rl.rail_badge)}</span>`);
@@ -187,9 +188,11 @@ export function renderComparePanel({
           connBadges.push(`<span class="sig-badge badge-layoff" title="${esc(rl.layoff_tooltip || "")}">${esc(rl.layoff_badge)}</span>`);
         }
 
+        const jhWinPct = jh.starts > 0 ? Number(jh.win_rate ?? ((jh.wins / jh.starts) * 100)).toFixed(1) : "0.0";
+        const jhTop3Pct = jh.starts > 0 ? Number(jh.top3_rate ?? (((jh.top3 ?? jh.places ?? 0) / jh.starts) * 100)).toFixed(1) : "0.0";
         const jhRecordText =
           jh.starts > 0
-            ? `${jh.starts} 仗：${jh.wins ?? 0} 冠 ${jh.seconds ?? 0} 亞 ${jh.thirds ?? 0} 季`
+            ? `${jh.starts} 仗：${jh.wins ?? 0} 冠 ${jh.seconds ?? 0} 亞 ${jh.thirds ?? 0} 季（勝率 ${jhWinPct}% / 上名 ${jhTop3Pct}%）`
             : "首次合作出賽";
         const jtRecordText =
           jt.starts > 0

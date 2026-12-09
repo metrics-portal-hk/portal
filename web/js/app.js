@@ -10,11 +10,11 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210g";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210g";
-import { renderComparePanel } from "./compare_panel.js?v=20261210g";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210g";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210g";
+} from "./ev_engine.js?v=20261210h";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210h";
+import { renderComparePanel } from "./compare_panel.js?v=20261210h";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210h";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210h";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -546,6 +546,51 @@ function bindGlobalEvents() {
   document.getElementById("scrollCompareBtn").addEventListener("click", () => {
     document.getElementById("compareSection").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+
+  // 騎練／人馬徽章點擊提示（兼顧桌面點擊與手機觸控檢視完整冠亞季與勝率明細）
+  const popover = document.createElement("div");
+  popover.id = "badgeTooltipPopover";
+  popover.className = "conn-tooltip-popover hidden";
+  popover.setAttribute("role", "tooltip");
+  document.body.appendChild(popover);
+
+  let activeTooltipAnchor = null;
+  const hidePopover = () => {
+    popover.classList.add("hidden");
+    activeTooltipAnchor = null;
+  };
+  const showPopoverFor = (target) => {
+    const text = target.getAttribute("data-tooltip");
+    if (!text) return;
+    if (activeTooltipAnchor === target && !popover.classList.contains("hidden")) {
+      hidePopover();
+      return;
+    }
+    popover.textContent = text;
+    popover.classList.remove("hidden");
+    const rect = target.getBoundingClientRect();
+    const popW = Math.min(320, window.innerWidth - 24);
+    popover.style.maxWidth = `${popW}px`;
+    const left = Math.max(12, Math.min(rect.left + window.scrollX, window.innerWidth + window.scrollX - popW - 12));
+    const top = rect.bottom + window.scrollY + 6;
+    popover.style.left = `${left}px`;
+    popover.style.top = `${top}px`;
+    activeTooltipAnchor = target;
+  };
+
+  document.addEventListener("click", (e) => {
+    const badge = e.target.closest(".sig-badge[data-tooltip]");
+    if (badge) {
+      e.stopPropagation();
+      showPopoverFor(badge);
+    } else if (!e.target.closest("#badgeTooltipPopover")) {
+      hidePopover();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") hidePopover();
+  });
+  window.addEventListener("scroll", hidePopover, { passive: true });
 }
 
 // 初始化應用程式
