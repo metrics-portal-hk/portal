@@ -19,6 +19,10 @@ from scraper.analytics.feature_scorer import (
     recalculate_race_ev,
 )
 from scraper.analytics.going_analyzer import analyze_going_stats
+from scraper.analytics.incident_closing_analyzer import (
+    analyze_closing_kick,
+    analyze_last_run_incident,
+)
 from scraper.analytics.live_sectional_analyzer import (
     analyze_live_odds_movement,
     update_horse_odds_history,
@@ -457,6 +461,42 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         # 非今日賽事日期 -> 不啟動高頻迴圈
         st_other_day = evaluate_live_window_state(sample_ds, now_hk=datetime(2026, 12, 10, 13, 26, tzinfo=HK_TZ))
         self.assertFalse(st_other_day["in_final_window"])
+
+    def test_incident_closing_kick_and_odds_rate(self) -> None:
+        # 1. 受阻與走外疊關鍵字偵測（中英文 + 空值安全略過）
+        inc1 = analyze_last_run_incident("直路早段受困而未能望空，最後二百米勒避，大部分途程走外疊。", "2026-11-25")
+        self.assertTrue(inc1["has_incident"])
+        labels = [b["label"] for b in inc1["badges"]]
+        self.assertIn("上仗受阻", labels)
+        self.assertIn("上仗走外疊", labels)
+
+        inc_en = analyze_last_run_incident("Held up for clear running near the 300m and raced wide.", "2026-11-25")
+        self.assertTrue(inc_en["has_incident"])
+        self.assertEqual([b["label"] for b in inc_en["badges"]], ["上仗受阻", "上仗走外疊"])
+
+        inc_empty = analyze_last_run_incident(None)
+        self.assertFalse(inc_empty["has_incident"])
+        self.assertEqual(inc_empty["badges"], [])
+
+        # 2. 沿途後段走位 + 末段 400m/200m 前列快時間 -> 後段追勢
+        kick = analyze_closing_kick(
+            pre_race_runs=[
+                {"date": "2026-11-25", "venue": "跑馬地", "distance_m": 1200, "rank": 4, "field_size": 12, "running_positions": [11, 10, 4]},
+            ],
+            recent_sectionals=[
+                {"date": "2026-11-25", "last_400m_sec": 22.55, "last_400m_rank": 1, "last_200m_sec": 11.20, "last_200m_rank": 1, "field_size": 12},
+            ],
+        )
+        self.assertTrue(kick["has_closing_kick"])
+        self.assertEqual(kick["badge"], "後段追勢")
+        self.assertIn("末400m 22.55s", kick["detail"])
+        self.assertIn("末200m 11.20s", kick["detail"])
+
+        # 3. 賠率變化速率（30 分鐘內跌 25% -> 0.83 %/分）
+        hist = update_horse_odds_history([], 12.0, 2.8, "2026-12-09T18:00:00+08:00")
+        hist = update_horse_odds_history(hist, 9.0, 1.8, "2026-12-09T18:30:00+08:00")
+        mod = analyze_live_odds_movement({"win_odds": 9.0, "place_odds": 1.8, "odds_history": hist})
+        self.assertAlmostEqual(mod["drop_rate_per_min"], 0.83, places=2)
 
     def test_connections_rail_draw_and_layoff_analyzer(self) -> None:
         self.assertEqual(clean_person_name("周俊樂 (-2)"), "周俊樂")

@@ -2,7 +2,7 @@
  * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
  */
 
-import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210i";
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210j";
 
 const HORSE_COLORS = [
   { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },
@@ -323,8 +323,8 @@ export function renderComparePanel({
                 <strong class="num">${openOdds ?? "--"} → ${prevOdds ?? "--"} → ${curOdds ?? "--"} ${dropText}</strong>
               </div>
               <div class="compare-kv-item">
-                <span>跌幅百分比</span>
-                <strong class="num">${typeof dropPct === "number" ? `${dropPct > 0 ? "-" : dropPct < 0 ? "+" : ""}${Math.abs(dropPct).toFixed(1)}%` : "--"}</strong>
+                <span>跌幅百分比 / 速率</span>
+                <strong class="num">${typeof dropPct === "number" ? `${dropPct > 0 ? "-" : dropPct < 0 ? "+" : ""}${Math.abs(dropPct).toFixed(1)}%` : "--"}${typeof mod.drop_rate_per_min === "number" ? ` (${mod.drop_rate_per_min.toFixed(2)}%/分)` : ""}</strong>
               </div>
               <div class="compare-kv-item">
                 <span>位置／獨贏賠率比</span>
@@ -358,8 +358,17 @@ export function renderComparePanel({
         };
         const gc = h.gear_changes || {};
         const cd = h.class_distance_changes || {};
+        const inc = h.last_run_incident || {};
+        const kick = h.closing_kick || {};
 
         const activeSignals = [];
+        for (const ib of inc.badges || []) {
+          const cls = ib.kind === "blocked" ? "badge-incident-blocked" : "badge-incident-wide";
+          activeSignals.push(`<span class="sig-badge ${cls}">${esc(ib.label)}</span>`);
+        }
+        if (kick.has_closing_kick && kick.badge) {
+          activeSignals.push(`<span class="sig-badge badge-closing-kick">${esc(kick.badge)}</span>`);
+        }
         if (cd.is_class_drop) {
           activeSignals.push(`<span class="sig-badge badge-class-drop">降班首戰（${esc(cd.class_change_detail || "")}）</span>`);
         }
@@ -397,6 +406,8 @@ export function renderComparePanel({
               <span class="pace-fit-badge fit-${esc(fit.level)}">${esc(fit.rating_label)}</span>
             </div>
             <div class="pace-fit-reason">${esc(fit.reason)}</div>
+            ${inc.has_incident ? `<div class="pace-fit-reason"><strong>上仗事件：</strong>${esc(inc.summary_excerpt || inc.tooltip)}</div>` : ""}
+            ${kick.has_closing_kick ? `<div class="pace-fit-reason"><strong>後段追勢：</strong>${esc(kick.detail)}</div>` : ""}
             <div class="workout-group-label">本場異動訊號</div>
             <div class="signal-tags-row">
               ${activeSignals.length > 0 ? activeSignals.join("") : `<span class="horse-sub-line">本場無明顯班次／途程／配備異動</span>`}

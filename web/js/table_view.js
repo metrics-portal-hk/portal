@@ -131,6 +131,79 @@ export function renderKpis(container, evaluatedList) {
   `;
 }
 
+/**
+ * 渲染每場頂部「本場速覽」摘要列（預期步速與移欄重點、最多 2 匹焦點正值博、主要風險提示）
+ */
+export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
+  if (!container || !race) return;
+  const active = evaluatedList.filter((x) => !x.horse.scratched);
+  const pf = race.pace_forecast || {};
+  const railCode = (race.rail_code || "").toUpperCase();
+  const isNarrow = race.surface === "草地" && (railCode === "C" || railCode === "C+3");
+  const railNote = isNarrow
+    ? `草地 ${railCode} 窄跑道（利 1–3 檔內檔）`
+    : race.rail_config || raceday?.rail_config || race.surface || "草地";
+
+  // 焦點正值博（最多 2 匹）
+  const topValList = active
+    .filter((x) => x.isPositiveEv)
+    .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))
+    .slice(0, 2);
+
+  const valueText =
+    topValList.length > 0
+      ? topValList
+          .map(
+            (x) =>
+              `<strong>${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}</strong>（賠率 ${x.effectiveOdds?.toFixed(1) ?? "--"}・勝率 ${formatPct(x.winProb)}・<span class="ev-pos">EV ${formatEv(x.ev)}</span>）`
+          )
+          .join("；")
+      : `<span style="color:#64748b;">本場暫無符合門檻（勝率 ≥ 8% 且賠率 ≤ 35）之正值博馬，宜謹慎觀望</span>`;
+
+  // 自動歸納主要風險提示
+  const risks = [];
+  const fav = active.find((x) => x.horse.hot_favourite) || [...active].sort((a, b) => (a.effectiveOdds ?? 999) - (b.effectiveOdds ?? 999))[0];
+  if (fav && fav.ev !== null && fav.ev < -0.15) {
+    risks.push(`大熱 ${fav.horse.saddle_no}號${fav.horse.horse_name} 偏熱（EV ${formatEv(fav.ev)}）`);
+  }
+  if (pf.pace_shape_code === "hot_pace") {
+    risks.push(`前段多達 ${pf.leader_count || 3} 匹前領馬火併，慎防放頭馬末段乏力`);
+  } else if (pf.pace_shape_code === "solo_lead") {
+    risks.push(`單頭領放形勢，後追馬易受慢步速制約`);
+  }
+  const blockedHorses = active.filter((x) => (x.horse.last_run_incident?.badges || []).some((b) => b.kind === "blocked"));
+  if (blockedHorses.length > 0) {
+    const names = blockedHorses.slice(0, 2).map((x) => `${x.horse.saddle_no}號${x.horse.horse_name}`).join("、");
+    risks.push(`暗湧留意：${names} 上仗受阻`);
+  }
+  const layoffs = active.filter((x) => x.horse.rail_layoff?.is_long_layoff_warn);
+  if (layoffs.length > 0) {
+    risks.push(`${layoffs.length} 匹久休復出（試閘偏少）`);
+  }
+  const lowSample = active.filter((x) => (x.horse.recent_runs || []).length === 0).length;
+  if (lowSample >= 2) {
+    risks.push(`${lowSample} 匹初出／無往績馬增變數`);
+  }
+  if (risks.length === 0) {
+    risks.push("本場數據樣本完整、步速形勢平穩，無明顯極端風險");
+  }
+
+  container.innerHTML = `
+    <div class="quick-brief-item">
+      <span class="qb-label">形勢與移欄</span>
+      <span class="qb-text"><strong>${escapeHtml(pf.projected_pace || "正常步速（均勢）")}</strong>・${escapeHtml(railNote)}・${escapeHtml(race.going || "好地")}</span>
+    </div>
+    <div class="quick-brief-item qb-focus">
+      <span class="qb-label">焦點正值博</span>
+      <span class="qb-text">${valueText}</span>
+    </div>
+    <div class="quick-brief-item qb-risk">
+      <span class="qb-label">風險提示</span>
+      <span class="qb-text">${escapeHtml(risks.slice(0, 2).join("；"))}</span>
+    </div>
+  `;
+}
+
 function renderSignalBadges(horse) {
   const badges = [];
   const clsDist = horse.class_distance_changes || {};
@@ -138,6 +211,27 @@ function renderSignalBadges(horse) {
   const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
   const conn = horse.connections || {};
   const rl = horse.rail_layoff || {};
+  const inc = horse.last_run_incident || {};
+  const kick = horse.closing_kick || {};
+
+  // 上仗競賽事件受阻／走外疊提示
+  for (const ib of inc.badges || []) {
+    const cls = ib.kind === "blocked" ? "badge-incident-blocked" : "badge-incident-wide";
+    const tip = inc.tooltip || "";
+    const tipAttrs = tip
+      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
+      : "";
+    badges.push(`<span class="sig-badge ${cls}"${tipAttrs}>${escapeHtml(ib.label)}</span>`);
+  }
+
+  // 沿途走位與末段衝刺「後段追勢」提示
+  if (kick.has_closing_kick && kick.badge) {
+    const tip = kick.tooltip || "";
+    const tipAttrs = tip
+      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
+      : "";
+    badges.push(`<span class="sig-badge badge-closing-kick"${tipAttrs}>${escapeHtml(kick.badge)}</span>`);
+  }
 
   // 人馬合作（人馬曾勝 / 人馬合拍）與強配升級徽章
   if (conn.horse_jockey?.badge) {
@@ -223,6 +317,17 @@ function buildExcelNoteInfo(horse, item) {
     isHot = true;
   }
 
+  const inc = horse.last_run_incident || {};
+  if (inc.has_incident && inc.tooltip) {
+    lines.push(`【競賽事件】${inc.tooltip}`);
+    if ((inc.badges || []).some((b) => b.kind === "blocked")) isHot = true;
+  }
+
+  const kick = horse.closing_kick || {};
+  if (kick.has_closing_kick && kick.tooltip) {
+    lines.push(`【末段追勢】${kick.tooltip}`);
+  }
+
   const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
   for (const ms of liveMod.market_signals || []) {
     lines.push(`【臨場落飛】${ms.label}`);
@@ -280,7 +385,10 @@ export function renderRaceTable({
   selectedSaddles,
   filterMode,
   sortMode,
+  hideLowProb = false,
+  useDynamicModule = false,
   onToggleCompare,
+  onQuickBet,
 }) {
   let rows = [...evaluatedList];
 
@@ -291,6 +399,11 @@ export function renderRaceTable({
     rows = rows.filter((x) => !x.horse.scratched && x.isLongshotValue);
   } else if (filterMode === "signals") {
     rows = rows.filter((x) => !x.horse.scratched && Boolean(x.horse.has_change_signal));
+  }
+
+  // 一鍵收合低勝算馬匹（模型估算勝率 < 5%）
+  if (hideLowProb) {
+    rows = rows.filter((x) => !x.horse.scratched && (x.winProb ?? 0) >= 0.05);
   }
 
   // 排序
@@ -374,6 +487,20 @@ export function renderRaceTable({
       const formPlain = (h.recent_runs || []).slice(0, 6).map((r) => r.rank ?? "-").join("-") || "-";
       const winOddsDisplay = oddsVal !== "" ? Number(oddsVal).toFixed(oddsVal < 20 ? 1 : 0) : "--";
 
+      // 開啟 30% 臨場落飛模組時，於 EV 旁清晰呈現調整前後數值對比
+      let evDeltaHtml = "";
+      if (
+        useDynamicModule &&
+        item.baseEv !== null &&
+        item.ev !== null &&
+        Math.abs(item.ev - item.baseEv) >= 0.005
+      ) {
+        const diffPct = (item.ev - item.baseEv) * 100;
+        const deltaCls = diffPct > 0 ? "delta-up" : "delta-down";
+        const arrow = diffPct > 0 ? "▲" : "▼";
+        evDeltaHtml = `<div class="ev-delta-line num" title="未啟用落飛模組基礎 EV：${formatEv(item.baseEv)} → 啟用後：${formatEv(item.ev)}">原 ${formatEv(item.baseEv)} <span class="${deltaCls}">${arrow}${diffPct > 0 ? "+" : ""}${diffPct.toFixed(1)}%</span></div>`;
+      }
+
       return `
         <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}" data-excel-row="${excelRowNum}">
           <td class="excel-row-num num" aria-hidden="true">${excelRowNum}</td>
@@ -421,6 +548,7 @@ export function renderRaceTable({
             </div>
             <div class="pla-odds-line num">
               位置 <strong>${plaVal ?? "--"}</strong>
+              ${!h.scratched ? `<button type="button" class="btn-quick-bet" data-quick-bet="${h.saddle_no}" title="快速加入個人模擬／實戰注單">+記注</button>` : ""}
             </div>
           </td>
           <td class="col-num cell-prob" data-label="模型勝率" data-excel-col="J" data-excel-fx="=ROUND(SOFTMAX_PROB(E${excelRowNum}:H${excelRowNum},6.5),4)">
@@ -436,6 +564,7 @@ export function renderRaceTable({
           </td>
           <td class="col-ev cell-ev" data-label="值博率 (EV)" data-excel-col="L" data-excel-fx="=ROUND(EV_CALC(I${excelRowNum},J${excelRowNum}),2)">
             <div class="ev-value ${evCls}">${formatEv(item.ev)}</div>
+            ${evDeltaHtml}
             <div class="ev-sub">${evSubText}</div>
           </td>
         </tr>
@@ -443,11 +572,22 @@ export function renderRaceTable({
     })
     .join("");
 
-  // 綁定對比勾選事件
+  // 綁定對比勾選與快速記注事件
   tbody.querySelectorAll(".compare-checkbox").forEach((cb) => {
     cb.addEventListener("change", (e) => {
       const saddle = Number(e.target.dataset.saddle);
       onToggleCompare(saddle, e.target.checked);
     });
   });
+
+  if (typeof onQuickBet === "function") {
+    tbody.querySelectorAll(".btn-quick-bet").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const saddle = Number(btn.dataset.quickBet);
+        const hit = evaluatedList.find((x) => x.horse.saddle_no === saddle);
+        if (hit) onQuickBet(hit.horse);
+      });
+    });
+  }
 }

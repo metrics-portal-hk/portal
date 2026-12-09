@@ -25,6 +25,7 @@ export function initExcelStealthController({
   onSelectPreset,
   onToggleDynamic,
   onSelectFilter,
+  onToggleHideLowProb,
   onSelectSort,
   onRefreshData,
 }) {
@@ -43,6 +44,7 @@ export function initExcelStealthController({
   const presetSelect = document.getElementById("excelPresetSelect");
   const dynamicCheck = document.getElementById("excelDynamicCheck");
   const filterSelect = document.getElementById("excelFilterSelect");
+  const hideLowProbCheck = document.getElementById("excelHideLowProbCheck");
   const sortSelect = document.getElementById("excelSortSelect");
   const nameBox = document.getElementById("excelNameBox");
   const formulaInput = document.getElementById("excelFormulaInput");
@@ -129,6 +131,9 @@ export function initExcelStealthController({
   if (filterSelect) {
     filterSelect.addEventListener("change", (e) => onSelectFilter(e.target.value));
   }
+  if (hideLowProbCheck && typeof onToggleHideLowProb === "function") {
+    hideLowProbCheck.addEventListener("change", (e) => onToggleHideLowProb(Boolean(e.target.checked)));
+  }
   if (sortSelect) {
     sortSelect.addEventListener("change", (e) => onSelectSort(e.target.value));
   }
@@ -198,6 +203,7 @@ export function initExcelStealthController({
     presetKey,
     useDynamicModule,
     filterMode,
+    hideLowProb,
     sortMode,
     evaluatedList,
   }) {
@@ -216,6 +222,9 @@ export function initExcelStealthController({
     }
     if (filterSelect && filterMode) {
       filterSelect.value = filterMode;
+    }
+    if (hideLowProbCheck) {
+      hideLowProbCheck.checked = Boolean(hideLowProb);
     }
     if (sortSelect && sortMode) {
       sortSelect.value = sortMode;

@@ -146,9 +146,14 @@ export function evaluateRace(race, weights, temperature, goingCategory, useDynam
       dynamicScore: Number(dynScore.toFixed(2)),
       composite: Number(composite.toFixed(2)),
       effectiveOdds,
+      baseWinProb: null,
+      baseFairOdds: null,
+      baseEv: null,
       winProb: null,
       fairOdds: null,
       ev: null,
+      probDelta: null,
+      evDelta: null,
       overlayRatio: null,
       isPositiveEv: false,
       isStrongValue: false,
@@ -161,20 +166,31 @@ export function evaluateRace(race, weights, temperature, goingCategory, useDynam
     }
   }
 
-  // Softmax 轉換為勝率（減去最大值避免 exp 溢位）
+  // Softmax 轉換為勝率（同步計算純恆常基礎勝率／EV 與啟用落飛模組後之差值）
   if (activeItems.length > 0) {
+    const maxBase = Math.max(...activeItems.map((x) => x.baseComposite));
+    const baseExps = activeItems.map((x) => Math.exp((x.baseComposite - maxBase) / tau));
+    const sumBaseExp = baseExps.reduce((a, b) => a + b, 0);
+
     const maxScore = Math.max(...activeItems.map((x) => x.composite));
     const exps = activeItems.map((x) => Math.exp((x.composite - maxScore) / tau));
     const sumExp = exps.reduce((a, b) => a + b, 0);
 
     activeItems.forEach((item, idx) => {
+      const baseProb = baseExps[idx] / sumBaseExp;
       const prob = exps[idx] / sumExp;
+      item.baseWinProb = baseProb;
+      item.baseFairOdds = baseProb > 0 ? 1 / baseProb : null;
       item.winProb = prob;
       item.fairOdds = prob > 0 ? 1 / prob : null;
+      item.probDelta = useDynamicModule ? prob - baseProb : 0;
 
       if (item.effectiveOdds !== null && item.effectiveOdds > 1.0) {
+        const baseEv = baseProb * item.effectiveOdds - 1.0;
         const ev = prob * item.effectiveOdds - 1.0;
+        item.baseEv = baseEv;
         item.ev = ev;
+        item.evDelta = useDynamicModule ? ev - baseEv : 0;
         item.overlayRatio = item.fairOdds ? item.effectiveOdds / item.fairOdds : null;
 
         const passesProb = prob >= EV_MIN_WIN_PROB;

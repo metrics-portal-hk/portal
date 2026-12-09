@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#003366" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003366' stroke='%23D4AF37' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='14' font-weight='bold' fill='%23D4AF37' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261210i" />
-  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261210i" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261210j" />
+  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261210j" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     try {
@@ -122,6 +122,10 @@
             <option value="odds_asc">賠率 (遞增)</option>
             <option value="rating_desc">評分 (遞減)</option>
           </select>
+          <label class="excel-check-label" title="隱藏模型勝率低於 5% 之列">
+            <input type="checkbox" id="excelHideLowProbCheck" />
+            <span>隱藏 &lt;5%</span>
+          </label>
         </div>
         <div class="excel-group-label">排序與篩選</div>
       </div>
@@ -244,6 +248,9 @@
     <!-- 已完賽場次覆盤（賽後回顧）面板 -->
     <section id="reviewSection" class="card review-section hidden"></section>
 
+    <!-- 每場頂部「本場速覽」摘要列 -->
+    <section id="raceQuickBrief" class="card quick-brief-bar" aria-label="本場速覽摘要"></section>
+
     <!-- 主排位表與值博率總表 -->
     <section class="card table-card">
       <div class="table-toolbar">
@@ -255,6 +262,9 @@
             <button type="button" class="pill" data-filter="longshot">半冷高值博 (EV ≥ 15%, 6 ≤ 賠率 ≤ 35)</button>
             <button type="button" class="pill" data-filter="signals" id="signalsFilterPill">有異動訊號馬匹</button>
           </div>
+          <button type="button" id="hideLowProbBtn" class="pill pill-toggle" aria-pressed="false" title="一鍵收合模型估算勝率低於 5% 的馬匹">
+            隱藏低勝算 (&lt;5%)
+          </button>
         </div>
 
         <div class="toolbar-right">
@@ -387,6 +397,9 @@
         <div id="recentRunsCompareGrid" class="recent-runs-grid"></div>
       </div>
     </section>
+
+    <!-- 本地個人注單與實際盈虧記錄器（localStorage） -->
+    <section id="betTrackerSection" class="card bet-tracker-section hidden"></section>
   </main>
 
   <!-- 底部輕量對比選擇浮動條 -->
@@ -446,6 +459,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261210i"></script>
+  <script type="module" src="./js/app.js?v=20261210j"></script>
 </body>
 </html>

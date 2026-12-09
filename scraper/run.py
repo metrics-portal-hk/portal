@@ -26,6 +26,10 @@ from scraper.analytics.connections_analyzer import (
 )
 from scraper.analytics.feature_scorer import compute_race_model_features, recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
+from scraper.analytics.incident_closing_analyzer import (
+    analyze_closing_kick,
+    analyze_last_run_incident,
+)
 from scraper.analytics.live_sectional_analyzer import (
     analyze_live_odds_movement,
     update_horse_odds_history,
@@ -47,9 +51,11 @@ from scraper.config import (
     INDEX_PATH,
     LATEST_RACEDAY_PATH,
     PROJECT_ROOT,
+    SECTIONAL_TIME_URL,
 )
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import fetch_horse_profile
+from scraper.parsers.incident_parser import fetch_race_last_incidents
 from scraper.parsers.odds_parser import fetch_race_wp_odds
 from scraper.parsers.racecard_parser import (
     detect_local_raceday_lightweight,
@@ -57,6 +63,7 @@ from scraper.parsers.racecard_parser import (
     fetch_racecard,
 )
 from scraper.parsers.results_parser import fetch_race_result
+from scraper.parsers.sectional_parser import parse_sectional_html
 from scraper.parsers.standard_time_parser import fetch_standard_times
 from scraper.parsers.workout_parser import fetch_horse_workouts
 
@@ -295,6 +302,7 @@ def run_live_scrape(
             odds_ts = wp_info.get("odds_updated_at")
 
             race_result = fetch_race_result(client, rd_date, rd_venue, rno)
+            race_incidents_map = fetch_race_last_incidents(client, rno)
             is_finished = bool(race_result.get("is_finished"))
             if is_finished:
                 top_names = "、".join(
@@ -402,7 +410,39 @@ def run_live_scrape(
                     pre_race_runs=enriched_runs,
                     barrier_trials=wk.get("barrier_trials") or [],
                 )
-                if rail_layoff["is_narrow_inner_draw"] or rail_layoff["is_long_layoff_warn"]:
+
+                # 上仗競賽事件受阻偵測（若無資料安全略過）
+                brand_no = h.get("brand_no") or (hid.split("_")[-1] if "_" in hid else "")
+                inc_entry = race_incidents_map.get(brand_no) or race_incidents_map.get(hname) or {}
+                prev_date_str = enriched_runs[0].get("date") if enriched_runs else inc_entry.get("date")
+                last_run_incident = analyze_last_run_incident(inc_entry.get("incident_text"), prev_run_date=prev_date_str)
+
+                # 沿途走位與末段 400m/200m 衝刺對比（讀取本地快取分段檔，零額外耗時網路請求）
+                cached_splits: list[dict[str, Any]] = []
+                for pr_item in enriched_runs[:3]:
+                    pr_dt = pr_item.get("date") or ""
+                    pr_rno = pr_item.get("race_no")
+                    if pr_dt and pr_rno:
+                        parts_dt = pr_dt.split("-")
+                        if len(parts_dt) == 3:
+                            sec_cpath = client._build_cache_path(
+                                "sectional",
+                                SECTIONAL_TIME_URL,
+                                params={"racedate": f"{parts_dt[2]}/{parts_dt[1]}/{parts_dt[0]}", "RaceNo": str(pr_rno)},
+                            )
+                            if sec_cpath.exists():
+                                smap = parse_sectional_html(sec_cpath.read_text(encoding="utf-8", errors="ignore"))
+                                hit = smap.get(brand_no) or smap.get(hname)
+                                if hit:
+                                    cached_splits.append({"date": pr_dt, **hit})
+                closing_kick = analyze_closing_kick(enriched_runs, cached_splits)
+
+                if (
+                    rail_layoff["is_narrow_inner_draw"]
+                    or rail_layoff["is_long_layoff_warn"]
+                    or last_run_incident["has_incident"]
+                    or closing_kick["has_closing_kick"]
+                ):
                     has_change_signal = True
 
                 horse_obj: dict[str, Any] = {
@@ -418,6 +458,8 @@ def run_live_scrape(
                     "class_distance_changes": cls_dist_changes,
                     "connections": None,
                     "rail_layoff": rail_layoff,
+                    "last_run_incident": last_run_incident,
+                    "closing_kick": closing_kick,
                     "has_change_signal": has_change_signal,
                     "pace_fit": None,
                     "scratched": bool(h.get("scratched")),

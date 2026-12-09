@@ -95,17 +95,21 @@ def parse_sectional_html(html: str) -> dict[str, dict[str, Any]]:
         if not horse_name:
             continue
 
-        # 欄位 3 到倒數第 2 欄為第 1 段至第 6 段；取最後一個非空分段中的 400m 時間（格式 20.00-32.00）
+        # 欄位 3 到倒數第 2 欄為第 1 段至第 6 段；取最後一個非空分段中的 400m 與最後 200m 時間
         last_400m: Optional[float] = None
+        last_200m: Optional[float] = None
         for seg_cell in reversed(cells[3:-1]):
             seg_txt = seg_cell.get_text(" ", strip=True)
             if not seg_txt:
                 continue
             nums = [float(x) for x in re.findall(r"\b(\d{2}\.\d{2})\b", seg_txt)]
-            # 第一個介於 19.50 與 33.00 的數值為該 400m 分段時間（後面為 200m 小分段 10.xx-14.xx）
-            candidates = [n for n in nums if 19.50 <= n <= 33.00]
-            if candidates:
-                last_400m = candidates[0]
+            # 第一個介於 19.50 與 33.00 的數值為最後 400m；最後一個介於 9.00 與 16.50 的數值為最後 200m
+            candidates_400 = [n for n in nums if 19.50 <= n <= 33.00]
+            candidates_200 = [n for n in nums if 9.00 <= n <= 16.50]
+            if candidates_400:
+                last_400m = candidates_400[0]
+                if candidates_200:
+                    last_200m = candidates_200[-1]
                 break
 
         if last_400m is None:
@@ -117,22 +121,31 @@ def parse_sectional_html(html: str) -> dict[str, dict[str, Any]]:
                 "horse_name": horse_name,
                 "finish_rank": finish_rank,
                 "last_400m_sec": last_400m,
+                "last_200m_sec": last_200m,
             }
         )
 
     if not parsed_entries:
         return {}
 
-    # 計算全場最後 400 米締速排名（越快排名越前，1 = 全場最快末段）
+    # 計算全場最後 400 米與最後 200 米締速排名（1 = 全場最快末段）
     sorted_times = sorted(e["last_400m_sec"] for e in parsed_entries)
+    sorted_200 = sorted(e["last_200m_sec"] for e in parsed_entries if e["last_200m_sec"] is not None)
     field_size = len(parsed_entries)
     by_key: dict[str, dict[str, Any]] = {}
 
     for e in parsed_entries:
         sec_rank = sorted_times.index(e["last_400m_sec"]) + 1
+        sec_200_rank = (
+            (sorted_200.index(e["last_200m_sec"]) + 1)
+            if e["last_200m_sec"] is not None
+            else None
+        )
         item = {
             "last_400m_sec": e["last_400m_sec"],
             "last_400m_rank": sec_rank,
+            "last_200m_sec": e["last_200m_sec"],
+            "last_200m_rank": sec_200_rank,
             "field_size": field_size,
             "finish_rank": e["finish_rank"],
         }

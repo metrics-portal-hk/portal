@@ -629,21 +629,55 @@ body.excel-stealth .excel-comment-author {
   padding-bottom: 2px;
 }
 
-/* 7. 賽後覆盤與並排對比面板轉化為極簡白底灰格 Excel 附表 */
+/* 7. 本場速覽、賽後覆盤、個人注單與並排對比面板轉化為極簡白底灰格 Excel 附表 */
+body.excel-stealth .quick-brief-bar {
+  border-left: none !important;
+  border-bottom: 1px solid #D4D4D4 !important;
+  padding: 5px 10px !important;
+  background: #FAFAFA !important;
+  gap: 8px;
+}
+
+body.excel-stealth .qb-label {
+  color: #217346 !important;
+}
+
+body.excel-stealth .btn-quick-bet {
+  background: #F3F2F1 !important;
+  color: #212121 !important;
+  border-color: #C8C6C4 !important;
+  border-radius: 2px;
+}
+
 body.excel-stealth .review-section,
-body.excel-stealth .compare-section {
+body.excel-stealth .compare-section,
+body.excel-stealth .bet-tracker-section {
   border-top: 2px solid #D4D4D4 !important;
   padding: 10px 14px !important;
   background: #FFFFFF !important;
   color: #212121 !important;
 }
 
+body.excel-stealth .bet-tracker-head h3,
 body.excel-stealth .review-header h3,
 body.excel-stealth .compare-header h3,
 body.excel-stealth .sub-block h4,
 body.excel-stealth .chart-box h4 {
   color: #217346 !important;
   font-size: 13px !important;
+}
+
+body.excel-stealth .bet-stat-box,
+body.excel-stealth .bet-add-form {
+  background: #FAFAFA !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 0 !important;
+}
+
+body.excel-stealth .bet-add-form .btn-primary {
+  background: #217346 !important;
+  color: #FFFFFF !important;
+  border-radius: 2px;
 }
 
 body.excel-stealth .review-badge,

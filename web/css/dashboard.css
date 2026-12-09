@@ -729,6 +729,254 @@ body {
   border: 1px solid #CBD5E1;
 }
 
+/* 上仗受阻／走外疊與後段追勢徽章 */
+.badge-incident-blocked {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FCA5A5;
+}
+
+.badge-incident-wide {
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FDBA74;
+}
+
+.badge-closing-kick {
+  background: #ECFEFF;
+  color: #0E7490;
+  border: 1px solid #67E8F9;
+}
+
+/* 本場速覽摘要列 */
+.quick-brief-bar {
+  display: grid;
+  grid-template-columns: 1.15fr 1.45fr 1.2fr;
+  gap: 10px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--navy);
+  background: #FFFFFF;
+}
+
+.quick-brief-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.qb-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+}
+
+.qb-focus .qb-label {
+  color: #15803D;
+}
+
+.qb-risk .qb-label {
+  color: #B45309;
+}
+
+.qb-text {
+  color: var(--text);
+}
+
+/* 低勝算切換按鈕與落飛 EV 變動差值 */
+.pill-toggle {
+  border-style: dashed;
+  border-color: var(--accent);
+  color: var(--navy);
+}
+
+.pill-toggle.active {
+  border-style: solid;
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.ev-delta-line {
+  font-size: 10.5px;
+  color: #64748B;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+.ev-delta-line .delta-up {
+  color: #15803D;
+  font-weight: 700;
+}
+
+.ev-delta-line .delta-down {
+  color: #B91C1C;
+  font-weight: 700;
+}
+
+/* 快速記注微按鈕 */
+.btn-quick-bet {
+  margin-left: 4px;
+  padding: 0 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--navy);
+  background: #EEF5FC;
+  border: 1px solid #BFDBFE;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-quick-bet:hover {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+}
+
+/* 個人注單與實際盈虧記錄器 */
+.bet-tracker-section {
+  padding: 14px 16px;
+}
+
+.bet-tracker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.bet-tracker-head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.bet-tracker-sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.bet-scope-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bet-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bet-stat-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bet-stat-box span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.bet-stat-box strong {
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.bet-stat-box strong.pl-pos,
+.pl-pos {
+  color: #15803D !important;
+  font-weight: 700;
+}
+
+.bet-stat-box strong.pl-neg,
+.pl-neg {
+  color: #B91C1C !important;
+  font-weight: 700;
+}
+
+.bet-add-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.bet-stake-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.bet-stake-input {
+  width: 76px;
+  padding: 4px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-family: inherit;
+}
+
+.bet-tag-chip {
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #E2E8F0;
+  color: #334155;
+  margin-left: 4px;
+}
+
+.bet-status {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.bet-st-won { color: #15803D; }
+.bet-st-lost { color: #64748B; }
+.bet-st-pending { color: var(--accent); }
+
+.bet-del-btn {
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.bet-del-btn:hover {
+  color: #B91C1C;
+}
+
+@media (max-width: 900px) {
+  .quick-brief-bar {
+    grid-template-columns: 1fr;
+  }
+  .bet-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .compare-kv-full {
   grid-column: 1 / -1;
 }

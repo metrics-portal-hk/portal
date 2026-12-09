@@ -12,7 +12,17 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, Optional
+
+
+def _parse_iso_ts(ts: Optional[str]) -> Optional[datetime]:
+    if not ts:
+        return None
+    try:
+        return datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+    except Exception:
+        return None
 
 
 def _clamp(val: float, lo: float = 10.0, hi: float = 98.0) -> float:
@@ -140,6 +150,16 @@ def analyze_live_odds_movement(
 
     module_score = _clamp(odds_score)
 
+    # 計算賠率變化速率（% / 分鐘，需至少 2 筆帶時間戳之快照且間隔 >= 0.5 分鐘）
+    drop_rate_per_min: Optional[float] = None
+    if len(history) >= 2 and isinstance(drop_pct, (int, float)):
+        t_first = _parse_iso_ts(history[0].get("ts"))
+        t_last = _parse_iso_ts(history[-1].get("ts"))
+        if t_first and t_last:
+            elapsed_min = (t_last - t_first).total_seconds() / 60.0
+            if elapsed_min >= 0.5:
+                drop_rate_per_min = round(float(drop_pct) / elapsed_min, 2)
+
     return {
         "module_score": module_score,
         "odds_drop_score": module_score,
@@ -147,6 +167,7 @@ def analyze_live_odds_movement(
         "prev_win_odds": prev_win,
         "latest_win_odds": latest_win,
         "odds_drop_pct": drop_pct,
+        "drop_rate_per_min": drop_rate_per_min,
         "hkjc_odds_drop_value": hkjc_odds_drop_value,
         "place_win_ratio": place_win_ratio,
         "has_place_money": has_place_money,

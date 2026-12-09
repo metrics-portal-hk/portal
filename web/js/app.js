@@ -10,12 +10,13 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210i";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210i";
-import { renderComparePanel } from "./compare_panel.js?v=20261210i";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210i";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210i";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261210i";
+} from "./ev_engine.js?v=20261210j";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261210j";
+import { renderComparePanel } from "./compare_panel.js?v=20261210j";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210j";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210j";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261210j";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261210j";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -37,6 +38,7 @@ const state = {
   useDynamicModule: Boolean(loadJsonStorage(STORAGE_KEYS.dynamicModule, false)),
   temperature: DEFAULT_TEMPERATURE,
   filterMode: "all",
+  hideLowProb: false,
   sortMode: "saddle_no",
   selectedSaddles: new Set(),
   matrixMetric: "avg_rank",
@@ -444,6 +446,22 @@ function renderAllForCurrentRace() {
   );
 
   renderKpis(document.getElementById("kpiGrid"), evaluated);
+  renderQuickBrief(document.getElementById("raceQuickBrief"), {
+    race,
+    raceday: rd,
+    evaluatedList: evaluated,
+  });
+
+  // 更新「隱藏低勝算 (<5%)」按鈕狀態與隱藏匹數提示
+  const lowProbCount = evaluated.filter((x) => !x.horse.scratched && (x.winProb ?? 0) < 0.05).length;
+  const hideLowBtn = document.getElementById("hideLowProbBtn");
+  if (hideLowBtn) {
+    hideLowBtn.classList.toggle("active", state.hideLowProb);
+    hideLowBtn.setAttribute("aria-pressed", String(state.hideLowProb));
+    hideLowBtn.textContent = state.hideLowProb
+      ? `已隱藏 ${lowProbCount} 匹低勝算 (<5%)`
+      : `隱藏低勝算 (<5% · ${lowProbCount}匹)`;
+  }
 
   const daySummary = computeRacedayReviewSummary(
     state.dataset.races || [],
@@ -465,6 +483,8 @@ function renderAllForCurrentRace() {
     selectedSaddles: state.selectedSaddles,
     filterMode: state.filterMode,
     sortMode: state.sortMode,
+    hideLowProb: state.hideLowProb,
+    useDynamicModule: state.useDynamicModule,
     onToggleCompare: (saddle, checked) => {
       if (checked) {
         if (state.selectedSaddles.size < 4) state.selectedSaddles.add(saddle);
@@ -472,6 +492,13 @@ function renderAllForCurrentRace() {
         state.selectedSaddles.delete(saddle);
       }
       renderAllForCurrentRace();
+    },
+    onQuickBet: (horse) => {
+      if (betTracker) {
+        betTracker.addBet({ horse, betType: "WIN" });
+        const sec = document.getElementById("betTrackerSection");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     },
   });
 
@@ -486,6 +513,10 @@ function renderAllForCurrentRace() {
     presetLabel: modeDisplayName,
   });
 
+  if (betTracker) {
+    betTracker.render();
+  }
+
   if (excelStealth) {
     excelStealth.syncFromApp({
       racedaysHtml: document.getElementById("racedaySelect")?.innerHTML || "",
@@ -496,6 +527,7 @@ function renderAllForCurrentRace() {
       presetKey: state.presetKey,
       useDynamicModule: state.useDynamicModule,
       filterMode: state.filterMode,
+      hideLowProb: state.hideLowProb,
       sortMode: state.sortMode,
       evaluatedList: evaluated,
     });
@@ -526,6 +558,14 @@ function bindGlobalEvents() {
       renderAllForCurrentRace();
     });
   });
+
+  const hideLowBtn = document.getElementById("hideLowProbBtn");
+  if (hideLowBtn) {
+    hideLowBtn.addEventListener("click", () => {
+      state.hideLowProb = !state.hideLowProb;
+      renderAllForCurrentRace();
+    });
+  }
 
   document.getElementById("sortSelect").addEventListener("change", (e) => {
     state.sortMode = e.target.value;
@@ -571,6 +611,7 @@ function bindGlobalEvents() {
   document.body.appendChild(popover);
 
   let activeTooltipAnchor = null;
+  let popoverOpenedAt = 0;
   const hidePopover = () => {
     popover.classList.add("hidden");
     activeTooltipAnchor = null;
@@ -592,6 +633,7 @@ function bindGlobalEvents() {
     popover.style.left = `${left}px`;
     popover.style.top = `${top}px`;
     activeTooltipAnchor = target;
+    popoverOpenedAt = Date.now();
   };
 
   document.addEventListener("click", (e) => {
@@ -606,11 +648,24 @@ function bindGlobalEvents() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") hidePopover();
   });
-  window.addEventListener("scroll", hidePopover, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (Date.now() - popoverOpenedAt > 250) hidePopover();
+    },
+    { passive: true }
+  );
 }
 
 // 初始化應用程式
 let excelStealth = null;
+const betTracker = initBetTrackerController({
+  sectionEl: document.getElementById("betTrackerSection"),
+  getContext: () => ({
+    dataset: state.dataset,
+    race: getCurrentRace(),
+  }),
+});
 excelStealth = initExcelStealthController({
   onSelectRaceday: (file) => {
     const sel = document.getElementById("racedaySelect");
@@ -647,6 +702,10 @@ excelStealth = initExcelStealthController({
     document.querySelectorAll("#filterPills .pill").forEach((p) => {
       p.classList.toggle("active", p.dataset.filter === filterMode);
     });
+    renderAllForCurrentRace();
+  },
+  onToggleHideLowProb: (hidden) => {
+    state.hideLowProb = Boolean(hidden);
     renderAllForCurrentRace();
   },
   onSelectSort: (sortMode) => {
