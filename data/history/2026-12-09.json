@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-09T15:58:06.624862+00:00",
+  "generated_at": "2026-12-09T16:18:16.547963+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-09",
@@ -12,7 +12,8 @@
     "going_category": "slow",
     "total_races": 9,
     "finished_races": 9,
-    "odds_updated_at": "2026-12-09T22:58:34.630+08:00"
+    "odds_updated_at": "2026-12-09T22:58:34.630+08:00",
+    "total_investment": 1252304010
   },
   "races": [
     {
@@ -547,10 +548,12 @@
             "draw_distance_score": 56.2
           },
           "ev_snapshot": {
-            "composite_score": 55.98,
-            "model_win_prob": 0.1038,
-            "fair_odds": 9.63,
-            "expected_value": -0.6574
+            "composite_score": 58.09,
+            "model_win_prob": 0.1641,
+            "fair_odds": 6.09,
+            "expected_value": -0.4585,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -982,10 +985,12 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 54.87,
-            "model_win_prob": 0.0947,
-            "fair_odds": 10.56,
-            "expected_value": -0.0723
+            "composite_score": 50.21,
+            "model_win_prob": 0.0488,
+            "fair_odds": 20.48,
+            "expected_value": -0.5216,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -1408,10 +1413,12 @@
             "draw_distance_score": 58.6
           },
           "ev_snapshot": {
-            "composite_score": 54.63,
-            "model_win_prob": 0.0928,
-            "fair_odds": 10.77,
-            "expected_value": 0.578
+            "composite_score": 56.13,
+            "model_win_prob": 0.1216,
+            "fair_odds": 8.23,
+            "expected_value": 1.0664,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -1836,10 +1843,12 @@
             "draw_distance_score": 54.3
           },
           "ev_snapshot": {
-            "composite_score": 51.75,
-            "model_win_prob": 0.073,
-            "fair_odds": 13.69,
-            "expected_value": -0.496
+            "composite_score": 56.01,
+            "model_win_prob": 0.1192,
+            "fair_odds": 8.39,
+            "expected_value": -0.1772,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -2264,10 +2273,12 @@
             "draw_distance_score": 49.7
           },
           "ev_snapshot": {
-            "composite_score": 52.11,
-            "model_win_prob": 0.0753,
-            "fair_odds": 13.29,
-            "expected_value": -0.3527
+            "composite_score": 52.67,
+            "model_win_prob": 0.0714,
+            "fair_odds": 14.01,
+            "expected_value": -0.3861,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -2691,10 +2702,12 @@
             "draw_distance_score": 57.0
           },
           "ev_snapshot": {
-            "composite_score": 59.53,
-            "model_win_prob": 0.1397,
-            "fair_odds": 7.16,
-            "expected_value": 5.845
+            "composite_score": 56.26,
+            "model_win_prob": 0.1239,
+            "fair_odds": 8.07,
+            "expected_value": 5.0719,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -3128,10 +3141,12 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 46.43,
-            "model_win_prob": 0.0468,
-            "fair_odds": 21.34,
-            "expected_value": -0.3441
+            "composite_score": 43.02,
+            "model_win_prob": 0.0162,
+            "fair_odds": 61.83,
+            "expected_value": -0.7736,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -3555,10 +3570,12 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 51.08,
-            "model_win_prob": 0.069,
-            "fair_odds": 14.49,
-            "expected_value": 1.2778
+            "composite_score": 47.5,
+            "model_win_prob": 0.0322,
+            "fair_odds": 31.06,
+            "expected_value": 0.0625,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -3990,10 +4007,12 @@
             "draw_distance_score": 37.0
           },
           "ev_snapshot": {
-            "composite_score": 49.62,
-            "model_win_prob": 0.0611,
-            "fair_odds": 16.36,
-            "expected_value": 0.3451
+            "composite_score": 48.34,
+            "model_win_prob": 0.0366,
+            "fair_odds": 27.29,
+            "expected_value": -0.1939,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -4417,10 +4436,12 @@
             "draw_distance_score": 54.1
           },
           "ev_snapshot": {
-            "composite_score": 50.23,
-            "model_win_prob": 0.0643,
-            "fair_odds": 15.54,
-            "expected_value": 0.4153
+            "composite_score": 47.2,
+            "model_win_prob": 0.0307,
+            "fair_odds": 32.52,
+            "expected_value": -0.3236,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -4844,10 +4865,12 @@
             "draw_distance_score": 66.0
           },
           "ev_snapshot": {
-            "composite_score": 56.4,
-            "model_win_prob": 0.1076,
-            "fair_odds": 9.3,
-            "expected_value": -0.5159
+            "composite_score": 55.79,
+            "model_win_prob": 0.1153,
+            "fair_odds": 8.68,
+            "expected_value": -0.4813,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -5270,10 +5293,12 @@
             "draw_distance_score": 39.5
           },
           "ev_snapshot": {
-            "composite_score": 51.54,
-            "model_win_prob": 0.0718,
-            "fair_odds": 13.94,
-            "expected_value": 0.2915
+            "composite_score": 56.05,
+            "model_win_prob": 0.12,
+            "fair_odds": 8.33,
+            "expected_value": 1.1596,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         }
       ]
@@ -5820,10 +5845,12 @@
             "draw_distance_score": 62.4
           },
           "ev_snapshot": {
-            "composite_score": 59.79,
-            "model_win_prob": 0.1365,
-            "fair_odds": 7.33,
-            "expected_value": 0.5013
+            "composite_score": 61.85,
+            "model_win_prob": 0.2611,
+            "fair_odds": 3.83,
+            "expected_value": 1.8717,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -6248,10 +6275,12 @@
             "draw_distance_score": 77.0
           },
           "ev_snapshot": {
-            "composite_score": 59.6,
-            "model_win_prob": 0.1344,
-            "fair_odds": 7.44,
-            "expected_value": -0.1937
+            "composite_score": 56.7,
+            "model_win_prob": 0.118,
+            "fair_odds": 8.47,
+            "expected_value": -0.2918,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -6674,10 +6703,12 @@
             "draw_distance_score": 37.0
           },
           "ev_snapshot": {
-            "composite_score": 50.27,
-            "model_win_prob": 0.0617,
-            "fair_odds": 16.2,
-            "expected_value": -0.1975
+            "composite_score": 54.46,
+            "model_win_prob": 0.0838,
+            "fair_odds": 11.94,
+            "expected_value": 0.0888,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -7106,10 +7137,12 @@
             "draw_distance_score": 45.7
           },
           "ev_snapshot": {
-            "composite_score": 46.66,
-            "model_win_prob": 0.0457,
-            "fair_odds": 21.87,
-            "expected_value": -0.4971
+            "composite_score": 47.9,
+            "model_win_prob": 0.0305,
+            "fair_odds": 32.78,
+            "expected_value": -0.6645,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -7546,10 +7579,12 @@
             "draw_distance_score": 56.0
           },
           "ev_snapshot": {
-            "composite_score": 50.46,
-            "model_win_prob": 0.0627,
-            "fair_odds": 15.94,
-            "expected_value": 0.1922
+            "composite_score": 48.89,
+            "model_win_prob": 0.0355,
+            "fair_odds": 28.13,
+            "expected_value": -0.3246,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -7793,10 +7828,12 @@
             "draw_distance_score": 61.0
           },
           "ev_snapshot": {
-            "composite_score": 53.44,
-            "model_win_prob": 0.0804,
-            "fair_odds": 12.44,
-            "expected_value": 2.8592
+            "composite_score": 46.93,
+            "model_win_prob": 0.0263,
+            "fair_odds": 38.06,
+            "expected_value": 0.2612,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -8233,10 +8270,12 @@
             "draw_distance_score": 67.3
           },
           "ev_snapshot": {
-            "composite_score": 51.84,
-            "model_win_prob": 0.0704,
-            "fair_odds": 14.21,
-            "expected_value": -0.8311
+            "composite_score": 53.0,
+            "model_win_prob": 0.0669,
+            "fair_odds": 14.96,
+            "expected_value": -0.8396,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -8667,10 +8706,12 @@
             "draw_distance_score": 61.0
           },
           "ev_snapshot": {
-            "composite_score": 59.46,
-            "model_win_prob": 0.1328,
-            "fair_odds": 7.53,
-            "expected_value": 0.2353
+            "composite_score": 60.74,
+            "model_win_prob": 0.2201,
+            "fair_odds": 4.54,
+            "expected_value": 1.0468,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -9031,10 +9072,12 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 58.4,
-            "model_win_prob": 0.1216,
-            "fair_odds": 8.22,
-            "expected_value": 0.0579
+            "composite_score": 54.64,
+            "model_win_prob": 0.086,
+            "fair_odds": 11.62,
+            "expected_value": -0.2515,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -9466,10 +9509,12 @@
             "draw_distance_score": 45.0
           },
           "ev_snapshot": {
-            "composite_score": 50.44,
-            "model_win_prob": 0.0626,
-            "fair_odds": 15.96,
-            "expected_value": 1.9441
+            "composite_score": 48.41,
+            "model_win_prob": 0.033,
+            "fair_odds": 30.33,
+            "expected_value": 0.5495,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -9911,10 +9956,12 @@
             "draw_distance_score": 37.0
           },
           "ev_snapshot": {
-            "composite_score": 44.02,
-            "model_win_prob": 0.0367,
-            "fair_odds": 27.26,
-            "expected_value": -0.4497
+            "composite_score": 45.47,
+            "model_win_prob": 0.021,
+            "fair_odds": 47.68,
+            "expected_value": -0.6854,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -10325,10 +10372,12 @@
             "draw_distance_score": 45.0
           },
           "ev_snapshot": {
-            "composite_score": 48.75,
-            "model_win_prob": 0.0544,
-            "fair_odds": 18.38,
-            "expected_value": 3.8971
+            "composite_score": 44.44,
+            "model_win_prob": 0.0179,
+            "fair_odds": 55.82,
+            "expected_value": 0.6122,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         }
       ]
@@ -10882,10 +10931,12 @@
             "draw_distance_score": 74.4
           },
           "ev_snapshot": {
-            "composite_score": 58.94,
-            "model_win_prob": 0.0997,
-            "fair_odds": 10.03,
-            "expected_value": -0.3622
+            "composite_score": 57.74,
+            "model_win_prob": 0.0817,
+            "fair_odds": 12.24,
+            "expected_value": -0.4771,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -11308,10 +11359,12 @@
             "draw_distance_score": 45.0
           },
           "ev_snapshot": {
-            "composite_score": 52.93,
-            "model_win_prob": 0.0604,
-            "fair_odds": 16.56,
-            "expected_value": -0.0941
+            "composite_score": 49.69,
+            "model_win_prob": 0.0237,
+            "fair_odds": 42.23,
+            "expected_value": -0.6448,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -11742,10 +11795,12 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 56.19,
-            "model_win_prob": 0.0792,
-            "fair_odds": 12.62,
-            "expected_value": 0.4258
+            "composite_score": 54.29,
+            "model_win_prob": 0.0481,
+            "fair_odds": 20.81,
+            "expected_value": -0.135,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -12169,10 +12224,12 @@
             "draw_distance_score": 66.4
           },
           "ev_snapshot": {
-            "composite_score": 58.96,
-            "model_win_prob": 0.0998,
-            "fair_odds": 10.02,
-            "expected_value": 0.5971
+            "composite_score": 52.88,
+            "model_win_prob": 0.0387,
+            "fair_odds": 25.87,
+            "expected_value": -0.3815,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -12595,10 +12652,12 @@
             "draw_distance_score": 48.2
           },
           "ev_snapshot": {
-            "composite_score": 50.44,
-            "model_win_prob": 0.0491,
-            "fair_odds": 20.38,
-            "expected_value": 2.6316
+            "composite_score": 52.36,
+            "model_win_prob": 0.0357,
+            "fair_odds": 28.03,
+            "expected_value": 1.6405,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -13025,10 +13084,12 @@
             "draw_distance_score": 56.0
           },
           "ev_snapshot": {
-            "composite_score": 59.27,
-            "model_win_prob": 0.1023,
-            "fair_odds": 9.77,
-            "expected_value": -0.6725
+            "composite_score": 63.43,
+            "model_win_prob": 0.1961,
+            "fair_odds": 5.1,
+            "expected_value": -0.3726,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -13451,10 +13512,12 @@
             "draw_distance_score": 47.5
           },
           "ev_snapshot": {
-            "composite_score": 46.32,
-            "model_win_prob": 0.0348,
-            "fair_odds": 28.72,
-            "expected_value": -0.0948
+            "composite_score": 46.15,
+            "model_win_prob": 0.0137,
+            "fair_odds": 72.86,
+            "expected_value": -0.6431,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -13697,10 +13760,12 @@
             "draw_distance_score": 45.0
           },
           "ev_snapshot": {
-            "composite_score": 48.2,
-            "model_win_prob": 0.0407,
-            "fair_odds": 24.57,
-            "expected_value": 2.2969
+            "composite_score": 42.22,
+            "model_win_prob": 0.0075,
+            "fair_odds": 133.37,
+            "expected_value": -0.3927,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -14126,10 +14191,12 @@
             "draw_distance_score": 70.8
           },
           "ev_snapshot": {
-            "composite_score": 66.92,
-            "model_win_prob": 0.1938,
-            "fair_odds": 5.16,
-            "expected_value": -0.5156
+            "composite_score": 68.25,
+            "model_win_prob": 0.4116,
+            "fair_odds": 2.43,
+            "expected_value": 0.029,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -14554,10 +14621,12 @@
             "draw_distance_score": 65.0
           },
           "ev_snapshot": {
-            "composite_score": 58.76,
-            "model_win_prob": 0.0981,
-            "fair_odds": 10.19,
-            "expected_value": 0.2757
+            "composite_score": 59.22,
+            "model_win_prob": 0.1026,
+            "fair_odds": 9.75,
+            "expected_value": 0.3337,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -14980,10 +15049,12 @@
             "draw_distance_score": 45.0
           },
           "ev_snapshot": {
-            "composite_score": 50.79,
-            "model_win_prob": 0.0505,
-            "fair_odds": 19.8,
-            "expected_value": 1.3738
+            "composite_score": 47.91,
+            "model_win_prob": 0.018,
+            "fair_odds": 55.53,
+            "expected_value": -0.1536,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -15406,10 +15477,12 @@
             "draw_distance_score": 54.1
           },
           "ev_snapshot": {
-            "composite_score": 57.93,
-            "model_win_prob": 0.0916,
-            "fair_odds": 10.92,
-            "expected_value": 7.0583
+            "composite_score": 49.43,
+            "model_win_prob": 0.0227,
+            "fair_odds": 43.99,
+            "expected_value": 1.0006,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         }
       ]
@@ -15905,10 +15978,12 @@
             "draw_distance_score": 86.0
           },
           "ev_snapshot": {
-            "composite_score": 71.28,
-            "model_win_prob": 0.2403,
-            "fair_odds": 4.16,
-            "expected_value": -0.2791
+            "composite_score": 68.57,
+            "model_win_prob": 0.3272,
+            "fair_odds": 3.06,
+            "expected_value": -0.0183,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -16331,10 +16406,12 @@
             "draw_distance_score": 68.2
           },
           "ev_snapshot": {
-            "composite_score": 59.84,
-            "model_win_prob": 0.0927,
-            "fair_odds": 10.79,
-            "expected_value": -0.4348
+            "composite_score": 60.43,
+            "model_win_prob": 0.0935,
+            "fair_odds": 10.69,
+            "expected_value": -0.4294,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -16757,10 +16834,12 @@
             "draw_distance_score": 52.0
           },
           "ev_snapshot": {
-            "composite_score": 50.7,
-            "model_win_prob": 0.0433,
-            "fair_odds": 23.12,
-            "expected_value": 0.3844
+            "composite_score": 56.76,
+            "model_win_prob": 0.0531,
+            "fair_odds": 18.82,
+            "expected_value": 0.7006,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -17183,10 +17262,12 @@
             "draw_distance_score": 76.7
           },
           "ev_snapshot": {
-            "composite_score": 55.88,
-            "model_win_prob": 0.0666,
-            "fair_odds": 15.01,
-            "expected_value": -0.5737
+            "composite_score": 59.9,
+            "model_win_prob": 0.0862,
+            "fair_odds": 11.61,
+            "expected_value": -0.4486,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -17624,10 +17705,12 @@
             "draw_distance_score": 53.2
           },
           "ev_snapshot": {
-            "composite_score": 54.88,
-            "model_win_prob": 0.0613,
-            "fair_odds": 16.32,
-            "expected_value": 1.0217
+            "composite_score": 50.53,
+            "model_win_prob": 0.0204,
+            "fair_odds": 49.03,
+            "expected_value": -0.3269,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -18050,10 +18133,12 @@
             "draw_distance_score": 63.3
           },
           "ev_snapshot": {
-            "composite_score": 55.31,
-            "model_win_prob": 0.0636,
-            "fair_odds": 15.74,
-            "expected_value": 0.9701
+            "composite_score": 55.29,
+            "model_win_prob": 0.0424,
+            "fair_odds": 23.57,
+            "expected_value": 0.315,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -18476,10 +18561,12 @@
             "draw_distance_score": 73.0
           },
           "ev_snapshot": {
-            "composite_score": 64.61,
-            "model_win_prob": 0.1379,
-            "fair_odds": 7.25,
-            "expected_value": -0.4068
+            "composite_score": 64.43,
+            "model_win_prob": 0.173,
+            "fair_odds": 5.78,
+            "expected_value": -0.2563,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -18902,10 +18989,12 @@
             "draw_distance_score": 44.6
           },
           "ev_snapshot": {
-            "composite_score": 48.89,
-            "model_win_prob": 0.0372,
-            "fair_odds": 26.87,
-            "expected_value": -0.6278
+            "composite_score": 49.9,
+            "model_win_prob": 0.0185,
+            "fair_odds": 54.02,
+            "expected_value": -0.8149,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -19328,10 +19417,12 @@
             "draw_distance_score": 58.3
           },
           "ev_snapshot": {
-            "composite_score": 56.78,
-            "model_win_prob": 0.0718,
-            "fair_odds": 13.93,
-            "expected_value": 1.1541
+            "composite_score": 55.57,
+            "model_win_prob": 0.0443,
+            "fair_odds": 22.58,
+            "expected_value": 0.3286,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -19754,10 +19845,12 @@
             "draw_distance_score": 57.4
           },
           "ev_snapshot": {
-            "composite_score": 57.38,
-            "model_win_prob": 0.0755,
-            "fair_odds": 13.25,
-            "expected_value": 1.1891
+            "composite_score": 59.53,
+            "model_win_prob": 0.0814,
+            "fair_odds": 12.28,
+            "expected_value": 1.362,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -20180,10 +20273,12 @@
             "draw_distance_score": 46.6
           },
           "ev_snapshot": {
-            "composite_score": 45.68,
-            "model_win_prob": 0.0285,
-            "fair_odds": 35.12,
-            "expected_value": -0.3451
+            "composite_score": 48.22,
+            "model_win_prob": 0.0143,
+            "fair_odds": 69.95,
+            "expected_value": -0.6712,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -20606,10 +20701,12 @@
             "draw_distance_score": 63.5
           },
           "ev_snapshot": {
-            "composite_score": 58.29,
-            "model_win_prob": 0.0814,
-            "fair_odds": 12.28,
-            "expected_value": 1.0358
+            "composite_score": 55.76,
+            "model_win_prob": 0.0456,
+            "fair_odds": 21.93,
+            "expected_value": 0.14,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         }
       ]
@@ -21173,10 +21270,12 @@
             "draw_distance_score": 69.0
           },
           "ev_snapshot": {
-            "composite_score": 59.46,
-            "model_win_prob": 0.1067,
-            "fair_odds": 9.37,
-            "expected_value": 0.0353
+            "composite_score": 58.02,
+            "model_win_prob": 0.0975,
+            "fair_odds": 10.25,
+            "expected_value": -0.0539,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -21621,10 +21720,12 @@
             "draw_distance_score": 68.0
           },
           "ev_snapshot": {
-            "composite_score": 61.26,
-            "model_win_prob": 0.124,
-            "fair_odds": 8.07,
-            "expected_value": 0.2395
+            "composite_score": 60.95,
+            "model_win_prob": 0.1532,
+            "fair_odds": 6.53,
+            "expected_value": 0.532,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -22056,10 +22157,12 @@
             "draw_distance_score": 74.0
           },
           "ev_snapshot": {
-            "composite_score": 58.3,
-            "model_win_prob": 0.0969,
-            "fair_odds": 10.32,
-            "expected_value": 0.8403
+            "composite_score": 58.23,
+            "model_win_prob": 0.1007,
+            "fair_odds": 9.93,
+            "expected_value": 0.914,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -22490,10 +22593,12 @@
             "draw_distance_score": 52.1
           },
           "ev_snapshot": {
-            "composite_score": 55.83,
-            "model_win_prob": 0.0789,
-            "fair_odds": 12.68,
-            "expected_value": -0.2428
+            "composite_score": 57.23,
+            "model_win_prob": 0.0864,
+            "fair_odds": 11.57,
+            "expected_value": -0.1702,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -22922,10 +23027,12 @@
             "draw_distance_score": 54.6
           },
           "ev_snapshot": {
-            "composite_score": 56.94,
-            "model_win_prob": 0.0865,
-            "fair_odds": 11.56,
-            "expected_value": 0.3842
+            "composite_score": 55.34,
+            "model_win_prob": 0.0646,
+            "fair_odds": 15.47,
+            "expected_value": 0.0341,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -23357,10 +23464,12 @@
             "draw_distance_score": 57.4
           },
           "ev_snapshot": {
-            "composite_score": 53.96,
-            "model_win_prob": 0.0675,
-            "fair_odds": 14.82,
-            "expected_value": -0.3254
+            "composite_score": 54.85,
+            "model_win_prob": 0.0599,
+            "fair_odds": 16.68,
+            "expected_value": -0.4006,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -23789,10 +23898,12 @@
             "draw_distance_score": 63.7
           },
           "ev_snapshot": {
-            "composite_score": 56.21,
-            "model_win_prob": 0.0814,
-            "fair_odds": 12.29,
-            "expected_value": 0.6275
+            "composite_score": 58.3,
+            "model_win_prob": 0.1017,
+            "fair_odds": 9.83,
+            "expected_value": 1.035,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -24221,10 +24332,12 @@
             "draw_distance_score": 56.6
           },
           "ev_snapshot": {
-            "composite_score": 54.83,
-            "model_win_prob": 0.0725,
-            "fair_odds": 13.79,
-            "expected_value": -0.6302
+            "composite_score": 57.99,
+            "model_win_prob": 0.0971,
+            "fair_odds": 10.3,
+            "expected_value": -0.5049,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -24653,10 +24766,12 @@
             "draw_distance_score": 66.8
           },
           "ev_snapshot": {
-            "composite_score": 54.19,
-            "model_win_prob": 0.0688,
-            "fair_odds": 14.54,
-            "expected_value": -0.6216
+            "composite_score": 57.13,
+            "model_win_prob": 0.0851,
+            "fair_odds": 11.76,
+            "expected_value": -0.5322,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -25085,10 +25200,12 @@
             "draw_distance_score": 61.8
           },
           "ev_snapshot": {
-            "composite_score": 56.46,
-            "model_win_prob": 0.0831,
-            "fair_odds": 12.04,
-            "expected_value": 0.8279
+            "composite_score": 56.16,
+            "model_win_prob": 0.0732,
+            "fair_odds": 13.66,
+            "expected_value": 0.6105,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -25517,10 +25634,12 @@
             "draw_distance_score": 56.0
           },
           "ev_snapshot": {
-            "composite_score": 51.59,
-            "model_win_prob": 0.0554,
-            "fair_odds": 18.05,
-            "expected_value": 1.1604
+            "composite_score": 48.22,
+            "model_win_prob": 0.0216,
+            "fair_odds": 46.3,
+            "expected_value": -0.1578,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -25971,10 +26090,12 @@
             "draw_distance_score": 65.0
           },
           "ev_snapshot": {
-            "composite_score": 55.77,
-            "model_win_prob": 0.0784,
-            "fair_odds": 12.75,
-            "expected_value": -0.6156
+            "composite_score": 54.73,
+            "model_win_prob": 0.0588,
+            "fair_odds": 17.0,
+            "expected_value": -0.7117,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         }
       ]
@@ -26522,10 +26643,12 @@
             "draw_distance_score": 67.4
           },
           "ev_snapshot": {
-            "composite_score": 61.79,
-            "model_win_prob": 0.1405,
-            "fair_odds": 7.11,
-            "expected_value": 0.6866
+            "composite_score": 63.8,
+            "model_win_prob": 0.2357,
+            "fair_odds": 4.24,
+            "expected_value": 1.8285,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -26948,10 +27071,12 @@
             "draw_distance_score": 68.0
           },
           "ev_snapshot": {
-            "composite_score": 55.64,
-            "model_win_prob": 0.0842,
-            "fair_odds": 11.87,
-            "expected_value": -0.5283
+            "composite_score": 58.28,
+            "model_win_prob": 0.1009,
+            "fair_odds": 9.91,
+            "expected_value": -0.435,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -27374,10 +27499,12 @@
             "draw_distance_score": 63.0
           },
           "ev_snapshot": {
-            "composite_score": 63.79,
-            "model_win_prob": 0.166,
-            "fair_odds": 6.02,
-            "expected_value": 1.4906
+            "composite_score": 60.5,
+            "model_win_prob": 0.142,
+            "fair_odds": 7.04,
+            "expected_value": 1.1297,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -27800,10 +27927,12 @@
             "draw_distance_score": 58.3
           },
           "ev_snapshot": {
-            "composite_score": 60.58,
-            "model_win_prob": 0.1271,
-            "fair_odds": 7.87,
-            "expected_value": 0.5255
+            "composite_score": 61.01,
+            "model_win_prob": 0.1536,
+            "fair_odds": 6.51,
+            "expected_value": 0.8428,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -28226,10 +28355,12 @@
             "draw_distance_score": 37.0
           },
           "ev_snapshot": {
-            "composite_score": 51.36,
-            "model_win_prob": 0.059,
-            "fair_odds": 16.96,
-            "expected_value": 0.1202
+            "composite_score": 50.73,
+            "model_win_prob": 0.0316,
+            "fair_odds": 31.66,
+            "expected_value": -0.3999,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -28480,10 +28611,12 @@
             "draw_distance_score": 61.0
           },
           "ev_snapshot": {
-            "composite_score": 45.23,
-            "model_win_prob": 0.0354,
-            "fair_odds": 28.28,
-            "expected_value": -0.8869
+            "composite_score": 37.61,
+            "model_win_prob": 0.0042,
+            "fair_odds": 238.14,
+            "expected_value": -0.9866,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -28908,10 +29041,12 @@
             "draw_distance_score": 51.0
           },
           "ev_snapshot": {
-            "composite_score": 53.75,
-            "model_win_prob": 0.0719,
-            "fair_odds": 13.9,
-            "expected_value": 0.5823
+            "composite_score": 58.89,
+            "model_win_prob": 0.1109,
+            "fair_odds": 9.02,
+            "expected_value": 1.4401,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -29334,10 +29469,12 @@
             "draw_distance_score": 66.0
           },
           "ev_snapshot": {
-            "composite_score": 55.85,
-            "model_win_prob": 0.0857,
-            "fair_odds": 11.67,
-            "expected_value": -0.0572
+            "composite_score": 57.23,
+            "model_win_prob": 0.0859,
+            "fair_odds": 11.64,
+            "expected_value": -0.0549,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -29761,10 +29898,12 @@
             "draw_distance_score": 50.6
           },
           "ev_snapshot": {
-            "composite_score": 50.15,
-            "model_win_prob": 0.0533,
-            "fair_odds": 18.77,
-            "expected_value": 0.2254
+            "composite_score": 46.73,
+            "model_win_prob": 0.0171,
+            "fair_odds": 58.63,
+            "expected_value": -0.6077,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -30188,10 +30327,12 @@
             "draw_distance_score": 49.0
           },
           "ev_snapshot": {
-            "composite_score": 55.01,
-            "model_win_prob": 0.0799,
-            "fair_odds": 12.52,
-            "expected_value": -0.5127
+            "composite_score": 57.4,
+            "model_win_prob": 0.0881,
+            "fair_odds": 11.36,
+            "expected_value": -0.4628,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -30542,10 +30683,12 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 49.19,
-            "model_win_prob": 0.0492,
-            "fair_odds": 20.33,
-            "expected_value": 0.2296
+            "composite_score": 41.97,
+            "model_win_prob": 0.0082,
+            "fair_odds": 121.95,
+            "expected_value": -0.795,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -30969,10 +31112,12 @@
             "draw_distance_score": 52.0
           },
           "ev_snapshot": {
-            "composite_score": 48.84,
-            "model_win_prob": 0.0478,
-            "fair_odds": 20.93,
-            "expected_value": -0.4268
+            "composite_score": 48.35,
+            "model_win_prob": 0.0219,
+            "fair_odds": 45.63,
+            "expected_value": -0.737,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         }
       ]
@@ -31531,10 +31676,12 @@
             "draw_distance_score": 72.0
           },
           "ev_snapshot": {
-            "composite_score": 66.31,
-            "model_win_prob": 0.1603,
-            "fair_odds": 6.24,
-            "expected_value": 1.0836
+            "composite_score": 62.57,
+            "model_win_prob": 0.1539,
+            "fair_odds": 6.5,
+            "expected_value": 1.0006,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -31979,10 +32126,12 @@
             "draw_distance_score": 51.2
           },
           "ev_snapshot": {
-            "composite_score": 53.34,
-            "model_win_prob": 0.0543,
-            "fair_odds": 18.4,
-            "expected_value": 1.0105
+            "composite_score": 55.68,
+            "model_win_prob": 0.0533,
+            "fair_odds": 18.76,
+            "expected_value": 0.9727,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -32409,10 +32558,12 @@
             "draw_distance_score": 50.3
           },
           "ev_snapshot": {
-            "composite_score": 62.52,
-            "model_win_prob": 0.1169,
-            "fair_odds": 8.56,
-            "expected_value": 3.0905
+            "composite_score": 60.32,
+            "model_win_prob": 0.1089,
+            "fair_odds": 9.18,
+            "expected_value": 2.8131,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -32837,10 +32988,12 @@
             "draw_distance_score": 66.0
           },
           "ev_snapshot": {
-            "composite_score": 54.0,
-            "model_win_prob": 0.0575,
-            "fair_odds": 17.4,
-            "expected_value": -0.6323
+            "composite_score": 54.59,
+            "model_win_prob": 0.0451,
+            "fair_odds": 22.16,
+            "expected_value": -0.7112,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -33269,10 +33422,12 @@
             "draw_distance_score": 71.4
           },
           "ev_snapshot": {
-            "composite_score": 59.75,
-            "model_win_prob": 0.0927,
-            "fair_odds": 10.78,
-            "expected_value": 0.3911
+            "composite_score": 59.57,
+            "model_win_prob": 0.0969,
+            "fair_odds": 10.32,
+            "expected_value": 0.4539,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -33704,10 +33859,12 @@
             "draw_distance_score": 72.0
           },
           "ev_snapshot": {
-            "composite_score": 58.67,
-            "model_win_prob": 0.0848,
-            "fair_odds": 11.79,
-            "expected_value": -0.6863
+            "composite_score": 58.46,
+            "model_win_prob": 0.0818,
+            "fair_odds": 12.22,
+            "expected_value": -0.6972,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -34139,10 +34296,12 @@
             "draw_distance_score": 73.7
           },
           "ev_snapshot": {
-            "composite_score": 55.07,
-            "model_win_prob": 0.0628,
-            "fair_odds": 15.92,
-            "expected_value": -0.5791
+            "composite_score": 55.64,
+            "model_win_prob": 0.053,
+            "fair_odds": 18.86,
+            "expected_value": -0.6447,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -34573,10 +34732,12 @@
             "draw_distance_score": 63.0
           },
           "ev_snapshot": {
-            "composite_score": 56.81,
-            "model_win_prob": 0.0726,
-            "fair_odds": 13.78,
-            "expected_value": -0.5354
+            "composite_score": 57.7,
+            "model_win_prob": 0.0727,
+            "fair_odds": 13.76,
+            "expected_value": -0.5348,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -35007,10 +35168,12 @@
             "draw_distance_score": 48.0
           },
           "ev_snapshot": {
-            "composite_score": 53.48,
-            "model_win_prob": 0.055,
-            "fair_odds": 18.18,
-            "expected_value": -0.483
+            "composite_score": 54.01,
+            "model_win_prob": 0.0412,
+            "fair_odds": 24.25,
+            "expected_value": -0.6124,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -35439,10 +35602,12 @@
             "draw_distance_score": 71.3
           },
           "ev_snapshot": {
-            "composite_score": 50.7,
-            "model_win_prob": 0.0436,
-            "fair_odds": 22.93,
-            "expected_value": -0.1278
+            "composite_score": 51.03,
+            "model_win_prob": 0.0261,
+            "fair_odds": 38.33,
+            "expected_value": -0.4782,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -35871,10 +36036,12 @@
             "draw_distance_score": 62.0
           },
           "ev_snapshot": {
-            "composite_score": 63.66,
-            "model_win_prob": 0.1285,
-            "fair_odds": 7.78,
-            "expected_value": 2.854
+            "composite_score": 64.67,
+            "model_win_prob": 0.2127,
+            "fair_odds": 4.7,
+            "expected_value": 5.3822,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -36303,10 +36470,12 @@
             "draw_distance_score": 63.0
           },
           "ev_snapshot": {
-            "composite_score": 56.55,
-            "model_win_prob": 0.071,
-            "fair_odds": 14.08,
-            "expected_value": -0.2968
+            "composite_score": 55.78,
+            "model_win_prob": 0.0542,
+            "fair_odds": 18.46,
+            "expected_value": -0.4636,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         }
       ]
@@ -36756,10 +36925,12 @@
             "draw_distance_score": 58.3
           },
           "ev_snapshot": {
-            "composite_score": 53.18,
-            "model_win_prob": 0.0507,
-            "fair_odds": 19.72,
-            "expected_value": -0.5183
+            "composite_score": 55.12,
+            "model_win_prob": 0.0403,
+            "fair_odds": 24.83,
+            "expected_value": -0.6175,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -37182,10 +37353,12 @@
             "draw_distance_score": 69.0
           },
           "ev_snapshot": {
-            "composite_score": 56.2,
-            "model_win_prob": 0.0652,
-            "fair_odds": 15.34,
-            "expected_value": 0.5647
+            "composite_score": 54.32,
+            "model_win_prob": 0.0356,
+            "fair_odds": 28.07,
+            "expected_value": -0.1449,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -37608,10 +37781,12 @@
             "draw_distance_score": 65.7
           },
           "ev_snapshot": {
-            "composite_score": 61.94,
-            "model_win_prob": 0.1052,
-            "fair_odds": 9.51,
-            "expected_value": 0.8933
+            "composite_score": 64.51,
+            "model_win_prob": 0.1709,
+            "fair_odds": 5.85,
+            "expected_value": 2.0756,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -38034,10 +38209,12 @@
             "draw_distance_score": 66.6
           },
           "ev_snapshot": {
-            "composite_score": 60.67,
-            "model_win_prob": 0.0947,
-            "fair_odds": 10.56,
-            "expected_value": -0.1856
+            "composite_score": 64.9,
+            "model_win_prob": 0.1814,
+            "fair_odds": 5.51,
+            "expected_value": 0.5603,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -38424,10 +38601,12 @@
             "draw_distance_score": 76.7
           },
           "ev_snapshot": {
-            "composite_score": 60.42,
-            "model_win_prob": 0.0927,
-            "fair_odds": 10.79,
-            "expected_value": -0.7404
+            "composite_score": 59.0,
+            "model_win_prob": 0.0733,
+            "fair_odds": 13.65,
+            "expected_value": -0.7949,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -38850,10 +39029,12 @@
             "draw_distance_score": 71.8
           },
           "ev_snapshot": {
-            "composite_score": 63.67,
-            "model_win_prob": 0.1215,
-            "fair_odds": 8.23,
-            "expected_value": 0.5801
+            "composite_score": 59.5,
+            "model_win_prob": 0.0791,
+            "fair_odds": 12.64,
+            "expected_value": 0.0285,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -39276,10 +39457,12 @@
             "draw_distance_score": 82.0
           },
           "ev_snapshot": {
-            "composite_score": 62.43,
-            "model_win_prob": 0.1096,
-            "fair_odds": 9.12,
-            "expected_value": -0.3752
+            "composite_score": 63.11,
+            "model_win_prob": 0.1378,
+            "fair_odds": 7.26,
+            "expected_value": -0.2148,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -39702,10 +39885,12 @@
             "draw_distance_score": 56.3
           },
           "ev_snapshot": {
-            "composite_score": 51.03,
-            "model_win_prob": 0.0424,
-            "fair_odds": 23.58,
-            "expected_value": 0.7812
+            "composite_score": 50.01,
+            "model_win_prob": 0.0184,
+            "fair_odds": 54.47,
+            "expected_value": -0.2289,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -40130,10 +40315,12 @@
             "draw_distance_score": 71.0
           },
           "ev_snapshot": {
-            "composite_score": 49.45,
-            "model_win_prob": 0.0372,
-            "fair_odds": 26.9,
-            "expected_value": -0.6617
+            "composite_score": 51.0,
+            "model_win_prob": 0.0214,
+            "fair_odds": 46.77,
+            "expected_value": -0.8054,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -40557,10 +40744,12 @@
             "draw_distance_score": 68.5
           },
           "ev_snapshot": {
-            "composite_score": 61.09,
-            "model_win_prob": 0.098,
-            "fair_odds": 10.2,
-            "expected_value": 2.333
+            "composite_score": 56.22,
+            "model_win_prob": 0.0478,
+            "fair_odds": 20.94,
+            "expected_value": 0.624,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -40983,10 +41172,12 @@
             "draw_distance_score": 72.2
           },
           "ev_snapshot": {
-            "composite_score": 61.36,
-            "model_win_prob": 0.1003,
-            "fair_odds": 9.97,
-            "expected_value": 0.003
+            "composite_score": 62.41,
+            "model_win_prob": 0.1238,
+            "fair_odds": 8.08,
+            "expected_value": 0.2379,
+            "is_positive_ev": true,
+            "is_strong_value": false
           }
         },
         {
@@ -41409,10 +41600,12 @@
             "draw_distance_score": 75.7
           },
           "ev_snapshot": {
-            "composite_score": 59.01,
-            "model_win_prob": 0.0824,
-            "fair_odds": 12.13,
-            "expected_value": 1.3905
+            "composite_score": 58.75,
+            "model_win_prob": 0.0704,
+            "fair_odds": 14.21,
+            "expected_value": 1.0411,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         }
       ]
@@ -41957,10 +42150,12 @@
             "draw_distance_score": 65.0
           },
           "ev_snapshot": {
-            "composite_score": 68.82,
-            "model_win_prob": 0.2118,
-            "fair_odds": 4.72,
-            "expected_value": 2.3891
+            "composite_score": 66.8,
+            "model_win_prob": 0.2644,
+            "fair_odds": 3.78,
+            "expected_value": 3.2306,
+            "is_positive_ev": true,
+            "is_strong_value": true
           }
         },
         {
@@ -42394,10 +42589,12 @@
             "draw_distance_score": 71.3
           },
           "ev_snapshot": {
-            "composite_score": 57.18,
-            "model_win_prob": 0.0803,
-            "fair_odds": 12.46,
-            "expected_value": -0.5264
+            "composite_score": 61.28,
+            "model_win_prob": 0.1132,
+            "fair_odds": 8.83,
+            "expected_value": -0.3322,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -42826,10 +43023,12 @@
             "draw_distance_score": 45.0
           },
           "ev_snapshot": {
-            "composite_score": 55.06,
-            "model_win_prob": 0.0673,
-            "fair_odds": 14.86,
-            "expected_value": -0.3271
+            "composite_score": 60.14,
+            "model_win_prob": 0.0949,
+            "fair_odds": 10.54,
+            "expected_value": -0.0509,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -43260,10 +43459,12 @@
             "draw_distance_score": 72.0
           },
           "ev_snapshot": {
-            "composite_score": 54.68,
-            "model_win_prob": 0.0652,
-            "fair_odds": 15.33,
-            "expected_value": -0.6608
+            "composite_score": 59.76,
+            "model_win_prob": 0.0896,
+            "fair_odds": 11.16,
+            "expected_value": -0.5342,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -43507,10 +43708,12 @@
             "draw_distance_score": 52.0
           },
           "ev_snapshot": {
-            "composite_score": 58.12,
-            "model_win_prob": 0.0868,
-            "fair_odds": 11.52,
-            "expected_value": -0.5311
+            "composite_score": 63.25,
+            "model_win_prob": 0.1531,
+            "fair_odds": 6.53,
+            "expected_value": -0.173,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -43935,10 +44138,12 @@
             "draw_distance_score": 57.0
           },
           "ev_snapshot": {
-            "composite_score": 64.52,
-            "model_win_prob": 0.148,
-            "fair_odds": 6.76,
-            "expected_value": 4.1789
+            "composite_score": 58.26,
+            "model_win_prob": 0.0711,
+            "fair_odds": 14.07,
+            "expected_value": 1.4874,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -44369,10 +44574,12 @@
             "draw_distance_score": 67.9
           },
           "ev_snapshot": {
-            "composite_score": 55.97,
-            "model_win_prob": 0.0726,
-            "fair_odds": 13.77,
-            "expected_value": -0.3609
+            "composite_score": 60.05,
+            "model_win_prob": 0.0936,
+            "fair_odds": 10.68,
+            "expected_value": -0.1763,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -44776,10 +44983,12 @@
             "draw_distance_score": 55.0
           },
           "ev_snapshot": {
-            "composite_score": 46.16,
-            "model_win_prob": 0.0321,
-            "fair_odds": 31.18,
-            "expected_value": 0.4751
+            "composite_score": 44.66,
+            "model_win_prob": 0.0088,
+            "fair_odds": 114.11,
+            "expected_value": -0.5969,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -45219,10 +45428,12 @@
             "draw_distance_score": 59.0
           },
           "ev_snapshot": {
-            "composite_score": 56.43,
-            "model_win_prob": 0.0754,
-            "fair_odds": 13.26,
-            "expected_value": -0.6456
+            "composite_score": 54.67,
+            "model_win_prob": 0.0409,
+            "fair_odds": 24.44,
+            "expected_value": -0.8077,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -45504,10 +45715,12 @@
             "draw_distance_score": 44.0
           },
           "ev_snapshot": {
-            "composite_score": 53.51,
-            "model_win_prob": 0.0591,
-            "fair_odds": 16.92,
-            "expected_value": -0.2906
+            "composite_score": 52.39,
+            "model_win_prob": 0.0288,
+            "fair_odds": 34.72,
+            "expected_value": -0.6543,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -45948,10 +46161,12 @@
             "draw_distance_score": 66.0
           },
           "ev_snapshot": {
-            "composite_score": 54.07,
-            "model_win_prob": 0.062,
-            "fair_odds": 16.14,
-            "expected_value": 0.859
+            "composite_score": 53.11,
+            "model_win_prob": 0.0322,
+            "fair_odds": 31.08,
+            "expected_value": -0.0346,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         },
         {
@@ -46183,10 +46398,12 @@
             "draw_distance_score": 44.0
           },
           "ev_snapshot": {
-            "composite_score": 48.64,
-            "model_win_prob": 0.0394,
-            "fair_odds": 25.37,
-            "expected_value": 1.0888
+            "composite_score": 45.14,
+            "model_win_prob": 0.0094,
+            "fair_odds": 105.91,
+            "expected_value": -0.4996,
+            "is_positive_ev": false,
+            "is_strong_value": false
           }
         }
       ]

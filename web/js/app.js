@@ -10,14 +10,14 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261209";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261209e";
-import { renderComparePanel } from "./compare_panel.js?v=20261209e";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261209e";
-import { initManualFetchController } from "./manual_fetch.js?v=20261209e";
+} from "./ev_engine.js?v=20261210";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210";
+import { renderComparePanel } from "./compare_panel.js?v=20261210";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210";
 
 const STORAGE_KEYS = {
-  preset: "hkjc_weight_preset_v2",
+  preset: "hkjc_weight_preset_v3",
   manualOdds: "hkjc_manual_odds_v1",
 };
 

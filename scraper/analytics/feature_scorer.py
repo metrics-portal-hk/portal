@@ -39,22 +39,25 @@ WEIGHT_PRESETS = {
             "draw_distance": 0.15,
         },
     },
-    "balanced": {
-        "label": "均衡",
+    "practical_opt": {
+        "label": "實戰優選",
         "weights": {
-            "rating": 0.15,
-            "form": 0.15,
-            "going": 0.20,
-            "pace_matrix": 0.20,
-            "trackwork": 0.15,
-            "draw_distance": 0.15,
+            "rating": 0.30,
+            "form": 0.35,
+            "going": 0.15,
+            "pace_matrix": 0.10,
+            "trackwork": 0.05,
+            "draw_distance": 0.05,
         },
     },
 }
 
-DEFAULT_PRESET_KEY = "balanced"
+DEFAULT_PRESET_KEY = "practical_opt"
 DEFAULT_WEIGHTS = dict(WEIGHT_PRESETS[DEFAULT_PRESET_KEY]["weights"])
-DEFAULT_SOFTMAX_TEMP = 12.0
+DEFAULT_SOFTMAX_TEMP = 6.5
+EV_MIN_WIN_PROB = 0.08
+EV_MAX_ODDS = 35.0
+STRONG_VALUE_MIN_WIN_PROB = 0.15
 
 
 def _clamp(val: float, lo: float = 5.0, hi: float = 98.0) -> float:
@@ -393,9 +396,18 @@ def recalculate_race_ev(
         fair_odds = round(1.0 / prob, 2) if prob > 0 else None
         win_odds = h.get("win_odds")
         ev = round(prob * float(win_odds) - 1.0, 4) if isinstance(win_odds, (int, float)) and win_odds > 1.0 else None
+        is_pos_ev = bool(
+            ev is not None
+            and ev > 0.0
+            and prob >= EV_MIN_WIN_PROB
+            and float(win_odds) <= EV_MAX_ODDS
+        )
+        is_strong_val = bool(is_pos_ev and prob >= STRONG_VALUE_MIN_WIN_PROB)
         h["ev_snapshot"] = {
             "composite_score": round(comp, 2),
             "model_win_prob": round(prob, 4),
             "fair_odds": fair_odds,
             "expected_value": ev,
+            "is_positive_ev": is_pos_ev,
+            "is_strong_value": is_strong_val,
         }

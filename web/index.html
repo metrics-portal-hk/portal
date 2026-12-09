@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23059669'/><text x='16' y='22' text-anchor='middle' font-size='15' font-weight='bold' fill='white' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261209e" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261210" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -109,8 +109,8 @@
           <h3>排位表與值博率總覽</h3>
           <div class="filter-pills" id="filterPills">
             <button type="button" class="pill active" data-filter="all">全部馬匹</button>
-            <button type="button" class="pill" data-filter="positive">正值博率 (EV &gt; 0%)</button>
-            <button type="button" class="pill" data-filter="longshot">冷門／半冷高值博 (EV ≥ 15%, 賠率 ≥ 6)</button>
+            <button type="button" class="pill" data-filter="positive">正值博 (EV &gt; 0%, 勝率 ≥ 8%, 賠率 ≤ 35)</button>
+            <button type="button" class="pill" data-filter="longshot">半冷高值博 (EV ≥ 15%, 6 ≤ 賠率 ≤ 35)</button>
             <button type="button" class="pill" data-filter="signals" id="signalsFilterPill">有異動訊號馬匹</button>
           </div>
         </div>
@@ -262,6 +262,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261209e"></script>
+  <script type="module" src="./js/app.js?v=20261210"></script>
 </body>
 </html>

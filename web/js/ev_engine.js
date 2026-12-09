@@ -41,20 +41,20 @@ export const WEIGHT_PRESETS = [
     },
   },
   {
-    key: "balanced",
-    label: "均衡",
+    key: "practical_opt",
+    label: "實戰優選",
     weights: {
-      rating: 15,
-      form: 15,
-      going: 20,
-      pace_matrix: 20,
-      trackwork: 15,
-      draw_distance: 15,
+      rating: 30,
+      form: 35,
+      going: 15,
+      pace_matrix: 10,
+      trackwork: 5,
+      draw_distance: 5,
     },
   },
 ];
 
-export const DEFAULT_PRESET_KEY = "balanced";
+export const DEFAULT_PRESET_KEY = "practical_opt";
 
 export function getPresetByKey(key) {
   return WEIGHT_PRESETS.find((p) => p.key === key) || WEIGHT_PRESETS.find((p) => p.key === DEFAULT_PRESET_KEY);
@@ -71,7 +71,12 @@ export const WEIGHT_DEFINITIONS = [
   { key: "draw_distance", label: "檔位與同程表現", desc: "馬場排檔統計與同程過往戰績" },
 ];
 
-export const DEFAULT_TEMPERATURE = 12.0;
+export const DEFAULT_TEMPERATURE = 6.5;
+
+// 正值博雙重過濾門檻（剔除 50-99 倍無勝望大冷雜訊）
+export const EV_MIN_WIN_PROB = 0.08;       // 模型估算勝率 >= 8%
+export const EV_MAX_ODDS = 35.0;           // 獨贏賠率 <= 35.0
+export const STRONG_VALUE_MIN_PROB = 0.15; // 實力值博：EV > 0% 且 勝率 >= 15%
 
 // 冷門／半冷高值博判定門檻
 export const LONGSHOT_EV_THRESHOLD = 0.15; // +15%
@@ -154,7 +159,9 @@ export function evaluateRace(race, weights, temperature, goingCategory, manualOd
       ev: null,
       overlayRatio: null,
       isPositiveEv: false,
+      isStrongValue: false,
       isLongshotValue: false,
+      evFilterNote: "",
     };
     computedBySaddle.set(h.saddle_no, item);
     if (!h.scratched) {
@@ -177,8 +184,18 @@ export function evaluateRace(race, weights, temperature, goingCategory, manualOd
         const ev = prob * item.effectiveOdds - 1.0;
         item.ev = ev;
         item.overlayRatio = item.fairOdds ? item.effectiveOdds / item.fairOdds : null;
-        item.isPositiveEv = ev > 0;
-        item.isLongshotValue = ev >= LONGSHOT_EV_THRESHOLD && item.effectiveOdds >= LONGSHOT_MIN_ODDS;
+
+        const passesProb = prob >= EV_MIN_WIN_PROB;
+        const passesMaxOdds = item.effectiveOdds <= EV_MAX_ODDS;
+        item.isPositiveEv = ev > 0 && passesProb && passesMaxOdds;
+        item.isStrongValue = item.isPositiveEv && prob >= STRONG_VALUE_MIN_PROB;
+        item.isLongshotValue =
+          item.isPositiveEv && ev >= LONGSHOT_EV_THRESHOLD && item.effectiveOdds >= LONGSHOT_MIN_ODDS;
+
+        if (ev > 0 && !item.isPositiveEv) {
+          if (!passesMaxOdds) item.evFilterNote = "賠率>35略過";
+          else if (!passesProb) item.evFilterNote = "勝率<8%略過";
+        }
       }
     });
   }

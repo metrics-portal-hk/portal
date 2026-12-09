@@ -785,6 +785,15 @@ body {
 .going-slow { background: #dbeafe; color: #1e40af; }
 .going-bal { background: #f1f5f9; color: #334155; }
 
+.badge-strong-value {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
 .badge-longshot {
   background: #059669;
   color: #ffffff;
@@ -792,6 +801,11 @@ body {
   padding: 1px 6px;
   border-radius: 4px;
   font-weight: 700;
+}
+
+.ev-filtered-note {
+  color: #94a3b8;
+  font-size: 10.5px;
 }
 
 .badge-scratched {
@@ -905,6 +919,14 @@ body {
 
 .race-table tbody tr:hover {
   background: #f8fafc;
+}
+
+.race-table tbody tr.row-strong-value {
+  background: #eff6ff;
+}
+
+.race-table tbody tr.row-strong-value:hover {
+  background: #dbeafe;
 }
 
 .race-table tbody tr.row-longshot {
@@ -1741,6 +1763,11 @@ body {
     border-radius: 8px;
     padding: 11px;
     box-shadow: var(--shadow-sm);
+  }
+
+  .race-table tbody tr.row-strong-value {
+    border-color: #3b82f6;
+    background: #eff6ff;
   }
 
   .race-table tbody tr.row-longshot {

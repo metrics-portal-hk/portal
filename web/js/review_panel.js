@@ -3,7 +3,7 @@
  * 對比模型預測首選、正值博率（EV > 0）與冷門高值博策略對實際前 3 名與馬會獨贏派彩的理論回報與命中率。
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261209";
+import { evaluateRace } from "./ev_engine.js?v=20261210";
 
 const STAKE_PER_BET = 10; // 香港賽馬會每注 $10 標準單位
 
@@ -323,7 +323,7 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary) {
 
       <div class="strategy-card">
         <div class="strategy-head">
-          <span>正值博率策略（EV &gt; 0% 各買 $10）</span>
+          <span>正值博率策略（EV &gt; 0%・勝率 ≥ 8%・賠率 ≤ 35）</span>
           <span class="review-badge ${ev.winHits > 0 ? "hit" : "neutral"}">命中 ${ev.winHits} 頭馬 / ${ev.top3Hits} 三甲</span>
         </div>
         <div class="strategy-picks">${evPicksHtml}</div>
@@ -336,7 +336,7 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary) {
 
       <div class="strategy-card">
         <div class="strategy-head">
-          <span>冷門／半冷高值博策略（EV ≥ 15%, 賠率 ≥ 6）</span>
+          <span>半冷高值博策略（EV ≥ 15%, 6 ≤ 賠率 ≤ 35, 勝率 ≥ 8%）</span>
           <span class="review-badge ${ls.winHits > 0 ? "hit" : "neutral"}">命中 ${ls.winHits} 頭馬 / ${ls.top3Hits} 三甲</span>
         </div>
         <div class="strategy-picks">${lsPicksHtml}</div>

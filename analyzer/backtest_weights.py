@@ -62,7 +62,11 @@ FIXED_SCHEMES: list[tuple[str, tuple[int, int, int, int, int, int]]] = [
     ("方案 A（著重評分）", (35, 20, 15, 10, 10, 10)),
     ("方案 B（著重近況）", (15, 30, 10, 10, 25, 10)),
     ("方案 C（著重場地）", (10, 10, 25, 25, 15, 15)),
-    ("方案 D（均衡）", (15, 15, 20, 20, 15, 15)),
+    ("方案 D（舊均衡）", (15, 15, 20, 20, 15, 15)),
+]
+
+TAU_EXPERIMENT_SCHEMES: list[tuple[str, tuple[int, int, int, int, int, int]]] = FIXED_SCHEMES + [
+    ("方案 F（實戰優選改良版）", (30, 35, 15, 10, 5, 5)),
 ]
 
 
@@ -562,8 +566,10 @@ def evaluate_weights_on_races(
     weights_pct: tuple[int, int, int, int, int, int],
     temperature: float = DEFAULT_SOFTMAX_TEMP,
     collect_details: bool = False,
+    min_ev_win_prob: float = 0.0,
+    max_ev_odds: Optional[float] = None,
 ) -> dict[str, Any]:
-    """計算指定權重組合於一組賽事上的所有回測指標。"""
+    """計算指定權重組合於一組賽事上的所有回測指標（支援最低勝率與賠率上限雙重過濾）。"""
     w0, w1, w2, w3, w4, w5 = (x / 100.0 for x in weights_pct)
     inv_t = 1.0 / temperature
 
@@ -625,19 +631,24 @@ def evaluate_weights_on_races(
             odds = h["odds"]
             if odds is None:
                 continue
-            ev = probs[idx] * odds - 1.0
-            if ev > 0.0:
+            prob = probs[idx]
+            ev = prob * odds - 1.0
+
+            passes_prob = prob >= min_ev_win_prob
+            passes_odds = (max_ev_odds is None) or (odds <= max_ev_odds)
+
+            if ev > 0.0 and passes_prob and passes_odds:
                 ev_bets += 1
                 ev_stake += STAKE_PER_BET
                 if h["is_winner"]:
                     ev_win_hits += 1
                     ev_payout += h["win_payout_100"]
                     if collect_details:
-                        race_ev_hits.append((h, ev, probs[idx]))
+                        race_ev_hits.append((h, ev, prob))
                 if h["is_top3"]:
                     ev_top3_hits += 1
                     if collect_details:
-                        race_ev_top3.append((h, ev, probs[idx]))
+                        race_ev_top3.append((h, ev, prob))
 
                 if ev >= LONGSHOT_EV_THRESHOLD and odds >= LONGSHOT_MIN_ODDS:
                     ls_bets += 1
@@ -646,7 +657,7 @@ def evaluate_weights_on_races(
                         ls_win_hits += 1
                         ls_payout += h["win_payout_100"]
                         if collect_details:
-                            race_ls_hits.append((h, ev, probs[idx]))
+                            race_ls_hits.append((h, ev, prob))
                     if h["is_top3"]:
                         ls_top3_hits += 1
 
@@ -876,13 +887,212 @@ def print_markdown_report(
     return report_text
 
 
+def run_tau_filter_experiment(anchor_date: str = "2026-12-09") -> str:
+    """利用本地快取的三個賽馬日（共 29 場）執行 τ=12.0(原版) vs τ=7.5 vs τ=6.5 + 雙重過濾門檻驗證。"""
+    today_ds = load_today_dataset(anchor_date)
+    all_datasets = [today_ds]
+    for fname in ("2026-12-06_ST.json", "2026-12-02_HV.json"):
+        p = BACKTEST_CACHE_DIR / fname
+        if p.exists():
+            all_datasets.append(json.loads(p.read_text(encoding="utf-8")))
+
+    today_recs = _extract_fast_race_records([today_ds])
+    all3_recs = _extract_fast_race_records(all_datasets)
+
+    configs = [
+        ("原版基準 (τ=12.0, 無過濾)", 12.0, 0.0, None),
+        ("τ=7.5 + 過濾 (勝率≥8%, 賠率≤35)", 7.5, 0.08, 35.0),
+        ("τ=6.5 + 過濾 (勝率≥8%, 賠率≤35)", 6.5, 0.08, 35.0),
+    ]
+
+    lines: list[str] = []
+    lines.append("# Softmax 溫度參數（τ）與雙重過濾門檻快速驗證報告\n")
+    lines.append(f"- 樣本：2026-12-09 跑馬地 (9場)、2026-12-06 沙田 (11場)、2026-12-02 跑馬地 (9場)，共 **{len(all3_recs)} 場**")
+    lines.append("- 過濾規則：正值博推薦須同時滿足 `EV > 0%`、`模型勝率 ≥ 8%`、`獨贏賠率 ≤ 35.0`；冷門高值博須滿足 `EV ≥ 15%`、`6.0 ≤ 賠率 ≤ 35.0`、`模型勝率 ≥ 8%`。\n")
+
+    def render_section(title: str, recs: list[dict[str, Any]]) -> None:
+        lines.append(f"## {title}\n")
+        for cfg_label, tau, min_p, max_o in configs:
+            lines.append(f"### {cfg_label}\n")
+            lines.append(
+                "| 方案 | 權重比例 (評/近/地/矩/操/檔) | 首選獨贏 (ROI) | 首選位置 | 前三包辦頭馬 | 正值博注數 | 正值博命中 | 正值博淨ROI (投入/派彩) | 冷門高值博 (命中/注數/淨ROI) |"
+            )
+            lines.append("| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+            for name, w in TAU_EXPERIMENT_SCHEMES:
+                r = evaluate_weights_on_races(
+                    recs,
+                    w,
+                    temperature=tau,
+                    min_ev_win_prob=min_p,
+                    max_ev_odds=max_o,
+                )
+                lines.append(
+                    f"| {name} | `{_fmt_weights(w)}` "
+                    f"| {r['top1_win_hits']}/{r['total_races']} ({r['top1_win_roi']:+.1f}%) "
+                    f"| {r['top1_place_hits']}/{r['total_races']} ({r['top1_place_rate']:.1f}%) "
+                    f"| {r['top3_cover_win']}/{r['total_races']} ({r['top3_cover_win_rate']:.1f}%) "
+                    f"| **{r['ev_bets']} 注** "
+                    f"| {r['ev_win_hits']} 次 "
+                    f"| **{r['ev_roi']:+.1f}%** (${r['ev_stake']:,.0f}/${r['ev_payout']:,.0f}) "
+                    f"| {r['ls_win_hits']}/{r['ls_bets']}注 (**{r['ls_roi']:+.1f}%**) |"
+                )
+            lines.append("")
+
+    render_section("一、近三個香港本地賽馬日合計（共 29 場）", all3_recs)
+    render_section("二、今日單日（2026-12-09 跑馬地 9 場）", today_recs)
+
+    report = "\n".join(lines)
+    (BACKTEST_CACHE_DIR / "tau_experiment_report.md").write_text(report, encoding="utf-8")
+    print(report)
+    return report
+
+
+def run_strategy_check(anchor_date: str = "2026-12-09") -> str:
+    """針對 τ=6.5 + 方案 F (30/35/15/10/5/5) + 勝率≥8% + 賠率≤35.0 測試高門檻正值博與每場 Top-1 EV 單選。"""
+    today_ds = load_today_dataset(anchor_date)
+    all_datasets = [today_ds]
+    for fname in ("2026-12-06_ST.json", "2026-12-02_HV.json"):
+        p = BACKTEST_CACHE_DIR / fname
+        if p.exists():
+            all_datasets.append(json.loads(p.read_text(encoding="utf-8")))
+
+    all3_recs = _extract_fast_race_records(all_datasets)
+    today_recs = _extract_fast_race_records([today_ds])
+
+    weights_f = (30, 35, 15, 10, 5, 5)
+    w0, w1, w2, w3, w4, w5 = (x / 100.0 for x in weights_f)
+    tau = 6.5
+    inv_t = 1.0 / tau
+    min_prob = 0.08
+    max_odds = 35.0
+
+    strategies = [
+        ("基準：正值博全選 (EV > 0%)", 0.0, False),
+        ("高門檻正值博 (EV ≥ +15%)", 0.15, False),
+        ("高門檻正值博 (EV ≥ +20%)", 0.20, False),
+        ("每場最強值博單選 Top-1 EV (EV ≥ +15%)", 0.15, True),
+        ("每場最強值博單選 Top-1 EV (EV > 0%)", 0.0, True),
+    ]
+
+    def eval_strat(recs: list[dict[str, Any]], min_ev: float, top1_only: bool) -> dict[str, Any]:
+        bets = 0
+        win_hits = 0
+        place_hits = 0
+        win_payout = 0.0
+        place_payout = 0.0
+        hit_list: list[str] = []
+
+        for rec in recs:
+            horses = rec["horses"]
+            scores = [
+                w0 * h["feats"][0]
+                + w1 * h["feats"][1]
+                + w2 * h["feats"][2]
+                + w3 * h["feats"][3]
+                + w4 * h["feats"][4]
+                + w5 * h["feats"][5]
+                for h in horses
+            ]
+            max_s = max(scores)
+            exps = [math.exp((s - max_s) * inv_t) for s in scores]
+            sum_e = sum(exps)
+            probs = [e / sum_e for e in exps]
+
+            cands = []
+            for h, prob in zip(horses, probs):
+                odds = h["odds"]
+                if odds is None:
+                    continue
+                ev = prob * odds - 1.0
+                passes_ev = (ev > 0.0) if min_ev == 0.0 else (ev >= min_ev)
+                if passes_ev and prob >= min_prob and odds <= max_odds:
+                    cands.append((ev, prob, h))
+
+            if not cands:
+                continue
+
+            cands.sort(key=lambda x: x[0], reverse=True)
+            chosen = cands[:1] if top1_only else cands
+
+            for ev_val, prob_val, h in chosen:
+                bets += 1
+                if h["is_winner"]:
+                    win_hits += 1
+                    win_payout += h["win_payout_100"]
+                    hit_list.append(
+                        f"{rec['date'][5:]} R{rec['race_no']} {h['saddle_no']}號{h['horse_name']} (終賠{h['odds']}倍, 勝率{prob_val*100:.1f}%, EV+{ev_val*100:.0f}%, 獨贏派${h['win_payout_100']:.0f})"
+                    )
+                if h["is_top3"]:
+                    place_hits += 1
+                    place_payout += h["place_payout_100"]
+
+        stake = bets * STAKE_PER_BET
+        win_roi = ((win_payout - stake) / stake * 100.0) if stake > 0 else 0.0
+        place_roi = ((place_payout - stake) / stake * 100.0) if stake > 0 else 0.0
+        return {
+            "bets": bets,
+            "win_hits": win_hits,
+            "place_hits": place_hits,
+            "stake": stake,
+            "win_payout": round(win_payout, 1),
+            "win_roi": win_roi,
+            "place_payout": round(place_payout, 1),
+            "place_roi": place_roi,
+            "hit_list": hit_list,
+        }
+
+    lines: list[str] = []
+    lines.append("# 精選策略口徑最終確認（τ=6.5 ＋ 方案 F 30/35/15/10/5/5 ＋ 勝率≥8% ＋ 賠率≤35.0）\n")
+
+    for title, recs in [("一、三日合計（29 場）", all3_recs), ("二、今日單日（2026-12-09 9 場）", today_recs)]:
+        lines.append(f"## {title}\n")
+        lines.append("| 精選策略口徑 | 總注數 | 獨贏命中 (命中率) | 獨贏投入 / 派彩 | 獨贏淨ROI% | 位置入三甲 (入三甲率 / 位置平注ROI%) |")
+        lines.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+        for label, min_ev, top1_only in strategies:
+            r = eval_strat(recs, min_ev, top1_only)
+            wr = (r["win_hits"] / r["bets"] * 100.0) if r["bets"] else 0.0
+            pr = (r["place_hits"] / r["bets"] * 100.0) if r["bets"] else 0.0
+            lines.append(
+                f"| {label} | **{r['bets']} 注** | {r['win_hits']} 次 ({wr:.1f}%) "
+                f"| ${r['stake']:,.0f} / ${r['win_payout']:,.0f} | **{r['win_roi']:+.1f}%** "
+                f"| {r['place_hits']}/{r['bets']} ({pr:.1f}% / {r['place_roi']:+.1f}%) |"
+            )
+        lines.append("")
+
+    # 列出三日高門檻 EV>=15% 與 Top-1 EV 實際命中頭馬明細
+    top1_res = eval_strat(all3_recs, 0.15, True)
+    ev15_res = eval_strat(all3_recs, 0.15, False)
+    lines.append("### 三日實際命中頭馬明細")
+    lines.append("- **高門檻正值博 (EV ≥ +15%) 命中頭馬**：")
+    for item in ev15_res["hit_list"] or ["無"]:
+        lines.append(f"  - {item}")
+    lines.append("- **每場最強值博單選 Top-1 EV (EV ≥ +15%) 命中頭馬**：")
+    for item in top1_res["hit_list"] or ["無"]:
+        lines.append(f"  - {item}")
+
+    out = "\n".join(lines)
+    (BACKTEST_CACHE_DIR / "strategy_check_report.md").write_text(out, encoding="utf-8")
+    print(out)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="HKJC 模型權重三日無洩漏回測與網格搜索")
     parser.add_argument("--anchor-date", type=str, default="2026-12-09", help="基準賽馬日期")
     parser.add_argument("--prev-days", type=int, default=2, help="額外回溯之本地賽馬日數（預設 2）")
     parser.add_argument("--skip-scrape", action="store_true", help="僅使用本地已快取的回測資料執行分析")
     parser.add_argument("--force-rebuild", action="store_true", help="強制重建歷史賽馬日回測檔")
+    parser.add_argument("--tau-experiment", action="store_true", help="快速執行 τ=6.5 / 7.5 與雙重過濾門檻驗證")
+    parser.add_argument("--strategy-check", action="store_true", help="針對 τ=6.5 + 方案 F 測試高門檻與 Top-1 EV 策略口徑")
     args = parser.parse_args()
+
+    if args.tau_experiment:
+        run_tau_filter_experiment(anchor_date=args.anchor_date)
+        return
+
+    if args.strategy_check:
+        run_strategy_check(anchor_date=args.anchor_date)
+        return
 
     BACKTEST_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     today_ds = load_today_dataset(args.anchor_date)

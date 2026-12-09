@@ -83,30 +83,31 @@ function renderGoingCell(goingStats) {
 export function renderKpis(container, evaluatedList) {
   const active = evaluatedList.filter((x) => !x.horse.scratched);
   const posList = active.filter((x) => x.isPositiveEv);
+  const strongList = active.filter((x) => x.isStrongValue);
   const longshots = active.filter((x) => x.isLongshotValue);
 
   const topModel = [...active].sort((a, b) => (b.winProb ?? -1) - (a.winProb ?? -1))[0];
-  const topEv = [...active]
-    .filter((x) => x.ev !== null)
-    .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))[0];
+  const topEv = [...posList].sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))[0];
 
   container.innerHTML = `
     <div class="kpi-card">
-      <div class="kpi-label">參賽馬匹／正值博數</div>
+      <div class="kpi-label">參賽馬匹／有效正值博</div>
       <div class="kpi-value">${active.length} 匹 / ${posList.length} 匹</div>
-      <div class="kpi-sub">本場共 ${posList.length} 匹具正期望回報 (EV &gt; 0%)</div>
+      <div class="kpi-sub">符合 EV &gt; 0%・勝率 ≥ 8%・賠率 ≤ 35</div>
     </div>
     <div class="kpi-card highlight">
-      <div class="kpi-label">冷門／半冷高值博</div>
-      <div class="kpi-value">${longshots.length} 匹</div>
+      <div class="kpi-label">實力值博／半冷高值博</div>
+      <div class="kpi-value">${strongList.length} 匹 / ${longshots.length} 匹</div>
       <div class="kpi-sub">${
-        longshots.length > 0
-          ? longshots.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")
-          : "暫無達門檻馬匹（EV ≥ 15% 且賠率 ≥ 6）"
+        strongList.length > 0
+          ? `實力值博：${strongList.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")}`
+          : longshots.length > 0
+            ? `半冷值博：${longshots.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")}`
+            : "暫無達門檻馬匹（勝率 ≥ 15% 或 EV ≥ 15%）"
       }</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">模型估算首選</div>
+      <div class="kpi-label">模型估算首選（τ=6.5）</div>
       <div class="kpi-value">${
         topModel ? `${topModel.horse.saddle_no}號 ${escapeHtml(topModel.horse.horse_name)}` : "--"
       }</div>
@@ -117,14 +118,14 @@ export function renderKpis(container, evaluatedList) {
       }</div>
     </div>
     <div class="kpi-card highlight">
-      <div class="kpi-label">全場最高值博率</div>
+      <div class="kpi-label">本場最高有效值博率</div>
       <div class="kpi-value">${
         topEv ? `${topEv.horse.saddle_no}號 ${escapeHtml(topEv.horse.horse_name)}` : "--"
       }</div>
       <div class="kpi-sub">${
         topEv
-          ? `值博率 ${formatEv(topEv.ev)}・目前賠率 ${topEv.effectiveOdds?.toFixed(1)}（合理 ${topEv.fairOdds?.toFixed(1)}）`
-          : "請輸入獨贏賠率以計算值博率"
+          ? `值博率 ${formatEv(topEv.ev)}・勝率 ${formatPct(topEv.winProb)}・賠率 ${topEv.effectiveOdds?.toFixed(1)}`
+          : "本場無符合過濾門檻之正值博馬"
       }</div>
     </div>
   `;
@@ -215,6 +216,7 @@ export function renderRaceTable({
       const isSelected = selectedSaddles.has(h.saddle_no);
       const rowClasses = [];
       if (h.scratched) rowClasses.push("row-scratched");
+      else if (item.isStrongValue) rowClasses.push("row-strong-value");
       else if (item.isLongshotValue) rowClasses.push("row-longshot");
       else if (item.isPositiveEv) rowClasses.push("row-positive");
 
@@ -222,7 +224,7 @@ export function renderRaceTable({
       const probWidth = item.winProb ? Math.min(100, (item.winProb / maxProb) * 100) : 0;
 
       let evCls = "ev-neutral";
-      if (item.isLongshotValue) evCls = "ev-high";
+      if (item.isStrongValue || item.isLongshotValue) evCls = "ev-high";
       else if (item.isPositiveEv) evCls = "ev-pos";
       else if (item.ev !== null && item.ev < -0.15) evCls = "ev-neg";
 
@@ -235,6 +237,12 @@ export function renderRaceTable({
       else if (actualRank === 2) actualBadge = `<span class="actual-rank-badge r2">實際 亞軍</span>`;
       else if (actualRank === 3) actualBadge = `<span class="actual-rank-badge r3">實際 季軍</span>`;
       else if (typeof actualRank === "number") actualBadge = `<span class="actual-rank-badge">第${actualRank}名</span>`;
+
+      const evSubText = item.evFilterNote
+        ? `<span class="ev-filtered-note">${item.evFilterNote}</span>`
+        : item.overlayRatio
+          ? `倍數 ${item.overlayRatio.toFixed(2)}x`
+          : "待輸入賠率";
 
       return `
         <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}">
@@ -256,7 +264,8 @@ export function renderRaceTable({
               <span>${escapeHtml(h.horse_name)}</span>
               ${h.hot_favourite ? `<span class="badge-hot">大熱</span>` : ""}
               ${actualBadge}
-              ${item.isLongshotValue ? `<span class="badge-longshot">冷門值博</span>` : ""}
+              ${item.isStrongValue ? `<span class="badge-strong-value" title="EV > 0% 且模型勝率 ≥ 15%（賠率 ≤ 35）">實力值博</span>` : ""}
+              ${item.isLongshotValue ? `<span class="badge-longshot">半冷高值博</span>` : ""}
               ${h.scratched ? `<span class="badge-scratched">退出</span>` : ""}
             </div>
             <div class="horse-sub-line">
@@ -309,9 +318,7 @@ export function renderRaceTable({
           </td>
           <td class="col-ev cell-ev" data-label="值博率 (EV)">
             <div class="ev-value ${evCls}">${formatEv(item.ev)}</div>
-            <div class="ev-sub">${
-              item.overlayRatio ? `倍數 ${item.overlayRatio.toFixed(2)}x` : "待輸入賠率"
-            }</div>
+            <div class="ev-sub">${evSubText}</div>
           </td>
         </tr>
       `;
