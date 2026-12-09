@@ -201,6 +201,12 @@ export function renderRaceTable({
 
       const oddsVal = item.effectiveOdds !== null ? item.effectiveOdds : "";
       const disableCheck = !isSelected && selectedSaddles.size >= 4;
+      const actualRank = h.actual_result?.rank;
+      let actualBadge = "";
+      if (actualRank === 1) actualBadge = `<span class="actual-rank-badge r1">實際 冠軍</span>`;
+      else if (actualRank === 2) actualBadge = `<span class="actual-rank-badge r2">實際 亞軍</span>`;
+      else if (actualRank === 3) actualBadge = `<span class="actual-rank-badge r3">實際 季軍</span>`;
+      else if (typeof actualRank === "number") actualBadge = `<span class="actual-rank-badge">第${actualRank}名</span>`;
 
       return `
         <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}">
@@ -220,6 +226,7 @@ export function renderRaceTable({
           <td>
             <div class="horse-name-line">
               <span>${escapeHtml(h.horse_name)}</span>
+              ${actualBadge}
               ${item.isLongshotValue ? `<span class="badge-longshot">冷門值博</span>` : ""}
               ${h.scratched ? `<span class="badge-scratched">退出</span>` : ""}
             </div>

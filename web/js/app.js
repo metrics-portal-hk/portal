@@ -12,6 +12,7 @@ import {
 } from "./ev_engine.js";
 import { renderKpis, renderRaceTable } from "./table_view.js";
 import { renderComparePanel } from "./compare_panel.js";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js";
 
 const STORAGE_KEYS = {
   weights: "hkjc_ev_weights_v1",
@@ -83,69 +84,71 @@ async function fetchJsonNoCache(url) {
   return resp.json();
 }
 
-async function loadIndexAndDataset(targetFile = "../data/latest_raceday.json") {
-  showBanner("正在載入最新賽馬日數據...", false);
+async function loadIndexAndDataset(targetFile = null) {
+  showBanner("正在載入香港賽馬會真實賽事數據...", false);
   try {
-    try {
-      state.indexData = await fetchJsonNoCache("../data/index.json");
-    } catch {
-      state.indexData = null;
+    state.indexData = await fetchJsonNoCache("../data/index.json");
+    const liveRacedays = (state.indexData?.racedays || []).filter(
+      (item) => item.data_mode === "live" && item.total_races > 0
+    );
+
+    let fileToLoad = targetFile;
+    if (!fileToLoad) {
+      fileToLoad = liveRacedays.length > 0
+        ? `../data/${liveRacedays[0].file}`
+        : "../data/latest_raceday.json";
     }
 
-    state.currentFile = targetFile;
-    state.dataset = await fetchJsonNoCache(targetFile);
+    state.currentFile = fileToLoad;
+    state.dataset = await fetchJsonNoCache(fileToLoad);
     state.selectedSaddles.clear();
     state.goingOverride = null;
 
     const races = state.dataset.races || [];
     state.currentRaceNo = races[0]?.race_no || 1;
 
-    renderRacedaySelect();
+    renderRacedaySelect(liveRacedays);
     renderHeaderMeta();
     renderRaceTabs();
     renderAllForCurrentRace();
     showBanner("");
   } catch (err) {
     showBanner(
-      `無法載入賽馬數據（${err.message}）。請先執行「py -m scraper.run」或「py -m scraper.run --demo」產生 data/latest_raceday.json，並透過本地伺服器開啟本頁。`,
+      `無法載入香港賽馬會賽事數據（${err.message}）。請先執行「py -m scraper.run」抓取最新真實賽馬日並透過本地伺服器開啟本頁。`,
       true
     );
   }
 }
 
-function renderRacedaySelect() {
+function renderRacedaySelect(liveRacedays = null) {
   const select = document.getElementById("racedaySelect");
-  const rd = state.dataset?.raceday;
-  const options = [];
+  const list = liveRacedays || (state.indexData?.racedays || []).filter(
+    (item) => item.data_mode === "live" && item.total_races > 0
+  );
 
-  options.push({
-    value: "../data/latest_raceday.json",
-    label: rd
-      ? `最新賽馬日｜${rd.date} ${rd.venue_name}${rd.meeting_type || ""} (${rd.total_races}場)`
-      : "最新賽馬日 (latest_raceday.json)",
-  });
-
-  if (state.indexData?.racedays?.length) {
-    for (const item of state.indexData.racedays) {
-      const path = `../data/${item.file}`;
-      const tag = item.data_mode === "demo" ? "[示範]" : "[實時]";
-      options.push({
-        value: path,
-        label: `${item.date} ${item.venue_name}${item.meeting_type || ""} (${item.total_races}場) ${tag}`,
-      });
-    }
+  if (list.length === 0) {
+    const rd = state.dataset?.raceday;
+    select.innerHTML = rd
+      ? `<option value="../data/latest_raceday.json" selected>${rd.date} ${rd.venue_name}${rd.meeting_type || ""}（${rd.total_races}場）</option>`
+      : `<option value="">暫無已公佈排位之賽馬日</option>`;
+    return;
   }
 
-  select.innerHTML = options
-    .map((o) => `<option value="${o.value}" ${o.value === state.currentFile ? "selected" : ""}>${o.label}</option>`)
+  select.innerHTML = list
+    .map((item) => {
+      const path = `../data/${item.file}`;
+      const finInfo = item.finished_races > 0 ? `・已完賽 ${item.finished_races} 場` : "・待開跑";
+      const label = `${item.date} ${item.venue_name}${item.meeting_type || ""}（${item.total_races}場${finInfo}）`;
+      return `<option value="${path}" ${path === state.currentFile ? "selected" : ""}>${label}</option>`;
+    })
     .join("");
 }
 
 function renderHeaderMeta() {
   const badge = document.getElementById("dataModeBadge");
-  const mode = state.dataset?.data_mode || "live";
-  badge.className = `meta-pill ${mode === "demo" ? "mode-demo" : "mode-live"}`;
-  badge.textContent = mode === "demo" ? "離線示範數據" : "HKJC 實時數據";
+  const count = (state.indexData?.racedays || []).length;
+  badge.className = "meta-pill mode-live";
+  badge.textContent = `HKJC 真實數據・近 7 天共 ${Math.max(count, 1)} 個賽馬日`;
 
   const footerSource = document.getElementById("footerSource");
   if (footerSource) {
@@ -166,9 +169,12 @@ function renderRaceTabs() {
   tabsEl.innerHTML = races
     .map((r) => {
       const active = r.race_no === state.currentRaceNo ? "active" : "";
+      const finPill = r.is_finished
+        ? `<span class="tab-status-fin">已完賽</span>`
+        : `<span class="tab-status-wait">待開跑</span>`;
       return `
         <button type="button" class="race-tab ${active}" data-race="${r.race_no}">
-          <span>第 ${r.race_no} 場</span>
+          <span class="race-tab-top">第 ${r.race_no} 場 ${finPill}</span>
           <span class="race-tab-sub">${r.distance_m}米 ${r.race_class}</span>
         </button>
       `;
@@ -268,6 +274,11 @@ function renderAllForCurrentRace() {
 
   // 賽事標題與條件列
   document.getElementById("raceTitle").textContent = `第 ${race.race_no} 場 - ${race.race_name}`;
+  const statusBadge = document.getElementById("raceStatusBadge");
+  if (statusBadge) {
+    statusBadge.textContent = race.is_finished ? "已完賽" : "待開跑";
+    statusBadge.className = race.is_finished ? "tag badge-finished" : "tag badge-upcoming";
+  }
   document.getElementById("raceClassBadge").textContent = race.race_class || "--";
   document.getElementById("raceRatingBand").textContent = race.rating_band
     ? `評分 ${race.rating_band}`
@@ -303,6 +314,14 @@ function renderAllForCurrentRace() {
   );
 
   renderKpis(document.getElementById("kpiGrid"), evaluated);
+
+  const daySummary = computeRacedayReviewSummary(
+    state.dataset.races || [],
+    state.weights,
+    state.temperature,
+    manualOddsMap
+  );
+  renderReviewPanel(document.getElementById("reviewSection"), race, evaluated, daySummary);
 
   renderRaceTable({
     tbody: document.getElementById("raceTableBody"),
@@ -429,4 +448,4 @@ function bindGlobalEvents() {
 // 初始化應用程式
 renderWeightsPanel();
 bindGlobalEvents();
-loadIndexAndDataset("../data/latest_raceday.json");
+loadIndexAndDataset();

@@ -1101,6 +1101,250 @@ body {
   color: #94a3b8;
 }
 
+.race-tab-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tab-status-fin {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+.tab-status-wait {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.badge-finished {
+  background: #059669;
+  color: #ffffff;
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.badge-upcoming {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.actual-rank-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.actual-rank-badge.r1 { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+.actual-rank-badge.r2 { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
+.actual-rank-badge.r3 { background: #fed7aa; color: #9a3412; border: 1px solid #fb923c; }
+
+/* 已完賽覆盤面板 */
+.review-section {
+  padding: 16px 18px;
+  border-left: 4px solid #059669;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.review-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-title-wrap h3 {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.review-note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.podium-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.podium-r1 { border-color: #eab308; background: #fefce8; }
+.podium-r2 { border-color: #94a3b8; background: #f8fafc; }
+.podium-r3 { border-color: #fb923c; background: #fff7ed; }
+
+.podium-rank {
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.podium-r1 .podium-rank { background: #eab308; color: #ffffff; }
+.podium-r2 .podium-rank { background: #64748b; color: #ffffff; }
+.podium-r3 .podium-rank { background: #ea580c; color: #ffffff; }
+
+.podium-horse {
+  flex: 1;
+  min-width: 0;
+}
+
+.podium-horse strong {
+  display: block;
+  font-size: 14px;
+}
+
+.podium-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.podium-payout {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #047857;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.review-strategies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.strategy-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.strategy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.strategy-main {
+  font-size: 13px;
+}
+
+.strategy-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pick-chip {
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.pick-chip.win {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #22c55e;
+  font-weight: 700;
+}
+
+.pick-chip.place {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #eab308;
+}
+
+.review-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.review-badge.hit { background: #dcfce7; color: #166534; }
+.review-badge.place { background: #fef3c7; color: #92400e; }
+.review-badge.miss { background: #fee2e2; color: #991b1b; }
+.review-badge.neutral { background: #f1f5f9; color: #475569; }
+
+.strategy-metrics {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.day-summary-bar {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.day-summary-label {
+  font-weight: 700;
+  color: var(--text);
+}
+
 .footer {
   max-width: 1440px;
   margin: 22px auto 0;
@@ -1118,7 +1362,9 @@ body {
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .charts-grid {
+  .charts-grid,
+  .podium-grid,
+  .review-strategies-grid {
     grid-template-columns: 1fr;
   }
 }

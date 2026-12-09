@@ -1,7 +1,9 @@
 """HKJC 爬蟲合規性與賽馬分析演算法單元測試。"""
 
+import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 from scraper.analytics.going_analyzer import analyze_going_stats
@@ -14,7 +16,9 @@ from scraper.parsers.horse_parser import (
     parse_running_positions,
 )
 from scraper.parsers.racecard_parser import normalize_going
+from scraper.parsers.results_parser import parse_local_results_html
 from scraper.parsers.standard_time_parser import StandardTimeTable
+from scraper.run import prune_and_rebuild_history_index
 
 
 class TestHKJCComplianceAndAnalytics(unittest.TestCase):
@@ -112,6 +116,81 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertEqual(matrix["fast_going_fast_pace"]["avg_rank"], 1.0)
         self.assertEqual(matrix["slow_going_slow_pace"]["runs"], 1)
         self.assertEqual(matrix["slow_going_slow_pace"]["avg_beaten_lengths"], 2.0)
+
+    def test_results_parser_finished_and_unfinished(self) -> None:
+        html_finished = """
+        <html><body>
+          <div>09/12/2026 第 1 場 (258)</div>
+          <table>
+            <tr><th>名次</th><th>馬號</th><th>馬名</th><th>騎師</th><th>練馬師</th>
+                <th>實際負磅</th><th>排位體重</th><th>檔位</th><th>頭馬距離</th>
+                <th>沿途走位</th><th>完成時間</th><th>獨贏賠率</th></tr>
+            <tr><td>1</td><td>1</td><td>領航多福 (L201)</td><td>艾道拿</td><td>鄭俊偉</td>
+                <td>135</td><td>1055</td><td>7</td><td>---</td><td>6 7 1</td><td>1:10.48</td><td>3.3</td></tr>
+            <tr><td>2</td><td>11</td><td>果然僥倖 (H252)</td><td>巴米高</td><td>蘇偉賢</td>
+                <td>123</td><td>1107</td><td>2</td><td>1</td><td>4 3 2</td><td>1:10.64</td><td>4.5</td></tr>
+            <tr><td>3</td><td>7</td><td>海鑽石 (L072)</td><td>黎應揚</td><td>伍鵬志</td>
+                <td>130</td><td>1154</td><td>4</td><td>1-3/4</td><td>3 4 3</td><td>1:10.78</td><td>14</td></tr>
+          </table>
+          <table>
+            <tr><td colspan="3">派彩</td></tr>
+            <tr><td>彩池</td><td>勝出組合</td><td>派彩 (HK$)</td></tr>
+            <tr><td>獨贏</td><td>1</td><td>33.00</td></tr>
+            <tr><td rowspan="3">位置</td><td>1</td><td>14.50</td></tr>
+            <tr><td>11</td><td>16.00</td></tr>
+            <tr><td>7</td><td>38.00</td></tr>
+          </table>
+        </body></html>
+        """
+        res = parse_local_results_html(html_finished, "2026-12-09", 1)
+        self.assertTrue(res["is_finished"])
+        self.assertEqual(len(res["top3"]), 3)
+        self.assertEqual(res["top3"][0]["horse_name"], "領航多福")
+        self.assertEqual(res["dividends"]["win"][0]["payout_per_10"], 33.0)
+        self.assertEqual(len(res["dividends"]["place"]), 3)
+
+        # 請求第 9 場但頁面只有第 1 場 -> 判定未完賽
+        unfinished = parse_local_results_html(html_finished, "2026-12-09", 9)
+        self.assertFalse(unfinished["is_finished"])
+
+    def test_7_day_rolling_history_retention_and_no_demo(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            hist_dir = tmp_path / "history"
+            hist_dir.mkdir()
+            index_path = tmp_path / "index.json"
+            latest_path = tmp_path / "latest_raceday.json"
+
+            def write_rd(fname: str, dstr: str, mode: str = "live") -> None:
+                (hist_dir / fname).write_text(
+                    json.dumps(
+                        {
+                            "data_mode": mode,
+                            "generated_at": "2026-12-09T14:00:00Z",
+                            "raceday": {"date": dstr, "venue_code": "HV", "venue_name": "跑馬地"},
+                            "races": [{"race_no": 1, "is_finished": True}],
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+
+            write_rd("2026-12-09.json", "2026-12-09", "live")
+            write_rd("2026-12-06.json", "2026-12-06", "live")
+            write_rd("2026-11-30.json", "2026-11-30", "live")  # 9 天前 -> 應被自動清理
+            write_rd("2026-12-13.json", "2026-12-13", "demo")  # 假資料 -> 應被自動刪除
+
+            entries = prune_and_rebuild_history_index(
+                history_dir=hist_dir,
+                index_path=index_path,
+                latest_path=latest_path,
+                retention_days=7,
+                reference_date=date(2026, 12, 9),
+            )
+            dates_kept = [e["date"] for e in entries]
+            self.assertEqual(dates_kept, ["2026-12-09", "2026-12-06"])
+            self.assertFalse((hist_dir / "2026-11-30.json").exists())
+            self.assertFalse((hist_dir / "2026-12-13.json").exists())
+            self.assertTrue(latest_path.exists())
 
 
 if __name__ == "__main__":

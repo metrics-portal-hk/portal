@@ -5,14 +5,16 @@ from pathlib import Path
 # 專案路徑設定
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
-ARCHIVE_DIR = DATA_DIR / "archive"
+HISTORY_DIR = DATA_DIR / "history"
 LATEST_RACEDAY_PATH = DATA_DIR / "latest_raceday.json"
 INDEX_PATH = DATA_DIR / "index.json"
 CACHE_DIR = PROJECT_ROOT / "cache"
+HISTORY_RETENTION_DAYS = 7
 
 # HKJC 官方端點（繁體中文）
 BASE_URL = "https://racing.hkjc.com"
 RACECARD_URL = f"{BASE_URL}/zh-hk/local/information/racecard"
+LOCAL_RESULTS_URL = f"{BASE_URL}/zh-hk/local/information/localresults"
 SELECT_HORSE_URL = f"{BASE_URL}/zh-hk/local/information/selecthorse"
 HORSE_DETAIL_URL = f"{BASE_URL}/zh-hk/local/information/horse"
 BARRIER_TRIAL_URL = f"{BASE_URL}/zh-hk/local/information/btresult"
@@ -34,6 +36,7 @@ CACHE_TTL = {
     "trackwork": 12 * 3600,            # 12 小時
     "barrier_trial": 12 * 3600,        # 12 小時
     "racecard": 2 * 3600,              # 2 小時
+    "results": 120,                    # 2 分鐘
     "odds": 60,                        # 60 秒
 }
 
