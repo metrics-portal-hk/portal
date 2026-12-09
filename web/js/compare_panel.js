@@ -5,10 +5,10 @@
 import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210";
 
 const HORSE_COLORS = [
-  { border: "#1d4ed8", bg: "rgba(29, 78, 216, 0.18)" },
-  { border: "#059669", bg: "rgba(5, 150, 105, 0.18)" },
-  { border: "#d97706", bg: "rgba(217, 119, 6, 0.18)" },
-  { border: "#7c3aed", bg: "rgba(124, 58, 237, 0.18)" },
+  { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },
+  { border: "#B8860B", bg: "rgba(212, 175, 55, 0.22)" },
+  { border: "#0055A5", bg: "rgba(0, 85, 165, 0.16)" },
+  { border: "#15803D", bg: "rgba(21, 128, 61, 0.15)" },
 ];
 
 const MATRIX_QUADRANTS = [
@@ -376,8 +376,10 @@ function renderCharts(selectedItems, matrixMetric) {
         r: {
           min: 0,
           max: 100,
-          ticks: { stepSize: 20, backdropColor: "transparent", font: { size: 11 } },
-          pointLabels: { font: { size: 11.5 } },
+          grid: { color: "#E2E8F0" },
+          angleLines: { color: "#CBD5E1" },
+          ticks: { stepSize: 20, backdropColor: "transparent", color: "#64748B", font: { size: 11 } },
+          pointLabels: { color: "#003366", font: { size: 11.5, weight: "600" } },
         },
       },
       plugins: {

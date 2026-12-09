@@ -1,36 +1,46 @@
-/* 香港賽馬賠率與值博率分析 — 簡潔專業數據儀表板樣式 */
+/* 香港賽馬賠率與值博率分析 — HKJC 經典皇室深藍 × 金黃點綴專業數據儀表板樣式 */
 
 :root {
-  --bg: #f1f5f9;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0f172a;
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text: #0F172A;
   --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #64748B;
 
-  --navy: #0f172a;
-  --navy-soft: #1e293b;
-  --accent: #1d4ed8;
-  --accent-bg: #eff6ff;
+  /* HKJC 官方經典色系 */
+  --navy: #003366;
+  --navy-soft: #00264D;
+  --navy-border: #1A4D80;
+  --accent: #0055A5;
+  --accent-hover: #004282;
+  --accent-bg: #EEF5FC;
 
-  --ev-high-bg: #ecfdf5;
-  --ev-high-border: #10b981;
-  --ev-high-text: #047857;
+  /* HKJC 金黃點綴色 */
+  --gold: #D4AF37;
+  --gold-dark: #B8860B;
+  --gold-text: #8A6508;
+  --gold-bg: #FEF9E7;
 
-  --ev-pos-bg: #f0fdf4;
-  --ev-pos-text: #15803d;
+  /* 語意功能色（保留正值博翠綠高辨識度） */
+  --ev-high-bg: #F0FDF4;
+  --ev-high-border: #15803D;
+  --ev-high-text: #15803D;
 
-  --ev-neg-text: #b91c1c;
-  --ev-neg-bg: #fef2f2;
+  --ev-pos-bg: #F6FEF9;
+  --ev-pos-text: #15803D;
 
-  --warn-text: #b45309;
-  --warn-bg: #fffbeb;
+  --ev-neg-text: #B91C1C;
+  --ev-neg-bg: #FEF2F2;
+
+  --warn-text: #B45309;
+  --warn-bg: #FFFBEB;
 
   --radius: 8px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 2px rgba(0, 51, 102, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 51, 102, 0.08);
 }
 
 *, *::before, *::after {
@@ -83,9 +93,9 @@ body {
 }
 
 .brand-badge {
-  background: #059669;
-  color: #ffffff;
-  font-weight: 700;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.06em;
   padding: 5px 9px;
@@ -97,12 +107,13 @@ body {
   font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.02em;
+  color: #FFFFFF;
 }
 
 .brand-sub {
   margin: 1px 0 0;
   font-size: 12px;
-  color: #94a3b8;
+  color: #B8D0E8;
 }
 
 .topbar-controls {
@@ -124,26 +135,26 @@ body {
 }
 
 .btn-fetch {
-  background: #059669;
-  color: #ffffff;
-  border-color: #10b981;
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: #3B82C4;
 }
 
 .btn-fetch:hover:not(:disabled) {
-  background: #047857;
+  background: var(--accent-hover);
 }
 
 .btn-ghost-dark {
   background: transparent;
-  color: #cbd5e1;
-  border: 1px solid #475569;
+  color: #D6E4F0;
+  border: 1px solid #3B6C9E;
   padding: 6px 9px;
   font-size: 12px;
 }
 
 .btn-ghost-dark:hover {
-  color: #ffffff;
-  border-color: #94a3b8;
+  color: #FFFFFF;
+  border-color: var(--gold);
 }
 
 .control-group {
@@ -154,13 +165,13 @@ body {
 
 .control-label {
   font-size: 12px;
-  color: #cbd5e1;
+  color: #D6E4F0;
 }
 
 .select-input {
-  background: #1e293b;
-  color: #f8fafc;
-  border: 1px solid #334155;
+  background: var(--navy-soft);
+  color: #FFFFFF;
+  border: 1px solid #2A5B8C;
   border-radius: 6px;
   padding: 6px 10px;
   font-size: 13px;
@@ -180,21 +191,21 @@ body {
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #cbd5e1;
+  background: var(--navy-soft);
+  border: 1px solid #2A5B8C;
+  color: #D6E4F0;
 }
 
 .meta-pill.mode-live {
-  background: rgba(16, 185, 129, 0.16);
-  border-color: #10b981;
-  color: #6ee7b7;
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.65);
+  color: #F5E1A4;
 }
 
 .meta-pill.meta-odds-time {
-  background: rgba(59, 130, 246, 0.16);
-  border-color: #60a5fa;
-  color: #bfdbfe;
+  background: rgba(0, 85, 165, 0.38);
+  border-color: #4A89C7;
+  color: #E2EFFA;
 }
 
 .badge-hot {
@@ -230,7 +241,7 @@ body {
 
 .race-tabs-bar {
   background: var(--navy-soft);
-  border-top: 1px solid #334155;
+  border-top: 1px solid var(--navy-border);
 }
 
 .race-tabs-inner {
@@ -245,12 +256,12 @@ body {
 .race-tab {
   border: none;
   background: transparent;
-  color: #cbd5e1;
+  color: #C7D9EC;
   padding: 9px 14px;
   cursor: pointer;
   font-family: inherit;
   font-size: 13px;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
   white-space: nowrap;
   display: flex;
   flex-direction: column;
@@ -259,25 +270,25 @@ body {
 }
 
 .race-tab:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+  background: rgba(0, 85, 165, 0.28);
 }
 
 .race-tab.active {
-  color: #ffffff;
+  color: #FFFFFF;
   font-weight: 700;
-  border-bottom-color: #10b981;
-  background: rgba(16, 185, 129, 0.12);
+  border-bottom-color: var(--gold);
+  background: rgba(0, 85, 165, 0.5);
 }
 
 .race-tab-sub {
   font-size: 11px;
-  color: #94a3b8;
+  color: #9BB8D6;
   font-weight: 400;
 }
 
 .race-tab.active .race-tab-sub {
-  color: #a7f3d0;
+  color: #F5E1A4;
 }
 
 /* 主容器與卡片 */
@@ -430,17 +441,22 @@ body {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--navy);
+  color: #FFFFFF;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #1e40af;
+  background: var(--accent);
 }
 
 .btn-secondary {
-  background: #334155;
-  color: #f8fafc;
+  background: var(--navy-soft);
+  color: #FFFFFF;
+  border-color: #2A5B8C;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--accent);
 }
 
 .table-card .btn-secondary,
@@ -486,6 +502,7 @@ body {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
+  color: var(--navy);
 }
 
 .race-meta-row {
@@ -603,9 +620,9 @@ body {
 }
 
 .badge-class-drop {
-  background: #fef08a;
-  color: #854d0e;
-  border: 1px solid #eab308;
+  background: var(--gold-bg);
+  color: var(--gold-text);
+  border: 1px solid var(--gold);
 }
 
 .badge-dist-up {
@@ -680,8 +697,8 @@ body {
 }
 
 .preset-btn.active {
-  background: var(--navy);
-  color: #ffffff;
+  background: var(--accent);
+  color: #FFFFFF;
 }
 
 .preset-weights-bar {
@@ -709,12 +726,12 @@ body {
 
 .weight-pill-high {
   background: var(--accent-bg);
-  border-color: #bfdbfe;
-  color: #1e40af;
+  border-color: #B6D4F0;
+  color: var(--navy);
 }
 
 .weight-pill-high strong {
-  color: #1d4ed8;
+  color: var(--accent);
 }
 
 /* KPI 列 */
@@ -733,7 +750,7 @@ body {
 }
 
 .kpi-card.highlight {
-  border-left: 3px solid var(--ev-high-border);
+  border-left: 3px solid var(--accent);
 }
 
 .kpi-label {
@@ -745,7 +762,7 @@ body {
   margin-top: 4px;
   font-size: 19px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--navy);
 }
 
 .kpi-sub {
@@ -786,21 +803,24 @@ body {
 .going-bal { background: #f1f5f9; color: #334155; }
 
 .badge-strong-value {
-  background: #1d4ed8;
-  color: #ffffff;
+  background: var(--navy);
+  color: #F5DC82;
+  border: 1px solid var(--gold);
   font-size: 11px;
   padding: 1px 6px;
   border-radius: 4px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .badge-longshot {
-  background: #059669;
-  color: #ffffff;
+  background: #15803D;
+  color: #FFFFFF;
   font-size: 11px;
   padding: 1px 6px;
   border-radius: 4px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .ev-filtered-note {
@@ -901,13 +921,13 @@ body {
 }
 
 .race-table th {
-  background: #f8fafc;
-  color: var(--text-secondary);
+  background: #F8FAFC;
+  color: var(--navy);
   font-size: 12px;
   font-weight: 700;
   text-align: left;
   padding: 9px 7px;
-  border-bottom: 2px solid var(--border);
+  border-bottom: 2px solid var(--accent);
   white-space: nowrap;
 }
 
@@ -918,15 +938,15 @@ body {
 }
 
 .race-table tbody tr:hover {
-  background: #f8fafc;
+  background: #F8FAFC;
 }
 
 .race-table tbody tr.row-strong-value {
-  background: #eff6ff;
+  background: #F3F8FD;
 }
 
 .race-table tbody tr.row-strong-value:hover {
-  background: #dbeafe;
+  background: #E6F0FA;
 }
 
 .race-table tbody tr.row-longshot {
@@ -934,7 +954,7 @@ body {
 }
 
 .race-table tbody tr.row-longshot:hover {
-  background: #d1fae5;
+  background: #DCFCE7;
 }
 
 .race-table tbody tr.row-positive {
@@ -967,7 +987,8 @@ body {
 .horse-name-line {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 5px;
   font-weight: 700;
   font-size: 14px;
 }
@@ -1177,17 +1198,21 @@ body {
   border-radius: 6px;
   padding: 12px 14px;
   background: var(--surface);
+  min-width: 0;
+  overflow: hidden;
 }
 
 .chart-box h4, .sub-block h4 {
   margin: 0 0 10px;
   font-size: 13.5px;
-  color: var(--text);
+  color: var(--navy);
 }
 
 .chart-canvas-wrap {
   position: relative;
   height: 290px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .sub-block {
@@ -1314,10 +1339,10 @@ body {
   left: 0;
   right: 0;
   background: var(--navy);
-  color: #f8fafc;
-  border-top: 1px solid #334155;
+  color: #FFFFFF;
+  border-top: 2px solid var(--gold);
   z-index: 40;
-  box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 -2px 10px rgba(0, 51, 102, 0.14);
 }
 
 .dock-inner {
@@ -1342,8 +1367,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #1e293b;
-  border: 1px solid #475569;
+  background: var(--navy-soft);
+  border: 1px solid #3B6C9E;
   padding: 4px 9px;
   border-radius: 999px;
   font-size: 12.5px;
@@ -1362,7 +1387,12 @@ body {
 .dock-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dock-actions .btn {
+  white-space: nowrap;
 }
 
 .dock-hint {
@@ -1380,8 +1410,8 @@ body {
   font-size: 10px;
   padding: 1px 5px;
   border-radius: 3px;
-  background: rgba(16, 185, 129, 0.22);
-  color: #6ee7b7;
+  background: rgba(212, 175, 55, 0.22);
+  color: #F5E1A4;
   font-weight: 700;
 }
 
@@ -1389,14 +1419,14 @@ body {
   font-size: 10px;
   padding: 1px 5px;
   border-radius: 3px;
-  background: rgba(148, 163, 184, 0.2);
-  color: #cbd5e1;
+  background: rgba(199, 217, 236, 0.18);
+  color: #D6E4F0;
   font-weight: 600;
 }
 
 .badge-finished {
-  background: #059669;
-  color: #ffffff;
+  background: var(--navy);
+  color: #FFFFFF;
   font-size: 11.5px;
   padding: 2px 8px;
   border-radius: 4px;
@@ -1404,8 +1434,9 @@ body {
 }
 
 .badge-upcoming {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid #B6D4F0;
   font-size: 11.5px;
   padding: 2px 8px;
   border-radius: 4px;
@@ -1417,18 +1448,19 @@ body {
   padding: 1px 6px;
   border-radius: 4px;
   font-weight: 700;
-  background: #f1f5f9;
+  background: #F1F5F9;
   color: #475569;
+  white-space: nowrap;
 }
 
-.actual-rank-badge.r1 { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
-.actual-rank-badge.r2 { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
-.actual-rank-badge.r3 { background: #fed7aa; color: #9a3412; border: 1px solid #fb923c; }
+.actual-rank-badge.r1 { background: var(--gold-bg); color: var(--gold-text); border: 1px solid var(--gold); }
+.actual-rank-badge.r2 { background: #E2E8F0; color: #1E293B; border: 1px solid #94A3B8; }
+.actual-rank-badge.r3 { background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; }
 
 /* 已完賽覆盤面板 */
 .review-section {
   padding: 16px 18px;
-  border-left: 4px solid #059669;
+  border-left: 4px solid var(--navy);
 }
 
 .review-header {
@@ -1474,9 +1506,9 @@ body {
   background: var(--surface-alt);
 }
 
-.podium-r1 { border-color: #eab308; background: #fefce8; }
-.podium-r2 { border-color: #94a3b8; background: #f8fafc; }
-.podium-r3 { border-color: #fb923c; background: #fff7ed; }
+.podium-r1 { border-color: var(--gold); background: var(--gold-bg); }
+.podium-r2 { border-color: #CBD5E1; background: #F8FAFC; }
+.podium-r3 { border-color: #FDBA74; background: #FFF7ED; }
 
 .podium-rank {
   font-weight: 800;
@@ -1486,9 +1518,9 @@ body {
   white-space: nowrap;
 }
 
-.podium-r1 .podium-rank { background: #eab308; color: #ffffff; }
-.podium-r2 .podium-rank { background: #64748b; color: #ffffff; }
-.podium-r3 .podium-rank { background: #ea580c; color: #ffffff; }
+.podium-r1 .podium-rank { background: var(--gold-dark); color: #FFFFFF; }
+.podium-r2 .podium-rank { background: #64748B; color: #FFFFFF; }
+.podium-r3 .podium-rank { background: #C2410C; color: #FFFFFF; }
 
 .podium-horse {
   flex: 1;
@@ -1766,8 +1798,8 @@ body {
   }
 
   .race-table tbody tr.row-strong-value {
-    border-color: #3b82f6;
-    background: #eff6ff;
+    border-color: var(--gold);
+    background: #F3F8FD;
   }
 
   .race-table tbody tr.row-longshot {
