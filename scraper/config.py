@@ -9,7 +9,7 @@ HISTORY_DIR = DATA_DIR / "history"
 LATEST_RACEDAY_PATH = DATA_DIR / "latest_raceday.json"
 INDEX_PATH = DATA_DIR / "index.json"
 CACHE_DIR = PROJECT_ROOT / "cache"
-HISTORY_RETENTION_DAYS = 7
+HISTORY_RETENTION_DAYS = 16
 
 # HKJC 官方端點（繁體中文）
 BASE_URL = "https://racing.hkjc.com"

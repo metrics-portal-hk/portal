@@ -33,6 +33,7 @@ from scraper.analytics.race_changes_analyzer import (
     analyze_class_and_distance_changes,
     analyze_gear_changes,
 )
+from scraper.config import HISTORY_RETENTION_DAYS
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import (
     parse_beaten_lengths,
@@ -181,7 +182,8 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         unfinished = parse_local_results_html(html_finished, "2026-12-09", 9)
         self.assertFalse(unfinished["is_finished"])
 
-    def test_7_day_rolling_history_retention_and_no_demo(self) -> None:
+    def test_16_day_rolling_history_retention_and_no_demo(self) -> None:
+        self.assertEqual(HISTORY_RETENTION_DAYS, 16)
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             hist_dir = tmp_path / "history"
@@ -204,19 +206,21 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
 
             write_rd("2026-12-09.json", "2026-12-09", "live")
             write_rd("2026-12-06.json", "2026-12-06", "live")
-            write_rd("2026-11-30.json", "2026-11-30", "live")  # 9 天前 -> 應被自動清理
+            write_rd("2026-12-02.json", "2026-12-02", "live")  # 7 天前 -> 保留
+            write_rd("2026-11-25.json", "2026-11-25", "live")  # 14 天前 -> 保留（<= 16 天）
+            write_rd("2026-11-20.json", "2026-11-20", "live")  # 19 天前 -> 超過 16 天自動清理
             write_rd("2026-12-13.json", "2026-12-13", "demo")  # 假資料 -> 應被自動刪除
 
             entries = prune_and_rebuild_history_index(
                 history_dir=hist_dir,
                 index_path=index_path,
                 latest_path=latest_path,
-                retention_days=7,
+                retention_days=16,
                 reference_date=date(2026, 12, 9),
             )
             dates_kept = [e["date"] for e in entries]
-            self.assertEqual(dates_kept, ["2026-12-09", "2026-12-06"])
-            self.assertFalse((hist_dir / "2026-11-30.json").exists())
+            self.assertEqual(dates_kept, ["2026-12-09", "2026-12-06", "2026-12-02", "2026-11-25"])
+            self.assertFalse((hist_dir / "2026-11-20.json").exists())
             self.assertFalse((hist_dir / "2026-12-13.json").exists())
             self.assertTrue(latest_path.exists())
 

@@ -10,11 +10,11 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210e";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210e";
-import { renderComparePanel } from "./compare_panel.js?v=20261210e";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210e";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210e";
+} from "./ev_engine.js?v=20261210f";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210f";
+import { renderComparePanel } from "./compare_panel.js?v=20261210f";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210f";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210f";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -180,8 +180,9 @@ function renderOddsTimestamp(race) {
 function renderHeaderMeta() {
   const badge = document.getElementById("dataModeBadge");
   const count = (state.indexData?.racedays || []).length;
+  const retentionDays = state.indexData?.retention_days || 16;
   badge.className = "meta-pill mode-live";
-  badge.textContent = `HKJC 真實數據・近 7 天共 ${Math.max(count, 1)} 個賽馬日`;
+  badge.textContent = `HKJC 真實數據・近 ${retentionDays} 天共 ${Math.max(count, 1)} 個賽馬日`;
 
   renderOddsTimestamp(getCurrentRace());
 

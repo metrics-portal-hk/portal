@@ -82,11 +82,11 @@ def prune_and_rebuild_history_index(
     retention_days: int = HISTORY_RETENTION_DAYS,
     reference_date: Optional[date] = None,
 ) -> list[dict[str, Any]]:
-    """清理超過 7 天的舊賽事紀錄（與非真實資料），並重新建置 data/index.json。"""
+    """清理超過指定保留天數（預設 16 天）的舊賽事紀錄（與非真實資料），並重新建置 data/index.json。"""
     history_dir.mkdir(parents=True, exist_ok=True)
     ref = reference_date or date.today()
 
-    # 找出歷史檔中的最新日期，取 max(今天, 最新真實賽馬日) 作為 7 天窗口基準
+    # 找出歷史檔中的最新日期，取 max(今天, 最新真實賽馬日) 作為滾動保留窗口基準
     parsed_files: list[tuple[Path, date, dict[str, Any]]] = []
     for path in sorted(history_dir.glob("*.json")):
         try:
@@ -170,7 +170,7 @@ def prune_and_rebuild_history_index(
 
 
 def save_raceday_outputs(dataset: dict[str, Any]) -> Path:
-    """輸出至 data/history/YYYY-MM-DD.json、同步 data/latest_raceday.json 並維護 7 天滾動索引。"""
+    """輸出至 data/history/YYYY-MM-DD.json、同步 data/latest_raceday.json 並維護 16 天滾動索引。"""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     HISTORY_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -184,10 +184,11 @@ def save_raceday_outputs(dataset: dict[str, Any]) -> Path:
     ref_dt = _parse_iso_date(date_str) or date.today()
     entries = prune_and_rebuild_history_index(reference_date=ref_dt)
     logger.info(
-        "已寫入 %s 與 %s（目前保留 %d 個 7 天內真實賽馬日）。",
+        "已寫入 %s 與 %s（目前保留 %d 個 %d 天內真實賽馬日）。",
         history_path,
         LATEST_RACEDAY_PATH,
         len(entries),
+        HISTORY_RETENTION_DAYS,
     )
     return history_path
 
