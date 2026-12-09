@@ -12,7 +12,8 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-from datetime import date, datetime, timezone
+import os
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -30,10 +31,16 @@ from scraper.config import (
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import fetch_horse_profile
 from scraper.parsers.odds_parser import fetch_race_wp_odds
-from scraper.parsers.racecard_parser import detect_raceday_and_races, fetch_racecard
+from scraper.parsers.racecard_parser import (
+    detect_local_raceday_lightweight,
+    detect_raceday_and_races,
+    fetch_racecard,
+)
 from scraper.parsers.results_parser import fetch_race_result
 from scraper.parsers.standard_time_parser import fetch_standard_times
 from scraper.parsers.workout_parser import fetch_horse_workouts
+
+HK_TZ = timezone(timedelta(hours=8))
 
 logging.basicConfig(
     level=logging.INFO,
@@ -510,8 +517,125 @@ def run_odds_only_update(
     return dataset
 
 
+def evaluate_raceday_window(
+    detection: dict[str, Any],
+    mode: str,
+    today_hk: Optional[date] = None,
+) -> dict[str, Any]:
+    """依據香港時間今日日期與執行模式判斷是否放行抓取。"""
+    ref_today = today_hk or datetime.now(HK_TZ).date()
+    is_local = bool(detection.get("is_local_meeting"))
+    rdate_str = detection.get("date") or ""
+    vcode = (detection.get("venue_code") or "").upper()
+    vname = detection.get("venue_name") or ""
+    rdate = _parse_iso_date(rdate_str)
+
+    if not is_local or rdate is None or vcode not in ("ST", "HV"):
+        msg = "今日無本地賽馬賽事，自動跳過" if mode in ("odds-only", "results-only") else "非賽前排位更新窗口，自動跳過"
+        return {
+            "should_run": False,
+            "reason": msg,
+            "today_hk": ref_today.isoformat(),
+            "raceday_date": "",
+            "venue_code": "",
+            "venue_name": "",
+        }
+
+    delta_days = (rdate - ref_today).days
+
+    if mode in ("odds-only", "results-only"):
+        if delta_days == 0:
+            return {
+                "should_run": True,
+                "reason": f"確認今日（{ref_today.isoformat()}）有本地賽事：{vname}（{vcode}），放行執行 {mode}",
+                "today_hk": ref_today.isoformat(),
+                "raceday_date": rdate.isoformat(),
+                "venue_code": vcode,
+                "venue_name": vname,
+            }
+        return {
+            "should_run": False,
+            "reason": f"今日無本地賽馬賽事，自動跳過（香港今日 {ref_today.isoformat()}，最近本地賽馬日為 {rdate.isoformat()} {vname}）",
+            "today_hk": ref_today.isoformat(),
+            "raceday_date": rdate.isoformat(),
+            "venue_code": vcode,
+            "venue_name": vname,
+        }
+
+    # mode == "full"：最近本地賽馬日在今日或未來 48 小時內（0 <= delta_days <= 2）才放行
+    if 0 <= delta_days <= 2:
+        return {
+            "should_run": True,
+            "reason": f"進入賽前排位更新窗口（{rdate.isoformat()} {vname}，距香港今日 {delta_days} 天），放行執行 full",
+            "today_hk": ref_today.isoformat(),
+            "raceday_date": rdate.isoformat(),
+            "venue_code": vcode,
+            "venue_name": vname,
+        }
+
+    return {
+        "should_run": False,
+        "reason": f"非賽前排位更新窗口，自動跳過（香港今日 {ref_today.isoformat()}，最近本地賽馬日為 {rdate.isoformat()} {vname}）",
+        "today_hk": ref_today.isoformat(),
+        "raceday_date": rdate.isoformat(),
+        "venue_code": vcode,
+        "venue_name": vname,
+    }
+
+
+def run_check_raceday(
+    mode: str = "odds-only",
+    today_override: Optional[str] = None,
+) -> dict[str, Any]:
+    """輕量本地賽馬日檢測（僅使用 httpx，不啟動 Playwright），並自動寫入 GITHUB_OUTPUT。"""
+    today_hk = _parse_iso_date(today_override) if today_override else datetime.now(HK_TZ).date()
+    try:
+        with HKJCClient(force_refresh=True, use_playwright_fallback=False) as client:
+            detection = detect_local_raceday_lightweight(client)
+    except Exception as exc:
+        logger.warning("輕量檢測讀取 HKJC 排位表失敗，安全跳過本次執行：%s", exc)
+        detection = {"is_local_meeting": False, "date": "", "venue_code": "", "venue_name": "", "total_races": 0}
+
+    decision = evaluate_raceday_window(detection, mode=mode, today_hk=today_hk)
+    should_str = "true" if decision["should_run"] else "false"
+
+    print(decision["reason"])
+    print(f"should_run={should_str}")
+    if decision["raceday_date"]:
+        print(f"raceday_date={decision['raceday_date']}")
+    if decision["venue_code"]:
+        print(f"venue_code={decision['venue_code']}")
+
+    gh_output = os.environ.get("GITHUB_OUTPUT")
+    if gh_output:
+        with open(gh_output, "a", encoding="utf-8") as fh:
+            fh.write(f"should_run={should_str}\n")
+            fh.write(f"raceday_date={decision['raceday_date']}\n")
+            fh.write(f"venue_code={decision['venue_code']}\n")
+
+    return decision
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="HKJC 香港賽馬真實數據、即時賠率與賽後覆盤爬蟲")
+    parser.add_argument(
+        "--check-raceday",
+        action="store_true",
+        help="輕量檢測香港賽馬會是否有本地賽事（僅使用 httpx，輸出 should_run=true/false 並正常結束）",
+    )
+    parser.add_argument(
+        "--mode",
+        type=str,
+        choices=["full", "odds-only", "results-only"],
+        default="odds-only",
+        help="配合 --check-raceday 使用之檢測模式（full / odds-only / results-only）",
+    )
+    parser.add_argument(
+        "--today",
+        type=str,
+        default=None,
+        help="測試用：覆寫香港時間今日日期（YYYY-MM-DD）",
+    )
     parser.add_argument(
         "--odds-only",
         action="store_true",
@@ -525,6 +649,11 @@ def main() -> None:
     parser.add_argument("--force-refresh", action="store_true", help="忽略本地快取強制重新抓取")
 
     args = parser.parse_args()
+
+    if args.check_raceday:
+        run_check_raceday(mode=args.mode, today_override=args.today)
+        return
+
     target_races = [int(x.strip()) for x in args.races.split(",") if x.strip().isdigit()] if args.races else None
 
     if args.odds_only or args.results_only:

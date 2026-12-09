@@ -44,6 +44,75 @@ def _parse_int(val: str) -> Optional[int]:
     return int(m.group(0)) if m else None
 
 
+LOCAL_VENUE_CODES = {"ST", "HV"}
+
+
+def detect_local_raceday_lightweight(client: HKJCClient) -> dict[str, Any]:
+    """僅用輕量 HTTP 請求讀取 HKJC 排位表首頁，嚴格偵測最近本地賽馬日（僅限 ST 沙田或 HV 跑馬地，排除海外轉播賽）。"""
+    html = client.fetch_html(RACECARD_URL, category="racecard", ttl_sec=0)
+    soup = BeautifulSoup(html, "lxml")
+
+    local_dates_venues: list[tuple[str, str, int]] = []
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        if "racedate=" in href.lower() and "raceno=" in href.lower():
+            qs = parse_qs(urlparse(href).query)
+            rdate = (qs.get("racedate") or qs.get("RaceDate") or [None])[0]
+            rcourse = (qs.get("Racecourse") or qs.get("racecourse") or [None])[0]
+            rno_raw = (qs.get("RaceNo") or qs.get("raceno") or [None])[0]
+            if rdate and rcourse and rno_raw and rno_raw.isdigit():
+                vcode = rcourse.strip().upper()
+                if vcode in LOCAL_VENUE_CODES:
+                    local_dates_venues.append((rdate.replace("/", "-"), vcode, int(rno_raw)))
+
+    parsed = parse_racecard_html(html)
+    info_text = ""
+    for div in soup.select("div.f_fs13"):
+        txt = div.get_text(" ", strip=True)
+        if re.search(r"第\s*\d+\s*場", txt):
+            info_text = txt
+            break
+
+    # 明確檢查標題是否屬於海外轉播賽（如 S1/S2 或海外賽事字樣）
+    is_overseas_only = any(k in info_text for k in ("海外賽事", "越洋轉播", "轉播賽")) and not local_dates_venues
+
+    if local_dates_venues:
+        date_str, venue_code, _ = local_dates_venues[0]
+        total_races = max(x[2] for x in local_dates_venues)
+        return {
+            "is_local_meeting": True,
+            "date": date_str,
+            "venue_code": venue_code,
+            "venue_name": VENUE_CODE_TO_ZH.get(venue_code, venue_code),
+            "total_races": total_races,
+        }
+
+    # 若單一場次頁面未出現多場連結，僅在明確出現「沙田」或「跑馬地」且有排位馬匹時才視為本地賽事
+    if (
+        not is_overseas_only
+        and parsed.get("date")
+        and parsed.get("horses")
+        and (("沙田" in info_text) or ("跑馬地" in info_text))
+        and parsed.get("venue_code") in LOCAL_VENUE_CODES
+    ):
+        vcode = parsed["venue_code"]
+        return {
+            "is_local_meeting": True,
+            "date": parsed["date"],
+            "venue_code": vcode,
+            "venue_name": VENUE_CODE_TO_ZH.get(vcode, vcode),
+            "total_races": parsed.get("race_no") or 1,
+        }
+
+    return {
+        "is_local_meeting": False,
+        "date": "",
+        "venue_code": "",
+        "venue_name": "",
+        "total_races": 0,
+    }
+
+
 def detect_raceday_and_races(
     client: HKJCClient,
     race_date: Optional[str] = None,

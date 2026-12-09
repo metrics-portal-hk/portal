@@ -20,7 +20,7 @@ from scraper.parsers.odds_parser import _parse_pm_pools_payload, _parse_pool_inv
 from scraper.parsers.racecard_parser import normalize_going
 from scraper.parsers.results_parser import parse_local_results_html
 from scraper.parsers.standard_time_parser import StandardTimeTable
-from scraper.run import prune_and_rebuild_history_index
+from scraper.run import evaluate_raceday_window, prune_and_rebuild_history_index
 
 
 class TestHKJCComplianceAndAnalytics(unittest.TestCase):
@@ -287,6 +287,35 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertEqual(set(WEIGHT_PRESETS.keys()), {"rating_focus", "form_focus", "going_focus", "balanced"})
         for key, preset in WEIGHT_PRESETS.items():
             self.assertAlmostEqual(sum(preset["weights"].values()), 1.0, places=6, msg=key)
+
+    def test_local_raceday_gate_logic(self) -> None:
+        st_sunday = {"is_local_meeting": True, "date": "2026-12-13", "venue_code": "ST", "venue_name": "沙田"}
+        overseas = {"is_local_meeting": False, "date": "2026-12-12", "venue_code": "S1", "venue_name": "海外"}
+
+        # 星期六 (2026-12-12) 檢查星期日沙田：odds-only 必須跳過；full (24h 內) 放行
+        res_sat_odds = evaluate_raceday_window(st_sunday, mode="odds-only", today_hk=date(2026, 12, 12))
+        self.assertFalse(res_sat_odds["should_run"])
+        self.assertIn("今日無本地賽馬賽事，自動跳過", res_sat_odds["reason"])
+
+        res_sat_full = evaluate_raceday_window(st_sunday, mode="full", today_hk=date(2026, 12, 12))
+        self.assertTrue(res_sat_full["should_run"])
+
+        # 星期日當天 (2026-12-13)：odds-only 與 results-only 皆放行
+        res_sun_odds = evaluate_raceday_window(st_sunday, mode="odds-only", today_hk=date(2026, 12, 13))
+        self.assertTrue(res_sun_odds["should_run"])
+        res_sun_res = evaluate_raceday_window(st_sunday, mode="results-only", today_hk=date(2026, 12, 13))
+        self.assertTrue(res_sun_res["should_run"])
+
+        # 距離超過 48 小時 (2026-12-10 檢查 12-13)：full 必須跳過
+        res_far_full = evaluate_raceday_window(st_sunday, mode="full", today_hk=date(2026, 12, 10))
+        self.assertFalse(res_far_full["should_run"])
+        self.assertIn("非賽前排位更新窗口，自動跳過", res_far_full["reason"])
+
+        # 海外轉播賽：任何模式一律跳過
+        res_overseas_odds = evaluate_raceday_window(overseas, mode="odds-only", today_hk=date(2026, 12, 12))
+        self.assertFalse(res_overseas_odds["should_run"])
+        res_overseas_full = evaluate_raceday_window(overseas, mode="full", today_hk=date(2026, 12, 12))
+        self.assertFalse(res_overseas_full["should_run"])
 
 
 if __name__ == "__main__":
