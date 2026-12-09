@@ -10,11 +10,12 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210h";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210h";
-import { renderComparePanel } from "./compare_panel.js?v=20261210h";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210h";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210h";
+} from "./ev_engine.js?v=20261210i";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210i";
+import { renderComparePanel } from "./compare_panel.js?v=20261210i";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210i";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210i";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261210i";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -484,6 +485,21 @@ function renderAllForCurrentRace() {
     paceForecast: pf,
     presetLabel: modeDisplayName,
   });
+
+  if (excelStealth) {
+    excelStealth.syncFromApp({
+      racedaysHtml: document.getElementById("racedaySelect")?.innerHTML || "",
+      currentFile: state.currentFile,
+      races: state.dataset?.races || [],
+      currentRace: race,
+      activeGoingCat,
+      presetKey: state.presetKey,
+      useDynamicModule: state.useDynamicModule,
+      filterMode: state.filterMode,
+      sortMode: state.sortMode,
+      evaluatedList: evaluated,
+    });
+  }
 }
 
 function bindGlobalEvents() {
@@ -594,6 +610,55 @@ function bindGlobalEvents() {
 }
 
 // 初始化應用程式
+let excelStealth = null;
+excelStealth = initExcelStealthController({
+  onSelectRaceday: (file) => {
+    const sel = document.getElementById("racedaySelect");
+    if (sel) sel.value = file;
+    loadIndexAndDataset(file);
+  },
+  onSelectRaceNo: (rno) => {
+    if (rno === state.currentRaceNo) return;
+    state.currentRaceNo = rno;
+    state.goingOverride = null;
+    state.selectedSaddles.clear();
+    renderRaceTabs();
+    renderAllForCurrentRace();
+  },
+  onSelectGoing: (goingCat) => {
+    state.goingOverride = goingCat;
+    renderAllForCurrentRace();
+  },
+  onSelectPreset: (presetKey) => {
+    if (presetKey === state.presetKey) return;
+    state.presetKey = presetKey;
+    saveJsonStorage(STORAGE_KEYS.preset, state.presetKey);
+    renderWeightsPanel();
+    renderAllForCurrentRace();
+  },
+  onToggleDynamic: (enabled) => {
+    state.useDynamicModule = Boolean(enabled);
+    saveJsonStorage(STORAGE_KEYS.dynamicModule, state.useDynamicModule);
+    renderWeightsPanel();
+    renderAllForCurrentRace();
+  },
+  onSelectFilter: (filterMode) => {
+    state.filterMode = filterMode;
+    document.querySelectorAll("#filterPills .pill").forEach((p) => {
+      p.classList.toggle("active", p.dataset.filter === filterMode);
+    });
+    renderAllForCurrentRace();
+  },
+  onSelectSort: (sortMode) => {
+    state.sortMode = sortMode;
+    const sel = document.getElementById("sortSelect");
+    if (sel) sel.value = sortMode;
+    renderAllForCurrentRace();
+  },
+  onRefreshData: () => {
+    loadIndexAndDataset(state.currentFile);
+  },
+});
 renderWeightsPanel();
 bindGlobalEvents();
 initManualFetchController({

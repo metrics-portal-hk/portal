@@ -1,0 +1,817 @@
+/* ==========================================================================
+   Excel 扮工模式（Office Stealth Mode）專屬皮膚樣式
+   嚴格隔離於 body.excel-stealth 下，關閉時完全不影響正常馬會皇室藍版面
+   ========================================================================== */
+
+/* 正常模式下完全隱藏所有 Excel 專屬元素 */
+.excel-chrome-top,
+.excel-sheet-bar,
+.excel-col-letters,
+.excel-row-num-th,
+.excel-row-num,
+.excel-comment-box {
+  display: none;
+}
+
+/* 防止啟用扮工模式重新整理時短暫閃現藍色頂欄 */
+html.excel-stealth-preload body > .topbar,
+html.excel-stealth-preload body > .container > .race-header-card,
+html.excel-stealth-preload body > .container > .kpi-grid {
+  visibility: hidden;
+}
+
+/* 正常模式頂部「扮工模式」按鈕低調樣式 */
+.btn-stealth-toggle {
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   啟用狀態：body.excel-stealth
+   ========================================================================== */
+body.excel-stealth {
+  background: #FFFFFF !important;
+  color: #212121 !important;
+  font-family: "Calibri", "Segoe UI", "Microsoft JhengHei", sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  padding-bottom: 42px;
+}
+
+/* 隱藏正常模式之馬會藍頂部導覽、賽事條件卡、KPI 與底欄 */
+body.excel-stealth .topbar,
+body.excel-stealth .race-header-card,
+body.excel-stealth .kpi-grid,
+body.excel-stealth .table-toolbar,
+body.excel-stealth .table-hint,
+body.excel-stealth .footer {
+  display: none !important;
+}
+
+/* 顯示 Excel 頂部標題列、功能區、公式列與底部工作表列 */
+body.excel-stealth .excel-chrome-top {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: #F3F2F1;
+  border-bottom: 1px solid #C8C6C4;
+  user-select: none;
+}
+
+/* 1. 經典 Excel 綠標題列 (#217346) */
+.excel-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px;
+  background: #217346;
+  color: #FFFFFF;
+  font-size: 12px;
+}
+
+.excel-titlebar-left,
+.excel-titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.excel-app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  background: #185C37;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 11px;
+  color: #FFFFFF;
+}
+
+.excel-qat-btn {
+  font-size: 11px;
+  opacity: 0.92;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.excel-qat-icon {
+  font-size: 12px;
+  opacity: 0.85;
+  cursor: default;
+}
+
+.excel-titlebar-center {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.excel-top-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.excel-top-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.excel-exit-btn {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* 2. 功能表分頁列 */
+.excel-menubar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  padding: 0 8px;
+  background: #217346;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+}
+
+.excel-menu-file {
+  padding: 3px 12px;
+  font-weight: 600;
+}
+
+.excel-menu-tab {
+  padding: 4px 10px 3px;
+  border-radius: 2px 2px 0 0;
+  cursor: default;
+}
+
+.excel-menu-tab.active {
+  background: #F3F2F1;
+  color: #217346;
+  font-weight: 700;
+}
+
+.excel-menu-hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3. 功能區 Ribbon Bar */
+.excel-ribbon {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 6px 8px 3px;
+  background: #F3F2F1;
+  border-bottom: 1px solid #D4D4D4;
+  overflow-x: auto;
+}
+
+.excel-ribbon-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 10px;
+  border-right: 1px solid #D4D4D4;
+  flex-shrink: 0;
+}
+
+.excel-ribbon-group:first-child {
+  padding-left: 2px;
+}
+
+.excel-ribbon-group:last-child {
+  border-right: none;
+}
+
+.excel-ribbon-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.excel-group-label {
+  text-align: center;
+  font-size: 10px;
+  color: #605E5C;
+  margin-top: 1px;
+}
+
+.excel-fake-select {
+  display: inline-block;
+  background: #FFFFFF;
+  border: 1px solid #C8C6C4;
+  padding: 1px 16px 1px 5px;
+  font-size: 11px;
+  color: #323130;
+  min-width: 78px;
+}
+
+.excel-fake-sm {
+  min-width: 34px;
+  padding-right: 8px;
+}
+
+.excel-fake-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  font-size: 11px;
+  color: #323130;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.excel-fake-btn:hover {
+  background: #E1DFDD;
+}
+
+.excel-ctl-label {
+  font-size: 11px;
+  color: #605E5C;
+  white-space: nowrap;
+}
+
+.excel-select {
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid #C8C6C4;
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #212121;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.excel-select:focus {
+  outline: 1px solid #217346;
+  border-color: #217346;
+}
+
+.excel-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: #212121;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.excel-check-label input {
+  accent-color: #217346;
+  margin: 0;
+}
+
+.excel-pace-mini {
+  font-size: 11px;
+  color: #605E5C;
+  background: #FFFFFF;
+  border: 1px solid #E1DFDD;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+/* 4. 名稱方塊 (A1) 與公式編輯列 (fx) */
+.excel-formula-bar {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #D4D4D4;
+}
+
+.excel-name-box {
+  width: 68px;
+  height: 100%;
+  border: none;
+  border-right: 1px solid #D4D4D4;
+  text-align: center;
+  font-size: 12px;
+  font-family: inherit;
+  color: #212121;
+  background: #FFFFFF;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.excel-fx-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  height: 100%;
+  border-right: 1px solid #D4D4D4;
+  color: #797775;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.excel-fx-sym {
+  color: #212121;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+
+.excel-formula-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  padding: 0 10px;
+  font-size: 12px;
+  font-family: "Consolas", "Calibri", monospace;
+  color: #212121;
+  background: #FFFFFF;
+  outline: none;
+}
+
+/* 5. 主容器全寬化，貼合試算表畫布 */
+body.excel-stealth .container {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+body.excel-stealth .card {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #FFFFFF !important;
+}
+
+body.excel-stealth .status-banner {
+  margin: 0;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  background: #FFF9E6;
+  color: #5C4700;
+  border-color: #E5D5A3;
+  font-size: 12px;
+  padding: 4px 12px;
+}
+
+/* 6. 純白試算表網格（A-L 欄標 + 1-N 列號 + 1px #D4D4D4 細灰格線） */
+body.excel-stealth .table-scroll {
+  overflow-x: auto;
+  background: #FFFFFF;
+}
+
+body.excel-stealth .race-table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  font-size: 12px;
+}
+
+body.excel-stealth .excel-col-letters {
+  display: table-row;
+}
+
+body.excel-stealth .excel-col-letters th {
+  background: #F3F2F1 !important;
+  color: #484644 !important;
+  font-weight: 500 !important;
+  font-size: 11px !important;
+  text-align: center !important;
+  padding: 2px 4px !important;
+  border: 1px solid #D4D4D4 !important;
+  border-top: none !important;
+  height: 20px;
+}
+
+body.excel-stealth .excel-corner-cell {
+  width: 34px;
+  color: #A19F9D !important;
+  font-size: 10px !important;
+}
+
+body.excel-stealth .excel-row-num-th,
+body.excel-stealth .excel-row-num {
+  display: table-cell;
+  width: 34px;
+  min-width: 34px;
+  background: #F3F2F1 !important;
+  color: #484644 !important;
+  font-weight: 500 !important;
+  font-size: 11px !important;
+  text-align: center !important;
+  padding: 3px 4px !important;
+  border: 1px solid #D4D4D4 !important;
+  border-left: none !important;
+  user-select: none;
+}
+
+body.excel-stealth .race-table thead tr:not(.excel-col-letters) th:not(.excel-row-num-th) {
+  background: #F8F8F8 !important;
+  color: #212121 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  border: 1px solid #D4D4D4 !important;
+  padding: 4px 7px !important;
+}
+
+body.excel-stealth .race-table tbody td:not(.excel-row-num) {
+  background: #FFFFFF !important;
+  color: #212121 !important;
+  border: 1px solid #D4D4D4 !important;
+  padding: 4px 7px !important;
+  font-size: 12px !important;
+  vertical-align: middle;
+  position: relative;
+}
+
+body.excel-stealth .race-table tbody tr:hover td:not(.excel-row-num) {
+  background: #F9FBF9 !important;
+}
+
+/* 隱藏所有賽馬花俏徽章、皇冠、進度條、彩色圓章 */
+body.excel-stealth .signal-tags-row,
+body.excel-stealth .badge-jt-ace,
+body.excel-stealth .badge-hot,
+body.excel-stealth .badge-strong-value,
+body.excel-stealth .badge-longshot,
+body.excel-stealth .actual-rank-badge,
+body.excel-stealth .prob-bar-bg {
+  display: none !important;
+}
+
+body.excel-stealth .saddle-badge {
+  display: inline;
+  background: transparent !important;
+  color: #212121 !important;
+  border: none !important;
+  width: auto !important;
+  height: auto !important;
+  font-weight: 400 !important;
+  font-size: 12px !important;
+  padding: 0 !important;
+}
+
+body.excel-stealth .horse-name-line {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #212121 !important;
+  gap: 4px;
+}
+
+body.excel-stealth .horse-sub-line,
+body.excel-stealth .going-sub,
+body.excel-stealth .ev-sub,
+body.excel-stealth .pla-odds-line,
+body.excel-stealth .odds-prefix {
+  font-size: 11px !important;
+  color: #666666 !important;
+  font-weight: 400 !important;
+}
+
+body.excel-stealth .rating-main,
+body.excel-stealth .odds-win-val,
+body.excel-stealth .prob-cell strong,
+body.excel-stealth .cell-fair strong {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #212121 !important;
+}
+
+body.excel-stealth .rating-diff {
+  color: #555555 !important;
+  font-weight: 400 !important;
+}
+
+body.excel-stealth .tag,
+body.excel-stealth .form-chip {
+  background: transparent !important;
+  color: #212121 !important;
+  border: none !important;
+  padding: 0 2px !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  min-width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+}
+
+body.excel-stealth .form-strip {
+  gap: 2px;
+}
+
+body.excel-stealth .form-chip::after {
+  content: "-";
+  color: #A19F9D;
+  margin-left: 2px;
+}
+
+body.excel-stealth .form-chip:last-child::after {
+  content: "";
+  margin-left: 0;
+}
+
+body.excel-stealth .compare-checkbox {
+  accent-color: #217346;
+  width: 13px;
+  height: 13px;
+}
+
+/* 極低調 Excel「設定格式化的條件」：僅於正值博率（EV > 0%）的 EV 格套用淡綠底深綠字 */
+body.excel-stealth .race-table tbody tr.row-positive td.cell-ev,
+body.excel-stealth .race-table tbody tr.row-strong-value td.cell-ev,
+body.excel-stealth .race-table tbody tr.row-longshot td.cell-ev {
+  background: #E2EFDA !important;
+}
+
+body.excel-stealth .ev-value {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+body.excel-stealth .ev-value.ev-pos,
+body.excel-stealth .ev-value.ev-high {
+  color: #375623 !important;
+}
+
+body.excel-stealth .ev-value.ev-neg,
+body.excel-stealth .ev-value.ev-neutral {
+  color: #595959 !important;
+  font-weight: 400 !important;
+}
+
+/* 經典 Excel 點擊儲存格選取框 (#217346 綠框 + 右下角填滿控點) */
+body.excel-stealth .race-table td.excel-cell-active,
+body.excel-stealth .race-table th.excel-cell-active {
+  outline: 2px solid #217346 !important;
+  outline-offset: -2px;
+  z-index: 3;
+}
+
+body.excel-stealth .race-table td.excel-cell-active::before {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 5px;
+  height: 5px;
+  background: #217346;
+  border: 1px solid #FFFFFF;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 經典 Excel 儲存格右上角紅／橘小三角批註標記（隱藏異動訊號，懸停顯示黃色批註框） */
+body.excel-stealth td.excel-has-note::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 7px 7px 0;
+  border-color: transparent #E67E22 transparent transparent;
+  pointer-events: none;
+}
+
+body.excel-stealth td.excel-has-note.excel-note-red::after {
+  border-color: transparent #D93025 transparent transparent;
+}
+
+/* 經典 Excel 黃色批註浮動框 */
+body.excel-stealth .excel-comment-box {
+  display: block;
+  position: fixed;
+  z-index: 1500;
+  background: #FFFFE1;
+  color: #1F1F1F;
+  border: 1px solid #767676;
+  padding: 6px 9px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  max-width: 340px;
+  white-space: pre-line;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+body.excel-stealth .excel-comment-box.hidden {
+  display: none !important;
+}
+
+body.excel-stealth .excel-comment-author {
+  font-weight: 700;
+  margin-bottom: 3px;
+  color: #333333;
+  border-bottom: 1px solid #E6E2B5;
+  padding-bottom: 2px;
+}
+
+/* 7. 賽後覆盤與並排對比面板轉化為極簡白底灰格 Excel 附表 */
+body.excel-stealth .review-section,
+body.excel-stealth .compare-section {
+  border-top: 2px solid #D4D4D4 !important;
+  padding: 10px 14px !important;
+  background: #FFFFFF !important;
+  color: #212121 !important;
+}
+
+body.excel-stealth .review-header h3,
+body.excel-stealth .compare-header h3,
+body.excel-stealth .sub-block h4,
+body.excel-stealth .chart-box h4 {
+  color: #217346 !important;
+  font-size: 13px !important;
+}
+
+body.excel-stealth .review-badge,
+body.excel-stealth .review-pill,
+body.excel-stealth .podium-rank,
+body.excel-stealth .pace-fit-badge {
+  background: #F3F2F1 !important;
+  color: #212121 !important;
+  border: 1px solid #D4D4D4 !important;
+}
+
+body.excel-stealth .review-card,
+body.excel-stealth .podium-item,
+body.excel-stealth .compare-horse-card,
+body.excel-stealth .detail-col,
+body.excel-stealth .chart-box {
+  background: #FFFFFF !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-top-width: 2px !important;
+}
+
+body.excel-stealth .compare-dock {
+  bottom: 32px !important;
+  background: #F3F2F1 !important;
+  border-top: 1px solid #C8C6C4 !important;
+  color: #212121 !important;
+}
+
+body.excel-stealth .compare-dock .btn-primary {
+  background: #217346 !important;
+  color: #FFFFFF !important;
+}
+
+/* 8. 底部經典 Excel 工作表分頁列 (R1_Data, R2_Data, ...) */
+body.excel-stealth .excel-sheet-bar {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  background: #F3F2F1;
+  border-top: 1px solid #C8C6C4;
+  padding: 0 8px;
+  gap: 6px;
+  z-index: 350;
+  font-size: 11.5px;
+  user-select: none;
+}
+
+.excel-sheet-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #605E5C;
+  font-size: 10px;
+  padding-right: 6px;
+  border-right: 1px solid #D4D4D4;
+  flex-shrink: 0;
+}
+
+.excel-sheet-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.excel-sheet-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.excel-sheet-tab {
+  height: 26px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-top: none;
+  background: transparent;
+  color: #484644;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+.excel-sheet-tab:hover {
+  background: #E8E6E4;
+}
+
+.excel-sheet-tab.active {
+  background: #FFFFFF;
+  color: #217346;
+  font-weight: 700;
+  border-color: #D4D4D4;
+  border-bottom: 2px solid #217346;
+}
+
+.excel-sheet-plus {
+  color: #605E5C;
+  font-size: 14px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.excel-status-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #605E5C;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.excel-zoom {
+  padding-left: 8px;
+  border-left: 1px solid #D4D4D4;
+}
+
+/* 手機窄螢幕下維持真正試算表橫向格線檢視（覆寫正常模式的卡片排版） */
+@media (max-width: 768px) {
+  body.excel-stealth .excel-ribbon-deco,
+  body.excel-stealth .excel-qat-btn,
+  body.excel-stealth .excel-qat-icon,
+  body.excel-stealth .excel-menu-hint,
+  body.excel-stealth .excel-status-right {
+    display: none !important;
+  }
+
+  body.excel-stealth .race-table,
+  body.excel-stealth .race-table thead,
+  body.excel-stealth .race-table tbody,
+  body.excel-stealth .race-table tr,
+  body.excel-stealth .race-table th,
+  body.excel-stealth .race-table td {
+    display: revert !important;
+  }
+
+  body.excel-stealth .race-table thead {
+    display: table-header-group !important;
+  }
+
+  body.excel-stealth .race-table tbody {
+    display: table-row-group !important;
+  }
+
+  body.excel-stealth .race-table tr {
+    display: table-row !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.excel-stealth .race-table td,
+  body.excel-stealth .race-table th {
+    display: table-cell !important;
+  }
+
+  body.excel-stealth .race-table td::before {
+    content: none !important;
+    display: none !important;
+  }
+}

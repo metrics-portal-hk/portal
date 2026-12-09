@@ -201,6 +201,76 @@ function renderSignalBadges(horse) {
   return `<div class="signal-tags-row">${badges.join("")}</div>`;
 }
 
+function buildExcelNoteInfo(horse, item) {
+  const lines = [];
+  let isHot = false;
+
+  const actualRank = horse.actual_result?.rank;
+  if (actualRank === 1) {
+    lines.push("【實際賽果】冠軍");
+    isHot = true;
+  } else if (actualRank === 2) {
+    lines.push("【實際賽果】亞軍");
+  } else if (actualRank === 3) {
+    lines.push("【實際賽果】季軍");
+  }
+
+  if (item.isStrongValue) {
+    lines.push("【實力值博】EV > 0% 且模型勝率 ≥ 15%");
+    isHot = true;
+  } else if (item.isLongshotValue) {
+    lines.push("【半冷高值博】EV ≥ 15% 且賠率 ≥ 6.0");
+    isHot = true;
+  }
+
+  const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
+  for (const ms of liveMod.market_signals || []) {
+    lines.push(`【臨場落飛】${ms.label}`);
+    if (ms.kind === "steamer") isHot = true;
+  }
+
+  const conn = horse.connections || {};
+  if (conn.jockey_trainer?.is_ace && conn.jockey_trainer?.badge) {
+    lines.push(`【騎練組合】${conn.jockey_trainer.tooltip || conn.jockey_trainer.badge}`);
+    isHot = true;
+  }
+  if (conn.horse_jockey?.badge) {
+    lines.push(`【人馬戰績】${conn.horse_jockey.tooltip || conn.horse_jockey.badge}`);
+  }
+  if (conn.jockey_upgrade?.is_upgrade && conn.jockey_upgrade?.tooltip) {
+    lines.push(`【騎師變動】${conn.jockey_upgrade.tooltip}`);
+  }
+
+  const clsDist = horse.class_distance_changes || {};
+  if (clsDist.is_class_drop) {
+    lines.push(`【降班首戰】${clsDist.class_change_detail || "由較高班次降班"}`);
+    isHot = true;
+  }
+  if (clsDist.distance_change_label && clsDist.distance_change_type && clsDist.distance_change_type !== "same") {
+    lines.push(`【途程異動】${clsDist.distance_change_label}（上仗 ${clsDist.prev_distance_m ?? "-"}米）`);
+  }
+
+  const gearChg = horse.gear_changes || {};
+  for (const tag of gearChg.tags || []) {
+    lines.push(`【配備異動】${tag.label}（上仗：${gearChg.prev_gear || "無"}）`);
+    if (tag.kind !== "remove") isHot = true;
+  }
+
+  const rl = horse.rail_layoff || {};
+  if (rl.is_narrow_inner_draw && rl.rail_tooltip) {
+    lines.push(`【移欄檔位】${rl.rail_tooltip}`);
+  }
+  if (rl.is_long_layoff_warn && rl.layoff_tooltip) {
+    lines.push(`【休戰提示】${rl.layoff_tooltip}`);
+  }
+
+  return {
+    hasNote: lines.length > 0,
+    isHot,
+    text: lines.join("\n"),
+  };
+}
+
 /**
  * 渲染主排位與值博率表格（獨贏與位置賠率皆為馬會官方唯讀顯示）
  */
@@ -243,6 +313,7 @@ export function renderRaceTable({
   if (rows.length === 0) {
     tbody.innerHTML = `
       <tr>
+        <td class="excel-row-num" aria-hidden="true">2</td>
         <td colspan="12" style="text-align:center; padding: 28px; color: #64748b;">
           目前篩選條件下沒有符合的馬匹，請切換「全部馬匹」或調整權重與賠率。
         </td>
@@ -254,8 +325,9 @@ export function renderRaceTable({
   const maxProb = Math.max(...evaluatedList.map((x) => x.winProb ?? 0), 0.01);
 
   tbody.innerHTML = rows
-    .map((item) => {
+    .map((item, rowIdx) => {
       const h = item.horse;
+      const excelRowNum = rowIdx + 2;
       const isSelected = selectedSaddles.has(h.saddle_no);
       const rowClasses = [];
       if (h.scratched) rowClasses.push("row-scratched");
@@ -294,9 +366,18 @@ export function renderRaceTable({
           ? ` <span class="sig-badge badge-jt-ace" title="${escapeHtml(jtAceTip)}" data-tooltip="${escapeHtml(jtAceTip)}" tabindex="0" role="button">${escapeHtml(jtAce.badge)}</span>`
           : "";
 
+      const excelNote = buildExcelNoteInfo(h, item);
+      const horseCellCls = excelNote.hasNote
+        ? `cell-horse excel-has-note ${excelNote.isHot ? "excel-note-red" : "excel-note-orange"}`
+        : "cell-horse";
+      const horseNoteAttr = excelNote.hasNote ? ` data-excel-note="${escapeHtml(excelNote.text)}"` : "";
+      const formPlain = (h.recent_runs || []).slice(0, 6).map((r) => r.rank ?? "-").join("-") || "-";
+      const winOddsDisplay = oddsVal !== "" ? Number(oddsVal).toFixed(oddsVal < 20 ? 1 : 0) : "--";
+
       return `
-        <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}">
-          <td class="col-check" data-label="對比">
+        <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}" data-excel-row="${excelRowNum}">
+          <td class="excel-row-num num" aria-hidden="true">${excelRowNum}</td>
+          <td class="col-check" data-label="對比" data-excel-col="A" data-excel-fx="${isSelected ? "TRUE" : "FALSE"}">
             <input
               type="checkbox"
               class="compare-checkbox"
@@ -306,10 +387,10 @@ export function renderRaceTable({
               aria-label="選擇 ${escapeHtml(h.horse_name)} 加入對比"
             />
           </td>
-          <td class="col-num cell-saddle" data-label="馬號">
+          <td class="col-num cell-saddle" data-label="馬號" data-excel-col="B" data-excel-fx="${h.saddle_no}">
             <span class="saddle-badge">${h.saddle_no}</span>
           </td>
-          <td class="cell-horse" data-label="馬名">
+          <td class="${horseCellCls}" data-label="馬名" data-excel-col="C" data-excel-fx="${escapeHtml(`${h.horse_name} (${h.jockey || "-"}/${h.trainer || "-"})`)}"${horseNoteAttr}>
             <div class="horse-name-line">
               <span>${escapeHtml(h.horse_name)}</span>
               ${h.hot_favourite ? `<span class="badge-hot">大熱</span>` : ""}
@@ -323,26 +404,26 @@ export function renderRaceTable({
             </div>
             ${renderSignalBadges(h)}
           </td>
-          <td class="col-num cell-draw" data-label="檔／磅">
+          <td class="col-num cell-draw" data-label="檔／磅" data-excel-col="D" data-excel-fx="=CONCAT(${h.draw ?? 0},&quot;/&quot;,${h.weight_lb ?? 0})">
             <strong>${h.draw ?? "-"}檔</strong>
             <div class="horse-sub-line">${h.weight_lb ?? "-"}磅</div>
           </td>
-          <td class="cell-rating" data-label="評分">${renderRatingCell(h.rating)}</td>
-          <td class="cell-form" data-label="近 6 仗">${renderFormStrip(h.recent_runs)}</td>
-          <td class="cell-style" data-label="跑法">
+          <td class="cell-rating" data-label="評分" data-excel-col="E" data-excel-fx="=${h.rating?.current ?? 0}${typeof h.rating?.diff_from_last_win === "number" ? (h.rating.diff_from_last_win >= 0 ? `-${h.rating.last_win_rating}` : `-${h.rating.last_win_rating}`) : ""}">${renderRatingCell(h.rating)}</td>
+          <td class="cell-form" data-label="近 6 仗" data-excel-col="F" data-excel-fx="${escapeHtml(formPlain)}">${renderFormStrip(h.recent_runs)}</td>
+          <td class="cell-style" data-label="跑法" data-excel-col="G" data-excel-fx="${escapeHtml(style.label)}">
             <span class="tag ${getStyleClass(style.code)}">${escapeHtml(style.label)}</span>
           </td>
-          <td class="cell-going" data-label="擅長場地">${renderGoingCell(h.going_stats)}</td>
-          <td class="col-odds cell-odds" data-label="獨贏／位置">
+          <td class="cell-going" data-label="擅長場地" data-excel-col="H" data-excel-fx="${escapeHtml(h.going_stats?.specialty_label || "樣本不足")}">${renderGoingCell(h.going_stats)}</td>
+          <td class="col-odds cell-odds" data-label="獨贏／位置" data-excel-col="I" data-excel-fx="${winOddsDisplay !== "--" ? winOddsDisplay : "N/A"}">
             <div class="odds-readonly-win num">
               <span class="odds-prefix">獨贏</span>
-              <strong class="odds-win-val">${oddsVal !== "" ? Number(oddsVal).toFixed(oddsVal < 20 ? 1 : 0) : "--"}</strong>
+              <strong class="odds-win-val">${winOddsDisplay}</strong>
             </div>
             <div class="pla-odds-line num">
               位置 <strong>${plaVal ?? "--"}</strong>
             </div>
           </td>
-          <td class="col-num cell-prob" data-label="模型勝率">
+          <td class="col-num cell-prob" data-label="模型勝率" data-excel-col="J" data-excel-fx="=ROUND(SOFTMAX_PROB(E${excelRowNum}:H${excelRowNum},6.5),4)">
             <div class="prob-cell">
               <strong>${formatPct(item.winProb)}</strong>
               <div class="prob-bar-bg">
@@ -350,10 +431,10 @@ export function renderRaceTable({
               </div>
             </div>
           </td>
-          <td class="col-num cell-fair" data-label="合理賠率">
+          <td class="col-num cell-fair" data-label="合理賠率" data-excel-col="K" data-excel-fx="=ROUND(1/J${excelRowNum},1)">
             <strong>${item.fairOdds ? item.fairOdds.toFixed(1) : "--"}</strong>
           </td>
-          <td class="col-ev cell-ev" data-label="值博率 (EV)">
+          <td class="col-ev cell-ev" data-label="值博率 (EV)" data-excel-col="L" data-excel-fx="=ROUND(EV_CALC(I${excelRowNum},J${excelRowNum}),2)">
             <div class="ev-value ${evCls}">${formatEv(item.ev)}</div>
             <div class="ev-sub">${evSubText}</div>
           </td>
