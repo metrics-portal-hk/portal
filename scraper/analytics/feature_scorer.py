@@ -6,15 +6,15 @@ import math
 from typing import Any, Optional
 
 WEIGHT_PRESETS = {
-    "rating_focus": {
-        "label": "著重評分",
+    "practical_opt": {
+        "label": "實戰優選",
         "weights": {
-            "rating": 0.35,
-            "form": 0.20,
+            "rating": 0.30,
+            "form": 0.35,
             "going": 0.15,
             "pace_matrix": 0.10,
-            "trackwork": 0.10,
-            "draw_distance": 0.10,
+            "trackwork": 0.05,
+            "draw_distance": 0.05,
         },
     },
     "form_focus": {
@@ -37,17 +37,6 @@ WEIGHT_PRESETS = {
             "pace_matrix": 0.25,
             "trackwork": 0.15,
             "draw_distance": 0.15,
-        },
-    },
-    "practical_opt": {
-        "label": "實戰優選",
-        "weights": {
-            "rating": 0.30,
-            "form": 0.35,
-            "going": 0.15,
-            "pace_matrix": 0.10,
-            "trackwork": 0.05,
-            "draw_distance": 0.05,
         },
     },
 }

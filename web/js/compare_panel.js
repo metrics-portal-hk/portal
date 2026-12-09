@@ -2,7 +2,7 @@
  * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
  */
 
-import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210";
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210c";
 
 const HORSE_COLORS = [
   { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },
@@ -51,6 +51,7 @@ export function renderComparePanel({
   selectedItems,
   matrixMetric,
   paceForecast = null,
+  presetLabel = "實戰優選",
 }) {
   if (!selectedItems || selectedItems.length < 2) {
     sectionEl.classList.add("hidden");
@@ -59,7 +60,7 @@ export function renderComparePanel({
   }
 
   sectionEl.classList.remove("hidden");
-  document.getElementById("compareCountLabel").textContent = String(selectedItems.length);
+  document.getElementById("compareCountLabel").textContent = `${selectedItems.length} 匹・${presetLabel}`;
 
   // 1. 摘要對比卡
   const cardsEl = document.getElementById("compareSummaryCards");

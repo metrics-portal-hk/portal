@@ -3,7 +3,7 @@
  * 對比模型預測首選、正值博率（EV > 0）與冷門高值博策略對實際前 3 名與馬會獨贏派彩的理論回報與命中率。
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261210";
+import { evaluateRace } from "./ev_engine.js?v=20261210c";
 
 const STAKE_PER_BET = 10; // 香港賽馬會每注 $10 標準單位
 
@@ -208,7 +208,7 @@ export function computeRacedayReviewSummary(races, weights, temperature, manualO
 /**
  * 渲染已完賽場次覆盤面板
  */
-export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary) {
+export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, presetLabel = "實戰優選") {
   if (!race || !race.is_finished || !race.actual_result) {
     sectionEl.classList.add("hidden");
     sectionEl.innerHTML = "";
@@ -298,9 +298,9 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary) {
     <div class="review-header">
       <div class="review-title-wrap">
         <span class="badge-finished">已完賽</span>
-        <h3>賽後覆盤與模型回顧（第 ${race.race_no} 場）</h3>
+        <h3>賽後覆盤與模型回顧（第 ${race.race_no} 場・${esc(presetLabel)}）</h3>
       </div>
-      <span class="review-note">以馬會官方每注 $10 獨贏派彩計算；切換上方模型權重模式可即時回測不同策略組合之表現</span>
+      <span class="review-note">以馬會官方每注 $10 獨贏派彩計算；切換上方 3 組權重模式可即時回測表現</span>
     </div>
 
     <div class="podium-grid">${podiumHtml}</div>

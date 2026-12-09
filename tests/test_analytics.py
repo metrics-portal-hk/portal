@@ -300,7 +300,8 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
                 "draw_distance": 0.05,
             },
         )
-        self.assertEqual(set(WEIGHT_PRESETS.keys()), {"rating_focus", "form_focus", "going_focus", "practical_opt"})
+        self.assertEqual(set(WEIGHT_PRESETS.keys()), {"practical_opt", "form_focus", "going_focus"})
+        self.assertNotIn("rating_focus", WEIGHT_PRESETS)
         for key, preset in WEIGHT_PRESETS.items():
             self.assertAlmostEqual(sum(preset["weights"].values()), 1.0, places=6, msg=key)
 

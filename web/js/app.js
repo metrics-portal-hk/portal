@@ -10,11 +10,11 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210b";
-import { renderComparePanel } from "./compare_panel.js?v=20261210b";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210b";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210b";
+} from "./ev_engine.js?v=20261210c";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210c";
+import { renderComparePanel } from "./compare_panel.js?v=20261210c";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210c";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210c";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -408,13 +408,20 @@ function renderAllForCurrentRace() {
 
   renderKpis(document.getElementById("kpiGrid"), evaluated);
 
+  const activePreset = getPresetByKey(state.presetKey);
   const daySummary = computeRacedayReviewSummary(
     state.dataset.races || [],
     activeWeights,
     state.temperature,
     manualOddsMap
   );
-  renderReviewPanel(document.getElementById("reviewSection"), race, evaluated, daySummary);
+  renderReviewPanel(
+    document.getElementById("reviewSection"),
+    race,
+    evaluated,
+    daySummary,
+    activePreset.label
+  );
 
   renderRaceTable({
     tbody: document.getElementById("raceTableBody"),
@@ -453,6 +460,7 @@ function renderAllForCurrentRace() {
     selectedItems,
     matrixMetric: state.matrixMetric,
     paceForecast: pf,
+    presetLabel: activePreset.label,
   });
 }
 

@@ -5,15 +5,15 @@
 
 export const WEIGHT_PRESETS = [
   {
-    key: "rating_focus",
-    label: "著重評分",
+    key: "practical_opt",
+    label: "實戰優選",
     weights: {
-      rating: 35,
-      form: 20,
+      rating: 30,
+      form: 35,
       going: 15,
       pace_matrix: 10,
-      trackwork: 10,
-      draw_distance: 10,
+      trackwork: 5,
+      draw_distance: 5,
     },
   },
   {
@@ -38,18 +38,6 @@ export const WEIGHT_PRESETS = [
       pace_matrix: 25,
       trackwork: 15,
       draw_distance: 15,
-    },
-  },
-  {
-    key: "practical_opt",
-    label: "實戰優選",
-    weights: {
-      rating: 30,
-      form: 35,
-      going: 15,
-      pace_matrix: 10,
-      trackwork: 5,
-      draw_distance: 5,
     },
   },
 ];
