@@ -85,11 +85,14 @@ def _score_rating(
     return _clamp(score)
 
 
-def _score_recent_form(recent_runs: list[dict[str, Any]]) -> float:
-    """2. 近 6 仗賽績勢頭分：越近的場次權重越高，綜合名次與負於頭馬距離。"""
+def _score_recent_form(
+    recent_runs: list[dict[str, Any]],
+    connections_bonus: float = 0.0,
+) -> float:
+    """2. 近 6 仗賽績勢頭與人馬騎練正向加權（人馬曾勝／強配升級／騎練王牌約 +2% 至 +4% 加成）。"""
     valid = [r for r in recent_runs[:6] if isinstance(r.get("rank"), int)]
     if not valid:
-        return 45.0
+        return _clamp(45.0 + float(connections_bonus or 0.0))
 
     recency_weights = [1.0, 0.85, 0.70, 0.55, 0.42, 0.30]
     total_w = 0.0
@@ -121,7 +124,7 @@ def _score_recent_form(recent_runs: list[dict[str, Any]]) -> float:
         weighted_sum += run_score * w
         total_w += w
 
-    return _clamp(weighted_sum / total_w)
+    return _clamp((weighted_sum / total_w) + float(connections_bonus or 0.0))
 
 
 def _score_going_bucket(summary: dict[str, Any]) -> float:
@@ -294,6 +297,11 @@ def _score_draw_and_distance(
         rate = top3 / len(same_dist)
         score += (rate - 0.25) * 28.0 + min(10.0, wins * 4.0)
 
+    # 窄跑道移欄（C / C+3）內檔 1-3 檔額外加分
+    rl_info = horse.get("rail_layoff") or {}
+    if rl_info.get("is_narrow_inner_draw"):
+        score += float(rl_info.get("rail_draw_bonus") or 4.0)
+
     return _clamp(score)
 
 
@@ -323,10 +331,11 @@ def compute_race_model_features(
         matrix = h.get("going_pace_matrix") or {}
         style_code = (h.get("running_style") or {}).get("code") or "unknown"
         gear_bonus = float((h.get("gear_changes") or {}).get("score_bonus") or 0.0)
+        conn_bonus = float((h.get("connections") or {}).get("score_bonus") or 0.0)
 
         h["model_features"] = {
             "rating_score": _score_rating(h, field_avg_rating),
-            "form_score": _score_recent_form(h.get("recent_runs") or []),
+            "form_score": _score_recent_form(h.get("recent_runs") or [], connections_bonus=conn_bonus),
             "going_fast_score": _score_going_bucket(going_stats.get("fast") or {}),
             "going_slow_score": _score_going_bucket(going_stats.get("slow") or {}),
             "pace_matrix_fast_going_score": _score_pace_matrix_for_going(

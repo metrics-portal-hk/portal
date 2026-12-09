@@ -178,6 +178,7 @@ def parse_horse_profile_html(html: str) -> dict[str, Any]:
                 race_class = normalize_race_class(get_col(cells, "賽事班次"))
                 draw = _parse_int(get_col(cells, "檔位"))
                 rating = _parse_int(get_col(cells, "評分"))
+                trainer = get_col(cells, "練馬師")
                 jockey = get_col(cells, "騎師")
                 beaten_raw = get_col(cells, "頭馬距離")
                 beaten_lengths = parse_beaten_lengths(beaten_raw, rank)
@@ -225,6 +226,7 @@ def parse_horse_profile_html(html: str) -> dict[str, Any]:
                         "finish_time_sec": finish_time_sec,
                         "win_odds": win_odds,
                         "jockey": jockey,
+                        "trainer": trainer,
                         "gear": gear,
                     }
                 )

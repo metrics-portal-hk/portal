@@ -10,11 +10,11 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210d";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210d";
-import { renderComparePanel } from "./compare_panel.js?v=20261210d";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210d";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210d";
+} from "./ev_engine.js?v=20261210e";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261210e";
+import { renderComparePanel } from "./compare_panel.js?v=20261210e";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210e";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210e";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -341,6 +341,33 @@ function renderAllForCurrentRace() {
     ? `評分 ${race.rating_band}`
     : "條件賽";
 
+  // 跑道移欄標題徽章（明確標示 A / A+3 / B / B+2 / C / C+3，草地 C / C+3 高亮為窄跑道）
+  const railBadge = document.getElementById("raceRailBadge");
+  if (railBadge) {
+    const railCode = (race.rail_code || "").toUpperCase();
+    const railConfig = race.rail_config || rd.rail_config || "";
+    const isNarrow = race.surface === "草地" && (railCode === "C" || railCode === "C+3");
+    if (race.surface === "全天候跑道" || railConfig.includes("全天候")) {
+      railBadge.textContent = "全天候泥地";
+      railBadge.className = "tag tag-rail";
+      railBadge.title = "沙田全天候跑道（泥地）";
+    } else if (railCode) {
+      railBadge.textContent = isNarrow ? `移欄 ${railCode} 窄跑道` : `移欄 ${railCode} 跑道`;
+      railBadge.className = isNarrow ? "tag tag-rail tag-rail-narrow" : "tag tag-rail";
+      railBadge.title = isNarrow
+        ? `草地 ${railCode} 窄跑道：彎位收窄，1–3 檔內檔貼欄優勢較顯著`
+        : `草地 ${railCode} 跑道移欄設定`;
+    } else if (railConfig) {
+      railBadge.textContent = railConfig;
+      railBadge.className = "tag tag-rail";
+      railBadge.title = `跑道設定：${railConfig}`;
+    } else {
+      railBadge.textContent = race.surface || "草地";
+      railBadge.className = "tag tag-rail";
+      railBadge.title = "";
+    }
+  }
+
   const stdStr = race.standard_time_sec ? `${race.standard_time_sec.toFixed(2)} 秒` : "--";
   const winPoolStr = formatHKDCompact(race.win_pool_investment);
   const plaPoolStr = formatHKDCompact(race.place_pool_investment);
@@ -350,7 +377,7 @@ function renderAllForCurrentRace() {
       : "";
 
   document.getElementById("raceMetaRow").innerHTML = `
-    <span>馬場：<strong>${rd.venue_name}</strong>（${race.surface}${rd.rail_config ? `・${rd.rail_config}` : ""}）</span>
+    <span>馬場：<strong>${rd.venue_name}</strong>（${race.surface}${race.rail_config || rd.rail_config ? `・${race.rail_config || rd.rail_config}` : ""}）</span>
     <span>途程：<strong>${race.distance_m} 米</strong></span>
     <span>官方場地：<strong>${race.going}</strong></span>
     <span>標準時間：<strong class="num">${stdStr}</strong></span>

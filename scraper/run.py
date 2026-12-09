@@ -17,6 +17,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
+from scraper.analytics.connections_analyzer import (
+    analyze_connections,
+    analyze_rail_and_layoff,
+    build_jockey_trainer_stats,
+)
 from scraper.analytics.feature_scorer import compute_race_model_features, recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.live_sectional_analyzer import (
@@ -244,6 +249,8 @@ def run_live_scrape(
         races_out: list[dict[str, Any]] = []
         horse_cache_mem: dict[str, dict[str, Any]] = {}
         sectional_cache_mem: dict[tuple[str, int], dict[str, dict[str, Any]]] = {}
+        all_past_runs_pool: list[dict[str, Any]] = []
+        past_runs_by_race_horse: dict[tuple[int, str], list[dict[str, Any]]] = {}
 
         # 若本賽馬日已有舊檔，保留歷史賠率快照（供追蹤初賠 → 現賠之臨場落飛）
         existing_odds_history: dict[tuple[int, int], list[dict[str, Any]]] = {}
@@ -334,7 +341,19 @@ def run_live_scrape(
                     if not r.get("date") or r["date"] < rd_date
                 ]
                 enriched_runs = enrich_runs_with_pace(pre_race_runs, std_times)
-                past_runs_by_horse[hid or str(h["saddle_no"])] = enriched_runs
+                hid_key = hid or str(h["saddle_no"])
+                past_runs_by_horse[hid_key] = enriched_runs
+                past_runs_by_race_horse[(rno, hid_key)] = enriched_runs
+                for pr_item in enriched_runs:
+                    all_past_runs_pool.append(
+                        {
+                            "date": pr_item.get("date"),
+                            "horse_id": hid_key,
+                            "jockey": pr_item.get("jockey"),
+                            "trainer": pr_item.get("trainer") or h.get("trainer"),
+                            "rank": pr_item.get("rank"),
+                        }
+                    )
 
                 cur_rtg = h.get("current_rating") if h.get("current_rating") is not None else prof.get("current_rating")
                 last_win_rtg = next(
@@ -401,6 +420,18 @@ def run_live_scrape(
                     odds_ts,
                 )
 
+                race_rail_code = rc.get("rail_code") or ""
+                rail_layoff = analyze_rail_and_layoff(
+                    race_date_iso=rd_date,
+                    surface=rc.get("surface") or "草地",
+                    rail_code=race_rail_code,
+                    draw=h.get("draw"),
+                    pre_race_runs=enriched_runs,
+                    barrier_trials=wk.get("barrier_trials") or [],
+                )
+                if rail_layoff["is_narrow_inner_draw"] or rail_layoff["is_long_layoff_warn"]:
+                    has_change_signal = True
+
                 horse_obj: dict[str, Any] = {
                     "saddle_no": h["saddle_no"],
                     "horse_id": hid,
@@ -412,6 +443,8 @@ def run_live_scrape(
                     "gear": h.get("gear") or "",
                     "gear_changes": gear_changes,
                     "class_distance_changes": cls_dist_changes,
+                    "connections": None,
+                    "rail_layoff": rail_layoff,
                     "has_change_signal": has_change_signal,
                     "pace_fit": None,
                     "scratched": bool(h.get("scratched")),
@@ -488,6 +521,8 @@ def run_live_scrape(
                 "rating_band": rc.get("rating_band") or "",
                 "distance_m": rc.get("distance_m") or 1200,
                 "surface": rc.get("surface") or "草地",
+                "rail_code": rc.get("rail_code") or "",
+                "rail_config": rc.get("rail_config") or "",
                 "going": rc.get("going") or "好地",
                 "going_category": rc.get("going_category") or "fast",
                 "start_time": rc.get("start_time") or "",
@@ -506,8 +541,40 @@ def run_live_scrape(
                 else None,
                 "horses": horses_out,
             }
-            recalculate_race_ev(race_entry)
             races_out.append(race_entry)
+
+        # 全日彙整騎練合作統計（結合全場過往賽績與本地歷史存檔，嚴格排除當日賽果防洩漏）並重算含人馬加權之模型特徵
+        jt_stats_map = build_jockey_trainer_stats(all_past_runs_pool, before_date=rd_date, include_local_history=True)
+        for race_entry in races_out:
+            rno_i = race_entry["race_no"]
+            race_runs_map: dict[str, list[dict[str, Any]]] = {}
+            for h_obj in race_entry["horses"]:
+                hid_key = h_obj.get("horse_id") or str(h_obj.get("saddle_no"))
+                pre_runs = past_runs_by_race_horse.get((rno_i, hid_key), h_obj.get("recent_runs") or [])
+                race_runs_map[hid_key] = pre_runs
+                conn = analyze_connections(
+                    h_obj.get("jockey") or "",
+                    h_obj.get("trainer") or "",
+                    pre_runs,
+                    jt_stats_map,
+                )
+                h_obj["connections"] = conn
+                if conn["has_connection_signal"]:
+                    h_obj["has_change_signal"] = True
+
+            race_meta_i = {
+                "venue_code": rd_venue,
+                "distance_m": race_entry["distance_m"],
+                "surface": race_entry["surface"],
+                "going_category": race_entry["going_category"],
+            }
+            compute_race_model_features(
+                race_entry["horses"],
+                race_meta_i,
+                race_entry["pace_forecast"],
+                race_runs_map,
+            )
+            recalculate_race_ev(race_entry)
 
         races_out.sort(key=lambda x: x["race_no"])
         first_race = races_out[0] if races_out else {}

@@ -3,7 +3,7 @@
  * 對比模型預測首選、正值博率（EV > 0）與冷門高值博策略對實際前 3 名與馬會獨贏派彩的理論回報與命中率。
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261210d";
+import { evaluateRace } from "./ev_engine.js?v=20261210e";
 
 const STAKE_PER_BET = 10; // 香港賽馬會每注 $10 標準單位
 

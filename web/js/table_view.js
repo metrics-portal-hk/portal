@@ -136,6 +136,28 @@ function renderSignalBadges(horse) {
   const clsDist = horse.class_distance_changes || {};
   const gearChg = horse.gear_changes || {};
   const liveMod = horse.live_sectional_module || {};
+  const conn = horse.connections || {};
+  const rl = horse.rail_layoff || {};
+
+  // 人馬合作與強配升級徽章
+  if (conn.horse_jockey?.has_won && conn.horse_jockey?.badge) {
+    const tip = conn.horse_jockey.tooltip ? ` title="${escapeHtml(conn.horse_jockey.tooltip)}"` : "";
+    badges.push(`<span class="sig-badge badge-jh-win"${tip}>${escapeHtml(conn.horse_jockey.badge)}</span>`);
+  }
+  if (conn.jockey_upgrade?.is_upgrade && conn.jockey_upgrade?.badge) {
+    const tip = conn.jockey_upgrade.tooltip ? ` title="${escapeHtml(conn.jockey_upgrade.tooltip)}"` : "";
+    badges.push(`<span class="sig-badge badge-jockey-up"${tip}>${escapeHtml(conn.jockey_upgrade.badge)}</span>`);
+  }
+
+  // 跑道窄欄利內檔與久休復出提示
+  if (rl.is_narrow_inner_draw && rl.rail_badge) {
+    const tip = rl.rail_tooltip ? ` title="${escapeHtml(rl.rail_tooltip)}"` : "";
+    badges.push(`<span class="sig-badge badge-rail-draw"${tip}>${escapeHtml(rl.rail_badge)}</span>`);
+  }
+  if (rl.is_long_layoff_warn && rl.layoff_badge) {
+    const tip = rl.layoff_tooltip ? ` title="${escapeHtml(rl.layoff_tooltip)}"` : "";
+    badges.push(`<span class="sig-badge badge-layoff"${tip}>${escapeHtml(rl.layoff_badge)}</span>`);
+  }
 
   // 臨場落飛與末段分段徽章
   for (const ms of liveMod.market_signals || []) {
@@ -263,6 +285,12 @@ export function renderRaceTable({
           ? `倍數 ${item.overlayRatio.toFixed(2)}x`
           : "待輸入賠率";
 
+      const jtAce = h.connections?.jockey_trainer;
+      const jtAceHtml =
+        jtAce?.is_ace && jtAce?.badge
+          ? ` <span class="sig-badge badge-jt-ace" title="${escapeHtml(jtAce.tooltip || "")}">${escapeHtml(jtAce.badge)}</span>`
+          : "";
+
       return `
         <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}">
           <td class="col-check" data-label="對比">
@@ -287,8 +315,8 @@ export function renderRaceTable({
               ${item.isLongshotValue ? `<span class="badge-longshot">半冷高值博</span>` : ""}
               ${h.scratched ? `<span class="badge-scratched">退出</span>` : ""}
             </div>
-            <div class="horse-sub-line">
-              ${escapeHtml(h.jockey || "-")} / ${escapeHtml(h.trainer || "-")}${h.gear ? `・${escapeHtml(h.gear)}` : ""}
+            <div class="horse-sub-line horse-jt-line">
+              <span>${escapeHtml(h.jockey || "-")} / ${escapeHtml(h.trainer || "-")}${h.gear ? `・${escapeHtml(h.gear)}` : ""}</span>${jtAceHtml}
             </div>
             ${renderSignalBadges(h)}
           </td>

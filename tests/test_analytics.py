@@ -6,6 +6,12 @@ import unittest
 from datetime import date
 from pathlib import Path
 
+from scraper.analytics.connections_analyzer import (
+    analyze_connections,
+    analyze_rail_and_layoff,
+    build_jockey_trainer_stats,
+    clean_person_name,
+)
 from scraper.analytics.feature_scorer import (
     DEFAULT_SOFTMAX_TEMP,
     DEFAULT_WEIGHTS,
@@ -429,6 +435,68 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertTrue(any("位置有飛" in s["label"] for s in mod["market_signals"]))
         self.assertTrue(any("末段強勁（輸形勢）" in s["label"] for s in mod["sectional_signals"]))
         self.assertGreater(mod["module_score"], 75.0)
+
+    def test_connections_rail_draw_and_layoff_analyzer(self) -> None:
+        self.assertEqual(clean_person_name("周俊樂 (-2)"), "周俊樂")
+
+        # 騎練歷史統計（5 仗 2 冠 1 亞 -> 勝率 40% >= 18% -> 騎練王牌）
+        pool = [
+            {"date": "2026-10-01", "horse_id": "H001", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 1},
+            {"date": "2026-10-12", "horse_id": "H002", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 1},
+            {"date": "2026-10-20", "horse_id": "H003", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 2},
+            {"date": "2026-11-02", "horse_id": "H004", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 5},
+            {"date": "2026-11-15", "horse_id": "H005", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 8},
+            # 當日或之後場次必須被嚴格排除（防資料洩漏）
+            {"date": "2026-12-09", "horse_id": "H006", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 1},
+        ]
+        jt_stats = build_jockey_trainer_stats(pool, before_date="2026-12-09", include_local_history=False)
+        self.assertEqual(jt_stats[("潘頓", "蔡約翰")]["starts"], 5)
+        self.assertEqual(jt_stats[("潘頓", "蔡約翰")]["wins"], 2)
+        self.assertEqual(jt_stats[("潘頓", "蔡約翰")]["win_rate"], 40.0)
+
+        # 上仗見習生周俊樂 (-2)，本場改配潘頓（曾合作贏 1 次、入位 1 次）+ 蔡約翰（王牌組合）
+        pre_runs = [
+            {"date": "2026-09-20", "jockey": "周俊樂 (-2)", "trainer": "蔡約翰", "rank": 6},
+            {"date": "2026-06-15", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 1},
+            {"date": "2026-05-10", "jockey": "潘頓", "trainer": "蔡約翰", "rank": 3},
+        ]
+        conn = analyze_connections("潘頓", "蔡約翰", pre_runs, jt_stats)
+        self.assertTrue(conn["horse_jockey"]["has_won"])
+        self.assertEqual(conn["horse_jockey"]["badge"], "人馬曾勝 (1W 1P)")
+        self.assertTrue(conn["jockey_upgrade"]["is_upgrade"])
+        self.assertEqual(conn["jockey_upgrade"]["badge"], "強配升級")
+        self.assertTrue(conn["jockey_trainer"]["is_ace"])
+        self.assertEqual(conn["jockey_trainer"]["badge"], "👑 騎練王牌 40%")
+        self.assertGreater(conn["score_bonus"], 0.0)
+
+        # C+3 窄跑道排 2 檔 + 休戰 80 日且只試閘 1 次 -> 窄欄利內檔 + 久休復出 (80日)
+        rl_warn = analyze_rail_and_layoff(
+            race_date_iso="2026-12-09",
+            surface="草地",
+            rail_code="C+3",
+            draw=2,
+            pre_race_runs=pre_runs,
+            barrier_trials=[{"date": "2026-11-25"}],
+        )
+        self.assertTrue(rl_warn["is_narrow_inner_draw"])
+        self.assertEqual(rl_warn["rail_badge"], "窄欄利內檔")
+        self.assertEqual(rl_warn["rail_draw_bonus"], 4.0)
+        self.assertEqual(rl_warn["days_off"], 80)
+        self.assertTrue(rl_warn["is_long_layoff_warn"])
+        self.assertEqual(rl_warn["layoff_badge"], "久休復出 (80日)")
+
+        # 休戰 80 日但已試閘 2 次，且跑道為 B 跑道 -> 不顯示窄欄或久休警告
+        rl_ok = analyze_rail_and_layoff(
+            race_date_iso="2026-12-09",
+            surface="草地",
+            rail_code="B",
+            draw=2,
+            pre_race_runs=pre_runs,
+            barrier_trials=[{"date": "2026-11-10"}, {"date": "2026-11-28"}],
+        )
+        self.assertFalse(rl_ok["is_narrow_inner_draw"])
+        self.assertFalse(rl_ok["is_long_layoff_warn"])
+        self.assertIsNone(rl_ok["layoff_badge"])
 
 
 if __name__ == "__main__":

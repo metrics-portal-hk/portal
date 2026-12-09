@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#003366" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003366' stroke='%23D4AF37' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='14' font-weight='bold' fill='%23D4AF37' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261210d" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261210e" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -66,6 +66,7 @@
             <span id="raceStatusBadge" class="tag tag-neutral">--</span>
             <span id="raceClassBadge" class="tag tag-neutral">--</span>
             <span id="raceRatingBand" class="tag tag-outline">--</span>
+            <span id="raceRailBadge" class="tag tag-rail">--</span>
           </div>
           <div class="race-meta-row" id="raceMetaRow"></div>
         </div>
@@ -209,6 +210,12 @@
         </div>
       </div>
 
+      <!-- 騎練配搭、人馬合作與休戰間隔明細 -->
+      <div class="sub-block">
+        <h4>騎練配搭、人馬合作戰績與休戰間隔明細</h4>
+        <div id="connectionsCompareGrid" class="workouts-grid"></div>
+      </div>
+
       <!-- 臨場落飛賠率軌跡與近仗末段 400 米分段時間對比 -->
       <div class="sub-block">
         <h4>臨場落飛賠率軌跡與近仗末段 400 米分段時間</h4>
@@ -275,6 +282,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261210d"></script>
+  <script type="module" src="./js/app.js?v=20261210e"></script>
 </body>
 </html>

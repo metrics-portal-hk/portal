@@ -2,7 +2,7 @@
  * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
  */
 
-import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210d";
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210e";
 
 const HORSE_COLORS = [
   { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },
@@ -156,6 +156,96 @@ export function renderComparePanel({
     </thead>
     <tbody>${bodyRows}</tbody>
   `;
+
+  // 3.3 騎練配搭、人馬合作戰績與休戰間隔明細
+  const connEl = document.getElementById("connectionsCompareGrid");
+  if (connEl) {
+    connEl.innerHTML = selectedItems
+      .map((item, idx) => {
+        const h = item.horse;
+        const color = HORSE_COLORS[idx % HORSE_COLORS.length].border;
+        const conn = h.connections || {};
+        const jh = conn.horse_jockey || {};
+        const jt = conn.jockey_trainer || {};
+        const upg = conn.jockey_upgrade || {};
+        const rl = h.rail_layoff || {};
+
+        const connBadges = [];
+        if (jh.has_won && jh.badge) {
+          connBadges.push(`<span class="sig-badge badge-jh-win" title="${esc(jh.tooltip || "")}">${esc(jh.badge)}</span>`);
+        }
+        if (upg.is_upgrade && upg.badge) {
+          connBadges.push(`<span class="sig-badge badge-jockey-up" title="${esc(upg.tooltip || "")}">${esc(upg.badge)}</span>`);
+        }
+        if (jt.is_ace && jt.badge) {
+          connBadges.push(`<span class="sig-badge badge-jt-ace" title="${esc(jt.tooltip || "")}">${esc(jt.badge)}</span>`);
+        }
+        if (rl.is_narrow_inner_draw && rl.rail_badge) {
+          connBadges.push(`<span class="sig-badge badge-rail-draw" title="${esc(rl.rail_tooltip || "")}">${esc(rl.rail_badge)}</span>`);
+        }
+        if (rl.is_long_layoff_warn && rl.layoff_badge) {
+          connBadges.push(`<span class="sig-badge badge-layoff" title="${esc(rl.layoff_tooltip || "")}">${esc(rl.layoff_badge)}</span>`);
+        }
+
+        const jhRecordText =
+          jh.starts > 0
+            ? `${jh.starts} 仗：${jh.wins ?? 0} 冠 ${jh.seconds ?? 0} 亞 ${jh.thirds ?? 0} 季`
+            : "首次合作出賽";
+        const jtRecordText =
+          jt.starts > 0
+            ? `${jt.starts} 仗：${jt.wins ?? 0} 冠 ${jt.seconds ?? 0} 亞 ${jt.thirds ?? 0} 季（勝率 ${Number(jt.win_rate || 0).toFixed(1)}% / 上名 ${Number(jt.top3_rate || 0).toFixed(1)}%）`
+            : "近期樣本不足";
+        const upgText = upg.is_upgrade
+          ? `上仗 ${esc(upg.prev_jockey || "-")} → 今仗 ${esc(conn.jockey_clean || h.jockey || "-")}`
+          : upg.prev_jockey
+            ? `上仗 ${esc(upg.prev_jockey)} → 今仗 ${esc(conn.jockey_clean || h.jockey || "-")}`
+            : "無上仗騎師對照";
+        const layoffText =
+          rl.days_off !== null && rl.days_off !== undefined
+            ? `${rl.layoff_status}（期間試閘 ${rl.trials_since_last_run ?? 0} 次）`
+            : rl.layoff_status || "無上仗日期紀錄";
+        const railText = rl.is_narrow_inner_draw
+          ? `草地 ${esc(rl.rail_code)} 窄欄排 ${h.draw} 檔（內檔佔優）`
+          : rl.rail_code
+            ? `${esc(rl.rail_code)} 跑道・排 ${h.draw ?? "-"} 檔`
+            : `排 ${h.draw ?? "-"} 檔`;
+
+        return `
+          <div class="detail-col">
+            <div class="detail-col-title">
+              <span><span style="color:${color};">●</span> ${h.saddle_no}號 ${esc(h.horse_name)}</span>
+              <span class="horse-sub-line num">人馬／騎練加權：<strong>+${Number(conn.score_bonus || 0).toFixed(1)}</strong></span>
+            </div>
+            <div class="signal-tags-row" style="margin-bottom:8px;">
+              ${connBadges.length > 0 ? connBadges.join("") : `<span class="horse-sub-line">無特別騎練或久休警示</span>`}
+            </div>
+            <div class="compare-kv">
+              <div class="compare-kv-item">
+                <span>人馬合作（${esc(conn.jockey_clean || h.jockey || "-")}）</span>
+                <strong>${esc(jhRecordText)}</strong>
+              </div>
+              <div class="compare-kv-item">
+                <span>騎師配搭變化</span>
+                <strong>${upgText}</strong>
+              </div>
+              <div class="compare-kv-item compare-kv-full">
+                <span>騎練組合（${esc(conn.jockey_clean || h.jockey || "-")} × ${esc(conn.trainer_clean || h.trainer || "-")}）</span>
+                <strong>${esc(jtRecordText)}</strong>
+              </div>
+              <div class="compare-kv-item">
+                <span>休戰間隔與試閘</span>
+                <strong>${esc(layoffText)}</strong>
+              </div>
+              <div class="compare-kv-item">
+                <span>跑道移欄 × 檔位</span>
+                <strong>${railText}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
 
   // 3.4 臨場落飛賠率軌跡與近仗末段 400 米分段時間
   const liveSecEl = document.getElementById("liveSectionalCompareGrid");

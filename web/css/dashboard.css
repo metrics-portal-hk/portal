@@ -649,6 +649,62 @@ body {
   border: 1px solid #fca5a5;
 }
 
+/* 跑道移欄標題徽章 */
+.tag-rail {
+  background: #EEF5FC;
+  color: var(--navy);
+  border: 1px solid #BFDBFE;
+  font-weight: 700;
+}
+
+.tag-rail-narrow {
+  background: var(--gold-bg);
+  color: var(--gold-text);
+  border: 1px solid var(--gold);
+}
+
+/* 騎練與人馬合作關係、窄欄利內檔與久休復出徽章 */
+.horse-jt-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.badge-jh-win {
+  background: #EBF3FC;
+  color: #003366;
+  border: 1px solid #0055A5;
+}
+
+.badge-jockey-up {
+  background: #FEF9E7;
+  color: #8A6508;
+  border: 1px solid #D4AF37;
+}
+
+.badge-jt-ace {
+  background: #003366;
+  color: #F5DC82;
+  border: 1px solid #D4AF37;
+}
+
+.badge-rail-draw {
+  background: #E0F2FE;
+  color: #075985;
+  border: 1px solid #38BDF8;
+}
+
+.badge-layoff {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+
+.compare-kv-full {
+  grid-column: 1 / -1;
+}
+
 .pace-fit-badge {
   font-size: 11px;
   padding: 2px 7px;

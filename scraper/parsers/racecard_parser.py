@@ -246,9 +246,11 @@ def parse_racecard_html(html: str) -> dict[str, Any]:
     else:
         surface = "草地"
 
-    m_rail = re.search(r'["「]([A-Z][+0-9]*)["」]\s*賽道', info_text)
+    rail_code = ""
+    m_rail = re.search(r'["「]([A-Z](?:\+\d)?)["」]\s*賽道', info_text)
     if m_rail:
-        rail_config = f"{m_rail.group(1)} 跑道"
+        rail_code = m_rail.group(1).upper()
+        rail_config = f"{rail_code} 跑道"
 
     m_dist = re.search(r"(\d{3,4})\s*米", info_text)
     if m_dist:
@@ -355,6 +357,7 @@ def parse_racecard_html(html: str) -> dict[str, Any]:
         "venue_name": venue_name,
         "start_time": start_time,
         "surface": surface,
+        "rail_code": rail_code,
         "rail_config": rail_config,
         "distance_m": distance_m,
         "going": going,
