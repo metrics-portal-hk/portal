@@ -200,6 +200,7 @@ export function renderRaceTable({
       else if (item.ev !== null && item.ev < -0.15) evCls = "ev-neg";
 
       const oddsVal = item.effectiveOdds !== null ? item.effectiveOdds : "";
+      const plaVal = typeof h.place_odds === "number" && h.place_odds > 1.0 ? h.place_odds.toFixed(1) : null;
       const disableCheck = !isSelected && selectedSaddles.size >= 4;
       const actualRank = h.actual_result?.rank;
       let actualBadge = "";
@@ -210,7 +211,7 @@ export function renderRaceTable({
 
       return `
         <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}">
-          <td class="col-check">
+          <td class="col-check" data-label="對比">
             <input
               type="checkbox"
               class="compare-checkbox"
@@ -220,12 +221,13 @@ export function renderRaceTable({
               aria-label="選擇 ${escapeHtml(h.horse_name)} 加入對比"
             />
           </td>
-          <td class="col-num">
+          <td class="col-num cell-saddle" data-label="馬號">
             <span class="saddle-badge">${h.saddle_no}</span>
           </td>
-          <td>
+          <td class="cell-horse" data-label="馬名">
             <div class="horse-name-line">
               <span>${escapeHtml(h.horse_name)}</span>
+              ${h.hot_favourite ? `<span class="badge-hot">大熱</span>` : ""}
               ${actualBadge}
               ${item.isLongshotValue ? `<span class="badge-longshot">冷門值博</span>` : ""}
               ${h.scratched ? `<span class="badge-scratched">退出</span>` : ""}
@@ -234,18 +236,19 @@ export function renderRaceTable({
               ${escapeHtml(h.jockey || "-")} / ${escapeHtml(h.trainer || "-")}${h.gear ? `・${escapeHtml(h.gear)}` : ""}
             </div>
           </td>
-          <td class="col-num">
+          <td class="col-num cell-draw" data-label="檔／磅">
             <strong>${h.draw ?? "-"}檔</strong>
             <div class="horse-sub-line">${h.weight_lb ?? "-"}磅</div>
           </td>
-          <td>${renderRatingCell(h.rating)}</td>
-          <td>${renderFormStrip(h.recent_runs)}</td>
-          <td>
+          <td class="cell-rating" data-label="評分">${renderRatingCell(h.rating)}</td>
+          <td class="cell-form" data-label="近 6 仗">${renderFormStrip(h.recent_runs)}</td>
+          <td class="cell-style" data-label="跑法">
             <span class="tag ${getStyleClass(style.code)}">${escapeHtml(style.label)}</span>
           </td>
-          <td>${renderGoingCell(h.going_stats)}</td>
-          <td class="col-odds">
+          <td class="cell-going" data-label="擅長場地">${renderGoingCell(h.going_stats)}</td>
+          <td class="col-odds cell-odds" data-label="獨贏／位置">
             <div class="odds-input-wrap">
+              <span class="odds-prefix">獨</span>
               <input
                 type="number"
                 class="odds-input ${item.hasManualOdds ? "manual" : ""}"
@@ -261,8 +264,11 @@ export function renderRaceTable({
               />
               ${item.hasManualOdds ? `<span class="manual-dot" title="手動修改賠率">改</span>` : ""}
             </div>
+            <div class="pla-odds-line num">
+              位置 <strong>${plaVal ?? "--"}</strong>
+            </div>
           </td>
-          <td class="col-num">
+          <td class="col-num cell-prob" data-label="模型勝率">
             <div class="prob-cell">
               <strong>${formatPct(item.winProb)}</strong>
               <div class="prob-bar-bg">
@@ -270,10 +276,10 @@ export function renderRaceTable({
               </div>
             </div>
           </td>
-          <td class="col-num">
+          <td class="col-num cell-fair" data-label="合理賠率">
             <strong>${item.fairOdds ? item.fairOdds.toFixed(1) : "--"}</strong>
           </td>
-          <td class="col-ev">
+          <td class="col-ev cell-ev" data-label="值博率 (EV)">
             <div class="ev-value ${evCls}">${formatEv(item.ev)}</div>
             <div class="ev-sub">${
               item.overlayRatio ? `倍數 ${item.overlayRatio.toFixed(2)}x` : "待輸入賠率"

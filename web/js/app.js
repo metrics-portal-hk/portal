@@ -144,11 +144,42 @@ function renderRacedaySelect(liveRacedays = null) {
     .join("");
 }
 
+function formatTimeHK(isoStr) {
+  if (!isoStr) return "--";
+  const dt = new Date(isoStr);
+  if (Number.isNaN(dt.getTime())) return isoStr;
+  return dt.toLocaleString("zh-HK", {
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
+}
+
+function formatHKDCompact(amount) {
+  if (amount == null || Number.isNaN(Number(amount))) return null;
+  const n = Number(amount);
+  if (n >= 1e8) return `$${(n / 1e8).toFixed(2)}億`;
+  if (n >= 1e4) return `$${(n / 1e4).toFixed(1)}萬`;
+  return `$${n.toLocaleString("zh-HK")}`;
+}
+
+function renderOddsTimestamp(race) {
+  const el = document.getElementById("oddsUpdatedBadge");
+  if (!el) return;
+  const ts = race?.odds_updated_at || state.dataset?.raceday?.odds_updated_at || state.dataset?.generated_at;
+  el.textContent = `賠率更新：${formatTimeHK(ts)}`;
+}
+
 function renderHeaderMeta() {
   const badge = document.getElementById("dataModeBadge");
   const count = (state.indexData?.racedays || []).length;
   badge.className = "meta-pill mode-live";
   badge.textContent = `HKJC 真實數據・近 7 天共 ${Math.max(count, 1)} 個賽馬日`;
+
+  renderOddsTimestamp(getCurrentRace());
 
   const footerSource = document.getElementById("footerSource");
   if (footerSource) {
@@ -285,13 +316,22 @@ function renderAllForCurrentRace() {
     : "條件賽";
 
   const stdStr = race.standard_time_sec ? `${race.standard_time_sec.toFixed(2)} 秒` : "--";
+  const winPoolStr = formatHKDCompact(race.win_pool_investment);
+  const plaPoolStr = formatHKDCompact(race.place_pool_investment);
+  const poolHtml =
+    winPoolStr || plaPoolStr
+      ? `<span>彩池：<strong class="num">獨贏 ${winPoolStr || "--"} / 位置 ${plaPoolStr || "--"}</strong></span>`
+      : "";
+
   document.getElementById("raceMetaRow").innerHTML = `
     <span>馬場：<strong>${rd.venue_name}</strong>（${race.surface}${rd.rail_config ? `・${rd.rail_config}` : ""}）</span>
     <span>途程：<strong>${race.distance_m} 米</strong></span>
     <span>官方場地：<strong>${race.going}</strong></span>
     <span>標準時間：<strong class="num">${stdStr}</strong></span>
     ${race.start_time ? `<span>開跑時間：<strong class="num">${race.start_time}</strong></span>` : ""}
+    ${poolHtml}
   `;
+  renderOddsTimestamp(race);
 
   // 場地模擬按鈕狀態
   document.querySelectorAll("#goingSwitch .seg-btn").forEach((btn) => {

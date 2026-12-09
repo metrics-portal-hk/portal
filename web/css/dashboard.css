@@ -157,6 +157,37 @@ body {
   color: #6ee7b7;
 }
 
+.meta-pill.meta-odds-time {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: #60a5fa;
+  color: #bfdbfe;
+}
+
+.badge-hot {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.odds-prefix {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pla-odds-line {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.pla-odds-line strong {
+  color: var(--text);
+}
+
 .meta-pill.mode-demo {
   background: rgba(245, 158, 11, 0.16);
   border-color: #f59e0b;
@@ -1369,18 +1400,199 @@ body {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .topbar {
     position: static;
   }
+
+  .topbar-inner {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .control-group {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .control-group .select-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .meta-pill {
+    font-size: 11px;
+    padding: 4px 8px;
+    text-align: center;
+  }
+
+  .container {
+    padding: 0 10px;
+    gap: 10px;
+  }
+
+  .race-header-card,
+  .review-section,
+  .compare-section {
+    padding: 12px;
+  }
+
   .kpi-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
-  .container, .topbar-inner {
-    padding-left: 12px;
-    padding-right: 12px;
+
+  .kpi-card {
+    padding: 10px;
   }
+
+  .kpi-value {
+    font-size: 16px;
+  }
+
+  .table-toolbar {
+    padding: 10px 12px;
+  }
+
+  .toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* 手機版卡片式排位列表：完全免除大幅橫向滑動 */
+  .table-scroll {
+    overflow-x: visible;
+  }
+
+  .race-table {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+
+  .race-table thead {
+    display: none;
+  }
+
+  .race-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    background: var(--bg);
+  }
+
+  .race-table tbody tr {
+    display: grid;
+    grid-template-columns: 28px 36px 1fr auto;
+    grid-template-areas:
+      "check saddle horse ev"
+      "odds odds odds odds"
+      "draw draw rating rating"
+      "prob prob prob fair"
+      "style style going going"
+      "form form form form";
+    gap: 8px 8px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 11px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .race-table tbody tr.row-longshot {
+    border-color: var(--ev-high-border);
+    background: var(--ev-high-bg);
+  }
+
+  .race-table td {
+    border: none;
+    padding: 0;
+    text-align: left !important;
+    width: auto !important;
+  }
+
+  .race-table td.col-check { grid-area: check; }
+  .race-table td.cell-saddle { grid-area: saddle; }
+  .race-table td.cell-horse { grid-area: horse; min-width: 0; }
+  .race-table td.cell-ev { grid-area: ev; text-align: right !important; }
+  .race-table td.cell-draw { grid-area: draw; }
+  .race-table td.cell-odds {
+    grid-area: odds;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .race-table td.cell-rating { grid-area: rating; }
+  .race-table td.cell-prob { grid-area: prob; }
+  .race-table td.cell-fair { grid-area: fair; text-align: right !important; }
+  .race-table td.cell-style { grid-area: style; }
+  .race-table td.cell-going { grid-area: going; text-align: right !important; }
+  .race-table td.cell-form { grid-area: form; justify-self: start; }
+
+  .race-table td.cell-prob::before,
+  .race-table td.cell-fair::before,
+  .race-table td.cell-rating::before,
+  .race-table td.cell-draw::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 1px;
+  }
+
+  .prob-cell {
+    align-items: flex-start;
+  }
+
+  .prob-bar-bg {
+    width: 56px;
+  }
+
+  .odds-input {
+    width: 64px;
+    font-size: 13px;
+  }
+
+  .pla-odds-line {
+    margin-top: 0;
+    white-space: nowrap;
+  }
+
+  .form-strip {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .podium-item {
+    flex-wrap: wrap;
+  }
+
   .compare-dock .dock-inner {
     padding: 8px 12px;
+  }
+
+  /* 並排對比內的 2x2 矩陣表保留順暢局部滑動 */
+  .compare-section .table-scroll {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
   }
 }

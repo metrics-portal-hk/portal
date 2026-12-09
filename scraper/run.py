@@ -1,10 +1,10 @@
-"""HKJC 真實賽馬數據爬蟲與分析主入口 CLI（支援已完賽覆盤與 7 天滾動歷史存檔）。
+"""HKJC 真實賽馬數據爬蟲與分析主入口 CLI（支援即時 WIN/PLA 賠率快速更新、已完賽覆盤與 7 天滾動歷史）。
 
 使用方式：
-    py -m scraper.run                    # 自動偵測並抓取當日或最近真實賽馬日（全部場次與賽果）
-    py -m scraper.run --races 1,2,3      # 僅抓取指定場次
-    py -m scraper.run --date 2026-12-09 --venue HV
-    py -m scraper.run --results-only     # 僅刷新現有最新賽馬日的已完賽結果、派彩與賠率
+    py -m scraper.run                             # 完整抓取最新真實賽馬日（排位、往績、試閘快跳、WIN/PLA 賠率與賽果）
+    py scraper/fetch_hkjc.py --odds-only          # 快速模式：只更新 WIN/PLA 即時賠率、彩池與重算 EV
+    py scraper/fetch_hkjc.py --odds-only --races 9
+    py -m scraper.run --results-only              # 刷新已完賽賽果、派彩與賠率
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from scraper.analytics.feature_scorer import compute_race_model_features
+from scraper.analytics.feature_scorer import compute_race_model_features, recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
 from scraper.analytics.pace_style_analyzer import analyze_running_style, forecast_race_pace
@@ -29,7 +29,7 @@ from scraper.config import (
 )
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import fetch_horse_profile
-from scraper.parsers.odds_parser import fetch_race_win_odds
+from scraper.parsers.odds_parser import fetch_race_wp_odds
 from scraper.parsers.racecard_parser import detect_raceday_and_races, fetch_racecard
 from scraper.parsers.results_parser import fetch_race_result
 from scraper.parsers.standard_time_parser import fetch_standard_times
@@ -232,8 +232,13 @@ def run_live_scrape(
             else:
                 rc = fetch_racecard(client, rp)
 
-            # 嘗試抓取即時獨贏賠率與已完賽官方賽果／派彩
-            odds_map, odds_ts = fetch_race_win_odds(client, rd_date, rd_venue, rno)
+            # 優先透過 bet.hkjc.com 背後 GraphQL API（受限時自動 Playwright 備援）抓取 WIN/PLA 即時賠率與彩池
+            wp_info = fetch_race_wp_odds(client, rd_date, rd_venue, rno)
+            win_odds_map = wp_info.get("win_odds") or {}
+            place_odds_map = wp_info.get("place_odds") or {}
+            hot_favs = set(wp_info.get("hot_favourites") or [])
+            odds_ts = wp_info.get("odds_updated_at")
+
             race_result = fetch_race_result(client, rd_date, rd_venue, rno)
             is_finished = bool(race_result.get("is_finished"))
             if is_finished:
@@ -311,7 +316,9 @@ def run_live_scrape(
                         "trainer": h.get("trainer") or "",
                         "gear": h.get("gear") or "",
                         "scratched": bool(h.get("scratched")),
-                        "win_odds": odds_map.get(h["saddle_no"]),
+                        "win_odds": win_odds_map.get(h["saddle_no"]),
+                        "place_odds": place_odds_map.get(h["saddle_no"]),
+                        "hot_favourite": h["saddle_no"] in hot_favs,
                         "odds_updated_at": odds_ts,
                         "actual_result": None,
                         "rating": {
@@ -349,37 +356,45 @@ def run_live_scrape(
             }
             compute_race_model_features(horses_out, race_meta, pace_forecast, past_runs_by_horse)
 
-            races_out.append(
-                {
-                    "race_no": rno,
-                    "race_name": rc.get("race_name") or f"第 {rno} 場",
-                    "race_class": rc.get("race_class") or "第四班",
-                    "rating_band": rc.get("rating_band") or "",
-                    "distance_m": rc.get("distance_m") or 1200,
-                    "surface": rc.get("surface") or "草地",
-                    "going": rc.get("going") or "好地",
-                    "going_category": rc.get("going_category") or "fast",
-                    "start_time": rc.get("start_time") or "",
-                    "standard_time_sec": std_sec,
-                    "pace_forecast": pace_forecast,
-                    "is_finished": is_finished,
-                    "actual_result": {
-                        "top3": race_result.get("top3") or [],
-                        "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": []},
-                    }
-                    if is_finished
-                    else None,
-                    "horses": horses_out,
+            race_entry = {
+                "race_no": rno,
+                "race_name": rc.get("race_name") or f"第 {rno} 場",
+                "race_class": rc.get("race_class") or "第四班",
+                "rating_band": rc.get("rating_band") or "",
+                "distance_m": rc.get("distance_m") or 1200,
+                "surface": rc.get("surface") or "草地",
+                "going": rc.get("going") or "好地",
+                "going_category": rc.get("going_category") or "fast",
+                "start_time": rc.get("start_time") or "",
+                "standard_time_sec": std_sec,
+                "pace_forecast": pace_forecast,
+                "odds_updated_at": odds_ts,
+                "odds_source": wp_info.get("source"),
+                "win_pool_investment": wp_info.get("win_pool_investment"),
+                "place_pool_investment": wp_info.get("place_pool_investment"),
+                "is_finished": is_finished,
+                "actual_result": {
+                    "top3": race_result.get("top3") or [],
+                    "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": []},
                 }
-            )
+                if is_finished
+                else None,
+                "horses": horses_out,
+            }
+            recalculate_race_ev(race_entry)
+            races_out.append(race_entry)
 
         races_out.sort(key=lambda x: x["race_no"])
         first_race = races_out[0] if races_out else {}
         first_hour = int((first_race.get("start_time") or "13:00").split(":")[0])
         finished_races = sum(1 for r in races_out if r.get("is_finished"))
+        latest_odds_ts = max(
+            (r["odds_updated_at"] for r in races_out if r.get("odds_updated_at")),
+            default=datetime.now(timezone.utc).isoformat(),
+        )
 
         dataset = {
-            "schema_version": "1.1.0",
+            "schema_version": "1.2.0",
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "data_mode": "live",
             "raceday": {
@@ -392,6 +407,7 @@ def run_live_scrape(
                 "going_category": first_race.get("going_category") or "fast",
                 "total_races": len(races_out),
                 "finished_races": finished_races,
+                "odds_updated_at": latest_odds_ts,
             },
             "races": races_out,
         }
@@ -405,54 +421,120 @@ def run_live_scrape(
         return dataset
 
 
-def run_results_and_odds_refresh() -> None:
-    """僅重新抓取現有最新賽馬日的已完賽賽果、派彩與即時獨贏賠率。"""
-    if not LATEST_RACEDAY_PATH.exists():
-        raise FileNotFoundError(f"找不到 {LATEST_RACEDAY_PATH}，請先執行 py -m scraper.run。")
+def run_odds_only_update(
+    race_date: Optional[str] = None,
+    target_races: Optional[list[int]] = None,
+    check_results: bool = True,
+) -> dict[str, Any]:
+    """快速更新模式（--odds-only）：只重抓即時 WIN/PLA 賠率與彩池並重算 EV，不重抓馬匹往績。"""
+    source_path = (HISTORY_DIR / f"{race_date}.json") if race_date else LATEST_RACEDAY_PATH
+    if not source_path.exists():
+        raise FileNotFoundError(f"找不到 {source_path}，請先執行完整抓取 py -m scraper.run。")
 
-    dataset = json.loads(LATEST_RACEDAY_PATH.read_text(encoding="utf-8"))
+    dataset = json.loads(source_path.read_text(encoding="utf-8"))
     rd = dataset["raceday"]
+    rd_date = rd["date"]
+    rd_venue = rd["venue_code"]
 
-    with HKJCClient(force_refresh=True, use_playwright_fallback=False) as client:
+    updated_races = 0
+    latest_odds_ts: Optional[str] = None
+    meeting_total_inv: Optional[int] = rd.get("total_investment")
+
+    with HKJCClient(force_refresh=True, use_playwright_fallback=True) as client:
         for race in dataset.get("races") or []:
             rno = race["race_no"]
-            odds_map, odds_ts = fetch_race_win_odds(client, rd["date"], rd["venue_code"], rno)
-            if odds_map:
+            if target_races and rno not in target_races:
+                continue
+
+            wp = fetch_race_wp_odds(client, rd_date, rd_venue, rno, include_pool_investment=True)
+            win_map = wp.get("win_odds") or {}
+            pla_map = wp.get("place_odds") or {}
+            hot_favs = set(wp.get("hot_favourites") or [])
+            odds_ts = wp.get("odds_updated_at")
+
+            if win_map or pla_map:
+                updated_races += 1
+                race["odds_updated_at"] = odds_ts
+                race["odds_source"] = wp.get("source")
+                if wp.get("win_pool_investment") is not None:
+                    race["win_pool_investment"] = wp["win_pool_investment"]
+                if wp.get("place_pool_investment") is not None:
+                    race["place_pool_investment"] = wp["place_pool_investment"]
+                if wp.get("meeting_total_investment") is not None:
+                    meeting_total_inv = wp["meeting_total_investment"]
+                if odds_ts and (not latest_odds_ts or str(odds_ts) > str(latest_odds_ts)):
+                    latest_odds_ts = str(odds_ts)
+
                 for h in race.get("horses") or []:
-                    if h["saddle_no"] in odds_map:
-                        h["win_odds"] = odds_map[h["saddle_no"]]
+                    sno = h["saddle_no"]
+                    if sno in win_map:
+                        h["win_odds"] = win_map[sno]
+                    if sno in pla_map:
+                        h["place_odds"] = pla_map[sno]
+                    h["hot_favourite"] = sno in hot_favs
+                    if odds_ts:
                         h["odds_updated_at"] = odds_ts
 
-            race_result = fetch_race_result(client, rd["date"], rd["venue_code"], rno)
-            if race_result.get("is_finished"):
-                race["is_finished"] = True
-                race["actual_result"] = {
-                    "top3": race_result.get("top3") or [],
-                    "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": []},
-                }
-                _apply_race_result_to_horses(race.get("horses") or [], race_result)
+                logger.info(
+                    "第 %d 場即時賠率更新完成（來源：%s，獨贏 %d 匹 / 位置 %d 匹）",
+                    rno,
+                    wp.get("source"),
+                    len(win_map),
+                    len(pla_map),
+                )
 
+            # 針對尚未完賽的場次順帶檢查是否剛完賽，即時補齊賽果與派彩
+            if check_results and not race.get("is_finished"):
+                race_result = fetch_race_result(client, rd_date, rd_venue, rno)
+                if race_result.get("is_finished"):
+                    race["is_finished"] = True
+                    race["actual_result"] = {
+                        "top3": race_result.get("top3") or [],
+                        "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": []},
+                    }
+                    _apply_race_result_to_horses(race.get("horses") or [], race_result)
+                    logger.info("第 %d 場已更新為完賽並寫入賽果派彩。", rno)
+
+            recalculate_race_ev(race)
+
+    now_iso = datetime.now(timezone.utc).isoformat()
     rd["finished_races"] = sum(1 for r in (dataset.get("races") or []) if r.get("is_finished"))
-    dataset["generated_at"] = datetime.now(timezone.utc).isoformat()
+    rd["odds_updated_at"] = latest_odds_ts or now_iso
+    if meeting_total_inv is not None:
+        rd["total_investment"] = meeting_total_inv
+    dataset["schema_version"] = "1.2.0"
+    dataset["generated_at"] = now_iso
+
     save_raceday_outputs(dataset)
+    logger.info("快速賠率與值博率更新完成（共刷新 %d 場，更新時間 %s）。", updated_races, rd["odds_updated_at"])
+    return dataset
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="HKJC 香港賽馬真實數據與賽後覆盤爬蟲")
-    parser.add_argument("--results-only", action="store_true", help="僅更新現有賽馬日的賽果、派彩與賠率")
+    parser = argparse.ArgumentParser(description="HKJC 香港賽馬真實數據、即時賠率與賽後覆盤爬蟲")
+    parser.add_argument(
+        "--odds-only",
+        action="store_true",
+        help="快速模式：僅更新 WIN/PLA 即時賠率、彩池與重算值博率（不重抓馬匹往績）",
+    )
+    parser.add_argument("--results-only", action="store_true", help="更新現有賽馬日的賽果、派彩與賠率")
     parser.add_argument("--date", type=str, default=None, help="指定賽馬日期（YYYY-MM-DD）")
     parser.add_argument("--venue", type=str, default=None, help="指定馬場代碼（ST 或 HV）")
-    parser.add_argument("--races", type=str, default=None, help="指定場次列表，如 1,2,3")
+    parser.add_argument("--races", type=str, default=None, help="指定場次列表，如 1,2,9")
     parser.add_argument("--skip-workouts", action="store_true", help="略過試閘與快跳頁面以加快速度")
     parser.add_argument("--force-refresh", action="store_true", help="忽略本地快取強制重新抓取")
 
     args = parser.parse_args()
+    target_races = [int(x.strip()) for x in args.races.split(",") if x.strip().isdigit()] if args.races else None
 
-    if args.results_only:
-        run_results_and_odds_refresh()
+    if args.odds_only or args.results_only:
+        run_odds_only_update(
+            race_date=args.date,
+            target_races=target_races,
+            check_results=True,
+        )
         return
 
-    target_races = [int(x.strip()) for x in args.races.split(",") if x.strip().isdigit()] if args.races else None
     dataset = run_live_scrape(
         race_date=args.date,
         venue_code=args.venue,

@@ -270,6 +270,21 @@ class HKJCClient:
                 data = resp.json()
                 self._write_cache(cache_path, json.dumps(data, ensure_ascii=False))
                 return data
+            except httpx.HTTPStatusError as exc:
+                last_err = exc
+                if exc.response is not None and exc.response.status_code in (400, 404):
+                    break
+                if attempt < self.max_retries:
+                    backoff = RETRY_BACKOFF_BASE_SEC * (2 ** (attempt - 1)) + random.uniform(0.2, 0.8)
+                    logger.warning(
+                        "GET JSON 請求失敗 (%s) 第 %d/%d 次，%.1f 秒後重試：%s",
+                        url,
+                        attempt,
+                        self.max_retries,
+                        backoff,
+                        exc,
+                    )
+                    time.sleep(backoff)
             except Exception as exc:
                 last_err = exc
                 if attempt < self.max_retries:
@@ -285,6 +300,77 @@ class HKJCClient:
                     time.sleep(backoff)
 
         raise RuntimeError(f"無法取得 JSON 資料 {url}：{last_err}")
+
+    def get_json(
+        self,
+        url: str,
+        params: Optional[dict[str, Any]] = None,
+        category: str = "odds",
+        ttl_sec: Optional[int] = None,
+        extra_headers: Optional[dict[str, str]] = None,
+    ) -> dict[str, Any]:
+        """發送 JSON / GraphQL GET 請求（含 1.5-3 秒隨機延遲、錯誤重試與本地快取）。"""
+        ttl = ttl_sec if ttl_sec is not None else CACHE_TTL.get(category, 60)
+        cache_path = self._build_cache_path(category, url, params=params, ext="json")
+        cached = self._read_cache(cache_path, ttl)
+        if cached is not None:
+            return json.loads(cached)
+
+        headers = {
+            **DEFAULT_HEADERS,
+            "Accept": "application/json",
+            "Origin": "https://bet.hkjc.com",
+            "Referer": "https://bet.hkjc.com/",
+        }
+        if extra_headers:
+            headers.update(extra_headers)
+
+        last_err: Optional[Exception] = None
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                self._throttle()
+                self.request_count += 1
+                resp = self._client.get(url, params=params, headers=headers)
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    raise httpx.HTTPStatusError(
+                        f"暫時性 HTTP 錯誤 {resp.status_code}",
+                        request=resp.request,
+                        response=resp,
+                    )
+                resp.raise_for_status()
+                data = resp.json()
+                self._write_cache(cache_path, json.dumps(data, ensure_ascii=False))
+                return data
+            except httpx.HTTPStatusError as exc:
+                last_err = exc
+                if exc.response is not None and exc.response.status_code in (400, 404):
+                    break
+                if attempt < self.max_retries:
+                    backoff = RETRY_BACKOFF_BASE_SEC * (2 ** (attempt - 1)) + random.uniform(0.2, 0.8)
+                    logger.warning(
+                        "GET JSON 請求失敗 (%s) 第 %d/%d 次，%.1f 秒後重試：%s",
+                        url,
+                        attempt,
+                        self.max_retries,
+                        backoff,
+                        exc,
+                    )
+                    time.sleep(backoff)
+            except Exception as exc:
+                last_err = exc
+                if attempt < self.max_retries:
+                    backoff = RETRY_BACKOFF_BASE_SEC * (2 ** (attempt - 1)) + random.uniform(0.2, 0.8)
+                    logger.warning(
+                        "GET JSON 請求失敗 (%s) 第 %d/%d 次，%.1f 秒後重試：%s",
+                        url,
+                        attempt,
+                        self.max_retries,
+                        backoff,
+                        exc,
+                    )
+                    time.sleep(backoff)
+
+        raise RuntimeError(f"無法取得 GET JSON 資料 {url}：{last_err}")
 
     def _fetch_html_playwright(
         self,

@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1.0",
-  "generated_at": "2026-12-09T14:29:42.139726+00:00",
+  "schema_version": "1.2.0",
+  "generated_at": "2026-12-09T14:58:15.807521+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-09",
@@ -11,7 +11,9 @@
     "going_forecast": "好至黏地",
     "going_category": "slow",
     "total_races": 9,
-    "finished_races": 8
+    "finished_races": 8,
+    "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
+    "total_investment": 1205262476
   },
   "races": [
     {
@@ -114,7 +116,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 3.3,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 1,
             "rank_text": "1",
@@ -444,6 +446,14 @@
             "pace_matrix_slow_going_score": 45.0,
             "trackwork_score": 76.0,
             "draw_distance_score": 56.2
+          },
+          "place_odds": 1.4,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 58.67,
+            "model_win_prob": 0.1234,
+            "fair_odds": 8.11,
+            "expected_value": -0.5929
           }
         },
         {
@@ -457,7 +467,7 @@
           "gear": "B1/TT",
           "scratched": false,
           "win_odds": 9.8,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 9,
             "rank_text": "9",
@@ -788,6 +798,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 81.0,
             "draw_distance_score": 54.0
+          },
+          "place_odds": 3.9,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 52.24,
+            "model_win_prob": 0.0723,
+            "fair_odds": 13.84,
+            "expected_value": -0.2919
           }
         },
         {
@@ -801,7 +819,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 17.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 11,
             "rank_text": "11",
@@ -1131,6 +1149,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 66.0,
             "draw_distance_score": 58.6
+          },
+          "place_odds": 4.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 54.91,
+            "model_win_prob": 0.0902,
+            "fair_odds": 11.09,
+            "expected_value": 0.5331
           }
         },
         {
@@ -1144,7 +1170,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 6.9,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 7,
             "rank_text": "7",
@@ -1476,6 +1502,14 @@
             "pace_matrix_slow_going_score": 36.3,
             "trackwork_score": 71.0,
             "draw_distance_score": 54.3
+          },
+          "place_odds": 2.4,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 55.72,
+            "model_win_prob": 0.0965,
+            "fair_odds": 10.36,
+            "expected_value": -0.334
           }
         },
         {
@@ -1489,7 +1523,7 @@
           "gear": "XB",
           "scratched": false,
           "win_odds": 8.6,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 8,
             "rank_text": "8",
@@ -1821,6 +1855,14 @@
             "pace_matrix_slow_going_score": 55.0,
             "trackwork_score": 62.0,
             "draw_distance_score": 49.7
+          },
+          "place_odds": 2.8,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 53.22,
+            "model_win_prob": 0.0784,
+            "fair_odds": 12.76,
+            "expected_value": -0.326
           }
         },
         {
@@ -1834,7 +1876,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 49.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 12,
             "rank_text": "12",
@@ -2165,6 +2207,14 @@
             "pace_matrix_slow_going_score": 58.1,
             "trackwork_score": 67.0,
             "draw_distance_score": 57.0
+          },
+          "place_odds": 10.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.55,
+            "model_win_prob": 0.1125,
+            "fair_odds": 8.89,
+            "expected_value": 4.5108
           }
         },
         {
@@ -2178,7 +2228,7 @@
           "gear": "XB-/TT",
           "scratched": false,
           "win_odds": 14.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 3,
             "rank_text": "3",
@@ -2511,6 +2561,14 @@
             "pace_matrix_slow_going_score": 40.1,
             "trackwork_score": 74.0,
             "draw_distance_score": 54.0
+          },
+          "place_odds": 3.8,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 46.82,
+            "model_win_prob": 0.046,
+            "fair_odds": 21.75,
+            "expected_value": -0.3564
           }
         },
         {
@@ -2524,7 +2582,7 @@
           "gear": "E/TT",
           "scratched": false,
           "win_odds": 33.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 10,
             "rank_text": "10",
@@ -2855,6 +2913,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 76.0,
             "draw_distance_score": 54.0
+          },
+          "place_odds": 7.4,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 51.05,
+            "model_win_prob": 0.0654,
+            "fair_odds": 15.29,
+            "expected_value": 1.1583
           }
         },
         {
@@ -2868,7 +2934,7 @@
           "gear": "H-/TT",
           "scratched": false,
           "win_odds": 22.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 4,
             "rank_text": "4",
@@ -3199,6 +3265,14 @@
             "pace_matrix_slow_going_score": 55.0,
             "trackwork_score": 62.0,
             "draw_distance_score": 37.0
+          },
+          "place_odds": 5.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 49.71,
+            "model_win_prob": 0.0585,
+            "fair_odds": 17.1,
+            "expected_value": 0.2868
           }
         },
         {
@@ -3212,7 +3286,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 22.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 6,
             "rank_text": "6",
@@ -3543,6 +3617,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 66.0,
             "draw_distance_score": 54.1
+          },
+          "place_odds": 5.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 49.83,
+            "model_win_prob": 0.0591,
+            "fair_odds": 16.92,
+            "expected_value": 0.3003
           }
         },
         {
@@ -3556,7 +3638,7 @@
           "gear": "B/H/TT",
           "scratched": false,
           "win_odds": 4.5,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 2,
             "rank_text": "2",
@@ -3887,6 +3969,14 @@
             "pace_matrix_slow_going_score": 47.4,
             "trackwork_score": 66.0,
             "draw_distance_score": 66.0
+          },
+          "place_odds": 1.6,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.2,
+            "model_win_prob": 0.1092,
+            "fair_odds": 9.16,
+            "expected_value": -0.5087
           }
         },
         {
@@ -3900,7 +3990,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 18.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
           "actual_result": {
             "rank": 5,
             "rank_text": "5",
@@ -4230,9 +4320,21 @@
             "pace_matrix_slow_going_score": 43.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 39.5
+          },
+          "place_odds": 4.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 54.71,
+            "model_win_prob": 0.0887,
+            "fair_odds": 11.28,
+            "expected_value": 0.5964
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T18:31:29.970+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 30411540,
+      "place_pool_investment": 22558534
     },
     {
       "race_no": 2,
@@ -4334,7 +4436,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 11.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 8,
             "rank_text": "8",
@@ -4669,6 +4771,14 @@
             "pace_matrix_slow_going_score": 43.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 62.4
+          },
+          "place_odds": 3.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.78,
+            "model_win_prob": 0.1221,
+            "fair_odds": 8.19,
+            "expected_value": 0.3432
           }
         },
         {
@@ -4682,7 +4792,7 @@
           "gear": "CP/XB/TT",
           "scratched": false,
           "win_odds": 6.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 10,
             "rank_text": "10",
@@ -5014,6 +5124,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 76.0,
             "draw_distance_score": 77.0
+          },
+          "place_odds": 1.9,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.2,
+            "model_win_prob": 0.1265,
+            "fair_odds": 7.91,
+            "expected_value": -0.2413
           }
         },
         {
@@ -5027,7 +5145,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 13.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 4,
             "rank_text": "4",
@@ -5357,6 +5475,14 @@
             "pace_matrix_slow_going_score": 35.0,
             "trackwork_score": 74.0,
             "draw_distance_score": 37.0
+          },
+          "place_odds": 3.6,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 51.86,
+            "model_win_prob": 0.0686,
+            "fair_odds": 14.58,
+            "expected_value": -0.1083
           }
         },
         {
@@ -5370,7 +5496,7 @@
           "gear": "V/TT",
           "scratched": false,
           "win_odds": 11.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 11,
             "rank_text": "11",
@@ -5706,6 +5832,14 @@
             "pace_matrix_slow_going_score": 34.0,
             "trackwork_score": 74.0,
             "draw_distance_score": 45.7
+          },
+          "place_odds": 3.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 49.23,
+            "model_win_prob": 0.0551,
+            "fair_odds": 18.14,
+            "expected_value": -0.3934
           }
         },
         {
@@ -5719,7 +5853,7 @@
           "gear": "CP2",
           "scratched": false,
           "win_odds": 19.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 9,
             "rank_text": "9",
@@ -6055,6 +6189,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 56.0
+          },
+          "place_odds": 5.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 51.96,
+            "model_win_prob": 0.0692,
+            "fair_odds": 14.46,
+            "expected_value": 0.3142
           }
         },
         {
@@ -6068,7 +6210,7 @@
           "gear": "XB/TT",
           "scratched": false,
           "win_odds": 48.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 1,
             "rank_text": "1",
@@ -6259,6 +6401,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 76.0,
             "draw_distance_score": 61.0
+          },
+          "place_odds": 9.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 51.14,
+            "model_win_prob": 0.0646,
+            "fair_odds": 15.47,
+            "expected_value": 2.1021
           }
         },
         {
@@ -6272,7 +6422,7 @@
           "gear": "V2/TT",
           "scratched": false,
           "win_odds": 2.4,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 7,
             "rank_text": "7",
@@ -6608,6 +6758,14 @@
             "pace_matrix_slow_going_score": 43.8,
             "trackwork_score": 66.0,
             "draw_distance_score": 67.3
+          },
+          "place_odds": 1.3,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 54.66,
+            "model_win_prob": 0.0866,
+            "fair_odds": 11.54,
+            "expected_value": -0.7921
           }
         },
         {
@@ -6621,7 +6779,7 @@
           "gear": "H2",
           "scratched": false,
           "win_odds": 9.3,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 3,
             "rank_text": "3",
@@ -6951,6 +7109,14 @@
             "pace_matrix_slow_going_score": 55.0,
             "trackwork_score": 76.0,
             "draw_distance_score": 61.0
+          },
+          "place_odds": 2.6,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 61.91,
+            "model_win_prob": 0.1585,
+            "fair_odds": 6.31,
+            "expected_value": 0.474
           }
         },
         {
@@ -6964,7 +7130,7 @@
           "gear": "B/TT1",
           "scratched": false,
           "win_odds": 8.7,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 6,
             "rank_text": "6",
@@ -7240,6 +7406,14 @@
             "pace_matrix_slow_going_score": 56.2,
             "trackwork_score": 67.0,
             "draw_distance_score": 54.0
+          },
+          "place_odds": 2.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 55.93,
+            "model_win_prob": 0.0964,
+            "fair_odds": 10.38,
+            "expected_value": -0.1616
           }
         },
         {
@@ -7253,7 +7427,7 @@
           "gear": "CP",
           "scratched": false,
           "win_odds": 47.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 5,
             "rank_text": "5",
@@ -7592,6 +7766,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 45.0
+          },
+          "place_odds": 8.9,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 50.45,
+            "model_win_prob": 0.061,
+            "fair_odds": 16.4,
+            "expected_value": 1.8666
           }
         },
         {
@@ -7605,7 +7787,7 @@
           "gear": "B2/TT",
           "scratched": false,
           "win_odds": 15.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 2,
             "rank_text": "2",
@@ -7946,6 +8128,14 @@
             "pace_matrix_slow_going_score": 37.5,
             "trackwork_score": 67.0,
             "draw_distance_score": 37.0
+          },
+          "place_odds": 4.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 46.39,
+            "model_win_prob": 0.0435,
+            "fair_odds": 23.0,
+            "expected_value": -0.3477
           }
         },
         {
@@ -7959,7 +8149,7 @@
           "gear": "SR-/B1/TT1",
           "scratched": false,
           "win_odds": 90.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
           "actual_result": {
             "rank": 12,
             "rank_text": "12",
@@ -8263,9 +8453,21 @@
             "pace_matrix_slow_going_score": 46.9,
             "trackwork_score": 71.0,
             "draw_distance_score": 45.0
+          },
+          "place_odds": 17.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 47.55,
+            "model_win_prob": 0.0479,
+            "fair_odds": 20.86,
+            "expected_value": 3.3144
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T19:01:54.027+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 22934437,
+      "place_pool_investment": 20529323
     },
     {
       "race_no": 3,
@@ -8367,7 +8569,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 6.4,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 7,
             "rank_text": "7",
@@ -8698,6 +8900,14 @@
             "pace_matrix_slow_going_score": 50.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 74.4
+          },
+          "place_odds": 1.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.38,
+            "model_win_prob": 0.099,
+            "fair_odds": 10.1,
+            "expected_value": -0.3665
           }
         },
         {
@@ -8711,7 +8921,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 15.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 5,
             "rank_text": "5",
@@ -9041,6 +9251,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 76.0,
             "draw_distance_score": 45.0
+          },
+          "place_odds": 4.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 52.65,
+            "model_win_prob": 0.0565,
+            "fair_odds": 17.69,
+            "expected_value": -0.1519
           }
         },
         {
@@ -9054,7 +9272,7 @@
           "gear": "CP2",
           "scratched": false,
           "win_odds": 18.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 2,
             "rank_text": "2",
@@ -9384,6 +9602,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 76.0,
             "draw_distance_score": 54.0
+          },
+          "place_odds": 4.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 56.58,
+            "model_win_prob": 0.0785,
+            "fair_odds": 12.75,
+            "expected_value": 0.4121
           }
         },
         {
@@ -9397,7 +9623,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 16.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 9,
             "rank_text": "9",
@@ -9728,6 +9954,14 @@
             "pace_matrix_slow_going_score": 58.4,
             "trackwork_score": 78.0,
             "draw_distance_score": 66.4
+          },
+          "place_odds": 3.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.13,
+            "model_win_prob": 0.0821,
+            "fair_odds": 12.18,
+            "expected_value": 0.3135
           }
         },
         {
@@ -9741,7 +9975,7 @@
           "gear": "E",
           "scratched": false,
           "win_odds": 74.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 3,
             "rank_text": "3",
@@ -10071,6 +10305,14 @@
             "pace_matrix_slow_going_score": 40.5,
             "trackwork_score": 67.0,
             "draw_distance_score": 48.2
+          },
+          "place_odds": 16.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 52.42,
+            "model_win_prob": 0.0555,
+            "fair_odds": 18.03,
+            "expected_value": 3.1047
           }
         },
         {
@@ -10084,7 +10326,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 3.2,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 6,
             "rank_text": "6",
@@ -10418,6 +10660,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 56.0
+          },
+          "place_odds": 1.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 62.82,
+            "model_win_prob": 0.132,
+            "fair_odds": 7.58,
+            "expected_value": -0.5777
           }
         },
         {
@@ -10431,7 +10681,7 @@
           "gear": "V/TT",
           "scratched": false,
           "win_odds": 26.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 10,
             "rank_text": "10",
@@ -10761,6 +11011,14 @@
             "pace_matrix_slow_going_score": 33.5,
             "trackwork_score": 76.0,
             "draw_distance_score": 47.5
+          },
+          "place_odds": 5.8,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 48.32,
+            "model_win_prob": 0.0394,
+            "fair_odds": 25.38,
+            "expected_value": 0.0244
           }
         },
         {
@@ -10774,7 +11032,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 81.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 11,
             "rank_text": "11",
@@ -10964,6 +11222,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 45.0
+          },
+          "place_odds": 19.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 46.17,
+            "model_win_prob": 0.0329,
+            "fair_odds": 30.36,
+            "expected_value": 1.6678
           }
         },
         {
@@ -10977,7 +11243,7 @@
           "gear": "V/TT",
           "scratched": false,
           "win_odds": 2.5,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 1,
             "rank_text": "1",
@@ -11310,6 +11576,14 @@
             "pace_matrix_slow_going_score": 66.4,
             "trackwork_score": 67.0,
             "draw_distance_score": 70.8
+          },
+          "place_odds": 1.3,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 68.12,
+            "model_win_prob": 0.2052,
+            "fair_odds": 4.87,
+            "expected_value": -0.4869
           }
         },
         {
@@ -11323,7 +11597,7 @@
           "gear": "CP/XB/TT",
           "scratched": false,
           "win_odds": 13.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 4,
             "rank_text": "4",
@@ -11655,6 +11929,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 65.0
+          },
+          "place_odds": 2.8,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.93,
+            "model_win_prob": 0.1037,
+            "fair_odds": 9.64,
+            "expected_value": 0.3483
           }
         },
         {
@@ -11668,7 +11950,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 47.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 8,
             "rank_text": "8",
@@ -11998,6 +12280,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 45.0
+          },
+          "place_odds": 8.5,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 50.5,
+            "model_win_prob": 0.0473,
+            "fair_odds": 21.16,
+            "expected_value": 1.2216
           }
         },
         {
@@ -12011,7 +12301,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 88.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
           "actual_result": {
             "rank": 12,
             "rank_text": "12",
@@ -12341,9 +12631,21 @@
             "pace_matrix_slow_going_score": 69.1,
             "trackwork_score": 74.0,
             "draw_distance_score": 54.1
+          },
+          "place_odds": 17.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 54.86,
+            "model_win_prob": 0.0679,
+            "fair_odds": 14.72,
+            "expected_value": 4.9794
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T19:31:12.693+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 25826706,
+      "place_pool_investment": 21998543
     },
     {
       "race_no": 4,
@@ -12445,7 +12747,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 3.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 3,
             "rank_text": "3",
@@ -12719,6 +13021,14 @@
             "pace_matrix_slow_going_score": 61.1,
             "trackwork_score": 83.0,
             "draw_distance_score": 86.0
+          },
+          "place_odds": 1.4,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 70.88,
+            "model_win_prob": 0.2124,
+            "fair_odds": 4.71,
+            "expected_value": -0.3628
           }
         },
         {
@@ -12732,7 +13042,7 @@
           "gear": "CP/XB",
           "scratched": false,
           "win_odds": 6.1,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 5,
             "rank_text": "5",
@@ -13062,6 +13372,14 @@
             "pace_matrix_slow_going_score": 50.0,
             "trackwork_score": 78.0,
             "draw_distance_score": 68.2
+          },
+          "place_odds": 2.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 61.9,
+            "model_win_prob": 0.1005,
+            "fair_odds": 9.95,
+            "expected_value": -0.3867
           }
         },
         {
@@ -13075,7 +13393,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 32.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 7,
             "rank_text": "7",
@@ -13405,6 +13723,14 @@
             "pace_matrix_slow_going_score": 36.4,
             "trackwork_score": 67.0,
             "draw_distance_score": 52.0
+          },
+          "place_odds": 6.4,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 55.79,
+            "model_win_prob": 0.0604,
+            "fair_odds": 16.56,
+            "expected_value": 0.9328
           }
         },
         {
@@ -13418,7 +13744,7 @@
           "gear": "H/TT",
           "scratched": false,
           "win_odds": 6.4,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 6,
             "rank_text": "6",
@@ -13748,6 +14074,14 @@
             "pace_matrix_slow_going_score": 38.7,
             "trackwork_score": 67.0,
             "draw_distance_score": 76.7
+          },
+          "place_odds": 2.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.85,
+            "model_win_prob": 0.0847,
+            "fair_odds": 11.8,
+            "expected_value": -0.4578
           }
         },
         {
@@ -13761,7 +14095,7 @@
           "gear": "XB/B1/H2",
           "scratched": false,
           "win_odds": 33.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 4,
             "rank_text": "4",
@@ -14091,6 +14425,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 76.0,
             "draw_distance_score": 53.2
+          },
+          "place_odds": 8.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 53.71,
+            "model_win_prob": 0.0508,
+            "fair_odds": 19.68,
+            "expected_value": 0.6767
           }
         },
         {
@@ -14104,7 +14446,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 31.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 11,
             "rank_text": "11",
@@ -14434,6 +14776,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 62.0,
             "draw_distance_score": 63.3
+          },
+          "place_odds": 6.9,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 55.58,
+            "model_win_prob": 0.0594,
+            "fair_odds": 16.85,
+            "expected_value": 0.8399
           }
         },
         {
@@ -14447,7 +14797,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 4.3,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 1,
             "rank_text": "1",
@@ -14777,6 +15127,14 @@
             "pace_matrix_slow_going_score": 61.7,
             "trackwork_score": 66.0,
             "draw_distance_score": 73.0
+          },
+          "place_odds": 1.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 64.86,
+            "model_win_prob": 0.1286,
+            "fair_odds": 7.78,
+            "expected_value": -0.4472
           }
         },
         {
@@ -14790,7 +15148,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 10.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 2,
             "rank_text": "2",
@@ -15120,6 +15478,14 @@
             "pace_matrix_slow_going_score": 44.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 44.6
+          },
+          "place_odds": 3.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 51.0,
+            "model_win_prob": 0.0405,
+            "fair_odds": 24.67,
+            "expected_value": -0.5946
           }
         },
         {
@@ -15133,7 +15499,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 30.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 10,
             "rank_text": "10",
@@ -15463,6 +15829,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 74.0,
             "draw_distance_score": 58.3
+          },
+          "place_odds": 6.6,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.6,
+            "model_win_prob": 0.0702,
+            "fair_odds": 14.24,
+            "expected_value": 1.107
           }
         },
         {
@@ -15476,7 +15850,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 29.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 12,
             "rank_text": "12",
@@ -15806,6 +16180,14 @@
             "pace_matrix_slow_going_score": 50.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 57.4
+          },
+          "place_odds": 6.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.62,
+            "model_win_prob": 0.0831,
+            "fair_odds": 12.03,
+            "expected_value": 1.4112
           }
         },
         {
@@ -15819,7 +16201,7 @@
           "gear": "CP/TT",
           "scratched": false,
           "win_odds": 23.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 8,
             "rank_text": "8",
@@ -16149,6 +16531,14 @@
             "pace_matrix_slow_going_score": 36.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 46.6
+          },
+          "place_odds": 5.8,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 49.27,
+            "model_win_prob": 0.0351,
+            "fair_odds": 28.52,
+            "expected_value": -0.1935
           }
         },
         {
@@ -16162,7 +16552,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 25.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
           "actual_result": {
             "rank": 9,
             "rank_text": "9",
@@ -16492,9 +16882,21 @@
             "pace_matrix_slow_going_score": 61.3,
             "trackwork_score": 71.0,
             "draw_distance_score": 63.5
+          },
+          "place_odds": 6.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.27,
+            "model_win_prob": 0.0742,
+            "fair_odds": 13.47,
+            "expected_value": 0.8559
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T20:11:09.393+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 29039328,
+      "place_pool_investment": 24763418
     },
     {
       "race_no": 5,
@@ -16596,7 +16998,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 9.7,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 11,
             "rank_text": "11",
@@ -16932,6 +17334,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 78.0,
             "draw_distance_score": 69.0
+          },
+          "place_odds": 2.9,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.96,
+            "model_win_prob": 0.0898,
+            "fair_odds": 11.14,
+            "expected_value": -0.1292
           }
         },
         {
@@ -16945,7 +17355,7 @@
           "gear": "B-/XB/V2",
           "scratched": false,
           "win_odds": 10.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 5,
             "rank_text": "5",
@@ -17282,6 +17692,14 @@
             "pace_matrix_slow_going_score": 57.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 68.0
+          },
+          "place_odds": 3.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 62.2,
+            "model_win_prob": 0.1176,
+            "fair_odds": 8.5,
+            "expected_value": 0.1765
           }
         },
         {
@@ -17295,7 +17713,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 19.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 3,
             "rank_text": "3",
@@ -17634,6 +18052,14 @@
             "pace_matrix_slow_going_score": 52.3,
             "trackwork_score": 67.0,
             "draw_distance_score": 74.0
+          },
+          "place_odds": 5.5,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.46,
+            "model_win_prob": 0.0936,
+            "fair_odds": 10.68,
+            "expected_value": 0.779
           }
         },
         {
@@ -17647,7 +18073,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 9.6,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 2,
             "rank_text": "2",
@@ -17985,6 +18411,14 @@
             "pace_matrix_slow_going_score": 47.3,
             "trackwork_score": 76.0,
             "draw_distance_score": 52.1
+          },
+          "place_odds": 3.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.12,
+            "model_win_prob": 0.0837,
+            "fair_odds": 11.94,
+            "expected_value": -0.1961
           }
         },
         {
@@ -17998,7 +18432,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 16.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 10,
             "rank_text": "10",
@@ -18334,6 +18768,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 83.0,
             "draw_distance_score": 54.6
+          },
+          "place_odds": 4.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.1,
+            "model_win_prob": 0.0836,
+            "fair_odds": 11.96,
+            "expected_value": 0.3376
           }
         },
         {
@@ -18347,7 +18789,7 @@
           "gear": "V",
           "scratched": false,
           "win_odds": 10.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 7,
             "rank_text": "7",
@@ -18686,6 +19128,14 @@
             "pace_matrix_slow_going_score": 47.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 57.4
+          },
+          "place_odds": 2.8,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 56.05,
+            "model_win_prob": 0.0705,
+            "fair_odds": 14.19,
+            "expected_value": -0.2953
           }
         },
         {
@@ -18699,7 +19149,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 20.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 9,
             "rank_text": "9",
@@ -19035,6 +19485,14 @@
             "pace_matrix_slow_going_score": 42.7,
             "trackwork_score": 78.0,
             "draw_distance_score": 63.7
+          },
+          "place_odds": 6.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.21,
+            "model_win_prob": 0.0916,
+            "fair_odds": 10.91,
+            "expected_value": 0.8325
           }
         },
         {
@@ -19048,7 +19506,7 @@
           "gear": "XB",
           "scratched": false,
           "win_odds": 5.1,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 1,
             "rank_text": "1",
@@ -19384,6 +19842,14 @@
             "pace_matrix_slow_going_score": 38.0,
             "trackwork_score": 81.0,
             "draw_distance_score": 56.6
+          },
+          "place_odds": 2.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.43,
+            "model_win_prob": 0.0859,
+            "fair_odds": 11.64,
+            "expected_value": -0.5619
           }
         },
         {
@@ -19397,7 +19863,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 5.5,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 4,
             "rank_text": "4",
@@ -19733,6 +20199,14 @@
             "pace_matrix_slow_going_score": 36.1,
             "trackwork_score": 76.0,
             "draw_distance_score": 66.8
+          },
+          "place_odds": 2.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.74,
+            "model_win_prob": 0.0811,
+            "fair_odds": 12.33,
+            "expected_value": -0.5538
           }
         },
         {
@@ -19746,7 +20220,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 22.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 12,
             "rank_text": "12",
@@ -20082,6 +20556,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 61.8
+          },
+          "place_odds": 6.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.48,
+            "model_win_prob": 0.0794,
+            "fair_odds": 12.6,
+            "expected_value": 0.7466
           }
         },
         {
@@ -20095,7 +20577,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 39.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 6,
             "rank_text": "6",
@@ -20431,6 +20913,14 @@
             "pace_matrix_slow_going_score": 50.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 56.0
+          },
+          "place_odds": 9.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 51.19,
+            "model_win_prob": 0.047,
+            "fair_odds": 21.28,
+            "expected_value": 0.8323
           }
         },
         {
@@ -20444,7 +20934,7 @@
           "gear": "SR-/V1/XB2",
           "scratched": false,
           "win_odds": 4.9,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
           "actual_result": {
             "rank": 8,
             "rank_text": "8",
@@ -20780,9 +21270,21 @@
             "pace_matrix_slow_going_score": 46.5,
             "trackwork_score": 76.0,
             "draw_distance_score": 65.0
+          },
+          "place_odds": 2.0,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 56.98,
+            "model_win_prob": 0.0761,
+            "fair_odds": 13.14,
+            "expected_value": -0.627
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T20:41:07.820+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 23456295,
+      "place_pool_investment": 23630108
     },
     {
       "race_no": 6,
@@ -20884,7 +21386,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 12.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 12,
             "rank_text": "12",
@@ -21214,6 +21716,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 74.0,
             "draw_distance_score": 67.4
+          },
+          "place_odds": 3.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 63.45,
+            "model_win_prob": 0.1484,
+            "fair_odds": 6.74,
+            "expected_value": 0.7814
           }
         },
         {
@@ -21227,7 +21737,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 5.6,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 5,
             "rank_text": "5",
@@ -21557,6 +22067,14 @@
             "pace_matrix_slow_going_score": 40.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 68.0
+          },
+          "place_odds": 2.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.25,
+            "model_win_prob": 0.0963,
+            "fair_odds": 10.39,
+            "expected_value": -0.4608
           }
         },
         {
@@ -21570,7 +22088,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 15.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 9,
             "rank_text": "9",
@@ -21900,6 +22418,14 @@
             "pace_matrix_slow_going_score": 69.5,
             "trackwork_score": 71.0,
             "draw_distance_score": 63.0
+          },
+          "place_odds": 4.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 62.8,
+            "model_win_prob": 0.1407,
+            "fair_odds": 7.11,
+            "expected_value": 1.1111
           }
         },
         {
@@ -21913,7 +22439,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 12.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 4,
             "rank_text": "4",
@@ -22243,6 +22769,14 @@
             "pace_matrix_slow_going_score": 61.6,
             "trackwork_score": 66.0,
             "draw_distance_score": 58.3
+          },
+          "place_odds": 3.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 61.57,
+            "model_win_prob": 0.1269,
+            "fair_odds": 7.88,
+            "expected_value": 0.5231
           }
         },
         {
@@ -22256,7 +22790,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 19.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 11,
             "rank_text": "11",
@@ -22586,6 +23120,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 37.0
+          },
+          "place_odds": 5.6,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 52.17,
+            "model_win_prob": 0.058,
+            "fair_odds": 17.24,
+            "expected_value": 0.1022
           }
         },
         {
@@ -22599,7 +23141,7 @@
           "gear": "H-/TT",
           "scratched": false,
           "win_odds": 3.2,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 7,
             "rank_text": "7",
@@ -22789,6 +23331,14 @@
             "pace_matrix_slow_going_score": 36.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 61.0
+          },
+          "place_odds": 1.7,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 42.74,
+            "model_win_prob": 0.0264,
+            "fair_odds": 37.81,
+            "expected_value": -0.9154
           }
         },
         {
@@ -22802,7 +23352,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 22.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 8,
             "rank_text": "8",
@@ -23134,6 +23684,14 @@
             "pace_matrix_slow_going_score": 38.7,
             "trackwork_score": 71.0,
             "draw_distance_score": 51.0
+          },
+          "place_odds": 5.5,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.34,
+            "model_win_prob": 0.0893,
+            "fair_odds": 11.2,
+            "expected_value": 0.9636
           }
         },
         {
@@ -23147,7 +23705,7 @@
           "gear": "CP/XB",
           "scratched": false,
           "win_odds": 11.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 10,
             "rank_text": "10",
@@ -23477,6 +24035,14 @@
             "pace_matrix_slow_going_score": 45.1,
             "trackwork_score": 71.0,
             "draw_distance_score": 66.0
+          },
+          "place_odds": 3.4,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.9,
+            "model_win_prob": 0.0935,
+            "fair_odds": 10.69,
+            "expected_value": 0.0287
           }
         },
         {
@@ -23490,7 +24056,7 @@
           "gear": "H/TT",
           "scratched": false,
           "win_odds": 23.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 6,
             "rank_text": "6",
@@ -23821,6 +24387,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 62.0,
             "draw_distance_score": 50.6
+          },
+          "place_odds": 6.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 49.21,
+            "model_win_prob": 0.0453,
+            "fair_odds": 22.05,
+            "expected_value": 0.043
           }
         },
         {
@@ -23834,7 +24408,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 6.1,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 1,
             "rank_text": "1",
@@ -24165,6 +24739,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 49.0
+          },
+          "place_odds": 1.9,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.4,
+            "model_win_prob": 0.0897,
+            "fair_odds": 11.14,
+            "expected_value": -0.4526
           }
         },
         {
@@ -24178,7 +24760,7 @@
           "gear": "H/TT",
           "scratched": false,
           "win_odds": 25.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 2,
             "rank_text": "2",
@@ -24452,6 +25034,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 54.0
+          },
+          "place_odds": 6.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 46.6,
+            "model_win_prob": 0.0365,
+            "fair_odds": 27.41,
+            "expected_value": -0.0879
           }
         },
         {
@@ -24465,7 +25055,7 @@
           "gear": "CP/H/XB",
           "scratched": false,
           "win_odds": 12.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
           "actual_result": {
             "rank": 3,
             "rank_text": "3",
@@ -24796,9 +25386,21 @@
             "pace_matrix_slow_going_score": 38.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 52.0
+          },
+          "place_odds": 3.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 50.1,
+            "model_win_prob": 0.0488,
+            "fair_odds": 20.49,
+            "expected_value": -0.4144
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T21:12:09.480+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 24682199,
+      "place_pool_investment": 26696357
     },
     {
       "race_no": 7,
@@ -24900,7 +25502,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 13.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 9,
             "rank_text": "9",
@@ -25236,6 +25838,14 @@
             "pace_matrix_slow_going_score": 69.1,
             "trackwork_score": 76.0,
             "draw_distance_score": 72.0
+          },
+          "place_odds": 3.6,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 65.49,
+            "model_win_prob": 0.1389,
+            "fair_odds": 7.2,
+            "expected_value": 0.8052
           }
         },
         {
@@ -25249,7 +25859,7 @@
           "gear": "BO-/XB/B1",
           "scratched": false,
           "win_odds": 37.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 11,
             "rank_text": "11",
@@ -25586,6 +26196,14 @@
             "pace_matrix_slow_going_score": 42.7,
             "trackwork_score": 71.0,
             "draw_distance_score": 51.2
+          },
+          "place_odds": 8.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 55.42,
+            "model_win_prob": 0.0599,
+            "fair_odds": 16.68,
+            "expected_value": 1.2181
           }
         },
         {
@@ -25599,7 +26217,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 35.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 12,
             "rank_text": "12",
@@ -25933,6 +26551,14 @@
             "pace_matrix_slow_going_score": 70.1,
             "trackwork_score": 76.0,
             "draw_distance_score": 50.3
+          },
+          "place_odds": 9.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 62.66,
+            "model_win_prob": 0.1097,
+            "fair_odds": 9.12,
+            "expected_value": 2.8391
           }
         },
         {
@@ -25946,7 +26572,7 @@
           "gear": "CP/TT",
           "scratched": false,
           "win_odds": 6.4,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 2,
             "rank_text": "2",
@@ -26278,6 +26904,14 @@
             "pace_matrix_slow_going_score": 44.7,
             "trackwork_score": 67.0,
             "draw_distance_score": 66.0
+          },
+          "place_odds": 2.5,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 55.66,
+            "model_win_prob": 0.0612,
+            "fair_odds": 16.34,
+            "expected_value": -0.6084
           }
         },
         {
@@ -26291,7 +26925,7 @@
           "gear": "XB/TT",
           "scratched": false,
           "win_odds": 15.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 6,
             "rank_text": "6",
@@ -26627,6 +27261,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 74.0,
             "draw_distance_score": 71.4
+          },
+          "place_odds": 4.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 61.17,
+            "model_win_prob": 0.0969,
+            "fair_odds": 10.32,
+            "expected_value": 0.4532
           }
         },
         {
@@ -26640,7 +27282,7 @@
           "gear": "B1",
           "scratched": false,
           "win_odds": 3.7,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 1,
             "rank_text": "1",
@@ -26971,6 +27613,14 @@
             "pace_matrix_slow_going_score": 47.5,
             "trackwork_score": 71.0,
             "draw_distance_score": 72.0
+          },
+          "place_odds": 1.6,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 59.48,
+            "model_win_prob": 0.0841,
+            "fair_odds": 11.89,
+            "expected_value": -0.6888
           }
         },
         {
@@ -26984,7 +27634,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 6.7,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 8,
             "rank_text": "8",
@@ -27323,6 +27973,14 @@
             "pace_matrix_slow_going_score": 41.9,
             "trackwork_score": 67.0,
             "draw_distance_score": 73.7
+          },
+          "place_odds": 2.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 56.7,
+            "model_win_prob": 0.0668,
+            "fair_odds": 14.98,
+            "expected_value": -0.5528
           }
         },
         {
@@ -27336,7 +27994,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 6.4,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 5,
             "rank_text": "5",
@@ -27674,6 +28332,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 66.0,
             "draw_distance_score": 63.0
+          },
+          "place_odds": 2.4,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.41,
+            "model_win_prob": 0.0769,
+            "fair_odds": 13.0,
+            "expected_value": -0.5078
           }
         },
         {
@@ -27687,7 +28353,7 @@
           "gear": "SR/TT",
           "scratched": false,
           "win_odds": 9.4,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 4,
             "rank_text": "4",
@@ -28025,6 +28691,14 @@
             "pace_matrix_slow_going_score": 52.0,
             "trackwork_score": 67.0,
             "draw_distance_score": 48.0
+          },
+          "place_odds": 2.6,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 54.89,
+            "model_win_prob": 0.0574,
+            "fair_odds": 17.43,
+            "expected_value": -0.4606
           }
         },
         {
@@ -28038,7 +28712,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 20.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 3,
             "rank_text": "3",
@@ -28374,6 +29048,14 @@
             "pace_matrix_slow_going_score": 36.2,
             "trackwork_score": 66.0,
             "draw_distance_score": 71.3
+          },
+          "place_odds": 5.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 52.37,
+            "model_win_prob": 0.0465,
+            "fair_odds": 21.5,
+            "expected_value": -0.0697
           }
         },
         {
@@ -28387,7 +29069,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 30.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 7,
             "rank_text": "7",
@@ -28723,6 +29405,14 @@
             "pace_matrix_slow_going_score": 63.2,
             "trackwork_score": 67.0,
             "draw_distance_score": 62.0
+          },
+          "place_odds": 7.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 64.42,
+            "model_win_prob": 0.1269,
+            "fair_odds": 7.88,
+            "expected_value": 2.8073
           }
         },
         {
@@ -28736,7 +29426,7 @@
           "gear": "CP/SR",
           "scratched": false,
           "win_odds": 9.9,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
           "actual_result": {
             "rank": 10,
             "rank_text": "10",
@@ -29072,9 +29762,21 @@
             "pace_matrix_slow_going_score": 49.3,
             "trackwork_score": 78.0,
             "draw_distance_score": 63.0
+          },
+          "place_odds": 3.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.08,
+            "model_win_prob": 0.0749,
+            "fair_odds": 13.36,
+            "expected_value": -0.2589
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T21:41:04.543+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 25077701,
+      "place_pool_investment": 24949086
     },
     {
       "race_no": 8,
@@ -29176,7 +29878,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 9.5,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 2,
             "rank_text": "2",
@@ -29422,6 +30124,14 @@
             "pace_matrix_slow_going_score": 42.8,
             "trackwork_score": 67.0,
             "draw_distance_score": 58.3
+          },
+          "place_odds": 3.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 54.02,
+            "model_win_prob": 0.0485,
+            "fair_odds": 20.62,
+            "expected_value": -0.5392
           }
         },
         {
@@ -29435,7 +30145,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 24.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 3,
             "rank_text": "3",
@@ -29765,6 +30475,14 @@
             "pace_matrix_slow_going_score": 46.1,
             "trackwork_score": 81.0,
             "draw_distance_score": 69.0
+          },
+          "place_odds": 6.4,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.37,
+            "model_win_prob": 0.0641,
+            "fair_odds": 15.6,
+            "expected_value": 0.5383
           }
         },
         {
@@ -29778,7 +30496,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 18.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 6,
             "rank_text": "6",
@@ -30108,6 +30826,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 78.0,
             "draw_distance_score": 65.7
+          },
+          "place_odds": 5.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 64.97,
+            "model_win_prob": 0.1209,
+            "fair_odds": 8.27,
+            "expected_value": 1.1753
           }
         },
         {
@@ -30121,7 +30847,7 @@
           "gear": "CP/TT",
           "scratched": false,
           "win_odds": 8.6,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 9,
             "rank_text": "9",
@@ -30451,6 +31177,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 66.0,
             "draw_distance_score": 66.6
+          },
+          "place_odds": 2.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 63.94,
+            "model_win_prob": 0.1109,
+            "fair_odds": 9.02,
+            "expected_value": -0.0466
           }
         },
         {
@@ -30464,7 +31198,7 @@
           "gear": "TT",
           "scratched": false,
           "win_odds": 2.8,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 1,
             "rank_text": "1",
@@ -30766,6 +31500,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 74.0,
             "draw_distance_score": 76.7
+          },
+          "place_odds": 1.3,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 61.33,
+            "model_win_prob": 0.0892,
+            "fair_odds": 11.21,
+            "expected_value": -0.7503
           }
         },
         {
@@ -30779,7 +31521,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 13.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 10,
             "rank_text": "10",
@@ -31109,6 +31851,14 @@
             "pace_matrix_slow_going_score": 67.3,
             "trackwork_score": 71.0,
             "draw_distance_score": 71.8
+          },
+          "place_odds": 3.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 62.7,
+            "model_win_prob": 0.1,
+            "fair_odds": 10.0,
+            "expected_value": 0.2998
           }
         },
         {
@@ -31122,7 +31872,7 @@
           "gear": "B",
           "scratched": false,
           "win_odds": 5.7,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 7,
             "rank_text": "7",
@@ -31452,6 +32202,14 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 82.0
+          },
+          "place_odds": 1.8,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 64.29,
+            "model_win_prob": 0.1141,
+            "fair_odds": 8.76,
+            "expected_value": -0.3494
           }
         },
         {
@@ -31465,7 +32223,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 42.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 11,
             "rank_text": "11",
@@ -31795,6 +32553,14 @@
             "pace_matrix_slow_going_score": 42.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 56.3
+          },
+          "place_odds": 10.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 52.06,
+            "model_win_prob": 0.0412,
+            "fair_odds": 24.26,
+            "expected_value": 0.7309
           }
         },
         {
@@ -31808,7 +32574,7 @@
           "gear": "XB/TT",
           "scratched": false,
           "win_odds": 9.1,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 12,
             "rank_text": "12",
@@ -32140,6 +32906,14 @@
             "pace_matrix_slow_going_score": 32.5,
             "trackwork_score": 62.0,
             "draw_distance_score": 71.0
+          },
+          "place_odds": 2.8,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 51.62,
+            "model_win_prob": 0.0397,
+            "fair_odds": 25.17,
+            "expected_value": -0.6385
           }
         },
         {
@@ -32153,7 +32927,7 @@
           "gear": "B/TT",
           "scratched": false,
           "win_odds": 34.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 4,
             "rank_text": "4",
@@ -32484,6 +33258,14 @@
             "pace_matrix_slow_going_score": 66.9,
             "trackwork_score": 67.0,
             "draw_distance_score": 68.5
+          },
+          "place_odds": 7.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.7,
+            "model_win_prob": 0.0779,
+            "fair_odds": 12.84,
+            "expected_value": 1.6485
           }
         },
         {
@@ -32497,7 +33279,7 @@
           "gear": "V/TT",
           "scratched": false,
           "win_odds": 10.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 8,
             "rank_text": "8",
@@ -32827,6 +33609,14 @@
             "pace_matrix_slow_going_score": 48.8,
             "trackwork_score": 83.0,
             "draw_distance_score": 72.2
+          },
+          "place_odds": 3.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 64.05,
+            "model_win_prob": 0.1119,
+            "fair_odds": 8.93,
+            "expected_value": 0.1193
           }
         },
         {
@@ -32840,7 +33630,7 @@
           "gear": "",
           "scratched": false,
           "win_odds": 29.0,
-          "odds_updated_at": null,
+          "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
           "actual_result": {
             "rank": 5,
             "rank_text": "5",
@@ -33170,9 +33960,21 @@
             "pace_matrix_slow_going_score": 54.0,
             "trackwork_score": 66.0,
             "draw_distance_score": 75.7
+          },
+          "place_odds": 6.3,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 60.26,
+            "model_win_prob": 0.0816,
+            "fair_odds": 12.26,
+            "expected_value": 1.366
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T22:13:14.353+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 28730217,
+      "place_pool_investment": 28439534
     },
     {
       "race_no": 9,
@@ -33205,8 +34007,8 @@
           "trainer": "大衛希斯",
           "gear": "H/TT",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 15.0,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 99,
@@ -33537,6 +34339,14 @@
             "pace_matrix_slow_going_score": 75.1,
             "trackwork_score": 76.0,
             "draw_distance_score": 65.0
+          },
+          "place_odds": 4.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 66.05,
+            "model_win_prob": 0.1584,
+            "fair_odds": 6.31,
+            "expected_value": 1.3767
           }
         },
         {
@@ -33549,8 +34359,8 @@
           "trainer": "伍鵬志",
           "gear": "TT",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 5.0,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 90,
@@ -33885,6 +34695,14 @@
             "pace_matrix_slow_going_score": 41.9,
             "trackwork_score": 67.0,
             "draw_distance_score": 71.3
+          },
+          "place_odds": 1.9,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.34,
+            "model_win_prob": 0.0907,
+            "fair_odds": 11.03,
+            "expected_value": -0.5467
           }
         },
         {
@@ -33897,8 +34715,8 @@
           "trainer": "廖康銘",
           "gear": "XB",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 10.0,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 84,
@@ -34228,6 +35046,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 66.0,
             "draw_distance_score": 45.0
+          },
+          "place_odds": 2.6,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 58.75,
+            "model_win_prob": 0.0863,
+            "fair_odds": 11.59,
+            "expected_value": -0.1373
           }
         },
         {
@@ -34240,8 +35066,8 @@
           "trainer": "徐雨石",
           "gear": "TT",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 4.7,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 84,
@@ -34573,6 +35399,14 @@
             "pace_matrix_slow_going_score": 36.3,
             "trackwork_score": 71.0,
             "draw_distance_score": 72.0
+          },
+          "place_odds": 1.8,
+          "hot_favourite": true,
+          "ev_snapshot": {
+            "composite_score": 59.43,
+            "model_win_prob": 0.0913,
+            "fair_odds": 10.95,
+            "expected_value": -0.5709
           }
         },
         {
@@ -34585,8 +35419,8 @@
           "trainer": "甘敏斯",
           "gear": "",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 5.3,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 83,
@@ -34771,6 +35605,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 52.0
+          },
+          "place_odds": 2.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 61.87,
+            "model_win_prob": 0.1119,
+            "fair_odds": 8.94,
+            "expected_value": -0.407
           }
         },
         {
@@ -34783,8 +35625,8 @@
           "trainer": "姚本輝",
           "gear": "B/TT",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 31.0,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 82,
@@ -35110,6 +35952,14 @@
             "pace_matrix_slow_going_score": 68.6,
             "trackwork_score": 81.0,
             "draw_distance_score": 57.0
+          },
+          "place_odds": 7.1,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 61.67,
+            "model_win_prob": 0.11,
+            "fair_odds": 9.09,
+            "expected_value": 2.4112
           }
         },
         {
@@ -35122,8 +35972,8 @@
           "trainer": "告東尼",
           "gear": "B/TT",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 8.6,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 82,
@@ -35455,6 +36305,14 @@
             "pace_matrix_slow_going_score": 41.7,
             "trackwork_score": 67.0,
             "draw_distance_score": 67.9
+          },
+          "place_odds": 2.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 59.2,
+            "model_win_prob": 0.0896,
+            "fair_odds": 11.16,
+            "expected_value": -0.2297
           }
         },
         {
@@ -35467,8 +36325,8 @@
           "trainer": "蔡約翰",
           "gear": "H1",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 38.0,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 82,
@@ -35773,6 +36631,14 @@
             "pace_matrix_slow_going_score": 36.7,
             "trackwork_score": 62.0,
             "draw_distance_score": 55.0
+          },
+          "place_odds": 11.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 46.88,
+            "model_win_prob": 0.0321,
+            "fair_odds": 31.17,
+            "expected_value": 0.2192
           }
         },
         {
@@ -35785,8 +36651,8 @@
           "trainer": "游達榮",
           "gear": "CP1",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 5.9,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 81,
@@ -36119,6 +36985,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 78.0,
             "draw_distance_score": 59.0
+          },
+          "place_odds": 2.2,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 57.07,
+            "model_win_prob": 0.075,
+            "fair_odds": 13.33,
+            "expected_value": -0.5575
           }
         },
         {
@@ -36131,8 +37005,8 @@
           "trainer": "沈集成",
           "gear": "TT",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 20.0,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 81,
@@ -36347,6 +37221,14 @@
             "pace_matrix_slow_going_score": 55.0,
             "trackwork_score": 71.0,
             "draw_distance_score": 44.0
+          },
+          "place_odds": 5.5,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 54.02,
+            "model_win_prob": 0.0582,
+            "fair_odds": 17.19,
+            "expected_value": 0.1633
           }
         },
         {
@@ -36359,8 +37241,8 @@
           "trainer": "巫偉傑",
           "gear": "XB2/TT",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 27.0,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 80,
@@ -36694,6 +37576,14 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 62.0,
             "draw_distance_score": 66.0
+          },
+          "place_odds": 6.7,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 54.73,
+            "model_win_prob": 0.0617,
+            "fair_odds": 16.2,
+            "expected_value": 0.6662
           }
         },
         {
@@ -36706,8 +37596,8 @@
           "trainer": "方嘉柏",
           "gear": "TT",
           "scratched": false,
-          "win_odds": null,
-          "odds_updated_at": null,
+          "win_odds": 44.0,
+          "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
           "actual_result": null,
           "rating": {
             "current": 80,
@@ -36880,9 +37770,21 @@
             "pace_matrix_slow_going_score": 49.0,
             "trackwork_score": 66.0,
             "draw_distance_score": 44.0
+          },
+          "place_odds": 12.0,
+          "hot_favourite": false,
+          "ev_snapshot": {
+            "composite_score": 47.88,
+            "model_win_prob": 0.0349,
+            "fair_odds": 28.68,
+            "expected_value": 0.5343
           }
         }
-      ]
+      ],
+      "odds_updated_at": "2026-12-09T22:57:45.013+08:00",
+      "odds_source": "graphql",
+      "win_pool_investment": 26628886,
+      "place_pool_investment": 23333035
     }
   ]
 }

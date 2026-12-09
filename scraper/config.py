@@ -21,6 +21,8 @@ BARRIER_TRIAL_URL = f"{BASE_URL}/zh-hk/local/information/btresult"
 TRACKWORK_URL = f"{BASE_URL}/zh-hk/local/information/trackworkresult"
 STANDARD_TIME_URL = f"{BASE_URL}/zh-hk/local/information/coursestandardtime"
 ODDS_GRAPHQL_URL = "https://info.cld.hkjc.com/graphql/base/"
+ODDS_GRAPHQL_GET_URL = "https://info.cld.hkjc.com/graphql/base-get/"
+BET_WP_URL_TEMPLATE = "https://bet.hkjc.com/ch/racing/wp/{date}/{venue}/{race_no}"
 
 # 請求速率與重試規範（嚴格遵守 1.5 至 3.0 秒隨機延遲）
 MIN_DELAY_SEC = 1.5

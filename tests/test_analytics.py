@@ -6,6 +6,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
+from scraper.analytics.feature_scorer import recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
 from scraper.analytics.pace_style_analyzer import analyze_running_style, forecast_race_pace
@@ -15,6 +16,7 @@ from scraper.parsers.horse_parser import (
     parse_finish_time_sec,
     parse_running_positions,
 )
+from scraper.parsers.odds_parser import _parse_pm_pools_payload, _parse_pool_inv_payload
 from scraper.parsers.racecard_parser import normalize_going
 from scraper.parsers.results_parser import parse_local_results_html
 from scraper.parsers.standard_time_parser import StandardTimeTable
@@ -191,6 +193,84 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
             self.assertFalse((hist_dir / "2026-11-30.json").exists())
             self.assertFalse((hist_dir / "2026-12-13.json").exists())
             self.assertTrue(latest_path.exists())
+
+    def test_graphql_win_pla_odds_and_ev_recalculation(self) -> None:
+        pm_payload = {
+            "data": {
+                "raceMeetings": [
+                    {
+                        "pmPools": [
+                            {
+                                "oddsType": "WIN",
+                                "oddsLastUpdateTime": "2026-12-09T22:57:45+08:00",
+                                "oddsNodes": [
+                                    {"combString": "01", "oddsValue": "4.5", "hotFavourite": True},
+                                    {"combString": "02", "oddsValue": "12.0", "hotFavourite": False},
+                                ],
+                            },
+                            {
+                                "oddsType": "PLA",
+                                "oddsLastUpdateTime": "2026-12-09T22:57:45+08:00",
+                                "oddsNodes": [
+                                    {"combString": "01", "oddsValue": "1.8", "hotFavourite": True},
+                                    {"combString": "02", "oddsValue": "3.4", "hotFavourite": False},
+                                ],
+                            },
+                        ]
+                    }
+                ]
+            }
+        }
+        parsed = _parse_pm_pools_payload(pm_payload)
+        self.assertEqual(parsed["win_odds"], {1: 4.5, 2: 12.0})
+        self.assertEqual(parsed["place_odds"], {1: 1.8, 2: 3.4})
+        self.assertEqual(parsed["hot_favourites"], [1])
+
+        inv_payload = {
+            "data": {
+                "raceMeetings": [
+                    {
+                        "totalInvestment": "1163370506",
+                        "poolInvs": [
+                            {"oddsType": "WIN", "investment": "20500000"},
+                            {"oddsType": "PLA", "investment": "15495808"},
+                        ],
+                    }
+                ]
+            }
+        }
+        inv = _parse_pool_inv_payload(inv_payload)
+        self.assertEqual(inv["win_pool_investment"], 20500000)
+        self.assertEqual(inv["place_pool_investment"], 15495808)
+
+        race = {
+            "going_category": "fast",
+            "horses": [
+                {
+                    "saddle_no": 1,
+                    "scratched": False,
+                    "win_odds": 4.5,
+                    "model_features": {
+                        "rating_score": 70, "form_score": 70, "going_fast_score": 70,
+                        "pace_matrix_fast_going_score": 70, "trackwork_score": 70, "draw_distance_score": 70,
+                    },
+                },
+                {
+                    "saddle_no": 2,
+                    "scratched": False,
+                    "win_odds": 12.0,
+                    "model_features": {
+                        "rating_score": 60, "form_score": 60, "going_fast_score": 60,
+                        "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60,
+                    },
+                },
+            ],
+        }
+        recalculate_race_ev(race)
+        p1 = race["horses"][0]["ev_snapshot"]["model_win_prob"]
+        p2 = race["horses"][1]["ev_snapshot"]["model_win_prob"]
+        self.assertAlmostEqual(p1 + p2, 1.0, places=3)
+        self.assertGreater(race["horses"][1]["ev_snapshot"]["expected_value"], 0.0)
 
 
 if __name__ == "__main__":

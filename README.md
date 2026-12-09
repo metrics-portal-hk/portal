@@ -20,17 +20,20 @@
 py -m pip install -r requirements.txt
 ```
 
-## 抓取數據與更新賽後覆盤
+## 抓取數據與快速更新即時賠率
 
 ```powershell
-# 1. 自動偵測並抓取最新真實賽馬日（全部場次排位表、賽績、試閘快跳、賠率與已完賽賽果）
+# 1. 自動偵測並抓取最新真實賽馬日（全部場次排位表、賽績、試閘快跳、WIN/PLA 賠率與已完賽賽果）
 py -m scraper.run
 
-# 2. 指定日期與馬場抓取（例如 2026-12-09 跑馬地）
-py -m scraper.run --date 2026-12-09 --venue HV
+# 2. 開跑前快速更新模式（只重新抓取 WIN/PLA 即時賠率與彩池並重算 EV，不重抓往績）
+python scraper/fetch_hkjc.py --odds-only
 
-# 3. 賽馬期間或賽後快速刷新已完賽賽果、派彩與賠率
-py -m scraper.run --results-only
+# 3. 僅快速刷新單一場次（例如第 9 場）
+python scraper/fetch_hkjc.py --odds-only --races 9
+
+# 4. 指定日期與馬場完整抓取（例如 2026-12-09 跑馬地）
+py -m scraper.run --date 2026-12-09 --venue HV
 ```
 
 ## 本地啟動與單元測試

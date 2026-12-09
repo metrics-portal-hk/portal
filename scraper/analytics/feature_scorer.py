@@ -2,7 +2,18 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any, Optional
+
+DEFAULT_WEIGHTS = {
+    "rating": 0.20,
+    "form": 0.25,
+    "going": 0.15,
+    "pace_matrix": 0.15,
+    "trackwork": 0.15,
+    "draw_distance": 0.10,
+}
+DEFAULT_SOFTMAX_TEMP = 12.0
 
 
 def _clamp(val: float, lo: float = 5.0, hi: float = 98.0) -> float:
@@ -273,4 +284,53 @@ def compute_race_model_features(
                 h.get("fast_gallops") or [],
             ),
             "draw_distance_score": _score_draw_and_distance(h, race_meta, all_runs),
+        }
+
+
+def recalculate_race_ev(
+    race: dict[str, Any],
+    weights: Optional[dict[str, float]] = None,
+    temperature: float = DEFAULT_SOFTMAX_TEMP,
+) -> None:
+    """依據最新獨贏賠率與已儲存之 model_features，就地重算全場基準勝率、合理賠率與值博率（EV）。"""
+    w = weights or DEFAULT_WEIGHTS
+    going_cat = race.get("going_category") or "fast"
+    horses = race.get("horses") or []
+    active = [h for h in horses if not h.get("scratched")]
+    if not active:
+        return
+
+    composites: list[float] = []
+    for h in active:
+        f = h.get("model_features") or {}
+        g_score = f.get("going_slow_score", 50.0) if going_cat == "slow" else f.get("going_fast_score", 50.0)
+        m_score = (
+            f.get("pace_matrix_slow_going_score", 50.0)
+            if going_cat == "slow"
+            else f.get("pace_matrix_fast_going_score", 50.0)
+        )
+        comp = (
+            w["rating"] * f.get("rating_score", 50.0)
+            + w["form"] * f.get("form_score", 50.0)
+            + w["going"] * g_score
+            + w["pace_matrix"] * m_score
+            + w["trackwork"] * f.get("trackwork_score", 50.0)
+            + w["draw_distance"] * f.get("draw_distance_score", 50.0)
+        )
+        composites.append(comp)
+
+    max_c = max(composites)
+    exps = [math.exp((c - max_c) / max(temperature, 4.0)) for c in composites]
+    sum_exp = sum(exps) or 1.0
+
+    for h, comp, e_val in zip(active, composites, exps):
+        prob = e_val / sum_exp
+        fair_odds = round(1.0 / prob, 2) if prob > 0 else None
+        win_odds = h.get("win_odds")
+        ev = round(prob * float(win_odds) - 1.0, 4) if isinstance(win_odds, (int, float)) and win_odds > 1.0 else None
+        h["ev_snapshot"] = {
+            "composite_score": round(comp, 2),
+            "model_win_prob": round(prob, 4),
+            "fair_odds": fair_odds,
+            "expected_value": ev,
         }
