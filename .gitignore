@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 venv/
 cache/
+data/backtest_cache/
 *.log
 .DS_Store
 Thumbs.db

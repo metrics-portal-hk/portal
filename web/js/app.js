@@ -11,10 +11,10 @@ import {
   evaluateRace,
   getPresetByKey,
 } from "./ev_engine.js?v=20261209";
-import { renderKpis, renderRaceTable } from "./table_view.js?v=20261209d";
-import { renderComparePanel } from "./compare_panel.js?v=20261209d";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261209d";
-import { initManualFetchController } from "./manual_fetch.js?v=20261209d";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261209e";
+import { renderComparePanel } from "./compare_panel.js?v=20261209e";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261209e";
+import { initManualFetchController } from "./manual_fetch.js?v=20261209e";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v2",
@@ -361,10 +361,39 @@ function renderAllForCurrentRace() {
     btn.classList.toggle("active", btn.dataset.going === activeGoingCat);
   });
 
-  // 預估步速摘要
-  const pf = race.pace_forecast || { projected_pace: "正常步速", leader_count: 0, stalker_count: 0 };
-  document.getElementById("paceSummaryBox").textContent =
-    `${pf.projected_pace}（前領 ${pf.leader_count ?? 0}・跟前 ${pf.stalker_count ?? 0}）`;
+  // 同場步速壓力預測徽章與前領馬名單
+  const pf = race.pace_forecast || {
+    projected_pace: "正常步速（均勢）",
+    pace_shape_code: "even_pace",
+    leader_count: 0,
+    stalker_count: 0,
+    leaders: [],
+  };
+  const shapeCode = pf.pace_shape_code || "even_pace";
+  const shapeCls =
+    shapeCode === "solo_lead"
+      ? "pace-shape-solo"
+      : shapeCode === "hot_pace"
+        ? "pace-shape-hot"
+        : "pace-shape-even";
+  const leadersList = (pf.leaders || [])
+    .map((l) => `${l.saddle_no}號${l.horse_name}${l.draw ? `(${l.draw}檔)` : ""}`)
+    .join("、");
+  const paceBox = document.getElementById("paceSummaryBox");
+  paceBox.className = `pace-summary-box ${shapeCls}`;
+  paceBox.innerHTML = `
+    <div class="pace-shape-title">${pf.projected_pace}</div>
+    <div class="pace-leaders-line">
+      前領 (${pf.leader_count ?? 0})：${leadersList || "無典型前領馬"}・跟前 ${pf.stalker_count ?? 0} 匹
+    </div>
+  `;
+
+  // 更新「有異動訊號馬匹」篩選計數
+  const signalCount = (race.horses || []).filter((h) => !h.scratched && h.has_change_signal).length;
+  const sigPill = document.getElementById("signalsFilterPill");
+  if (sigPill) {
+    sigPill.textContent = `有異動訊號馬匹 (${signalCount})`;
+  }
 
   // 執行值博率評估
   const manualOddsMap = getManualOddsForCurrentRaceday();
@@ -423,6 +452,7 @@ function renderAllForCurrentRace() {
     sectionEl: document.getElementById("compareSection"),
     selectedItems,
     matrixMetric: state.matrixMetric,
+    paceForecast: pf,
   });
 }
 

@@ -184,6 +184,9 @@ def parse_horse_profile_html(html: str) -> dict[str, Any]:
                 weight_lb = _parse_int(get_col(cells, "實際負磅"))
                 running_positions = parse_running_positions(get_col(cells, "沿途走位"))
                 finish_time_sec = parse_finish_time_sec(get_col(cells, "完成時間"))
+                gear = get_col(cells, "配備")
+                if gear in ("-", "--"):
+                    gear = ""
 
                 # 估計出馬匹數（香港草地沙田多為 14 匹、跑馬地 12 匹；若名次或走位大於預設則動態上調）
                 default_field = 12 if venue_code == "HV" else 14
@@ -210,6 +213,7 @@ def parse_horse_profile_html(html: str) -> dict[str, Any]:
                         "finish_time_sec": finish_time_sec,
                         "win_odds": win_odds,
                         "jockey": jockey,
+                        "gear": gear,
                     }
                 )
 

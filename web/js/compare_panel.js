@@ -50,6 +50,7 @@ export function renderComparePanel({
   sectionEl,
   selectedItems,
   matrixMetric,
+  paceForecast = null,
 }) {
   if (!selectedItems || selectedItems.length < 2) {
     sectionEl.classList.add("hidden");
@@ -154,6 +155,76 @@ export function renderComparePanel({
     </thead>
     <tbody>${bodyRows}</tbody>
   `;
+
+  // 3.5 配備變動歷史與同場步速形勢適應度評估
+  const signalsEl = document.getElementById("signalsCompareGrid");
+  if (signalsEl) {
+    signalsEl.innerHTML = selectedItems
+      .map((item, idx) => {
+        const h = item.horse;
+        const color = HORSE_COLORS[idx % HORSE_COLORS.length].border;
+        const fit = h.pace_fit || {
+          level: "neutral",
+          rating_label: "步速均勢",
+          reason: `本場預計${paceForecast?.projected_pace || "正常步速"}，此駒屬「${h.running_style?.label || "--"}」。`,
+        };
+        const gc = h.gear_changes || {};
+        const cd = h.class_distance_changes || {};
+
+        const activeSignals = [];
+        if (cd.is_class_drop) {
+          activeSignals.push(`<span class="sig-badge badge-class-drop">降班首戰（${esc(cd.class_change_detail || "")}）</span>`);
+        }
+        if (cd.distance_change_type === "step_up") {
+          activeSignals.push(`<span class="sig-badge badge-dist-up">${esc(cd.distance_change_label)}</span>`);
+        } else if (cd.distance_change_type === "step_down") {
+          activeSignals.push(`<span class="sig-badge badge-dist-down">${esc(cd.distance_change_label)}</span>`);
+        }
+        for (const t of gc.tags || []) {
+          const cls = t.kind === "remove" ? "badge-gear-rem" : "badge-gear-pos";
+          activeSignals.push(`<span class="sig-badge ${cls}">${esc(t.label)}</span>`);
+        }
+
+        const gearHist = gc.history || [];
+        const histRows =
+          gearHist.length > 0
+            ? gearHist
+                .map(
+                  (r) => `
+                  <tr>
+                    <td>${esc((r.date || "").slice(5))}</td>
+                    <td>${r.distance_m ? `${r.distance_m}m` : "-"}</td>
+                    <td><strong>${esc(r.gear || "無")}</strong></td>
+                    <td>第 ${r.rank ?? "-"} 名</td>
+                  </tr>
+                `
+                )
+                .join("")
+            : `<tr><td colspan="4" style="color:#94a3b8;">暫無歷史配備紀錄</td></tr>`;
+
+        return `
+          <div class="detail-col">
+            <div class="detail-col-title">
+              <span><span style="color:${color};">●</span> ${h.saddle_no}號 ${esc(h.horse_name)}</span>
+              <span class="pace-fit-badge fit-${esc(fit.level)}">${esc(fit.rating_label)}</span>
+            </div>
+            <div class="pace-fit-reason">${esc(fit.reason)}</div>
+            <div class="workout-group-label">本場異動訊號</div>
+            <div class="signal-tags-row">
+              ${activeSignals.length > 0 ? activeSignals.join("") : `<span class="horse-sub-line">本場無明顯班次／途程／配備異動</span>`}
+            </div>
+            <div class="workout-group-label">配備變動歷史（本場：${esc(gc.current_gear || h.gear || "無")}）</div>
+            <table class="mini-runs-table">
+              <thead>
+                <tr><th>日期</th><th>途程</th><th>配備</th><th>名次</th></tr>
+              </thead>
+              <tbody>${histRows}</tbody>
+            </table>
+          </div>
+        `;
+      })
+      .join("");
+  }
 
   // 4. 近期試閘與快跳並排紀錄
   const workoutsEl = document.getElementById("workoutsCompareGrid");

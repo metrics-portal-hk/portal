@@ -20,7 +20,15 @@ from typing import Any, Optional
 from scraper.analytics.feature_scorer import compute_race_model_features, recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
-from scraper.analytics.pace_style_analyzer import analyze_running_style, forecast_race_pace
+from scraper.analytics.pace_style_analyzer import (
+    analyze_running_style,
+    evaluate_horse_pace_fit,
+    forecast_race_pace,
+)
+from scraper.analytics.race_changes_analyzer import (
+    analyze_class_and_distance_changes,
+    analyze_gear_changes,
+)
 from scraper.config import (
     DATA_DIR,
     HISTORY_DIR,
@@ -311,6 +319,18 @@ def run_live_scrape(
                 going_stats = analyze_going_stats(enriched_runs)
                 running_style = analyze_running_style(enriched_runs)
                 going_pace_matrix = build_going_pace_matrix(enriched_runs)
+                gear_changes = analyze_gear_changes(h.get("gear") or "", enriched_runs)
+                cls_dist_changes = analyze_class_and_distance_changes(
+                    race_class=rc.get("race_class") or "",
+                    rating_band=rc.get("rating_band") or "",
+                    distance_m=int(rc.get("distance_m") or 1200),
+                    all_pre_runs=enriched_runs,
+                )
+                has_change_signal = bool(
+                    gear_changes["has_change"]
+                    or cls_dist_changes["is_class_drop"]
+                    or cls_dist_changes["distance_change_type"] is not None
+                )
 
                 horses_out.append(
                     {
@@ -322,6 +342,10 @@ def run_live_scrape(
                         "jockey": h.get("jockey") or "",
                         "trainer": h.get("trainer") or "",
                         "gear": h.get("gear") or "",
+                        "gear_changes": gear_changes,
+                        "class_distance_changes": cls_dist_changes,
+                        "has_change_signal": has_change_signal,
+                        "pace_fit": None,
                         "scratched": bool(h.get("scratched")),
                         "win_odds": win_odds_map.get(h["saddle_no"]),
                         "place_odds": place_odds_map.get(h["saddle_no"]),
@@ -349,6 +373,10 @@ def run_live_scrape(
                 _apply_race_result_to_horses(horses_out, race_result)
 
             pace_forecast = forecast_race_pace(horses_out)
+            going_cat_now = rc.get("going_category") or "fast"
+            for h_obj in horses_out:
+                h_obj["pace_fit"] = evaluate_horse_pace_fit(h_obj, pace_forecast, going_cat_now)
+
             std_sec = std_times.lookup(
                 rd_venue,
                 rc.get("surface") or "草地",
@@ -359,7 +387,7 @@ def run_live_scrape(
                 "venue_code": rd_venue,
                 "distance_m": rc.get("distance_m") or 1200,
                 "surface": rc.get("surface") or "草地",
-                "going_category": rc.get("going_category") or "fast",
+                "going_category": going_cat_now,
             }
             compute_race_model_features(horses_out, race_meta, pace_forecast, past_runs_by_horse)
 

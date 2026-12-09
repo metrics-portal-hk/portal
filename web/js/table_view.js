@@ -130,6 +130,31 @@ export function renderKpis(container, evaluatedList) {
   `;
 }
 
+function renderSignalBadges(horse) {
+  const badges = [];
+  const clsDist = horse.class_distance_changes || {};
+  const gearChg = horse.gear_changes || {};
+
+  if (clsDist.is_class_drop) {
+    const tip = clsDist.class_change_detail ? ` title="${escapeHtml(clsDist.class_change_detail)}"` : "";
+    badges.push(`<span class="sig-badge badge-class-drop"${tip}>${escapeHtml(clsDist.class_drop_label || "降班首戰")}</span>`);
+  }
+
+  if (clsDist.distance_change_type === "step_up" && clsDist.distance_change_label) {
+    badges.push(`<span class="sig-badge badge-dist-up" title="上仗 ${clsDist.prev_distance_m}米">${escapeHtml(clsDist.distance_change_label)}</span>`);
+  } else if (clsDist.distance_change_type === "step_down" && clsDist.distance_change_label) {
+    badges.push(`<span class="sig-badge badge-dist-down" title="上仗 ${clsDist.prev_distance_m}米">${escapeHtml(clsDist.distance_change_label)}</span>`);
+  }
+
+  for (const tag of gearChg.tags || []) {
+    const cls = tag.kind === "remove" ? "badge-gear-rem" : "badge-gear-pos";
+    badges.push(`<span class="sig-badge ${cls}" title="上仗配備：${escapeHtml(gearChg.prev_gear || "無")}">${escapeHtml(tag.label)}</span>`);
+  }
+
+  if (badges.length === 0) return "";
+  return `<div class="signal-tags-row">${badges.join("")}</div>`;
+}
+
 /**
  * 渲染主排位與值博率表格
  */
@@ -150,6 +175,8 @@ export function renderRaceTable({
     rows = rows.filter((x) => !x.horse.scratched && x.isPositiveEv);
   } else if (filterMode === "longshot") {
     rows = rows.filter((x) => !x.horse.scratched && x.isLongshotValue);
+  } else if (filterMode === "signals") {
+    rows = rows.filter((x) => !x.horse.scratched && Boolean(x.horse.has_change_signal));
   }
 
   // 排序
@@ -235,6 +262,7 @@ export function renderRaceTable({
             <div class="horse-sub-line">
               ${escapeHtml(h.jockey || "-")} / ${escapeHtml(h.trainer || "-")}${h.gear ? `・${escapeHtml(h.gear)}` : ""}
             </div>
+            ${renderSignalBadges(h)}
           </td>
           <td class="col-num cell-draw" data-label="檔／磅">
             <strong>${h.draw ?? "-"}檔</strong>

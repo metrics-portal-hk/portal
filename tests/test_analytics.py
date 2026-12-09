@@ -9,7 +9,15 @@ from pathlib import Path
 from scraper.analytics.feature_scorer import DEFAULT_WEIGHTS, WEIGHT_PRESETS, recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
-from scraper.analytics.pace_style_analyzer import analyze_running_style, forecast_race_pace
+from scraper.analytics.pace_style_analyzer import (
+    analyze_running_style,
+    evaluate_horse_pace_fit,
+    forecast_race_pace,
+)
+from scraper.analytics.race_changes_analyzer import (
+    analyze_class_and_distance_changes,
+    analyze_gear_changes,
+)
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import (
     parse_beaten_lengths,
@@ -83,7 +91,8 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
                 {"scratched": False, "running_style": {"code": "closer"}},
             ]
         )
-        self.assertEqual(pace["projected_pace"], "快步速")
+        self.assertEqual(pace["projected_pace"], "前段火併（利後追）")
+        self.assertEqual(pace["pace_shape_code"], "hot_pace")
 
     def test_going_pace_2x2_matrix(self) -> None:
         std_table = StandardTimeTable()
@@ -324,6 +333,46 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertEqual(mgr.get_status()["status"], "idle")
         with self.assertRaises(ValueError):
             mgr.start_job("invalid-mode")
+
+    def test_gear_class_distance_and_pace_pressure_signals(self) -> None:
+        pre_runs = [
+            {"date": "2026-11-20", "gear": "TT", "race_class": "第三班", "distance_m": 1200, "rank": 6},
+            {"date": "2026-10-25", "gear": "B/TT", "race_class": "第三班", "distance_m": 1200, "rank": 3},
+        ]
+        # 排位顯示 B1/TT -> 初戴眼罩 + 正向加分
+        g1 = analyze_gear_changes("B1/TT", pre_runs)
+        self.assertTrue(g1["has_change"])
+        self.assertTrue(any("初戴眼罩 (B1)" in t["label"] for t in g1["tags"]))
+        self.assertGreaterEqual(g1["score_bonus"], 4.0)
+
+        # 上仗無 B、更早曾戴 B，本場再戴 B -> 重戴眼罩 (B)
+        g2 = analyze_gear_changes("B/TT", pre_runs)
+        self.assertTrue(any("重戴眼罩 (B)" in t["label"] for t in g2["tags"]))
+        self.assertGreaterEqual(g2["score_bonus"], 3.0)
+
+        # 降班首戰（第三班 -> 第四班 via rating band 60-40）+ 增程 (+450m)
+        cd = analyze_class_and_distance_changes("讓賽", "60-40", 1650, pre_runs)
+        self.assertTrue(cd["is_class_drop"])
+        self.assertEqual(cd["class_drop_label"], "降班首戰")
+        self.assertEqual(cd["distance_change_type"], "step_up")
+        self.assertEqual(cd["distance_change_label"], "增程 (+450m)")
+
+        # 單頭領放（利前領）步速形勢與適應度評估
+        solo_pf = forecast_race_pace(
+            [
+                {"saddle_no": 1, "horse_name": "領放王", "draw": 2, "scratched": False, "running_style": {"code": "leader"}},
+                {"saddle_no": 2, "horse_name": "跟前馬", "draw": 4, "scratched": False, "running_style": {"code": "stalker"}},
+                {"saddle_no": 3, "horse_name": "後追馬", "draw": 8, "scratched": False, "running_style": {"code": "closer"}},
+            ]
+        )
+        self.assertEqual(solo_pf["pace_shape_code"], "solo_lead")
+        self.assertEqual(solo_pf["projected_pace"], "單頭領放（利前領）")
+        self.assertEqual(len(solo_pf["leaders"]), 1)
+
+        fit_leader = evaluate_horse_pace_fit({"running_style": {"code": "leader", "label": "前領"}}, solo_pf, "fast")
+        fit_closer = evaluate_horse_pace_fit({"running_style": {"code": "closer", "label": "後追"}}, solo_pf, "fast")
+        self.assertEqual(fit_leader["level"], "great")
+        self.assertEqual(fit_closer["level"], "poor")
 
 
 if __name__ == "__main__":

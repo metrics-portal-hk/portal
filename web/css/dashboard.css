@@ -547,12 +547,108 @@ body {
 }
 
 .pace-summary-box {
-  padding: 5px 10px;
+  padding: 6px 11px;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
   background: var(--surface-alt);
   font-size: 12.5px;
-  font-weight: 600;
+  max-width: 340px;
+}
+
+.pace-shape-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.pace-leaders-line {
+  font-size: 11.5px;
+  margin-top: 2px;
+  opacity: 0.9;
+}
+
+.pace-shape-solo {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.pace-shape-hot {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.pace-shape-even {
+  background: #f0f9ff;
+  border-color: #38bdf8;
+  color: #075985;
+}
+
+/* 排位異動標籤（降班首戰 / 增縮程 / 配備異動） */
+.signal-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.sig-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-class-drop {
+  background: #fef08a;
+  color: #854d0e;
+  border: 1px solid #eab308;
+}
+
+.badge-dist-up {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.badge-dist-down {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #d8b4fe;
+}
+
+.badge-gear-pos {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #4ade80;
+}
+
+.badge-gear-rem {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.pace-fit-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.pace-fit-badge.fit-great { background: #dcfce7; color: #166534; }
+.pace-fit-badge.fit-good { background: #e0f2fe; color: #075985; }
+.pace-fit-badge.fit-neutral { background: #f1f5f9; color: #475569; }
+.pace-fit-badge.fit-poor { background: #fee2e2; color: #991b1b; }
+
+.pace-fit-reason {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.45;
 }
 
 /* 固定 4 組權重預設模式與唯讀權重明細列 */

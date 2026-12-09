@@ -65,7 +65,7 @@ def _score_rating(
     horse: dict[str, Any],
     field_avg_rating: float,
 ) -> float:
-    """1. 評分與減分優勢分：同場相對評分 + 對比上次贏馬評分差值 + 負磅調整。"""
+    """1. 評分與減分優勢分：同場相對評分 + 對比上次贏馬評分差值 + 負磅調整 + 降班首戰加分。"""
     rtg_obj = horse.get("rating") or {}
     cur = rtg_obj.get("current")
     diff_win = rtg_obj.get("diff_from_last_win")
@@ -84,6 +84,11 @@ def _score_rating(
     if isinstance(weight, (int, float)):
         # 負磅越輕微調加分（以 125 磅為基準）
         score += (125.0 - weight) * 0.45
+
+    # 降班首戰額外優勢加分
+    cls_dist = horse.get("class_distance_changes") or {}
+    if cls_dist.get("is_class_drop"):
+        score += float(cls_dist.get("class_drop_bonus") or 6.5)
 
     return _clamp(score)
 
@@ -152,25 +157,32 @@ def _score_going_bucket(summary: dict[str, Any]) -> float:
 def _score_pace_matrix_for_going(
     matrix: dict[str, dict[str, Any]],
     going_cat: str,
-    projected_pace_code: str,
+    pace_shape_code: str,
     running_style_code: str,
 ) -> float:
-    """4. 場地 × 步速矩陣與跑法相容性評分。"""
-    if projected_pace_code == "fast_pace":
+    """4. 場地 × 步速矩陣與同場步速壓力動態聯動加權。
+
+    - 單頭領放（solo_lead）：大幅提升前領馬與慢步速矩陣佳者之加權。
+    - 前段火併（hot_pace）：大幅提升後追馬與快步速矩陣佳者之加權。
+    """
+    if pace_shape_code == "hot_pace":
         target_keys = [f"{going_cat}_going_fast_pace"]
-        style_bonus = {"closer": 7.0, "midfield": 4.0, "stalker": 0.0, "leader": -6.0}.get(
+        style_bonus = {"closer": 12.0, "midfield": 5.0, "stalker": -1.0, "leader": -9.0}.get(
             running_style_code, 0.0
         )
-    elif projected_pace_code == "slow_pace":
+        matrix_boost_mult = 1.25
+    elif pace_shape_code == "solo_lead":
         target_keys = [f"{going_cat}_going_slow_pace"]
-        style_bonus = {"leader": 8.0, "stalker": 5.0, "midfield": -1.0, "closer": -7.0}.get(
+        style_bonus = {"leader": 12.0, "stalker": 5.5, "midfield": -1.5, "closer": -8.0}.get(
             running_style_code, 0.0
         )
+        matrix_boost_mult = 1.25
     else:
         target_keys = [f"{going_cat}_going_fast_pace", f"{going_cat}_going_slow_pace"]
         style_bonus = {"stalker": 4.0, "leader": 2.0, "midfield": 2.0, "closer": 0.0}.get(
             running_style_code, 0.0
         )
+        matrix_boost_mult = 1.0
 
     total_runs = 0
     weighted_raw = 0.0
@@ -195,15 +207,18 @@ def _score_pace_matrix_for_going(
 
     raw_avg = weighted_raw / total_runs
     confidence = total_runs / (total_runs + 2.0)
-    blended = 50.0 * (1.0 - confidence) + raw_avg * confidence + style_bonus
+    # 針對單頭領放／前段火併放大對應步速矩陣的偏離度加權
+    deviation = (raw_avg - 50.0) * matrix_boost_mult
+    blended = 50.0 + deviation * confidence + style_bonus
     return _clamp(blended)
 
 
 def _score_trackwork(
     barrier_trials: list[dict[str, Any]],
     fast_gallops: list[dict[str, Any]],
+    gear_bonus: float = 0.0,
 ) -> float:
-    """5. 近期試閘與快跳狀態評分。"""
+    """5. 近期試閘、快跳狀態與關鍵正向配備變動（+3% 至 +5% 狀態加權）評分。"""
     score = 48.0
 
     # 試閘加權
@@ -239,6 +254,9 @@ def _score_trackwork(
             score += 4.0
         elif best_final >= 27.0:
             score -= 4.0
+
+    # 正向配備變動加分（如初戴眼罩 B1 +5.0、初戴羊毛面箍 CP1 +4.0、重戴眼罩 +3.5）
+    score += float(gear_bonus or 0.0)
 
     return _clamp(score)
 
@@ -300,7 +318,11 @@ def compute_race_model_features(
         if not h.get("scratched") and isinstance((h.get("rating") or {}).get("current"), (int, float))
     ]
     field_avg_rating = sum(ratings) / len(ratings) if ratings else 60.0
-    pace_code = pace_forecast.get("pace_code") or "normal_pace"
+    pace_shape_code = pace_forecast.get("pace_shape_code") or (
+        "hot_pace"
+        if pace_forecast.get("pace_code") == "fast_pace"
+        else ("solo_lead" if pace_forecast.get("pace_code") == "slow_pace" else "even_pace")
+    )
 
     for h in horses:
         hid = h.get("horse_id") or str(h.get("saddle_no"))
@@ -308,6 +330,7 @@ def compute_race_model_features(
         going_stats = h.get("going_stats") or {}
         matrix = h.get("going_pace_matrix") or {}
         style_code = (h.get("running_style") or {}).get("code") or "unknown"
+        gear_bonus = float((h.get("gear_changes") or {}).get("score_bonus") or 0.0)
 
         h["model_features"] = {
             "rating_score": _score_rating(h, field_avg_rating),
@@ -315,14 +338,15 @@ def compute_race_model_features(
             "going_fast_score": _score_going_bucket(going_stats.get("fast") or {}),
             "going_slow_score": _score_going_bucket(going_stats.get("slow") or {}),
             "pace_matrix_fast_going_score": _score_pace_matrix_for_going(
-                matrix, "fast", pace_code, style_code
+                matrix, "fast", pace_shape_code, style_code
             ),
             "pace_matrix_slow_going_score": _score_pace_matrix_for_going(
-                matrix, "slow", pace_code, style_code
+                matrix, "slow", pace_shape_code, style_code
             ),
             "trackwork_score": _score_trackwork(
                 h.get("barrier_trials") or [],
                 h.get("fast_gallops") or [],
+                gear_bonus=gear_bonus,
             ),
             "draw_distance_score": _score_draw_and_distance(h, race_meta, all_runs),
         }

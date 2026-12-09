@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23059669'/><text x='16' y='22' text-anchor='middle' font-size='15' font-weight='bold' fill='white' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261209d" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261209e" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -79,8 +79,8 @@
             </div>
           </div>
 
-          <div class="scenario-item">
-            <span class="scenario-label">預估步速</span>
+          <div class="scenario-item scenario-pace">
+            <span class="scenario-label">同場步速預測</span>
             <div id="paceSummaryBox" class="pace-summary-box">--</div>
           </div>
         </div>
@@ -111,6 +111,7 @@
             <button type="button" class="pill active" data-filter="all">全部馬匹</button>
             <button type="button" class="pill" data-filter="positive">正值博率 (EV &gt; 0%)</button>
             <button type="button" class="pill" data-filter="longshot">冷門／半冷高值博 (EV ≥ 15%, 賠率 ≥ 6)</button>
+            <button type="button" class="pill" data-filter="signals" id="signalsFilterPill">有異動訊號馬匹</button>
           </div>
         </div>
 
@@ -201,6 +202,12 @@
         </div>
       </div>
 
+      <!-- 配備歷史與同場步速形勢適應度評估 -->
+      <div class="sub-block">
+        <h4>配備變動歷史與同場步速形勢適應度評估</h4>
+        <div id="signalsCompareGrid" class="workouts-grid"></div>
+      </div>
+
       <!-- 試閘與快跳並排紀錄 -->
       <div class="sub-block">
         <h4>近期試閘走勢與快跳紀錄</h4>
@@ -255,6 +262,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261209d"></script>
+  <script type="module" src="./js/app.js?v=20261209e"></script>
 </body>
 </html>
