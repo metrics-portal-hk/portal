@@ -327,7 +327,7 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         # 星期六 (2026-12-12) 檢查星期日沙田：odds-only 必須跳過；full (24h 內) 放行
         res_sat_odds = evaluate_raceday_window(st_sunday, mode="odds-only", today_hk=date(2026, 12, 12))
         self.assertFalse(res_sat_odds["should_run"])
-        self.assertIn("今日無本地賽馬賽事，自動跳過", res_sat_odds["reason"])
+        self.assertIn("今日無香港本地賽馬賽事，自動跳過", res_sat_odds["reason"])
 
         res_sat_full = evaluate_raceday_window(st_sunday, mode="full", today_hk=date(2026, 12, 12))
         self.assertTrue(res_sat_full["should_run"])

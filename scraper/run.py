@@ -733,7 +733,7 @@ def evaluate_raceday_window(
     rdate = _parse_iso_date(rdate_str)
 
     if not is_local or rdate is None or vcode not in ("ST", "HV"):
-        msg = "今日無本地賽馬賽事，自動跳過" if mode in ("odds-only", "results-only") else "非賽前排位更新窗口，自動跳過"
+        msg = "今日無香港本地賽馬賽事，自動跳過" if mode in ("odds-only", "results-only") else "非賽前排位更新窗口，自動跳過"
         return {
             "should_run": False,
             "reason": msg,
@@ -757,7 +757,7 @@ def evaluate_raceday_window(
             }
         return {
             "should_run": False,
-            "reason": f"今日無本地賽馬賽事，自動跳過（香港今日 {ref_today.isoformat()}，最近本地賽馬日為 {rdate.isoformat()} {vname}）",
+            "reason": f"今日無香港本地賽馬賽事，自動跳過（香港今日 {ref_today.isoformat()}，最近本地賽馬日為 {rdate.isoformat()} {vname}）",
             "today_hk": ref_today.isoformat(),
             "raceday_date": rdate.isoformat(),
             "venue_code": vcode,

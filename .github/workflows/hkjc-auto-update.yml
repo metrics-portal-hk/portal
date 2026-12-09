@@ -14,17 +14,22 @@ on:
           - results-only
 
   schedule:
-    # 1. 每日香港時間 09:00（UTC 01:00）：檢查 48 小時內是否有本地賽馬日並執行完整排位抓取（full）
-    - cron: "0 1 * * *"
-    # 2. 星期六、日香港時間 12:30–18:30（UTC 04:30–10:30）每 30 分鐘：日賽即時獨贏／位置賠率更新（odds-only）
-    - cron: "0,30 5-10 * * 6,0"
-    - cron: "30 4 * * 6,0"
-    # 3. 星期三香港時間 18:30–23:30（UTC 10:30–15:30）每 30 分鐘：夜賽即時獨贏／位置賠率更新（odds-only）
-    - cron: "30 10 * * 3"
-    - cron: "0,30 11-15 * * 3"
-    # 4. 賽後覆盤結算：星期六、日香港時間 19:00（UTC 11:00）與星期三香港時間 23:45（UTC 15:45）
-    - cron: "0 11 * * 6,0"
-    - cron: "45 15 * * 3"
+    # 1. 完整排位、往績與分段時間（full）：
+    #    - 逢星期二、五 21:00 HKT（UTC 13:00）：排位公布後抓取首版排位、往績與開售初賠快照
+    - cron: "0 13 * * 2,5"
+    #    - 逢星期三、六、日 10:00 HKT（UTC 02:00）：賽日早上校對最新排位異動、配備與退出馬匹
+    - cron: "0 2 * * 3,6,0"
+
+    # 2. 即時賠率與落飛快照（odds-only）：
+    #    - 逢星期三夜賽 18:30–23:15 HKT（UTC 10:00–15:45）每 15 分鐘更新獨贏／位置賠率與落飛快照
+    - cron: "*/15 10-15 * * 3"
+    #    - 逢星期六、日日賽 12:15–18:15 HKT（UTC 04:00–10:45）每 15 分鐘更新（無本地賽時 15 秒內自動跳過）
+    - cron: "*/15 4-10 * * 6,0"
+
+    # 3. 賽後覆盤與最終派彩（results-only）：
+    #    - 逢星期三 23:30 HKT（UTC 15:30）及星期六、日 18:45 HKT（UTC 10:45），維持 16 天滾動歷史存檔
+    - cron: "30 15 * * 3"
+    - cron: "45 10 * * 6,0"
 
 permissions:
   contents: write
@@ -60,10 +65,10 @@ jobs:
           else
             CRON="${{ github.event.schedule }}"
             case "$CRON" in
-              "0 1 * * *")
+              "0 13 * * 2,5"|"0 2 * * 3,6,0")
                 RUN_MODE="full"
                 ;;
-              "0 11 * * 6,0"|"45 15 * * 3")
+              "30 15 * * 3"|"45 10 * * 6,0")
                 RUN_MODE="results-only"
                 ;;
               *)
@@ -72,14 +77,14 @@ jobs:
             esac
           fi
           echo "run_mode=$RUN_MODE" >> "$GITHUB_OUTPUT"
-          echo "Selected run_mode=$RUN_MODE (event=${{ github.event_name }})"
+          echo "Selected run_mode=$RUN_MODE (event=${{ github.event_name }}, cron=${{ github.event.schedule }})"
 
       - name: Check HKJC local raceday (before Playwright install)
         id: check
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "手動觸發 workflow_dispatch，無條件放行執行（mode=${{ steps.mode.outputs.run_mode }}）"
+            echo "手動觸發 workflow_dispatch，強制放行執行（mode=${{ steps.mode.outputs.run_mode }}）"
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             python -m scraper.run --check-raceday --mode "${{ steps.mode.outputs.run_mode }}"
@@ -87,7 +92,7 @@ jobs:
 
       - name: Skip notice when no local raceday
         if: steps.check.outputs.should_run != 'true'
-        run: echo "非本地賽馬日或非更新窗口，已安全跳過後續 Playwright 安裝、爬蟲與推送步驟。"
+        run: echo "非香港本地賽馬日或非更新窗口，已安全跳過 Playwright 安裝、爬蟲與推送步驟。"
 
       - name: Install Playwright & Chromium (fallback engine)
         if: steps.check.outputs.should_run == 'true'
@@ -100,12 +105,23 @@ jobs:
         shell: bash
         run: |
           MODE="${{ steps.mode.outputs.run_mode }}"
+          RD_DATE="${{ steps.check.outputs.raceday_date }}"
           if [ "$MODE" = "full" ]; then
             python -m scraper.run
           elif [ "$MODE" = "odds-only" ]; then
-            python scraper/fetch_hkjc.py --odds-only
+            if [ -n "$RD_DATE" ] && [ ! -f "data/history/${RD_DATE}.json" ]; then
+              echo "尚未建立 ${RD_DATE} 完整排位檔，自動改為執行完整排位與賠率抓取（full）..."
+              python -m scraper.run
+            else
+              python scraper/fetch_hkjc.py --odds-only
+            fi
           elif [ "$MODE" = "results-only" ]; then
-            python -m scraper.run --results-only
+            if [ -n "$RD_DATE" ] && [ ! -f "data/history/${RD_DATE}.json" ]; then
+              echo "尚未建立 ${RD_DATE} 完整排位檔，自動改為執行完整排位與賽果抓取（full）..."
+              python -m scraper.run
+            else
+              python -m scraper.run --results-only
+            fi
           fi
 
       - name: Commit and push updated data
@@ -121,4 +137,4 @@ jobs:
           fi
           HK_TIME=$(TZ="Asia/Hong_Kong" date "+%Y-%m-%d %H:%M HKT")
           git commit -m "Auto update HKJC (${{ steps.mode.outputs.run_mode }}) - ${HK_TIME}"
-          git push
+          git push origin HEAD:main
