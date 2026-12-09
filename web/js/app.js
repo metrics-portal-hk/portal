@@ -4,21 +4,26 @@
  */
 
 import {
+  DEFAULT_PRESET_KEY,
   DEFAULT_TEMPERATURE,
-  DEFAULT_WEIGHTS,
   WEIGHT_DEFINITIONS,
+  WEIGHT_PRESETS,
   evaluateRace,
-  normalizeWeights,
-} from "./ev_engine.js";
-import { renderKpis, renderRaceTable } from "./table_view.js";
-import { renderComparePanel } from "./compare_panel.js";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js";
+  getPresetByKey,
+} from "./ev_engine.js?v=20261209";
+import { renderKpis, renderRaceTable } from "./table_view.js?v=20261209";
+import { renderComparePanel } from "./compare_panel.js?v=20261209";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261209";
 
 const STORAGE_KEYS = {
-  weights: "hkjc_ev_weights_v1",
-  temp: "hkjc_ev_temp_v1",
+  preset: "hkjc_weight_preset_v2",
   manualOdds: "hkjc_manual_odds_v1",
 };
+
+function loadInitialPresetKey() {
+  const saved = loadJsonStorage(STORAGE_KEYS.preset, DEFAULT_PRESET_KEY);
+  return WEIGHT_PRESETS.some((p) => p.key === saved) ? saved : DEFAULT_PRESET_KEY;
+}
 
 const state = {
   indexData: null,
@@ -26,14 +31,18 @@ const state = {
   currentFile: "../data/latest_raceday.json",
   currentRaceNo: 1,
   goingOverride: null, // null = 依該場官方場地，或 'fast' / 'slow'
-  weights: loadJsonStorage(STORAGE_KEYS.weights, { ...DEFAULT_WEIGHTS }),
-  temperature: loadJsonStorage(STORAGE_KEYS.temp, DEFAULT_TEMPERATURE),
+  presetKey: loadInitialPresetKey(),
+  temperature: DEFAULT_TEMPERATURE,
   manualOddsAll: loadJsonStorage(STORAGE_KEYS.manualOdds, {}), // { [racedayId]: { [raceNo_saddle]: odds } }
   filterMode: "all",
   sortMode: "saddle_no",
   selectedSaddles: new Set(),
   matrixMetric: "avg_rank",
 };
+
+function getActiveWeights() {
+  return getPresetByKey(state.presetKey).weights;
+}
 
 function loadJsonStorage(key, fallback) {
   try {
@@ -226,34 +235,44 @@ function renderRaceTabs() {
 }
 
 function renderWeightsPanel() {
-  const grid = document.getElementById("weightsGrid");
-  const norm = normalizeWeights(state.weights);
-  document.getElementById("tempValue").textContent = Number(state.temperature).toFixed(1);
-  document.getElementById("tempSlider").value = String(state.temperature);
+  const btnContainer = document.getElementById("weightPresetButtons");
+  const tagsBar = document.getElementById("presetWeightsBar");
+  const activePreset = getPresetByKey(state.presetKey);
 
-  grid.innerHTML = WEIGHT_DEFINITIONS.map((def) => {
-    const rawVal = state.weights[def.key] ?? DEFAULT_WEIGHTS[def.key];
-    const pct = (norm[def.key] * 100).toFixed(0);
+  btnContainer.innerHTML = WEIGHT_PRESETS.map((preset) => {
+    const isActive = preset.key === activePreset.key;
     return `
-      <div class="weight-item">
-        <div class="weight-item-top">
-          <span title="${def.desc}">${def.label}</span>
-          <strong>${pct}%</strong>
-        </div>
-        <input type="range" min="0" max="50" step="1" value="${rawVal}" data-weight-key="${def.key}" />
-      </div>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="${isActive ? "true" : "false"}"
+        class="seg-btn preset-btn ${isActive ? "active" : ""}"
+        data-preset-key="${preset.key}"
+      >${preset.label}</button>
     `;
   }).join("");
 
-  grid.querySelectorAll("input[data-weight-key]").forEach((slider) => {
-    slider.addEventListener("input", (e) => {
-      const key = e.target.dataset.weightKey;
-      state.weights[key] = Number(e.target.value);
-      saveJsonStorage(STORAGE_KEYS.weights, state.weights);
+  btnContainer.querySelectorAll("button[data-preset-key]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextKey = btn.dataset.presetKey;
+      if (nextKey === state.presetKey) return;
+      state.presetKey = nextKey;
+      saveJsonStorage(STORAGE_KEYS.preset, state.presetKey);
       renderWeightsPanel();
       renderAllForCurrentRace();
     });
   });
+
+  tagsBar.innerHTML = WEIGHT_DEFINITIONS.map((def) => {
+    const pct = activePreset.weights[def.key] ?? 0;
+    const isHigh = pct >= 25;
+    return `
+      <span class="weight-pill ${isHigh ? "weight-pill-high" : ""}" title="${def.desc}">
+        <span>${def.label}</span>
+        <strong class="num">${pct}%</strong>
+      </span>
+    `;
+  }).join("");
 }
 
 function renderCompareDock(evaluatedList) {
@@ -345,9 +364,10 @@ function renderAllForCurrentRace() {
 
   // 執行值博率評估
   const manualOddsMap = getManualOddsForCurrentRaceday();
+  const activeWeights = getActiveWeights();
   const evaluated = evaluateRace(
     race,
-    state.weights,
+    activeWeights,
     state.temperature,
     activeGoingCat,
     manualOddsMap
@@ -357,7 +377,7 @@ function renderAllForCurrentRace() {
 
   const daySummary = computeRacedayReviewSummary(
     state.dataset.races || [],
-    state.weights,
+    activeWeights,
     state.temperature,
     manualOddsMap
   );
@@ -416,30 +436,6 @@ function bindGlobalEvents() {
       state.goingOverride = btn.dataset.going;
       renderAllForCurrentRace();
     });
-  });
-
-  const toggleWeightsBtn = document.getElementById("toggleWeightsBtn");
-  const weightsPanel = document.getElementById("weightsPanel");
-  toggleWeightsBtn.addEventListener("click", () => {
-    const isHidden = weightsPanel.classList.toggle("hidden");
-    toggleWeightsBtn.setAttribute("aria-expanded", String(!isHidden));
-    toggleWeightsBtn.textContent = isHidden ? "調整模型權重 ▾" : "收合模型權重 ▴";
-  });
-
-  document.getElementById("tempSlider").addEventListener("input", (e) => {
-    state.temperature = Number(e.target.value);
-    document.getElementById("tempValue").textContent = state.temperature.toFixed(1);
-    saveJsonStorage(STORAGE_KEYS.temp, state.temperature);
-    renderAllForCurrentRace();
-  });
-
-  document.getElementById("resetWeightsBtn").addEventListener("click", () => {
-    state.weights = { ...DEFAULT_WEIGHTS };
-    state.temperature = DEFAULT_TEMPERATURE;
-    saveJsonStorage(STORAGE_KEYS.weights, state.weights);
-    saveJsonStorage(STORAGE_KEYS.temp, state.temperature);
-    renderWeightsPanel();
-    renderAllForCurrentRace();
   });
 
   document.querySelectorAll("#filterPills .pill").forEach((pill) => {

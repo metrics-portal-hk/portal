@@ -429,76 +429,70 @@ body {
   font-weight: 600;
 }
 
-/* 權重設定面板 */
-.weights-panel {
-  margin-top: 14px;
-  padding-top: 14px;
+/* 固定 4 組權重預設模式與唯讀權重明細列 */
+.preset-panel {
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
-}
-
-.weights-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.weights-header h3 {
-  margin: 0;
-  font-size: 14px;
-}
-
-.weights-header p {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.weights-actions {
+.preset-panel-top {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
-.temp-control {
+.preset-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.preset-btn {
+  padding: 5px 12px;
+  font-size: 12.5px;
+}
+
+.preset-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.preset-weights-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.weight-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   font-size: 12px;
   color: var(--text-secondary);
 }
 
-.weights-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 10px;
+.weight-pill strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
-.weight-item {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 10px;
+.weight-pill-high {
+  background: var(--accent-bg);
+  border-color: #bfdbfe;
+  color: #1e40af;
 }
 
-.weight-item-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12.5px;
-  margin-bottom: 4px;
-}
-
-.weight-item-top strong {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.weight-item input[type="range"] {
-  width: 100%;
-  accent-color: var(--accent);
+.weight-pill-high strong {
+  color: #1d4ed8;
 }
 
 /* KPI 列 */

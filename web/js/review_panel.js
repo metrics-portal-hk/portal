@@ -3,7 +3,7 @@
  * 對比模型預測首選、正值博率（EV > 0）與冷門高值博策略對實際前 3 名與馬會獨贏派彩的理論回報與命中率。
  */
 
-import { evaluateRace } from "./ev_engine.js";
+import { evaluateRace } from "./ev_engine.js?v=20261209";
 
 const STAKE_PER_BET = 10; // 香港賽馬會每注 $10 標準單位
 
@@ -300,7 +300,7 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary) {
         <span class="badge-finished">已完賽</span>
         <h3>賽後覆盤與模型回顧（第 ${race.race_no} 場）</h3>
       </div>
-      <span class="review-note">以馬會官方每注 $10 獨贏派彩計算；調整上方權重滑桿可即時回測不同權重組合之表現</span>
+      <span class="review-note">以馬會官方每注 $10 獨贏派彩計算；切換上方模型權重模式可即時回測不同策略組合之表現</span>
     </div>
 
     <div class="podium-grid">${podiumHtml}</div>

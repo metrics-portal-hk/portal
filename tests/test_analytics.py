@@ -6,7 +6,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from scraper.analytics.feature_scorer import recalculate_race_ev
+from scraper.analytics.feature_scorer import DEFAULT_WEIGHTS, WEIGHT_PRESETS, recalculate_race_ev
 from scraper.analytics.going_analyzer import analyze_going_stats
 from scraper.analytics.matrix_analyzer import build_going_pace_matrix, enrich_runs_with_pace
 from scraper.analytics.pace_style_analyzer import analyze_running_style, forecast_race_pace
@@ -271,6 +271,22 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         p2 = race["horses"][1]["ev_snapshot"]["model_win_prob"]
         self.assertAlmostEqual(p1 + p2, 1.0, places=3)
         self.assertGreater(race["horses"][1]["ev_snapshot"]["expected_value"], 0.0)
+
+    def test_weight_presets_and_balanced_default(self) -> None:
+        self.assertEqual(
+            DEFAULT_WEIGHTS,
+            {
+                "rating": 0.15,
+                "form": 0.15,
+                "going": 0.20,
+                "pace_matrix": 0.20,
+                "trackwork": 0.15,
+                "draw_distance": 0.15,
+            },
+        )
+        self.assertEqual(set(WEIGHT_PRESETS.keys()), {"rating_focus", "form_focus", "going_focus", "balanced"})
+        for key, preset in WEIGHT_PRESETS.items():
+            self.assertAlmostEqual(sum(preset["weights"].values()), 1.0, places=6, msg=key)
 
 
 if __name__ == "__main__":

@@ -5,14 +5,55 @@ from __future__ import annotations
 import math
 from typing import Any, Optional
 
-DEFAULT_WEIGHTS = {
-    "rating": 0.20,
-    "form": 0.25,
-    "going": 0.15,
-    "pace_matrix": 0.15,
-    "trackwork": 0.15,
-    "draw_distance": 0.10,
+WEIGHT_PRESETS = {
+    "rating_focus": {
+        "label": "著重評分",
+        "weights": {
+            "rating": 0.35,
+            "form": 0.20,
+            "going": 0.15,
+            "pace_matrix": 0.10,
+            "trackwork": 0.10,
+            "draw_distance": 0.10,
+        },
+    },
+    "form_focus": {
+        "label": "著重近況",
+        "weights": {
+            "rating": 0.15,
+            "form": 0.30,
+            "going": 0.10,
+            "pace_matrix": 0.10,
+            "trackwork": 0.25,
+            "draw_distance": 0.10,
+        },
+    },
+    "going_focus": {
+        "label": "著重場地",
+        "weights": {
+            "rating": 0.10,
+            "form": 0.10,
+            "going": 0.25,
+            "pace_matrix": 0.25,
+            "trackwork": 0.15,
+            "draw_distance": 0.15,
+        },
+    },
+    "balanced": {
+        "label": "均衡",
+        "weights": {
+            "rating": 0.15,
+            "form": 0.15,
+            "going": 0.20,
+            "pace_matrix": 0.20,
+            "trackwork": 0.15,
+            "draw_distance": 0.15,
+        },
+    },
 }
+
+DEFAULT_PRESET_KEY = "balanced"
+DEFAULT_WEIGHTS = dict(WEIGHT_PRESETS[DEFAULT_PRESET_KEY]["weights"])
 DEFAULT_SOFTMAX_TEMP = 12.0
 
 

@@ -3,14 +3,64 @@
  * 根據 6 大標準化特徵、臨場模擬場地及獨贏賠率，即時計算模型勝率、合理賠率與值博率。
  */
 
-export const DEFAULT_WEIGHTS = {
-  rating: 20,
-  form: 25,
-  going: 15,
-  pace_matrix: 15,
-  trackwork: 15,
-  draw_distance: 10,
-};
+export const WEIGHT_PRESETS = [
+  {
+    key: "rating_focus",
+    label: "著重評分",
+    weights: {
+      rating: 35,
+      form: 20,
+      going: 15,
+      pace_matrix: 10,
+      trackwork: 10,
+      draw_distance: 10,
+    },
+  },
+  {
+    key: "form_focus",
+    label: "著重近況",
+    weights: {
+      rating: 15,
+      form: 30,
+      going: 10,
+      pace_matrix: 10,
+      trackwork: 25,
+      draw_distance: 10,
+    },
+  },
+  {
+    key: "going_focus",
+    label: "著重場地",
+    weights: {
+      rating: 10,
+      form: 10,
+      going: 25,
+      pace_matrix: 25,
+      trackwork: 15,
+      draw_distance: 15,
+    },
+  },
+  {
+    key: "balanced",
+    label: "均衡",
+    weights: {
+      rating: 15,
+      form: 15,
+      going: 20,
+      pace_matrix: 20,
+      trackwork: 15,
+      draw_distance: 15,
+    },
+  },
+];
+
+export const DEFAULT_PRESET_KEY = "balanced";
+
+export function getPresetByKey(key) {
+  return WEIGHT_PRESETS.find((p) => p.key === key) || WEIGHT_PRESETS.find((p) => p.key === DEFAULT_PRESET_KEY);
+}
+
+export const DEFAULT_WEIGHTS = { ...getPresetByKey(DEFAULT_PRESET_KEY).weights };
 
 export const WEIGHT_DEFINITIONS = [
   { key: "rating", label: "評分與減分優勢", desc: "現時評分、對比上次贏馬評分與負磅" },

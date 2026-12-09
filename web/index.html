@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23059669'/><text x='16' y='22' text-anchor='middle' font-size='15' font-weight='bold' fill='white' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261209" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -69,29 +69,16 @@
             <span class="scenario-label">預估步速</span>
             <div id="paceSummaryBox" class="pace-summary-box">--</div>
           </div>
-
-          <button id="toggleWeightsBtn" class="btn btn-outline" type="button" aria-expanded="false">
-            調整模型權重 ▾
-          </button>
         </div>
       </div>
 
-      <!-- 可收合權重設定面板 -->
-      <div id="weightsPanel" class="weights-panel hidden">
-        <div class="weights-header">
-          <div>
-            <h3>值博率評分模型權重設定</h3>
-            <p>拖動滑桿即時重算全場模型估算勝率、合理賠率與值博率（自動正規化至 100%）</p>
-          </div>
-          <div class="weights-actions">
-            <label class="temp-control" for="tempSlider">
-              <span>勝率敏銳度（τ = <strong id="tempValue">12.0</strong>）</span>
-              <input id="tempSlider" type="range" min="6" max="22" step="0.5" value="12" />
-            </label>
-            <button id="resetWeightsBtn" class="btn btn-secondary btn-sm" type="button">還原預設權重</button>
-          </div>
+      <!-- 4 組固定模型權重預設模式與唯讀權重明細 -->
+      <div id="weightsPanel" class="preset-panel">
+        <div class="preset-panel-top">
+          <span class="scenario-label">模型權重模式</span>
+          <div id="weightPresetButtons" class="segmented preset-segmented" role="radiogroup" aria-label="模型權重預設模式"></div>
         </div>
-        <div class="weights-grid" id="weightsGrid"></div>
+        <div id="presetWeightsBar" class="preset-weights-bar" aria-label="目前模式權重明細"></div>
       </div>
     </section>
 
@@ -231,6 +218,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/app.js?v=20261209"></script>
 </body>
 </html>
