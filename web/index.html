@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23059669'/><text x='16' y='22' text-anchor='middle' font-size='15' font-weight='bold' fill='white' font-family='sans-serif'>HK</text></svg>" />
+  <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">HKJC</span>
+        <div>
+          <h1>香港賽馬賠率與值博率分析</h1>
+          <p class="brand-sub">量化排位表・場地 × 步速矩陣・即時值博率模型</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="control-group" for="racedaySelect">
+          <span class="control-label">賽馬日</span>
+          <select id="racedaySelect" class="select-input"></select>
+        </label>
+
+        <div class="meta-pill" id="dataModeBadge">載入中...</div>
+        <button id="reloadBtn" class="btn btn-secondary" type="button" title="重新讀取 data/latest_raceday.json">
+          重載數據
+        </button>
+      </div>
+    </div>
+
+    <nav class="race-tabs-bar" aria-label="場次切換">
+      <div class="race-tabs-inner" id="raceTabs"></div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 錯誤／提示橫幅 -->
+    <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+    <!-- 本場賽事條件與情境模擬列 -->
+    <section class="card race-header-card">
+      <div class="race-header-main">
+        <div>
+          <div class="race-title-row">
+            <h2 id="raceTitle">第 1 場</h2>
+            <span id="raceClassBadge" class="tag tag-neutral">--</span>
+            <span id="raceRatingBand" class="tag tag-outline">--</span>
+          </div>
+          <div class="race-meta-row" id="raceMetaRow"></div>
+        </div>
+
+        <div class="scenario-controls">
+          <div class="scenario-item">
+            <span class="scenario-label">本場場地模擬</span>
+            <div class="segmented" id="goingSwitch" role="group" aria-label="預期場地切換">
+              <button type="button" class="seg-btn" data-going="fast">快地（好至快／好）</button>
+              <button type="button" class="seg-btn" data-going="slow">慢地／變化地（黏／軟）</button>
+            </div>
+          </div>
+
+          <div class="scenario-item">
+            <span class="scenario-label">預估步速</span>
+            <div id="paceSummaryBox" class="pace-summary-box">--</div>
+          </div>
+
+          <button id="toggleWeightsBtn" class="btn btn-outline" type="button" aria-expanded="false">
+            調整模型權重 ▾
+          </button>
+        </div>
+      </div>
+
+      <!-- 可收合權重設定面板 -->
+      <div id="weightsPanel" class="weights-panel hidden">
+        <div class="weights-header">
+          <div>
+            <h3>值博率評分模型權重設定</h3>
+            <p>拖動滑桿即時重算全場模型估算勝率、合理賠率與值博率（自動正規化至 100%）</p>
+          </div>
+          <div class="weights-actions">
+            <label class="temp-control" for="tempSlider">
+              <span>勝率敏銳度（τ = <strong id="tempValue">12.0</strong>）</span>
+              <input id="tempSlider" type="range" min="6" max="22" step="0.5" value="12" />
+            </label>
+            <button id="resetWeightsBtn" class="btn btn-secondary btn-sm" type="button">還原預設權重</button>
+          </div>
+        </div>
+        <div class="weights-grid" id="weightsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 本場關鍵指標 KPI -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- 主排位表與值博率總表 -->
+    <section class="card table-card">
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <h3>排位表與值博率總覽</h3>
+          <div class="filter-pills" id="filterPills">
+            <button type="button" class="pill active" data-filter="all">全部馬匹</button>
+            <button type="button" class="pill" data-filter="positive">正值博率 (EV &gt; 0%)</button>
+            <button type="button" class="pill" data-filter="longshot">冷門／半冷高值博 (EV ≥ 15%, 賠率 ≥ 6)</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="inline-select" for="sortSelect">
+            <span>排序：</span>
+            <select id="sortSelect" class="select-input select-sm">
+              <option value="saddle_no">馬號（小至大）</option>
+              <option value="ev_desc">值博率（高至低）</option>
+              <option value="win_prob_desc">模型勝率（高至低）</option>
+              <option value="odds_asc">獨贏賠率（熱門優先）</option>
+              <option value="rating_desc">現時評分（高至低）</option>
+            </select>
+          </label>
+          <button id="resetOddsBtn" class="btn btn-secondary btn-sm" type="button" title="還原所有手動修改的獨贏賠率">
+            還原賠率
+          </button>
+        </div>
+      </div>
+
+      <div class="table-hint">
+        提示：點選左側核取方塊選擇 <strong>2 至 4 匹馬</strong> 展開並排深度對比；直接點擊「獨贏賠率」數值即可手動即時修改並重算值博率。
+      </div>
+
+      <div class="table-scroll">
+        <table class="race-table" id="raceTable">
+          <thead>
+            <tr>
+              <th class="col-check">對比</th>
+              <th class="col-num">馬號</th>
+              <th class="col-horse">馬名／騎練</th>
+              <th class="col-num">檔／磅</th>
+              <th class="col-rating">評分（對比上次贏馬）</th>
+              <th class="col-form">近 6 仗賽績</th>
+              <th class="col-style">跑法風格</th>
+              <th class="col-going">擅長場地</th>
+              <th class="col-odds">獨贏賠率</th>
+              <th class="col-num">模型勝率</th>
+              <th class="col-num">合理賠率</th>
+              <th class="col-ev">值博率 (EV)</th>
+            </tr>
+          </thead>
+          <tbody id="raceTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 並排深度對比面板（勾選 2-4 匹馬自動展開） -->
+    <section id="compareSection" class="card compare-section hidden">
+      <div class="compare-header">
+        <div>
+          <h3>並排深度對比面板（<span id="compareCountLabel">0</span> 匹）</h3>
+          <p class="compare-sub">綜合能力雷達圖、場地 × 步速 2×2 表現矩陣、近期試閘走勢、快跳紀錄與近 6 仗詳情</p>
+        </div>
+        <div class="compare-actions">
+          <div class="segmented segmented-sm" id="matrixMetricSwitch">
+            <button type="button" class="seg-btn active" data-metric="avg_rank">平均名次</button>
+            <button type="button" class="seg-btn" data-metric="avg_beaten_lengths">平均負馬位</button>
+          </div>
+          <button id="clearCompareBtn" class="btn btn-secondary btn-sm" type="button">清除已選</button>
+        </div>
+      </div>
+
+      <!-- 摘要對比卡 -->
+      <div id="compareSummaryCards" class="compare-cards-grid"></div>
+
+      <!-- 圖表區：雷達圖 + 場地×步速分組長條圖 -->
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h4>6 大模型維度能力對比</h4>
+          <div class="chart-canvas-wrap">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h4 id="matrixChartTitle">場地 × 步速 2×2 表現對比（平均名次，越低越佳）</h4>
+          <div class="chart-canvas-wrap">
+            <canvas id="matrixChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2x2 場地 × 步速精準數據矩陣表 -->
+      <div class="sub-block">
+        <h4>場地 × 步速表現矩陣明細（賽事時間對比官方標準時間）</h4>
+        <div class="table-scroll">
+          <table class="matrix-table" id="matrixCompareTable"></table>
+        </div>
+      </div>
+
+      <!-- 試閘與快跳並排紀錄 -->
+      <div class="sub-block">
+        <h4>近期試閘走勢與快跳紀錄</h4>
+        <div id="workoutsCompareGrid" class="workouts-grid"></div>
+      </div>
+
+      <!-- 近 6 仗詳細賽績對照 -->
+      <div class="sub-block">
+        <h4>近 6 仗詳細賽績（含沿途走位與標準時間差）</h4>
+        <div id="recentRunsCompareGrid" class="recent-runs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部輕量對比選擇浮動條 -->
+  <div id="compareDock" class="compare-dock hidden">
+    <div class="dock-inner">
+      <div class="dock-chips" id="dockChips"></div>
+      <div class="dock-actions">
+        <span id="dockHint" class="dock-hint"></span>
+        <button id="scrollCompareBtn" class="btn btn-primary btn-sm" type="button" disabled>檢視並排對比</button>
+        <button id="dockClearBtn" class="btn btn-secondary btn-sm" type="button">清空</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span id="footerSource">HKJC 賽馬賠率與值博率分析系統・數據來源：data/latest_raceday.json・僅供量化數據研究與參考</span>
+    <span id="footerUpdated">--</span>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

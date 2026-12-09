@@ -1,0 +1,297 @@
+/**
+ * 主排位表與 KPI 渲染模組（含即時手動修改獨贏賠率、冷門值博高亮與對比勾選）
+ */
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatPct(prob) {
+  if (prob === null || prob === undefined) return "--";
+  return `${(prob * 100).toFixed(1)}%`;
+}
+
+function formatEv(ev) {
+  if (ev === null || ev === undefined) return "--";
+  const pct = ev * 100;
+  return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+}
+
+function getStyleClass(code) {
+  return {
+    leader: "style-leader",
+    stalker: "style-stalker",
+    midfield: "style-midfield",
+    closer: "style-closer",
+  }[code] || "style-unknown";
+}
+
+function getGoingTagClass(label) {
+  if (!label) return "going-bal";
+  if (label.includes("快地")) return "going-fast";
+  if (label.includes("變化地")) return "going-slow";
+  return "going-bal";
+}
+
+function renderRatingCell(rating) {
+  const cur = rating?.current ?? "--";
+  const lastWin = rating?.last_win_rating;
+  const diff = rating?.diff_from_last_win;
+
+  let diffHtml = `<div class="horse-sub-line">上次贏馬：未開勝門</div>`;
+  if (lastWin !== null && lastWin !== undefined && diff !== null && diff !== undefined) {
+    const sign = diff > 0 ? "+" : "";
+    const cls = diff < 0 ? "diff-good" : diff > 3 ? "diff-high" : "diff-flat";
+    const hint = diff < 0 ? "減分有利" : diff === 0 ? "平上次贏馬" : "高於贏馬分";
+    diffHtml = `<div class="horse-sub-line">贏馬 ${lastWin} <span class="rating-diff ${cls}">(${sign}${diff} ${hint})</span></div>`;
+  }
+  return `<div class="rating-main num">${cur}</div>${diffHtml}`;
+}
+
+function renderFormStrip(recentRuns) {
+  if (!recentRuns || recentRuns.length === 0) {
+    return `<span class="horse-sub-line">無近績</span>`;
+  }
+  const chips = recentRuns.slice(0, 6).map((r) => {
+    const rk = r.rank ?? "-";
+    const cls = rk === 1 ? "r1" : rk === 2 ? "r2" : rk === 3 ? "r3" : "";
+    const title = `${r.date} ${r.venue}${r.distance_m}米 ${r.going} 第${rk}名（負${r.beaten_lengths ?? "-"}馬位）`;
+    return `<span class="form-chip ${cls}" title="${escapeHtml(title)}">${rk}</span>`;
+  });
+  return `<div class="form-strip">${chips.join("")}</div>`;
+}
+
+function renderGoingCell(goingStats) {
+  const label = goingStats?.specialty_label || "樣本不足";
+  const f = goingStats?.fast || {};
+  const s = goingStats?.slow || {};
+  const fText = f.starts > 0 ? `快 ${f.top3_rate ?? 0}% (${f.starts})` : "快 -";
+  const sText = s.starts > 0 ? `慢 ${s.top3_rate ?? 0}% (${s.starts})` : "慢 -";
+  return `
+    <span class="tag ${getGoingTagClass(label)}">${escapeHtml(label)}</span>
+    <div class="going-sub num">${fText} / ${sText}</div>
+  `;
+}
+
+/**
+ * 渲染本場 4 張摘要 KPI 卡片
+ */
+export function renderKpis(container, evaluatedList) {
+  const active = evaluatedList.filter((x) => !x.horse.scratched);
+  const posList = active.filter((x) => x.isPositiveEv);
+  const longshots = active.filter((x) => x.isLongshotValue);
+
+  const topModel = [...active].sort((a, b) => (b.winProb ?? -1) - (a.winProb ?? -1))[0];
+  const topEv = [...active]
+    .filter((x) => x.ev !== null)
+    .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))[0];
+
+  container.innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">參賽馬匹／正值博數</div>
+      <div class="kpi-value">${active.length} 匹 / ${posList.length} 匹</div>
+      <div class="kpi-sub">本場共 ${posList.length} 匹具正期望回報 (EV &gt; 0%)</div>
+    </div>
+    <div class="kpi-card highlight">
+      <div class="kpi-label">冷門／半冷高值博</div>
+      <div class="kpi-value">${longshots.length} 匹</div>
+      <div class="kpi-sub">${
+        longshots.length > 0
+          ? longshots.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")
+          : "暫無達門檻馬匹（EV ≥ 15% 且賠率 ≥ 6）"
+      }</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">模型估算首選</div>
+      <div class="kpi-value">${
+        topModel ? `${topModel.horse.saddle_no}號 ${escapeHtml(topModel.horse.horse_name)}` : "--"
+      }</div>
+      <div class="kpi-sub">${
+        topModel
+          ? `模型勝率 ${formatPct(topModel.winProb)}・合理賠率 ${topModel.fairOdds?.toFixed(1) ?? "--"}`
+          : "--"
+      }</div>
+    </div>
+    <div class="kpi-card highlight">
+      <div class="kpi-label">全場最高值博率</div>
+      <div class="kpi-value">${
+        topEv ? `${topEv.horse.saddle_no}號 ${escapeHtml(topEv.horse.horse_name)}` : "--"
+      }</div>
+      <div class="kpi-sub">${
+        topEv
+          ? `值博率 ${formatEv(topEv.ev)}・目前賠率 ${topEv.effectiveOdds?.toFixed(1)}（合理 ${topEv.fairOdds?.toFixed(1)}）`
+          : "請輸入獨贏賠率以計算值博率"
+      }</div>
+    </div>
+  `;
+}
+
+/**
+ * 渲染主排位與值博率表格
+ */
+export function renderRaceTable({
+  tbody,
+  raceNo,
+  evaluatedList,
+  selectedSaddles,
+  filterMode,
+  sortMode,
+  onToggleCompare,
+  onOddsChange,
+}) {
+  let rows = [...evaluatedList];
+
+  // 篩選
+  if (filterMode === "positive") {
+    rows = rows.filter((x) => !x.horse.scratched && x.isPositiveEv);
+  } else if (filterMode === "longshot") {
+    rows = rows.filter((x) => !x.horse.scratched && x.isLongshotValue);
+  }
+
+  // 排序
+  rows.sort((a, b) => {
+    if (a.horse.scratched !== b.horse.scratched) return a.horse.scratched ? 1 : -1;
+    switch (sortMode) {
+      case "ev_desc":
+        return (b.ev ?? -999) - (a.ev ?? -999);
+      case "win_prob_desc":
+        return (b.winProb ?? -1) - (a.winProb ?? -1);
+      case "odds_asc":
+        return (a.effectiveOdds ?? 9999) - (b.effectiveOdds ?? 9999);
+      case "rating_desc":
+        return (b.horse.rating?.current ?? -1) - (a.horse.rating?.current ?? -1);
+      default:
+        return a.horse.saddle_no - b.horse.saddle_no;
+    }
+  });
+
+  if (rows.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="12" style="text-align:center; padding: 28px; color: #64748b;">
+          目前篩選條件下沒有符合的馬匹，請切換「全部馬匹」或調整權重與賠率。
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  const maxProb = Math.max(...evaluatedList.map((x) => x.winProb ?? 0), 0.01);
+
+  tbody.innerHTML = rows
+    .map((item) => {
+      const h = item.horse;
+      const isSelected = selectedSaddles.has(h.saddle_no);
+      const rowClasses = [];
+      if (h.scratched) rowClasses.push("row-scratched");
+      else if (item.isLongshotValue) rowClasses.push("row-longshot");
+      else if (item.isPositiveEv) rowClasses.push("row-positive");
+
+      const style = h.running_style || { label: "資料不足", code: "unknown" };
+      const probWidth = item.winProb ? Math.min(100, (item.winProb / maxProb) * 100) : 0;
+
+      let evCls = "ev-neutral";
+      if (item.isLongshotValue) evCls = "ev-high";
+      else if (item.isPositiveEv) evCls = "ev-pos";
+      else if (item.ev !== null && item.ev < -0.15) evCls = "ev-neg";
+
+      const oddsVal = item.effectiveOdds !== null ? item.effectiveOdds : "";
+      const disableCheck = !isSelected && selectedSaddles.size >= 4;
+
+      return `
+        <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}">
+          <td class="col-check">
+            <input
+              type="checkbox"
+              class="compare-checkbox"
+              data-saddle="${h.saddle_no}"
+              ${isSelected ? "checked" : ""}
+              ${disableCheck || h.scratched ? "disabled" : ""}
+              aria-label="選擇 ${escapeHtml(h.horse_name)} 加入對比"
+            />
+          </td>
+          <td class="col-num">
+            <span class="saddle-badge">${h.saddle_no}</span>
+          </td>
+          <td>
+            <div class="horse-name-line">
+              <span>${escapeHtml(h.horse_name)}</span>
+              ${item.isLongshotValue ? `<span class="badge-longshot">冷門值博</span>` : ""}
+              ${h.scratched ? `<span class="badge-scratched">退出</span>` : ""}
+            </div>
+            <div class="horse-sub-line">
+              ${escapeHtml(h.jockey || "-")} / ${escapeHtml(h.trainer || "-")}${h.gear ? `・${escapeHtml(h.gear)}` : ""}
+            </div>
+          </td>
+          <td class="col-num">
+            <strong>${h.draw ?? "-"}檔</strong>
+            <div class="horse-sub-line">${h.weight_lb ?? "-"}磅</div>
+          </td>
+          <td>${renderRatingCell(h.rating)}</td>
+          <td>${renderFormStrip(h.recent_runs)}</td>
+          <td>
+            <span class="tag ${getStyleClass(style.code)}">${escapeHtml(style.label)}</span>
+          </td>
+          <td>${renderGoingCell(h.going_stats)}</td>
+          <td class="col-odds">
+            <div class="odds-input-wrap">
+              <input
+                type="number"
+                class="odds-input ${item.hasManualOdds ? "manual" : ""}"
+                data-race="${raceNo}"
+                data-saddle="${h.saddle_no}"
+                min="1.1"
+                max="999"
+                step="0.1"
+                placeholder="輸入"
+                value="${oddsVal}"
+                ${h.scratched ? "disabled" : ""}
+                aria-label="${escapeHtml(h.horse_name)} 獨贏賠率"
+              />
+              ${item.hasManualOdds ? `<span class="manual-dot" title="手動修改賠率">改</span>` : ""}
+            </div>
+          </td>
+          <td class="col-num">
+            <div class="prob-cell">
+              <strong>${formatPct(item.winProb)}</strong>
+              <div class="prob-bar-bg">
+                <div class="prob-bar-fill" style="width:${probWidth.toFixed(0)}%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="col-num">
+            <strong>${item.fairOdds ? item.fairOdds.toFixed(1) : "--"}</strong>
+          </td>
+          <td class="col-ev">
+            <div class="ev-value ${evCls}">${formatEv(item.ev)}</div>
+            <div class="ev-sub">${
+              item.overlayRatio ? `倍數 ${item.overlayRatio.toFixed(2)}x` : "待輸入賠率"
+            }</div>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  // 綁定對比勾選事件
+  tbody.querySelectorAll(".compare-checkbox").forEach((cb) => {
+    cb.addEventListener("change", (e) => {
+      const saddle = Number(e.target.dataset.saddle);
+      onToggleCompare(saddle, e.target.checked);
+    });
+  });
+
+  // 綁定即時獨贏賠率輸入事件
+  tbody.querySelectorAll(".odds-input").forEach((inp) => {
+    inp.addEventListener("change", (e) => {
+      const saddle = Number(e.target.dataset.saddle);
+      const raw = e.target.value.trim();
+      const parsed = raw === "" ? null : Number(raw);
+      onOddsChange(saddle, parsed);
+    });
+  });
+}

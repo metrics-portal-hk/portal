@@ -1,0 +1,276 @@
+"""6 大維度標準化特徵評分器（0-100 分），供前端值博率模型即時調整權重並計算勝率。"""
+
+from __future__ import annotations
+
+from typing import Any, Optional
+
+
+def _clamp(val: float, lo: float = 5.0, hi: float = 98.0) -> float:
+    return round(max(lo, min(hi, val)), 1)
+
+
+def _score_rating(
+    horse: dict[str, Any],
+    field_avg_rating: float,
+) -> float:
+    """1. 評分與減分優勢分：同場相對評分 + 對比上次贏馬評分差值 + 負磅調整。"""
+    rtg_obj = horse.get("rating") or {}
+    cur = rtg_obj.get("current")
+    diff_win = rtg_obj.get("diff_from_last_win")
+    weight = horse.get("weight_lb")
+
+    score = 52.0
+    if isinstance(cur, (int, float)):
+        score += (cur - field_avg_rating) * 1.15
+    if isinstance(diff_win, (int, float)):
+        # 低於上次贏馬評分（負值）加分，高出過多扣分
+        score += max(-18.0, min(18.0, -diff_win * 2.2))
+    else:
+        # 尚未開勝門略減分
+        score -= 4.0
+
+    if isinstance(weight, (int, float)):
+        # 負磅越輕微調加分（以 125 磅為基準）
+        score += (125.0 - weight) * 0.45
+
+    return _clamp(score)
+
+
+def _score_recent_form(recent_runs: list[dict[str, Any]]) -> float:
+    """2. 近 6 仗賽績勢頭分：越近的場次權重越高，綜合名次與負於頭馬距離。"""
+    valid = [r for r in recent_runs[:6] if isinstance(r.get("rank"), int)]
+    if not valid:
+        return 45.0
+
+    recency_weights = [1.0, 0.85, 0.70, 0.55, 0.42, 0.30]
+    total_w = 0.0
+    weighted_sum = 0.0
+
+    for idx, run in enumerate(valid):
+        w = recency_weights[idx] if idx < len(recency_weights) else 0.25
+        rank = run["rank"]
+        field_size = max(int(run.get("field_size") or 12), rank, 6)
+        bl = run.get("beaten_lengths")
+
+        # 名次分（頭馬 95 分，包尾約 20 分）
+        rank_pct = 1.0 - (rank - 1) / max(field_size - 1, 1)
+        run_score = 22.0 + rank_pct * 70.0
+        if rank == 1:
+            run_score += 6.0
+        elif rank <= 3:
+            run_score += 3.0
+
+        # 負馬位修正（只負 1-2 個馬位即使名次稍後仍具競爭力）
+        if isinstance(bl, (int, float)):
+            if bl <= 1.0:
+                run_score += 6.0
+            elif bl <= 2.5:
+                run_score += 2.0
+            elif bl >= 7.0:
+                run_score -= min(14.0, (bl - 6.0) * 1.5)
+
+        weighted_sum += run_score * w
+        total_w += w
+
+    return _clamp(weighted_sum / total_w)
+
+
+def _score_going_bucket(summary: dict[str, Any]) -> float:
+    """3. 場地適應度分（帶貝氏平滑，避免 1 場極端樣本過度放大）。"""
+    starts = int(summary.get("starts") or 0)
+    if starts == 0:
+        return 48.0
+
+    top3_rate = float(summary.get("top3_rate") or 0.0)
+    avg_bl = summary.get("avg_beaten_lengths")
+    avg_rank = summary.get("avg_rank")
+
+    raw = 30.0 + (top3_rate * 0.55)
+    if isinstance(avg_bl, (int, float)):
+        raw += max(-15.0, min(15.0, (3.5 - avg_bl) * 3.5))
+    elif isinstance(avg_rank, (int, float)):
+        raw += max(-12.0, min(12.0, (6.5 - avg_rank) * 2.5))
+
+    # 樣本數平滑（3 場達 60% 信心，6 場以上達 85%+）
+    confidence = starts / (starts + 2.5)
+    smoothed = 50.0 * (1.0 - confidence) + raw * confidence
+    return _clamp(smoothed)
+
+
+def _score_pace_matrix_for_going(
+    matrix: dict[str, dict[str, Any]],
+    going_cat: str,
+    projected_pace_code: str,
+    running_style_code: str,
+) -> float:
+    """4. 場地 × 步速矩陣與跑法相容性評分。"""
+    if projected_pace_code == "fast_pace":
+        target_keys = [f"{going_cat}_going_fast_pace"]
+        style_bonus = {"closer": 7.0, "midfield": 4.0, "stalker": 0.0, "leader": -6.0}.get(
+            running_style_code, 0.0
+        )
+    elif projected_pace_code == "slow_pace":
+        target_keys = [f"{going_cat}_going_slow_pace"]
+        style_bonus = {"leader": 8.0, "stalker": 5.0, "midfield": -1.0, "closer": -7.0}.get(
+            running_style_code, 0.0
+        )
+    else:
+        target_keys = [f"{going_cat}_going_fast_pace", f"{going_cat}_going_slow_pace"]
+        style_bonus = {"stalker": 4.0, "leader": 2.0, "midfield": 2.0, "closer": 0.0}.get(
+            running_style_code, 0.0
+        )
+
+    total_runs = 0
+    weighted_raw = 0.0
+    for key in target_keys:
+        cell = matrix.get(key) or {}
+        runs = int(cell.get("runs") or 0)
+        if runs <= 0:
+            continue
+        top3 = float(cell.get("top3_rate") or 0.0)
+        avg_bl = cell.get("avg_beaten_lengths")
+        avg_rk = cell.get("avg_rank")
+        cell_score = 32.0 + top3 * 0.48
+        if isinstance(avg_bl, (int, float)):
+            cell_score += max(-14.0, min(14.0, (3.5 - avg_bl) * 3.2))
+        if isinstance(avg_rk, (int, float)):
+            cell_score += max(-10.0, min(10.0, (6.0 - avg_rk) * 2.0))
+        weighted_raw += cell_score * runs
+        total_runs += runs
+
+    if total_runs == 0:
+        return _clamp(50.0 + style_bonus)
+
+    raw_avg = weighted_raw / total_runs
+    confidence = total_runs / (total_runs + 2.0)
+    blended = 50.0 * (1.0 - confidence) + raw_avg * confidence + style_bonus
+    return _clamp(blended)
+
+
+def _score_trackwork(
+    barrier_trials: list[dict[str, Any]],
+    fast_gallops: list[dict[str, Any]],
+) -> float:
+    """5. 近期試閘與快跳狀態評分。"""
+    score = 48.0
+
+    # 試閘加權
+    if barrier_trials:
+        latest_trial = barrier_trials[0]
+        rank = latest_trial.get("rank")
+        comment = latest_trial.get("comment") or ""
+        if rank == 1:
+            score += 16.0
+        elif isinstance(rank, int) and rank <= 3:
+            score += 10.0
+        elif "貫注" in comment or "吸引" in comment or "率先" in comment:
+            score += 9.0
+        else:
+            score += 4.0
+
+    # 快跳次數與末段締速
+    gallop_count = len(fast_gallops)
+    score += min(10.0, gallop_count * 2.5)
+
+    finals = [
+        g["final_400m_sec"]
+        for g in fast_gallops[:3]
+        if isinstance(g.get("final_400m_sec"), (int, float))
+    ]
+    if finals:
+        best_final = min(finals)
+        if best_final <= 22.8:
+            score += 14.0
+        elif best_final <= 23.8:
+            score += 9.0
+        elif best_final <= 25.0:
+            score += 4.0
+        elif best_final >= 27.0:
+            score -= 4.0
+
+    return _clamp(score)
+
+
+def _score_draw_and_distance(
+    horse: dict[str, Any],
+    race_meta: dict[str, Any],
+    past_runs: list[dict[str, Any]],
+) -> float:
+    """6. 檔位優勢與同途程賽績評分。"""
+    score = 52.0
+    draw = horse.get("draw")
+    venue = race_meta.get("venue_code") or "ST"
+    dist = int(race_meta.get("distance_m") or 1200)
+    surface = race_meta.get("surface") or "草地"
+
+    # 檔位統計微調（跑馬地轉彎急，內檔 1-5 檔優勢較大；沙田 1000 直路外檔反較佳）
+    if isinstance(draw, int):
+        if venue == "ST" and dist == 1000 and surface == "草地":
+            if draw >= 10:
+                score += 8.0
+            elif draw <= 4:
+                score -= 5.0
+        elif venue == "HV":
+            if draw <= 4:
+                score += 9.0
+            elif draw >= 10:
+                score -= 8.0
+        else:
+            if draw <= 5:
+                score += 5.0
+            elif draw >= 12:
+                score -= 6.0
+
+    # 同途程（誤差 ±50 米）過往表現
+    same_dist = [
+        r for r in past_runs
+        if isinstance(r.get("rank"), int) and abs(int(r.get("distance_m") or 0) - dist) <= 50
+    ]
+    if same_dist:
+        wins = sum(1 for r in same_dist if r["rank"] == 1)
+        top3 = sum(1 for r in same_dist if r["rank"] <= 3)
+        rate = top3 / len(same_dist)
+        score += (rate - 0.25) * 28.0 + min(10.0, wins * 4.0)
+
+    return _clamp(score)
+
+
+def compute_race_model_features(
+    horses: list[dict[str, Any]],
+    race_meta: dict[str, Any],
+    pace_forecast: dict[str, Any],
+    past_runs_by_horse: dict[str, list[dict[str, Any]]],
+) -> None:
+    """就地為該場所有馬匹填入 model_features（0-100 標準化特徵分數）。"""
+    ratings = [
+        h["rating"]["current"]
+        for h in horses
+        if not h.get("scratched") and isinstance((h.get("rating") or {}).get("current"), (int, float))
+    ]
+    field_avg_rating = sum(ratings) / len(ratings) if ratings else 60.0
+    pace_code = pace_forecast.get("pace_code") or "normal_pace"
+
+    for h in horses:
+        hid = h.get("horse_id") or str(h.get("saddle_no"))
+        all_runs = past_runs_by_horse.get(hid, h.get("recent_runs") or [])
+        going_stats = h.get("going_stats") or {}
+        matrix = h.get("going_pace_matrix") or {}
+        style_code = (h.get("running_style") or {}).get("code") or "unknown"
+
+        h["model_features"] = {
+            "rating_score": _score_rating(h, field_avg_rating),
+            "form_score": _score_recent_form(h.get("recent_runs") or []),
+            "going_fast_score": _score_going_bucket(going_stats.get("fast") or {}),
+            "going_slow_score": _score_going_bucket(going_stats.get("slow") or {}),
+            "pace_matrix_fast_going_score": _score_pace_matrix_for_going(
+                matrix, "fast", pace_code, style_code
+            ),
+            "pace_matrix_slow_going_score": _score_pace_matrix_for_going(
+                matrix, "slow", pace_code, style_code
+            ),
+            "trackwork_score": _score_trackwork(
+                h.get("barrier_trials") or [],
+                h.get("fast_gallops") or [],
+            ),
+            "draw_distance_score": _score_draw_and_distance(h, race_meta, all_runs),
+        }

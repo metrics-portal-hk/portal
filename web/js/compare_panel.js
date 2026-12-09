@@ -1,0 +1,375 @@
+/**
+ * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
+ */
+
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js";
+
+const HORSE_COLORS = [
+  { border: "#1d4ed8", bg: "rgba(29, 78, 216, 0.18)" },
+  { border: "#059669", bg: "rgba(5, 150, 105, 0.18)" },
+  { border: "#d97706", bg: "rgba(217, 119, 6, 0.18)" },
+  { border: "#7c3aed", bg: "rgba(124, 58, 237, 0.18)" },
+];
+
+const MATRIX_QUADRANTS = [
+  { key: "fast_going_fast_pace", label: "快地 × 快步速" },
+  { key: "fast_going_slow_pace", label: "快地 × 慢步速" },
+  { key: "slow_going_fast_pace", label: "慢地 × 快步速" },
+  { key: "slow_going_slow_pace", label: "慢地 × 慢步速" },
+];
+
+let radarChartInstance = null;
+let matrixChartInstance = null;
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtEv(ev) {
+  if (ev === null || ev === undefined) return "--";
+  const v = ev * 100;
+  return `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
+}
+
+function destroyCharts() {
+  if (radarChartInstance) {
+    radarChartInstance.destroy();
+    radarChartInstance = null;
+  }
+  if (matrixChartInstance) {
+    matrixChartInstance.destroy();
+    matrixChartInstance = null;
+  }
+}
+
+export function renderComparePanel({
+  sectionEl,
+  selectedItems,
+  matrixMetric,
+}) {
+  if (!selectedItems || selectedItems.length < 2) {
+    sectionEl.classList.add("hidden");
+    destroyCharts();
+    return;
+  }
+
+  sectionEl.classList.remove("hidden");
+  document.getElementById("compareCountLabel").textContent = String(selectedItems.length);
+
+  // 1. 摘要對比卡
+  const cardsEl = document.getElementById("compareSummaryCards");
+  cardsEl.innerHTML = selectedItems
+    .map((item, idx) => {
+      const h = item.horse;
+      const color = HORSE_COLORS[idx % HORSE_COLORS.length].border;
+      const diff = h.rating?.diff_from_last_win;
+      const diffStr =
+        diff === null || diff === undefined
+          ? "未開勝門"
+          : `${diff > 0 ? "+" : ""}${diff}（贏馬 ${h.rating.last_win_rating}）`;
+      const evCls = item.isLongshotValue
+        ? "ev-high"
+        : item.isPositiveEv
+          ? "ev-pos"
+          : "ev-neg";
+
+      return `
+        <div class="compare-horse-card" style="border-top-color:${color}">
+          <div class="compare-card-head">
+            <div>
+              <strong>${h.saddle_no}號 ${esc(h.horse_name)}</strong>
+              <div class="horse-sub-line">${esc(h.jockey)} / ${esc(h.trainer)}・${h.draw ?? "-"}檔 ${h.weight_lb ?? "-"}磅</div>
+            </div>
+            <span class="ev-value ${evCls}">${fmtEv(item.ev)}</span>
+          </div>
+          <div class="compare-kv">
+            <div class="compare-kv-item">
+              <span>現時評分 / 對比上次贏馬</span>
+              <strong>${h.rating?.current ?? "--"} / ${diffStr}</strong>
+            </div>
+            <div class="compare-kv-item">
+              <span>跑法 / 擅長場地</span>
+              <strong>${esc(h.running_style?.label || "--")}・${esc(h.going_stats?.specialty_label || "--")}</strong>
+            </div>
+            <div class="compare-kv-item">
+              <span>目前賠率 / 合理賠率</span>
+              <strong>${item.effectiveOdds ? item.effectiveOdds.toFixed(1) : "--"} / ${item.fairOdds ? item.fairOdds.toFixed(1) : "--"}</strong>
+            </div>
+            <div class="compare-kv-item">
+              <span>模型勝率 / 綜合評分</span>
+              <strong>${item.winProb ? (item.winProb * 100).toFixed(1) + "%" : "--"} / ${item.composite.toFixed(1)}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  // 2. 圖表（雷達圖 + 2×2 場地×步速表現圖）
+  renderCharts(selectedItems, matrixMetric);
+
+  // 3. 2×2 精準數據矩陣表
+  const matrixTable = document.getElementById("matrixCompareTable");
+  const headCols = MATRIX_QUADRANTS.map((q) => `<th>${q.label}</th>`).join("");
+  const bodyRows = selectedItems
+    .map((item, idx) => {
+      const h = item.horse;
+      const color = HORSE_COLORS[idx % HORSE_COLORS.length].border;
+      const m = h.going_pace_matrix || {};
+      const cells = MATRIX_QUADRANTS.map((q) => {
+        const c = m[q.key] || { runs: 0 };
+        if (!c.runs) {
+          return `<td><span style="color:#94a3b8;">無紀錄</span></td>`;
+        }
+        const tdStr =
+          c.avg_time_diff_sec !== null && c.avg_time_diff_sec !== undefined
+            ? `${c.avg_time_diff_sec >= 0 ? "+" : ""}${c.avg_time_diff_sec.toFixed(2)}s`
+            : "--";
+        return `
+          <td>
+            <div class="matrix-cell-main">均名 ${c.avg_rank ?? "--"} ｜ 負 ${c.avg_beaten_lengths ?? "--"} 位</div>
+            <div class="matrix-cell-sub">${c.runs}仗・上名 ${c.top3_rate ?? 0}%・均時差 ${tdStr}</div>
+          </td>
+        `;
+      }).join("");
+      return `
+        <tr>
+          <td><span style="color:${color};">●</span> ${h.saddle_no}號 ${esc(h.horse_name)}</td>
+          ${cells}
+        </tr>
+      `;
+    })
+    .join("");
+
+  matrixTable.innerHTML = `
+    <thead>
+      <tr>
+        <th style="text-align:left;">馬匹</th>
+        ${headCols}
+      </tr>
+    </thead>
+    <tbody>${bodyRows}</tbody>
+  `;
+
+  // 4. 近期試閘與快跳並排紀錄
+  const workoutsEl = document.getElementById("workoutsCompareGrid");
+  workoutsEl.innerHTML = selectedItems
+    .map((item, idx) => {
+      const h = item.horse;
+      const color = HORSE_COLORS[idx % HORSE_COLORS.length].border;
+      const trials = h.barrier_trials || [];
+      const gallops = h.fast_gallops || [];
+
+      const trialsHtml =
+        trials.length > 0
+          ? trials
+              .map(
+                (t) => `
+                <div class="workout-item">
+                  <div class="workout-item-top">
+                    <span>${esc(t.date)}・${esc(t.venue)}${esc(t.surface)} ${t.distance_m}米</span>
+                    <span>${t.rank ? `第 ${t.rank} 名` : "完成"}${t.finish_time ? ` (${esc(t.finish_time)})` : ""}</span>
+                  </div>
+                  <div class="workout-comment">騎師：${esc(t.jockey || "-")}｜${esc(t.comment || "")}</div>
+                </div>
+              `
+              )
+              .join("")
+          : `<div class="horse-sub-line">近期暫無試閘紀錄</div>`;
+
+      const gallopsHtml =
+        gallops.length > 0
+          ? gallops
+              .map((g) => {
+                const isFast = typeof g.final_400m_sec === "number" && g.final_400m_sec <= 23.5;
+                return `
+                  <div class="workout-item">
+                    <div class="workout-item-top">
+                      <span>${esc(g.date)}・${esc(g.track)}</span>
+                      <span class="${isFast ? "fast-split" : ""} num">${esc(g.section_times || "")}</span>
+                    </div>
+                    <div class="workout-comment">操練：${esc(g.rider || "助手")}｜${esc(g.comment || "")}</div>
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div class="horse-sub-line">近期暫無快跳紀錄</div>`;
+
+      return `
+        <div class="detail-col">
+          <div class="detail-col-title">
+            <span><span style="color:${color};">●</span> ${h.saddle_no}號 ${esc(h.horse_name)}</span>
+            <span class="horse-sub-line">試閘 ${trials.length} / 快跳 ${gallops.length}</span>
+          </div>
+          <div class="workout-group-label">近期試閘走勢</div>
+          ${trialsHtml}
+          <div class="workout-group-label">近期快跳紀錄</div>
+          ${gallopsHtml}
+        </div>
+      `;
+    })
+    .join("");
+
+  // 5. 近 6 仗詳細賽績
+  const runsEl = document.getElementById("recentRunsCompareGrid");
+  runsEl.innerHTML = selectedItems
+    .map((item, idx) => {
+      const h = item.horse;
+      const color = HORSE_COLORS[idx % HORSE_COLORS.length].border;
+      const runs = h.recent_runs || [];
+      const rowsHtml =
+        runs.length > 0
+          ? runs
+              .map((r) => {
+                const posStr = (r.running_positions || []).join("-");
+                const diffStr =
+                  r.time_diff_sec !== null && r.time_diff_sec !== undefined
+                    ? `${r.time_diff_sec >= 0 ? "+" : ""}${r.time_diff_sec.toFixed(2)}s`
+                    : "--";
+                const paceBadge =
+                  r.pace_category === "fast_pace"
+                    ? `<span class="pace-fast-tag">快</span>`
+                    : r.pace_category === "slow_pace"
+                      ? `<span class="pace-slow-tag">慢</span>`
+                      : "-";
+                return `
+                  <tr>
+                    <td>${esc((r.date || "").slice(5))}</td>
+                    <td>${esc(r.venue)}${r.distance_m}</td>
+                    <td>${esc(r.going)}</td>
+                    <td><strong>${r.rank ?? "-"}</strong> (${r.beaten_lengths ?? "-"})</td>
+                    <td>${esc(posStr || "-")}</td>
+                    <td>${diffStr} ${paceBadge}</td>
+                  </tr>
+                `;
+              })
+              .join("")
+          : `<tr><td colspan="6" style="color:#94a3b8;">無近 6 仗紀錄</td></tr>`;
+
+      return `
+        <div class="detail-col">
+          <div class="detail-col-title">
+            <span><span style="color:${color};">●</span> ${h.saddle_no}號 ${esc(h.horse_name)}</span>
+            <span class="horse-sub-line">跑法：${esc(h.running_style?.label || "--")}</span>
+          </div>
+          <table class="mini-runs-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>路程</th>
+                <th>場地</th>
+                <th>名次(馬位)</th>
+                <th>走位</th>
+                <th>對標準時間</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderCharts(selectedItems, matrixMetric) {
+  destroyCharts();
+  if (typeof window.Chart === "undefined") return;
+
+  // 雷達圖：6 大維度分數
+  const radarCtx = document.getElementById("radarChart").getContext("2d");
+  radarChartInstance = new window.Chart(radarCtx, {
+    type: "radar",
+    data: {
+      labels: WEIGHT_DEFINITIONS.map((d) => d.label),
+      datasets: selectedItems.map((item, idx) => {
+        const c = HORSE_COLORS[idx % HORSE_COLORS.length];
+        return {
+          label: `${item.horse.saddle_no}號 ${item.horse.horse_name}`,
+          data: WEIGHT_DEFINITIONS.map((d) => item.scores[d.key]),
+          borderColor: c.border,
+          backgroundColor: c.bg,
+          borderWidth: 2,
+          pointRadius: 3,
+        };
+      }),
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      scales: {
+        r: {
+          min: 0,
+          max: 100,
+          ticks: { stepSize: 20, backdropColor: "transparent", font: { size: 11 } },
+          pointLabels: { font: { size: 11.5 } },
+        },
+      },
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } },
+      },
+    },
+  });
+
+  // 2×2 場地 × 步速分組長條圖
+  const isRank = matrixMetric === "avg_rank";
+  document.getElementById("matrixChartTitle").textContent = isRank
+    ? "場地 × 步速 2×2 表現對比（平均名次，越低越佳）"
+    : "場地 × 步速 2×2 表現對比（平均負於頭馬距離／馬位，越低越佳）";
+
+  const matrixCtx = document.getElementById("matrixChart").getContext("2d");
+  matrixChartInstance = new window.Chart(matrixCtx, {
+    type: "bar",
+    data: {
+      labels: MATRIX_QUADRANTS.map((q) => q.label),
+      datasets: selectedItems.map((item, idx) => {
+        const c = HORSE_COLORS[idx % HORSE_COLORS.length];
+        const m = item.horse.going_pace_matrix || {};
+        return {
+          label: `${item.horse.saddle_no}號 ${item.horse.horse_name}`,
+          data: MATRIX_QUADRANTS.map((q) => {
+            const cell = m[q.key];
+            if (!cell || !cell.runs) return null;
+            return isRank ? cell.avg_rank : cell.avg_beaten_lengths;
+          }),
+          backgroundColor: c.border,
+          borderRadius: 4,
+          maxBarThickness: 28,
+        };
+      }),
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: isRank ? "平均名次（越低越佳）" : "平均負於頭馬馬位（越低越佳）",
+            font: { size: 11.5 },
+          },
+        },
+      },
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              const v = ctx.raw;
+              if (v === null || v === undefined) return `${ctx.dataset.label}：無出賽紀錄`;
+              return isRank
+                ? `${ctx.dataset.label}：平均第 ${v} 名`
+                : `${ctx.dataset.label}：平均負 ${v} 馬位`;
+            },
+          },
+        },
+      },
+    },
+  });
+}
