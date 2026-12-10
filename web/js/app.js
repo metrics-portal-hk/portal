@@ -10,13 +10,13 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210k";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261210k";
-import { renderComparePanel } from "./compare_panel.js?v=20261210k";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210k";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210k";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261210k";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261210k";
+} from "./ev_engine.js?v=20261210l";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261210l";
+import { renderComparePanel } from "./compare_panel.js?v=20261210l";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210l";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210l";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261210l";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261210l";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",

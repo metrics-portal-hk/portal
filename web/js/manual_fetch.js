@@ -5,8 +5,8 @@
  */
 
 const GH_PAT_STORAGE_KEY = "gh_pat";
-const GH_OWNER = "jerrywongwkw";
-const GH_REPO = "hkjc-value-dashboard";
+const GH_OWNER = "metrics-portal-hk";
+const GH_REPO = "portal";
 const GH_WORKFLOW_FILE = "hkjc-auto-update.yml";
 const GH_BRANCH = "main";
 

@@ -6,11 +6,11 @@
 
 - **獨立爬蟲與分析模組（`scraper/`）**：僅抓取香港賽馬會真實數據（已公佈排位的賽馬日），包含排位表、馬匹過往賽績、試閘走勢、快跳紀錄、獨贏賠率與已完賽官方賽果／派彩。所有賽前模型特徵均嚴格排除當日賽果，確保覆盤零未來資料洩漏。
 - **合規與穩定性**：每次對 HKJC 發起網路請求之間強制加入 **1.5 至 3.0 秒隨機延遲**，內建指數退避重試與分級 TTL 本地快取（`cache/`）。
-- **7 天滾動歷史存檔（`data/`）**：
+- **16 天滾動歷史存檔（`data/`）**：
   - 統一輸出最新賽馬日至 `data/latest_raceday.json`
   - 依日期滾動保存至 `data/history/YYYY-MM-DD.json` 及索引檔 `data/index.json`
-  - 自動保留最近 7 天內的真實賽事紀錄與覆盤結果，超過 7 天的舊檔自動清理
-- **前端儀表板（`web/`）**：零建置純靜態 WebApp（HTML5 / CSS3 / 原生 ES Modules / Chart.js），僅讀取 `data/index.json` 與 `data/history/*.json`，支援近 7 天賽馬日切換、場次切換、已完賽覆盤回顧、臨場場地模擬、權重即時滑桿、手動修改獨贏賠率及 2–4 匹馬並排深度對比。
+  - 自動保留最近 16 天內的香港本地真實賽事紀錄與覆盤結果，超過 16 天的舊檔自動清理
+- **前端儀表板（`web/`）**：零建置純靜態 WebApp（HTML5 / CSS3 / 原生 ES Modules / Chart.js），僅讀取相對路徑 `../data/index.json` 與 `../data/history/*.json`，支援近 16 天賽馬日切換、場次切換、8 維恆常權重預設模式（實戰優選／著重近況／著重場地）、獨立 30% 臨場落飛與多彩池模組（`WIN/PLA` ＋ `QIN/QPL`）、已完賽覆盤回顧、臨場場地模擬、本地個人注單與盈虧記錄器、2–4 匹馬並排深度對比，以及一鍵切換「Excel 扮工模式」。
 
 ## 安裝步驟
 
@@ -50,11 +50,14 @@ py -m unittest discover -s tests -v
 
 ## 部署與更新 GitHub Pages
 
+- 倉庫位址：`https://github.com/metrics-portal-hk/portal`
+- 線上網址：`https://metrics-portal-hk.github.io/portal/`
+
 1. 首次於 GitHub 倉庫 `Settings → Pages` 啟用 `Deploy from a branch`（`main` / `root`）。
-2. 日後每次賽馬日前後更新數據並推送：
+2. 雲端排程由 `.github/workflows/hkjc-auto-update.yml` 自動於本地賽馬日執行排位更新、開跑前 5 分鐘高頻落飛監控及賽後覆盤；如需手動更新亦可執行：
    ```powershell
    py -m scraper.run
    git add data
    git commit -m "更新賽馬日與覆盤數據"
-   git push
+   git push origin main
    ```
