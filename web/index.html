@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#003366" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003366' stroke='%23D4AF37' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='14' font-weight='bold' fill='%23D4AF37' font-family='sans-serif'>HK</text></svg>" />
   <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261210j" />
-  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261210j" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261210k" />
+  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261210k" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     try {
@@ -88,9 +88,9 @@
         <div class="excel-ribbon-row">
           <label class="excel-ctl-label" for="excelPresetSelect">公式集</label>
           <select id="excelPresetSelect" class="excel-select" aria-label="模型權重模式">
-            <option value="practical_opt">實戰優選 (30/35/15/10/5/5)</option>
-            <option value="form_focus">著重近況 (15/30/10/10/25/10)</option>
-            <option value="going_focus">著重場地 (10/10/25/25/15/15)</option>
+            <option value="practical_opt">實戰優選 (8維預設)</option>
+            <option value="form_focus">著重近況 (8維近況)</option>
+            <option value="going_focus">著重場地 (8維場地)</option>
           </select>
         </div>
         <div class="excel-ribbon-row">
@@ -346,7 +346,7 @@
       <!-- 圖表區：雷達圖 + 場地×步速分組長條圖 -->
       <div class="charts-grid">
         <div class="chart-box">
-          <h4>6 大模型維度能力對比</h4>
+          <h4>8 大模型維度能力對比</h4>
           <div class="chart-canvas-wrap">
             <canvas id="radarChart"></canvas>
           </div>
@@ -373,9 +373,9 @@
         <div id="connectionsCompareGrid" class="workouts-grid"></div>
       </div>
 
-      <!-- 臨場落飛賠率軌跡與資金異動對比 -->
+      <!-- 臨場落飛賠率軌跡與多彩池資金異動對比 -->
       <div class="sub-block">
-        <h4>臨場落飛賠率軌跡與資金異動（開售初賠 → 前次賠率 → 最新即時賠率）</h4>
+        <h4>臨場落飛賠率軌跡與多彩池資金（初賠 → 中段 → 現賠・QIN / QPL 熱度）</h4>
         <div id="liveOddsCompareGrid" class="workouts-grid"></div>
       </div>
 
@@ -459,6 +459,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261210j"></script>
+  <script type="module" src="./js/app.js?v=20261210k"></script>
 </body>
 </html>

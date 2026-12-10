@@ -10,13 +10,13 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210j";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261210j";
-import { renderComparePanel } from "./compare_panel.js?v=20261210j";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210j";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210j";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261210j";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261210j";
+} from "./ev_engine.js?v=20261210k";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261210k";
+import { renderComparePanel } from "./compare_panel.js?v=20261210k";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210k";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210k";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261210k";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261210k";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -280,7 +280,7 @@ function renderWeightsPanel() {
   }).join("");
 
   const dynTag = state.useDynamicModule
-    ? `<span class="weight-pill weight-pill-dyn"><strong>70% 恆常基礎 ＋ 30% 臨場落飛異動（已啟用）</strong></span>`
+    ? `<span class="weight-pill weight-pill-dyn"><strong>70% 8維恆常基礎 ＋ 30% 臨場落飛與多彩池（已啟用）</strong></span>`
     : "";
 
   tagsBar.innerHTML = dynTag + basePills;

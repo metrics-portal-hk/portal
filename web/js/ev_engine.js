@@ -8,9 +8,11 @@ export const WEIGHT_PRESETS = [
     key: "practical_opt",
     label: "實戰優選",
     weights: {
-      rating: 30,
-      form: 35,
-      going: 15,
+      rating: 25,
+      form: 30,
+      running_sectional: 10,
+      vet_pedigree: 5,
+      going: 10,
       pace_matrix: 10,
       trackwork: 5,
       draw_distance: 5,
@@ -20,11 +22,13 @@ export const WEIGHT_PRESETS = [
     key: "form_focus",
     label: "著重近況",
     weights: {
-      rating: 15,
-      form: 30,
+      rating: 10,
+      form: 25,
+      running_sectional: 15,
+      vet_pedigree: 5,
       going: 10,
-      pace_matrix: 10,
-      trackwork: 25,
+      pace_matrix: 5,
+      trackwork: 20,
       draw_distance: 10,
     },
   },
@@ -34,10 +38,12 @@ export const WEIGHT_PRESETS = [
     weights: {
       rating: 10,
       form: 10,
-      going: 25,
-      pace_matrix: 25,
-      trackwork: 15,
-      draw_distance: 15,
+      running_sectional: 15,
+      vet_pedigree: 10,
+      going: 20,
+      pace_matrix: 15,
+      trackwork: 10,
+      draw_distance: 10,
     },
   },
 ];
@@ -51,12 +57,14 @@ export function getPresetByKey(key) {
 export const DEFAULT_WEIGHTS = { ...getPresetByKey(DEFAULT_PRESET_KEY).weights };
 
 export const WEIGHT_DEFINITIONS = [
-  { key: "rating", label: "評分與減分優勢", desc: "現時評分、對比上次贏馬評分與負磅" },
-  { key: "form", label: "近 6 仗賽績勢頭", desc: "近期名次與負於頭馬距離加權" },
-  { key: "going", label: "擅長場地契合", desc: "對應快地或慢地／變化地上名表現" },
-  { key: "pace_matrix", label: "場地 × 步速矩陣", desc: "標準時間步速交叉表現與跑法契合" },
-  { key: "trackwork", label: "近期試閘與快跳", desc: "試閘走勢、快跳頻率與末段締速" },
-  { key: "draw_distance", label: "檔位與同程表現", desc: "馬場排檔統計與同程過往戰績" },
+  { key: "rating", label: "評分優勢", desc: "現時評分、對比上次贏馬評分與降班優勢" },
+  { key: "form", label: "近 6 仗勢頭", desc: "近期名次、負馬位與人馬騎練加權" },
+  { key: "running_sectional", label: "走位與末段衝刺", desc: "沿途走位與末段 400m 分段結構 × 移欄場地" },
+  { key: "vet_pedigree", label: "健康與血統", desc: "180 天傷患／喘鳴紀錄與父系血統適應性" },
+  { key: "going", label: "擅長場地", desc: "對應快地或慢地／變化地上名表現" },
+  { key: "pace_matrix", label: "步速矩陣", desc: "標準時間步速交叉表現與同場步速契合" },
+  { key: "trackwork", label: "試閘與快跳", desc: "試閘走勢、快跳締速與配備變動" },
+  { key: "draw_distance", label: "檔位與同程", desc: "馬場排檔統計、窄欄內檔與同程戰績" },
 ];
 
 export const DEFAULT_TEMPERATURE = 6.5;
@@ -88,7 +96,7 @@ export function normalizeWeights(weights) {
 }
 
 /**
- * 依據本場設定的場地分類（fast / slow）抽取單匹馬的 6 大維度分數
+ * 依據本場設定的場地分類（fast / slow）抽取單匹馬的 8 大維度分數
  */
 export function extractActiveFeatureScores(horse, goingCategory) {
   const f = horse.model_features || {};
@@ -96,6 +104,12 @@ export function extractActiveFeatureScores(horse, goingCategory) {
   return {
     rating: Number(f.rating_score ?? 50),
     form: Number(f.form_score ?? 50),
+    running_sectional: Number(
+      isSlow ? (f.running_sectional_slow_score ?? 52) : (f.running_sectional_fast_score ?? 52)
+    ),
+    vet_pedigree: Number(
+      isSlow ? (f.vet_pedigree_slow_score ?? 76) : (f.vet_pedigree_fast_score ?? 76)
+    ),
     going: Number(isSlow ? (f.going_slow_score ?? 50) : (f.going_fast_score ?? 50)),
     pace_matrix: Number(
       isSlow ? (f.pace_matrix_slow_going_score ?? 50) : (f.pace_matrix_fast_going_score ?? 50)
@@ -128,6 +142,8 @@ export function evaluateRace(race, weights, temperature, goingCategory, useDynam
     const baseComposite =
       scores.rating * normW.rating +
       scores.form * normW.form +
+      scores.running_sectional * normW.running_sectional +
+      scores.vet_pedigree * normW.vet_pedigree +
       scores.going * normW.going +
       scores.pace_matrix * normW.pace_matrix +
       scores.trackwork * normW.trackwork +

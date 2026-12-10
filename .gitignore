@@ -4,6 +4,7 @@ __pycache__/
 venv/
 cache/
 data/backtest_cache/
+data/horse_cache/
 *.log
 .DS_Store
 Thumbs.db

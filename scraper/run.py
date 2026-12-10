@@ -44,6 +44,8 @@ from scraper.analytics.race_changes_analyzer import (
     analyze_class_and_distance_changes,
     analyze_gear_changes,
 )
+from scraper.analytics.running_sectional_analyzer import analyze_running_sectional_profile
+from scraper.analytics.vet_pedigree_analyzer import analyze_vet_and_pedigree
 from scraper.config import (
     DATA_DIR,
     HISTORY_DIR,
@@ -65,6 +67,11 @@ from scraper.parsers.racecard_parser import (
 from scraper.parsers.results_parser import fetch_race_result
 from scraper.parsers.sectional_parser import parse_sectional_html
 from scraper.parsers.standard_time_parser import fetch_standard_times
+from scraper.parsers.vet_parser import (
+    fetch_race_vet_records,
+    read_horse_static_cache,
+    write_horse_static_cache,
+)
 from scraper.parsers.workout_parser import fetch_horse_workouts
 
 HK_TZ = timezone(timedelta(hours=8))
@@ -298,11 +305,14 @@ def run_live_scrape(
             win_odds_map = wp_info.get("win_odds") or {}
             place_odds_map = wp_info.get("place_odds") or {}
             win_drop_map = wp_info.get("win_odds_drop") or {}
+            qin_metrics_map = wp_info.get("qin_metrics") or {}
+            qpl_metrics_map = wp_info.get("qpl_metrics") or {}
             hot_favs = set(wp_info.get("hot_favourites") or [])
             odds_ts = wp_info.get("odds_updated_at")
 
             race_result = fetch_race_result(client, rd_date, rd_venue, rno)
             race_incidents_map = fetch_race_last_incidents(client, rno)
+            race_vet_map = fetch_race_vet_records(client, rno)
             is_finished = bool(race_result.get("is_finished"))
             if is_finished:
                 top_names = "、".join(
@@ -437,11 +447,47 @@ def run_live_scrape(
                                     cached_splits.append({"date": pr_dt, **hit})
                 closing_kick = analyze_closing_kick(enriched_runs, cached_splits)
 
+                # 恆常維度 A：沿途走位與末段衝刺結構（結合移欄 × 場地交叉評分）
+                race_meta_for_horse = {
+                    "venue_code": rd_venue,
+                    "distance_m": int(rc.get("distance_m") or 1200),
+                    "surface": rc.get("surface") or "草地",
+                    "rail_code": race_rail_code,
+                    "going_category": rc.get("going_category") or "fast",
+                }
+                running_sectional = analyze_running_sectional_profile(
+                    enriched_runs,
+                    recent_sectionals=cached_splits,
+                    race_meta=race_meta_for_horse,
+                    draw=h.get("draw"),
+                )
+
+                # 恆常維度 B：健康紀錄、喘鳴症與血統適應性（優先命中 data/horse_cache/ 7 天靜態快取）
+                static_cache = read_horse_static_cache(hid)
+                pedigree_data = (prof.get("pedigree") or {}) if any((prof.get("pedigree") or {}).values()) else ((static_cache or {}).get("pedigree") or {})
+                vet_records = race_vet_map.get(hname) or (static_cache or {}).get("vet_records") or []
+                if hid and (static_cache is None or race_vet_map.get(hname)):
+                    write_horse_static_cache(hid, hname, pedigree_data, vet_records)
+
+                vet_pedigree = analyze_vet_and_pedigree(
+                    race_date_iso=rd_date,
+                    race_meta=race_meta_for_horse,
+                    pedigree=pedigree_data,
+                    vet_records=vet_records,
+                    pre_race_runs=enriched_runs,
+                    barrier_trials=wk.get("barrier_trials") or [],
+                    cls_dist_changes=cls_dist_changes,
+                    rail_layoff=rail_layoff,
+                    last_incident_text=last_run_incident.get("incident_text") or "",
+                )
+
                 if (
                     rail_layoff["is_narrow_inner_draw"]
                     or rail_layoff["is_long_layoff_warn"]
                     or last_run_incident["has_incident"]
                     or closing_kick["has_closing_kick"]
+                    or running_sectional.get("badge")
+                    or vet_pedigree.get("badges")
                 ):
                     has_change_signal = True
 
@@ -460,6 +506,8 @@ def run_live_scrape(
                     "rail_layoff": rail_layoff,
                     "last_run_incident": last_run_incident,
                     "closing_kick": closing_kick,
+                    "running_sectional": running_sectional,
+                    "vet_pedigree": vet_pedigree,
                     "has_change_signal": has_change_signal,
                     "pace_fit": None,
                     "scratched": bool(h.get("scratched")),
@@ -490,7 +538,12 @@ def run_live_scrape(
             if is_finished:
                 _apply_race_result_to_horses(horses_out, race_result)
 
-            # 計算獨立「臨場落飛」模組（30% 動態權重，100% 專注臨場賠率落飛與資金異動）
+            # 計算獨立「臨場落飛與多彩池（WIN/PLA + QIN/QPL）」模組（30% 動態權重）
+            win_inv_sum = sum(
+                1.0 / float(x["win_odds"])
+                for x in horses_out
+                if not x.get("scratched") and isinstance(x.get("win_odds"), (int, float)) and x["win_odds"] > 1.0
+            )
             for h_obj in horses_out:
                 if not h_obj.get("odds_history") and h_obj.get("win_odds"):
                     h_obj["odds_history"] = update_horse_odds_history(
@@ -499,9 +552,18 @@ def run_live_scrape(
                         h_obj.get("place_odds"),
                         h_obj.get("odds_updated_at") or odds_ts,
                     )
+                w_odd = h_obj.get("win_odds")
+                win_imp = (
+                    (1.0 / float(w_odd)) / win_inv_sum
+                    if win_inv_sum > 0 and isinstance(w_odd, (int, float)) and w_odd > 1.0
+                    else None
+                )
                 mod = analyze_live_odds_movement(
                     h_obj,
                     hkjc_odds_drop_value=win_drop_map.get(h_obj["saddle_no"]),
+                    qin_info=qin_metrics_map.get(h_obj["saddle_no"]),
+                    qpl_info=qpl_metrics_map.get(h_obj["saddle_no"]),
+                    win_implied_prob=win_imp,
                 )
                 h_obj["live_odds_module"] = mod
                 if mod["market_signals"]:
@@ -655,6 +717,8 @@ def run_odds_only_update(
             win_map = wp.get("win_odds") or {}
             pla_map = wp.get("place_odds") or {}
             win_drop_map = wp.get("win_odds_drop") or {}
+            qin_metrics_map = wp.get("qin_metrics") or {}
+            qpl_metrics_map = wp.get("qpl_metrics") or {}
             hot_favs = set(wp.get("hot_favourites") or [])
             odds_ts = wp.get("odds_updated_at")
 
@@ -680,15 +744,32 @@ def run_odds_only_update(
                     h["hot_favourite"] = sno in hot_favs
                     if odds_ts:
                         h["odds_updated_at"] = odds_ts
+
+                win_inv_sum = sum(
+                    1.0 / float(x["win_odds"])
+                    for x in (race.get("horses") or [])
+                    if not x.get("scratched") and isinstance(x.get("win_odds"), (int, float)) and x["win_odds"] > 1.0
+                )
+                for h in race.get("horses") or []:
+                    sno = h["saddle_no"]
                     h["odds_history"] = update_horse_odds_history(
                         h.get("odds_history"),
                         h.get("win_odds"),
                         h.get("place_odds"),
                         odds_ts,
                     )
+                    w_odd = h.get("win_odds")
+                    win_imp = (
+                        (1.0 / float(w_odd)) / win_inv_sum
+                        if win_inv_sum > 0 and isinstance(w_odd, (int, float)) and w_odd > 1.0
+                        else None
+                    )
                     mod = analyze_live_odds_movement(
                         h,
                         hkjc_odds_drop_value=win_drop_map.get(sno),
+                        qin_info=qin_metrics_map.get(sno),
+                        qpl_info=qpl_metrics_map.get(sno),
+                        win_implied_prob=win_imp,
                     )
                     h["live_odds_module"] = mod
                     h.pop("live_sectional_module", None)
@@ -696,11 +777,13 @@ def run_odds_only_update(
                         h["has_change_signal"] = True
 
                 logger.info(
-                    "第 %d 場即時賠率更新完成（來源：%s，獨贏 %d 匹 / 位置 %d 匹）",
+                    "第 %d 場即時賠率更新完成（來源：%s，獨贏 %d / 位置 %d / QIN %d / QPL %d）",
                     rno,
                     wp.get("source"),
                     len(win_map),
                     len(pla_map),
+                    len(qin_metrics_map),
+                    len(qpl_metrics_map),
                 )
 
             # 針對尚未完賽的場次順帶檢查是否剛完賽，即時補齊賽果與派彩

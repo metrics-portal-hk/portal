@@ -176,6 +176,18 @@ export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
     const names = blockedHorses.slice(0, 2).map((x) => `${x.horse.saddle_no}號${x.horse.horse_name}`).join("、");
     risks.push(`暗湧留意：${names} 上仗受阻`);
   }
+  const vetRiskHorses = active.filter((x) => x.horse.vet_pedigree?.has_vet_risk || x.horse.vet_pedigree?.is_roarer);
+  if (vetRiskHorses.length > 0) {
+    const names = vetRiskHorses.slice(0, 2).map((x) => `${x.horse.saddle_no}號${x.horse.horse_name}`).join("、");
+    risks.push(`健康／喘鳴留意：${names}`);
+  }
+  const smartMoney = active.filter((x) =>
+    (x.horse.live_odds_module?.market_signals || []).some((m) => m.kind === "smart_money" || m.kind === "qin_stealth")
+  );
+  if (smartMoney.length > 0) {
+    const names = smartMoney.slice(0, 2).map((x) => `${x.horse.saddle_no}號${x.horse.horse_name}`).join("、");
+    risks.unshift(`多彩池異動：${names}`);
+  }
   const layoffs = active.filter((x) => x.horse.rail_layoff?.is_long_layoff_warn);
   if (layoffs.length > 0) {
     risks.push(`${layoffs.length} 匹久休復出（試閘偏少）`);
@@ -213,6 +225,37 @@ function renderSignalBadges(horse) {
   const rl = horse.rail_layoff || {};
   const inc = horse.last_run_incident || {};
   const kick = horse.closing_kick || {};
+  const rs = horse.running_sectional || {};
+  const vp = horse.vet_pedigree || {};
+
+  // 走位與末段衝刺結構標籤（末段強衝 / 搶放透支）
+  if (rs.badge) {
+    const rsCls = rs.badge_kind === "surge" ? "badge-closing-kick" : "badge-early-burnout";
+    const tip = rs.tooltip || "";
+    const tipAttrs = tip
+      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
+      : "";
+    badges.push(`<span class="sig-badge ${rsCls}"${tipAttrs}>${escapeHtml(rs.badge)}</span>`);
+  } else if (kick.has_closing_kick && kick.badge) {
+    const tip = kick.tooltip || "";
+    const tipAttrs = tip
+      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
+      : "";
+    badges.push(`<span class="sig-badge badge-closing-kick"${tipAttrs}>${escapeHtml(kick.badge)}</span>`);
+  }
+
+  // 健康紀錄／喘鳴症與血統適應性標籤
+  for (const vb of vp.badges || []) {
+    const vCls =
+      vb.kind === "roarer" || vb.kind === "vet"
+        ? "badge-vet-warn"
+        : "badge-pedigree-fit";
+    const tip = vp.tooltip || "";
+    const tipAttrs = tip
+      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
+      : "";
+    badges.push(`<span class="sig-badge ${vCls}"${tipAttrs}>${escapeHtml(vb.label)}</span>`);
+  }
 
   // 上仗競賽事件受阻／走外疊提示
   for (const ib of inc.badges || []) {
@@ -222,15 +265,6 @@ function renderSignalBadges(horse) {
       ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
       : "";
     badges.push(`<span class="sig-badge ${cls}"${tipAttrs}>${escapeHtml(ib.label)}</span>`);
-  }
-
-  // 沿途走位與末段衝刺「後段追勢」提示
-  if (kick.has_closing_kick && kick.badge) {
-    const tip = kick.tooltip || "";
-    const tipAttrs = tip
-      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
-      : "";
-    badges.push(`<span class="sig-badge badge-closing-kick"${tipAttrs}>${escapeHtml(kick.badge)}</span>`);
   }
 
   // 人馬合作（人馬曾勝 / 人馬合拍）與強配升級徽章
@@ -260,18 +294,30 @@ function renderSignalBadges(horse) {
     badges.push(`<span class="sig-badge badge-layoff"${tip}>${escapeHtml(rl.layoff_badge)}</span>`);
   }
 
-  // 臨場落飛與資金異動徽章（純賠率落飛與位置資金比）
+  // 臨場落飛與多彩池資金異動徽章（大戶全面落飛 / 連贏暗飛 / 急跌落飛 / 臨門加速落飛 / 尾盤回飛 / 位置有飛）
   for (const ms of liveMod.market_signals || []) {
     const cls =
-      ms.kind === "steamer"
-        ? "badge-steamer"
-        : ms.kind === "mild_steamer"
-          ? "badge-mild-steamer"
-          : "badge-place-money";
-    const tip =
+      ms.kind === "smart_money"
+        ? "badge-smart-money"
+        : ms.kind === "qin_stealth"
+          ? "badge-qin-stealth"
+          : ms.kind === "steamer"
+            ? "badge-steamer"
+            : ms.kind === "mild_steamer"
+              ? "badge-mild-steamer"
+              : ms.kind === "drift"
+                ? "badge-late-drift"
+                : "badge-place-money";
+    const qinHint = liveMod.has_multipool
+      ? `｜連贏熱度 ${((liveMod.qin_implied_prob || 0) * 100).toFixed(1)}%（前10熱配搭 ${liveMod.qin_top10_count || 0} 次）`
+      : "";
+    const tipText =
       liveMod.opening_win_odds && liveMod.latest_win_odds
-        ? ` title="初賠 ${liveMod.opening_win_odds} → 前次 ${liveMod.prev_win_odds ?? liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}"`
-        : "";
+        ? `初賠 ${liveMod.opening_win_odds} → 中段 ${liveMod.mid_win_odds ?? liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}${qinHint}`
+        : qinHint.replace(/^｜/, "");
+    const tip = tipText
+      ? ` title="${escapeHtml(tipText)}" data-tooltip="${escapeHtml(tipText)}" tabindex="0" role="button"`
+      : "";
     badges.push(`<span class="sig-badge ${cls}"${tip}>${escapeHtml(ms.label)}</span>`);
   }
 
@@ -315,6 +361,18 @@ function buildExcelNoteInfo(horse, item) {
   } else if (item.isLongshotValue) {
     lines.push("【半冷高值博】EV ≥ 15% 且賠率 ≥ 6.0");
     isHot = true;
+  }
+
+  const rs = horse.running_sectional || {};
+  if (rs.badge && rs.tooltip) {
+    lines.push(`【走位結構】${rs.tooltip}`);
+    if (rs.badge_kind === "surge") isHot = true;
+  }
+
+  const vp = horse.vet_pedigree || {};
+  if ((vp.badges || []).length > 0 && vp.tooltip) {
+    lines.push(`【健康血統】${vp.tooltip}`);
+    if (vp.has_vet_risk || vp.is_roarer) isHot = true;
   }
 
   const inc = horse.last_run_incident || {};

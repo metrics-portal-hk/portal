@@ -37,6 +37,8 @@ from scraper.analytics.race_changes_analyzer import (
     analyze_class_and_distance_changes,
     analyze_gear_changes,
 )
+from scraper.analytics.running_sectional_analyzer import analyze_running_sectional_profile
+from scraper.analytics.vet_pedigree_analyzer import analyze_vet_and_pedigree
 from scraper.config import HISTORY_RETENTION_DAYS
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import (
@@ -315,9 +317,11 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertEqual(
             DEFAULT_WEIGHTS,
             {
-                "rating": 0.30,
-                "form": 0.35,
-                "going": 0.15,
+                "rating": 0.25,
+                "form": 0.30,
+                "running_sectional": 0.10,
+                "vet_pedigree": 0.05,
+                "going": 0.10,
                 "pace_matrix": 0.10,
                 "trackwork": 0.05,
                 "draw_distance": 0.05,
@@ -326,6 +330,7 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertEqual(set(WEIGHT_PRESETS.keys()), {"practical_opt", "form_focus", "going_focus"})
         self.assertNotIn("rating_focus", WEIGHT_PRESETS)
         for key, preset in WEIGHT_PRESETS.items():
+            self.assertEqual(len(preset["weights"]), 8)
             self.assertAlmostEqual(sum(preset["weights"].values()), 1.0, places=6, msg=key)
 
     def test_local_raceday_gate_logic(self) -> None:
@@ -497,6 +502,75 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         hist = update_horse_odds_history(hist, 9.0, 1.8, "2026-12-09T18:30:00+08:00")
         mod = analyze_live_odds_movement({"win_odds": 9.0, "place_odds": 1.8, "odds_history": hist})
         self.assertAlmostEqual(mod["drop_rate_per_min"], 0.83, places=2)
+
+    def test_8dim_running_sectional_vet_pedigree_and_multipool(self) -> None:
+        # 1. 沿途走位與末段衝刺結構 × 移欄場地交叉評分
+        rs_surge = analyze_running_sectional_profile(
+            pre_race_runs=[
+                {"date": "2026-11-25", "venue_code": "HV", "surface": "草地", "distance_m": 1200, "race_class": "第三班", "rank": 4, "field_size": 12, "running_positions": [10, 9, 4]},
+            ],
+            recent_sectionals=[{"date": "2026-11-25", "last_400m_sec": 22.50, "last_400m_rank": 1, "field_size": 12}],
+            race_meta={"surface": "草地", "rail_code": "C+3"},
+            draw=11,
+        )
+        self.assertEqual(rs_surge["profile_code"], "late_surge")
+        self.assertEqual(rs_surge["badge"], "末段強衝")
+        # C+3 窄欄快地略壓後追馬，慢地調高後列末段強衝
+        self.assertGreater(rs_surge["slow_score"], rs_surge["fast_score"])
+
+        # 2. 健康紀錄、喘鳴症與血統適應性
+        vp_risk = analyze_vet_and_pedigree(
+            race_date_iso="2026-12-09",
+            race_meta={"distance_m": 1650, "surface": "草地", "going_category": "slow"},
+            pedigree={"sire": "Savabeel", "dam": "TestDam", "damsire": "Zabeel"},
+            vet_records=[{"date": "2026-10-15", "detail": "賽後內窺鏡檢查發現氣管內有大量血液及喘鳴症狀"}],
+            pre_race_runs=[{"date": "2026-10-15", "distance_m": 1200, "surface": "草地", "going_category": "fast", "rank": 8}],
+            barrier_trials=[{"date": "2026-11-20"}],  # 只有 1 次試閘 (< 2)
+            cls_dist_changes={"distance_change_type": "step_up"},
+        )
+        self.assertTrue(vp_risk["is_roarer"])
+        self.assertTrue(vp_risk["has_vet_risk"])
+        badge_labels = [b["label"] for b in vp_risk["badges"]]
+        self.assertIn("喘鳴紀錄", badge_labels)
+        self.assertIn("健康留意", badge_labels)
+        self.assertIn("血統利增程", badge_labels)
+        self.assertIn("血統宜變化地", badge_labels)
+        self.assertLess(vp_risk["fast_score"], 65.0)
+
+        # 3. 30% 臨場落飛與 QIN/QPL 多彩池交叉（大戶全面落飛 vs 連贏暗飛 vs 防假落飛）
+        hist_drop = update_horse_odds_history([], 10.0, 2.5, "2026-12-09T18:00:00+08:00")
+        hist_drop = update_horse_odds_history(hist_drop, 8.5, 2.1, "2026-12-09T18:25:00+08:00")
+        hist_drop = update_horse_odds_history(hist_drop, 7.5, 1.9, "2026-12-09T18:29:00+08:00")
+        mod_sync = analyze_live_odds_movement(
+            {"win_odds": 7.5, "place_odds": 1.9, "odds_history": hist_drop},
+            qin_info={"implied_share": 0.16, "top10_count": 4},
+            qpl_info={"implied_share": 0.15, "top10_count": 4},
+            win_implied_prob=0.11,
+        )
+        self.assertTrue(mod_sync["has_multipool"])
+        self.assertTrue(any(s["label"] == "大戶全面落飛" for s in mod_sync["market_signals"]))
+        self.assertGreater(mod_sync["module_score"], 75.0)
+
+        # 連贏暗飛（獨贏未大跌但 QIN/QPL 遠比獨贏偏熱）
+        mod_stealth = analyze_live_odds_movement(
+            {"win_odds": 12.0, "place_odds": 3.2, "odds_history": [{"ts": "2026-12-09T18:00:00+08:00", "win_odds": 12.0}]},
+            qin_info={"implied_share": 0.13, "top10_count": 4},
+            qpl_info={"implied_share": 0.12, "top10_count": 3},
+            win_implied_prob=0.07,
+        )
+        self.assertTrue(any(s["label"] == "連贏暗飛" for s in mod_stealth["market_signals"]))
+
+        # 防假落飛（獨贏微跌 12% 但連贏極冷）
+        hist_fake = update_horse_odds_history([], 10.0, 3.0, "2026-12-09T18:00:00+08:00")
+        hist_fake = update_horse_odds_history(hist_fake, 8.8, 2.8, "2026-12-09T18:28:00+08:00")
+        mod_fake = analyze_live_odds_movement(
+            {"win_odds": 8.8, "place_odds": 2.8, "odds_history": hist_fake},
+            qin_info={"implied_share": 0.05, "top10_count": 0},
+            qpl_info={"implied_share": 0.05, "top10_count": 0},
+            win_implied_prob=0.10,
+        )
+        self.assertTrue(mod_fake["fake_drop_guard"])
+        self.assertLess(mod_fake["module_score"], 55.0)
 
     def test_connections_rail_draw_and_layoff_analyzer(self) -> None:
         self.assertEqual(clean_person_name("周俊樂 (-2)"), "周俊樂")

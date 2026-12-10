@@ -71,11 +71,48 @@ def _parse_int(raw: Any) -> Optional[int]:
     return int(m.group(0)) if m else None
 
 
+def _compute_pair_pool_metrics(pair_odds: dict[tuple[int, int], float]) -> dict[int, dict[str, Any]]:
+    """從 QIN（連贏）或 QPL（位置Q）組合賠率矩陣，計算每匹馬的隱含彩池熱度與進入最熱前 10 配搭次數。"""
+    if not pair_odds:
+        return {}
+    inv_by_horse: dict[int, float] = {}
+    total_inv = 0.0
+    for (a, b), odds_val in pair_odds.items():
+        if odds_val <= 1.0:
+            continue
+        inv = 1.0 / odds_val
+        inv_by_horse[a] = inv_by_horse.get(a, 0.0) + inv
+        inv_by_horse[b] = inv_by_horse.get(b, 0.0) + inv
+        total_inv += inv
+
+    if total_inv <= 0:
+        return {}
+
+    # 選出賠率最低（最熱）之前 10 組配搭
+    top10_pairs = sorted(pair_odds.items(), key=lambda kv: kv[1])[:10]
+    top10_counts: dict[int, int] = {}
+    for (a, b), _ in top10_pairs:
+        top10_counts[a] = top10_counts.get(a, 0) + 1
+        top10_counts[b] = top10_counts.get(b, 0) + 1
+
+    # 標準化：每對包含 2 匹馬，總和除以 (2 * total_inv) 得到相對單匹份額（與獨贏勝率同尺度可比）
+    metrics: dict[int, dict[str, Any]] = {}
+    for saddle, h_inv in inv_by_horse.items():
+        share = h_inv / (2.0 * total_inv)
+        metrics[saddle] = {
+            "implied_share": round(share, 4),
+            "top10_count": top10_counts.get(saddle, 0),
+        }
+    return metrics
+
+
 def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
-    """從 sp4e_racing_pmPool 回應解析 WIN / PLA 賠率、官方落飛指標（oddsDropValue）、大熱標記與最後更新時間。"""
+    """從 sp4e_racing_pmPool 回應解析 WIN / PLA / QIN / QPL 賠率、官方落飛指標、大熱標記與多彩池熱度。"""
     win_odds: dict[int, float] = {}
     place_odds: dict[int, float] = {}
     win_odds_drop: dict[int, float] = {}
+    qin_pairs: dict[tuple[int, int], float] = {}
+    qpl_pairs: dict[tuple[int, int], float] = {}
     hot_favourites: set[int] = set()
     odds_updated_at: Optional[str] = None
 
@@ -83,7 +120,7 @@ def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
     for meeting in meetings:
         for pool in meeting.get("pmPools") or []:
             otype = pool.get("oddsType")
-            if otype not in ("WIN", "PLA"):
+            if otype not in ("WIN", "PLA", "QIN", "QPL"):
                 continue
             ts = pool.get("oddsLastUpdateTime") or pool.get("lastUpdateTime")
             if ts and (not odds_updated_at or str(ts) > str(odds_updated_at)):
@@ -91,26 +128,42 @@ def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
 
             for node in pool.get("oddsNodes") or []:
                 comb = str(node.get("combString") or "").strip()
-                if not comb.isdigit():
-                    continue
-                saddle = int(comb)
                 val = _parse_float(node.get("oddsValue"))
                 if val is None or val <= 1.0:
                     continue
-                if otype == "WIN":
-                    win_odds[saddle] = val
-                    drop_val = _parse_float(node.get("oddsDropValue"))
-                    if drop_val is not None:
-                        win_odds_drop[saddle] = round(drop_val, 2)
-                    if node.get("hotFavourite"):
-                        hot_favourites.add(saddle)
-                elif otype == "PLA":
-                    place_odds[saddle] = val
+
+                if otype in ("WIN", "PLA"):
+                    if not comb.isdigit():
+                        continue
+                    saddle = int(comb)
+                    if otype == "WIN":
+                        win_odds[saddle] = val
+                        drop_val = _parse_float(node.get("oddsDropValue"))
+                        if drop_val is not None:
+                            win_odds_drop[saddle] = round(drop_val, 2)
+                        if node.get("hotFavourite"):
+                            hot_favourites.add(saddle)
+                    else:
+                        place_odds[saddle] = val
+                elif otype in ("QIN", "QPL"):
+                    parts = [int(x) for x in re.findall(r"\d+", comb)]
+                    if len(parts) == 2 and parts[0] != parts[1]:
+                        pair_key = (min(parts[0], parts[1]), max(parts[0], parts[1]))
+                        if otype == "QIN":
+                            qin_pairs[pair_key] = val
+                        else:
+                            qpl_pairs[pair_key] = val
+
+    qin_metrics = _compute_pair_pool_metrics(qin_pairs)
+    qpl_metrics = _compute_pair_pool_metrics(qpl_pairs)
 
     return {
         "win_odds": win_odds,
         "place_odds": place_odds,
         "win_odds_drop": win_odds_drop,
+        "qin_metrics": qin_metrics,
+        "qpl_metrics": qpl_metrics,
+        "has_multipool": bool(qin_metrics or qpl_metrics),
         "hot_favourites": sorted(hot_favourites),
         "odds_updated_at": odds_updated_at,
     }
@@ -157,7 +210,7 @@ def _fetch_via_graphql(
         "date": norm_date,
         "venueCode": vcode,
         "raceNo": rno,
-        "oddsTypes": ["WIN", "PLA"],
+        "oddsTypes": ["WIN", "PLA", "QIN", "QPL"],
     }
 
     # 先嘗試官方 POST 端點（base/），若遇到限制則改試 GET 端點（base-get/）

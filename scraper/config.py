@@ -6,6 +6,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 HISTORY_DIR = DATA_DIR / "history"
+HORSE_CACHE_DIR = DATA_DIR / "horse_cache"
 LATEST_RACEDAY_PATH = DATA_DIR / "latest_raceday.json"
 INDEX_PATH = DATA_DIR / "index.json"
 CACHE_DIR = PROJECT_ROOT / "cache"
@@ -20,6 +21,8 @@ RACE_REPORT_EXT_URL = f"{BASE_URL}/zh-hk/local/information/racereportext"
 RACE_REPORT_FULL_URL = f"{BASE_URL}/zh-hk/local/information/racereportfull"
 SELECT_HORSE_URL = f"{BASE_URL}/zh-hk/local/information/selecthorse"
 HORSE_DETAIL_URL = f"{BASE_URL}/zh-hk/local/information/horse"
+VET_RECORD_RACE_URL = f"{BASE_URL}/zh-hk/local/information/veterinaryrecord"
+VET_RECORD_HORSE_URL = f"{BASE_URL}/zh-hk/local/information/ovehorse"
 BARRIER_TRIAL_URL = f"{BASE_URL}/zh-hk/local/information/btresult"
 TRACKWORK_URL = f"{BASE_URL}/zh-hk/local/information/trackworkresult"
 STANDARD_TIME_URL = f"{BASE_URL}/zh-hk/local/information/coursestandardtime"
@@ -45,6 +48,7 @@ CACHE_TTL = {
     "sectional": 30 * 24 * 3600,       # 30 天（過往賽事分段時間不變）
     "incident_full": 30 * 24 * 3600,   # 30 天（過往賽馬日競賽事件報告不變）
     "incident_ext": 6 * 3600,          # 6 小時（各駒上次競賽事件摘要）
+    "vet": 7 * 24 * 3600,              # 7 天（馬匹傷患／獸醫與喘鳴紀錄靜態快取）
     "odds": 60,                        # 60 秒
 }
 

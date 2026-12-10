@@ -1,4 +1,4 @@
-"""6 大維度標準化特徵評分器（0-100 分），供前端值博率模型即時調整權重並計算勝率。"""
+"""8 大維度標準化特徵評分器（0-100 分），供前端值博率模型即時切換 3 組權重模式並計算勝率。"""
 
 from __future__ import annotations
 
@@ -9,9 +9,11 @@ WEIGHT_PRESETS = {
     "practical_opt": {
         "label": "實戰優選",
         "weights": {
-            "rating": 0.30,
-            "form": 0.35,
-            "going": 0.15,
+            "rating": 0.25,
+            "form": 0.30,
+            "running_sectional": 0.10,
+            "vet_pedigree": 0.05,
+            "going": 0.10,
             "pace_matrix": 0.10,
             "trackwork": 0.05,
             "draw_distance": 0.05,
@@ -20,11 +22,13 @@ WEIGHT_PRESETS = {
     "form_focus": {
         "label": "著重近況",
         "weights": {
-            "rating": 0.15,
-            "form": 0.30,
+            "rating": 0.10,
+            "form": 0.25,
+            "running_sectional": 0.15,
+            "vet_pedigree": 0.05,
             "going": 0.10,
-            "pace_matrix": 0.10,
-            "trackwork": 0.25,
+            "pace_matrix": 0.05,
+            "trackwork": 0.20,
             "draw_distance": 0.10,
         },
     },
@@ -33,10 +37,12 @@ WEIGHT_PRESETS = {
         "weights": {
             "rating": 0.10,
             "form": 0.10,
-            "going": 0.25,
-            "pace_matrix": 0.25,
-            "trackwork": 0.15,
-            "draw_distance": 0.15,
+            "running_sectional": 0.15,
+            "vet_pedigree": 0.10,
+            "going": 0.20,
+            "pace_matrix": 0.15,
+            "trackwork": 0.10,
+            "draw_distance": 0.10,
         },
     },
 }
@@ -333,9 +339,16 @@ def compute_race_model_features(
         gear_bonus = float((h.get("gear_changes") or {}).get("score_bonus") or 0.0)
         conn_bonus = float((h.get("connections") or {}).get("score_bonus") or 0.0)
 
+        rs_info = h.get("running_sectional") or {}
+        vp_info = h.get("vet_pedigree") or {}
+
         h["model_features"] = {
             "rating_score": _score_rating(h, field_avg_rating),
             "form_score": _score_recent_form(h.get("recent_runs") or [], connections_bonus=conn_bonus),
+            "running_sectional_fast_score": float(rs_info.get("fast_score", 52.0)),
+            "running_sectional_slow_score": float(rs_info.get("slow_score", 52.0)),
+            "vet_pedigree_fast_score": float(vp_info.get("fast_score", 76.0)),
+            "vet_pedigree_slow_score": float(vp_info.get("slow_score", 76.0)),
             "going_fast_score": _score_going_bucket(going_stats.get("fast") or {}),
             "going_slow_score": _score_going_bucket(going_stats.get("slow") or {}),
             "pace_matrix_fast_going_score": _score_pace_matrix_for_going(
@@ -369,6 +382,16 @@ def recalculate_race_ev(
     composites: list[float] = []
     for h in active:
         f = h.get("model_features") or {}
+        rs_score = (
+            f.get("running_sectional_slow_score", 52.0)
+            if going_cat == "slow"
+            else f.get("running_sectional_fast_score", 52.0)
+        )
+        vp_score = (
+            f.get("vet_pedigree_slow_score", 76.0)
+            if going_cat == "slow"
+            else f.get("vet_pedigree_fast_score", 76.0)
+        )
         g_score = f.get("going_slow_score", 50.0) if going_cat == "slow" else f.get("going_fast_score", 50.0)
         m_score = (
             f.get("pace_matrix_slow_going_score", 50.0)
@@ -376,12 +399,14 @@ def recalculate_race_ev(
             else f.get("pace_matrix_fast_going_score", 50.0)
         )
         comp = (
-            w["rating"] * f.get("rating_score", 50.0)
-            + w["form"] * f.get("form_score", 50.0)
-            + w["going"] * g_score
-            + w["pace_matrix"] * m_score
-            + w["trackwork"] * f.get("trackwork_score", 50.0)
-            + w["draw_distance"] * f.get("draw_distance_score", 50.0)
+            w.get("rating", 0.25) * f.get("rating_score", 50.0)
+            + w.get("form", 0.30) * f.get("form_score", 50.0)
+            + w.get("running_sectional", 0.10) * rs_score
+            + w.get("vet_pedigree", 0.05) * vp_score
+            + w.get("going", 0.10) * g_score
+            + w.get("pace_matrix", 0.10) * m_score
+            + w.get("trackwork", 0.05) * f.get("trackwork_score", 50.0)
+            + w.get("draw_distance", 0.05) * f.get("draw_distance_score", 50.0)
         )
         composites.append(comp)
 

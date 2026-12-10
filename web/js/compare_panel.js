@@ -2,7 +2,7 @@
  * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
  */
 
-import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210j";
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261210k";
 
 const HORSE_COLORS = [
   { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },
@@ -261,7 +261,7 @@ export function renderComparePanel({
         const hist = h.odds_history || [];
 
         const openOdds = mod.opening_win_odds ?? (hist[0]?.win_odds ?? h.win_odds);
-        const prevOdds = mod.prev_win_odds ?? (hist.length >= 2 ? hist[hist.length - 2].win_odds : openOdds);
+        const midOdds = mod.mid_win_odds ?? (hist.length >= 3 ? hist[Math.floor(hist.length / 2)].win_odds : openOdds);
         const curOdds = mod.latest_win_odds ?? h.win_odds;
         const dropPct = mod.odds_drop_pct;
         const dropText =
@@ -276,14 +276,24 @@ export function renderComparePanel({
             ? `${(mod.place_win_ratio * 100).toFixed(1)}%${mod.has_place_money ? "（位置有飛）" : ""}`
             : "--";
 
+        const multipoolText = mod.has_multipool
+          ? `QIN ${((mod.qin_implied_prob || 0) * 100).toFixed(1)}%（前10熱 ${mod.qin_top10_count || 0}次）｜QPL ${((mod.qpl_implied_prob || 0) * 100).toFixed(1)}%（熱比 ${mod.qin_heat_ratio ?? "--"}x）`
+          : "歷史賽日無即時 QIN/QPL（安全降級為獨贏／位置計算）";
+
         const sigBadges = (mod.market_signals || [])
           .map((ms) => {
             const cls =
-              ms.kind === "steamer"
-                ? "badge-steamer"
-                : ms.kind === "mild_steamer"
-                  ? "badge-mild-steamer"
-                  : "badge-place-money";
+              ms.kind === "smart_money"
+                ? "badge-smart-money"
+                : ms.kind === "qin_stealth"
+                  ? "badge-qin-stealth"
+                  : ms.kind === "steamer"
+                    ? "badge-steamer"
+                    : ms.kind === "mild_steamer"
+                      ? "badge-mild-steamer"
+                      : ms.kind === "drift"
+                        ? "badge-late-drift"
+                        : "badge-place-money";
             return `<span class="sig-badge ${cls}">${esc(ms.label)}</span>`;
           })
           .join("");
@@ -319,8 +329,8 @@ export function renderComparePanel({
             </div>
             <div class="compare-kv" style="margin-bottom:8px;">
               <div class="compare-kv-item compare-kv-full">
-                <span>賠率變化（初賠 → 前次 → 最新）</span>
-                <strong class="num">${openOdds ?? "--"} → ${prevOdds ?? "--"} → ${curOdds ?? "--"} ${dropText}</strong>
+                <span>賠率變化（初賠 → 中段 → 現賠）</span>
+                <strong class="num">${openOdds ?? "--"} → ${midOdds ?? "--"} → ${curOdds ?? "--"} ${dropText}</strong>
               </div>
               <div class="compare-kv-item">
                 <span>跌幅百分比 / 速率</span>
@@ -329,6 +339,10 @@ export function renderComparePanel({
               <div class="compare-kv-item">
                 <span>位置／獨贏賠率比</span>
                 <strong class="num">${ratioText}</strong>
+              </div>
+              <div class="compare-kv-item compare-kv-full">
+                <span>連贏（QIN）／位置Q（QPL）資金熱度</span>
+                <strong class="num">${esc(multipoolText)}</strong>
               </div>
             </div>
             <div class="workout-group-label">臨場賠率快照軌跡（最近 6 筆）</div>
@@ -360,13 +374,21 @@ export function renderComparePanel({
         const cd = h.class_distance_changes || {};
         const inc = h.last_run_incident || {};
         const kick = h.closing_kick || {};
+        const rs = h.running_sectional || {};
+        const vp = h.vet_pedigree || {};
 
         const activeSignals = [];
+        if (rs.badge) {
+          activeSignals.push(`<span class="sig-badge ${rs.badge_kind === "surge" ? "badge-closing-kick" : "badge-early-burnout"}">${esc(rs.badge)}</span>`);
+        }
+        for (const vb of vp.badges || []) {
+          activeSignals.push(`<span class="sig-badge ${vb.kind === "pedigree" ? "badge-pedigree-fit" : "badge-vet-warn"}">${esc(vb.label)}</span>`);
+        }
         for (const ib of inc.badges || []) {
           const cls = ib.kind === "blocked" ? "badge-incident-blocked" : "badge-incident-wide";
           activeSignals.push(`<span class="sig-badge ${cls}">${esc(ib.label)}</span>`);
         }
-        if (kick.has_closing_kick && kick.badge) {
+        if (!rs.badge && kick.has_closing_kick && kick.badge) {
           activeSignals.push(`<span class="sig-badge badge-closing-kick">${esc(kick.badge)}</span>`);
         }
         if (cd.is_class_drop) {
@@ -406,6 +428,8 @@ export function renderComparePanel({
               <span class="pace-fit-badge fit-${esc(fit.level)}">${esc(fit.rating_label)}</span>
             </div>
             <div class="pace-fit-reason">${esc(fit.reason)}</div>
+            ${rs.profile_label ? `<div class="pace-fit-reason"><strong>走位與末段結構：</strong>${esc(rs.tooltip || rs.profile_label)}</div>` : ""}
+            ${vp.pedigree ? `<div class="pace-fit-reason"><strong>健康與血統：</strong>${esc(vp.health_summary || "")}｜父系 ${esc(vp.pedigree.sire || "-")} / 母系 ${esc(vp.pedigree.dam || "-")} / 外祖父 ${esc(vp.pedigree.damsire || "-")}</div>` : ""}
             ${inc.has_incident ? `<div class="pace-fit-reason"><strong>上仗事件：</strong>${esc(inc.summary_excerpt || inc.tooltip)}</div>` : ""}
             ${kick.has_closing_kick ? `<div class="pace-fit-reason"><strong>後段追勢：</strong>${esc(kick.detail)}</div>` : ""}
             <div class="workout-group-label">本場異動訊號</div>

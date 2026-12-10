@@ -125,17 +125,26 @@ def parse_horse_profile_html(html: str) -> dict[str, Any]:
 
     current_rating: Optional[int] = None
     season_start_rating: Optional[int] = None
+    sire = ""
+    dam = ""
+    damsire = ""
 
-    # 解析頂部摘要表（現時評分、季初評分）
+    # 解析頂部摘要表（現時評分、季初評分、父系、母系、外祖父）
     for tr in soup.select("table.table_top_right tr"):
         cells = [c.get_text(" ", strip=True) for c in tr.find_all("td")]
         if len(cells) >= 3:
             label = cells[0]
-            val = cells[-1]
+            val = cells[-1].strip()
             if "現時評分" in label:
                 current_rating = _parse_int(val)
             elif "季初評分" in label:
                 season_start_rating = _parse_int(val)
+            elif label == "父系" or ("父系" in label and "同父系" not in label):
+                sire = val
+            elif label == "母系" or "母系" in label:
+                dam = val
+            elif "外祖父" in label:
+                damsire = val
 
     # 解析過往賽績表 (table.bigborder)
     past_runs: list[dict[str, Any]] = []
@@ -242,6 +251,7 @@ def parse_horse_profile_html(html: str) -> dict[str, Any]:
         "current_rating": current_rating,
         "season_start_rating": season_start_rating,
         "last_win_rating": last_win_rating,
+        "pedigree": {"sire": sire, "dam": dam, "damsire": damsire},
         "past_runs": past_runs,
     }
 
@@ -253,6 +263,7 @@ def fetch_horse_profile(client: HKJCClient, horse_id: str) -> dict[str, Any]:
             "current_rating": None,
             "season_start_rating": None,
             "last_win_rating": None,
+            "pedigree": {"sire": "", "dam": "", "damsire": ""},
             "past_runs": [],
         }
     html = client.fetch_html(
