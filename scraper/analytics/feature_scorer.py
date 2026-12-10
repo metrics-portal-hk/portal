@@ -414,17 +414,24 @@ def recalculate_race_ev(
     exps = [math.exp((c - max_c) / max(temperature, 4.0)) for c in composites]
     sum_exp = sum(exps) or 1.0
 
-    for h, comp, e_val in zip(active, composites, exps):
+    ev_items: list[tuple[dict[str, Any], float, float, Optional[float], Optional[float]]] = []
+    eligible_pos: list[tuple[int, float]] = []
+
+    for idx, (h, comp, e_val) in enumerate(zip(active, composites, exps)):
         prob = e_val / sum_exp
         fair_odds = round(1.0 / prob, 2) if prob > 0 else None
         win_odds = h.get("win_odds")
         ev = round(prob * float(win_odds) - 1.0, 4) if isinstance(win_odds, (int, float)) and win_odds > 1.0 else None
-        is_pos_ev = bool(
-            ev is not None
-            and ev > 0.0
-            and prob >= EV_MIN_WIN_PROB
-            and float(win_odds) <= EV_MAX_ODDS
-        )
+        ev_items.append((h, comp, prob, fair_odds, ev))
+        if ev is not None and ev > 0.0 and prob >= EV_MIN_WIN_PROB and float(win_odds) <= EV_MAX_ODDS:
+            eligible_pos.append((idx, ev))
+
+    eligible_pos.sort(key=lambda pair: pair[1], reverse=True)
+    top2_pos_indices = {idx for idx, _ in eligible_pos[:2]}
+    top1_pos_index = eligible_pos[0][0] if eligible_pos else None
+
+    for idx, (h, comp, prob, fair_odds, ev) in enumerate(ev_items):
+        is_pos_ev = idx in top2_pos_indices
         is_strong_val = bool(is_pos_ev and prob >= STRONG_VALUE_MIN_WIN_PROB)
         h["ev_snapshot"] = {
             "composite_score": round(comp, 2),
@@ -432,5 +439,6 @@ def recalculate_race_ev(
             "fair_odds": fair_odds,
             "expected_value": ev,
             "is_positive_ev": is_pos_ev,
+            "is_top_positive_ev": idx == top1_pos_index,
             "is_strong_value": is_strong_val,
         }

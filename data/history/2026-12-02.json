@@ -662,6 +662,7 @@
             "fair_odds": 8.96,
             "expected_value": -0.0623,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -1347,6 +1348,7 @@
             "fair_odds": 126.21,
             "expected_value": -0.3978,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -2024,7 +2026,8 @@
             "model_win_prob": 0.1332,
             "fair_odds": 7.51,
             "expected_value": 0.4656,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -2709,6 +2712,7 @@
             "fair_odds": 19.51,
             "expected_value": -0.4977,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -3395,6 +3399,7 @@
             "fair_odds": 17.03,
             "expected_value": -0.2953,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -4089,6 +4094,7 @@
             "fair_odds": 47.92,
             "expected_value": -0.808,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -4776,6 +4782,7 @@
             "fair_odds": 75.21,
             "expected_value": -0.7474,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -5471,6 +5478,7 @@
             "fair_odds": 4.64,
             "expected_value": 3.0974,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -6147,6 +6155,7 @@
             "fair_odds": 15.74,
             "expected_value": -0.8158,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -6824,6 +6833,7 @@
             "fair_odds": 4.67,
             "expected_value": 0.6906,
             "is_positive_ev": true,
+            "is_top_positive_ev": false,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -7502,6 +7512,7 @@
             "fair_odds": 12.58,
             "expected_value": 0.0337,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -8170,6 +8181,7 @@
             "fair_odds": 32.92,
             "expected_value": -0.4836,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -8971,6 +8983,7 @@
             "fair_odds": 46.21,
             "expected_value": 0.0604,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -9675,6 +9688,7 @@
             "fair_odds": 37.49,
             "expected_value": -0.2264,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -10377,6 +10391,7 @@
             "fair_odds": 19.45,
             "expected_value": 0.851,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -11073,7 +11088,8 @@
             "model_win_prob": 0.13,
             "fair_odds": 7.69,
             "expected_value": 0.3001,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -11785,7 +11801,8 @@
             "model_win_prob": 0.0823,
             "fair_odds": 12.15,
             "expected_value": 0.4819,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -12488,6 +12505,7 @@
             "fair_odds": 8.7,
             "expected_value": -0.6091,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -13183,6 +13201,7 @@
             "fair_odds": 489.79,
             "expected_value": -0.802,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -13888,6 +13907,7 @@
             "fair_odds": 25.05,
             "expected_value": -0.7086,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -14576,6 +14596,7 @@
             "fair_odds": 6.79,
             "expected_value": -0.6021,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -15288,6 +15309,7 @@
             "fair_odds": 221.77,
             "expected_value": -0.6753,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -15987,6 +16009,7 @@
             "fair_odds": 5.96,
             "expected_value": 2.6897,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -16695,6 +16718,7 @@
             "fair_odds": 4.73,
             "expected_value": 0.9661,
             "is_positive_ev": true,
+            "is_top_positive_ev": false,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -17511,6 +17535,7 @@
             "fair_odds": 2.29,
             "expected_value": 0.0035,
             "is_positive_ev": true,
+            "is_top_positive_ev": false,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -18149,6 +18174,7 @@
             "fair_odds": 52.22,
             "expected_value": -0.3681,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -18839,6 +18865,7 @@
             "fair_odds": 21.28,
             "expected_value": -0.1542,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -19531,6 +19558,7 @@
             "fair_odds": 62.43,
             "expected_value": -0.9023,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -20215,6 +20243,7 @@
             "fair_odds": 3.76,
             "expected_value": 0.3846,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -20709,6 +20738,7 @@
             "fair_odds": 140.22,
             "expected_value": -0.6078,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -21097,6 +21127,7 @@
             "fair_odds": 37.57,
             "expected_value": -0.0419,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -22008,6 +22039,7 @@
             "fair_odds": 119.49,
             "expected_value": -0.3221,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -22645,6 +22677,7 @@
             "fair_odds": 32.17,
             "expected_value": -0.4093,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -23315,6 +23348,7 @@
             "fair_odds": 24.99,
             "expected_value": -0.6599,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -23997,6 +24031,7 @@
             "fair_odds": 9.8,
             "expected_value": -0.0613,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -24823,6 +24858,7 @@
             "fair_odds": 21.09,
             "expected_value": 0.1852,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -25505,6 +25541,7 @@
             "fair_odds": 30.7,
             "expected_value": -0.7101,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -26207,6 +26244,7 @@
             "fair_odds": 8.35,
             "expected_value": -0.1142,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -26915,6 +26953,7 @@
             "fair_odds": 22.48,
             "expected_value": -0.2884,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -27609,6 +27648,7 @@
             "fair_odds": 47.53,
             "expected_value": -0.0321,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -28319,6 +28359,7 @@
             "fair_odds": 24.68,
             "expected_value": -0.5948,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -29028,6 +29069,7 @@
             "fair_odds": 6.02,
             "expected_value": 1.6557,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -29738,6 +29780,7 @@
             "fair_odds": 3.26,
             "expected_value": -0.2334,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -30443,6 +30486,7 @@
             "fair_odds": 19.67,
             "expected_value": -0.5119,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -31139,6 +31183,7 @@
             "fair_odds": 57.34,
             "expected_value": -0.3024,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -31833,6 +31878,7 @@
             "fair_odds": 45.07,
             "expected_value": -0.4231,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -32521,6 +32567,7 @@
             "fair_odds": 7.62,
             "expected_value": -0.0031,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -33337,6 +33384,7 @@
             "fair_odds": 8.45,
             "expected_value": -0.0412,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -34021,6 +34069,7 @@
             "fair_odds": 17.24,
             "expected_value": -0.1878,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -34701,6 +34750,7 @@
             "fair_odds": 3.2,
             "expected_value": -0.1563,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -35167,6 +35217,7 @@
             "fair_odds": 44.98,
             "expected_value": -0.5109,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -35552,6 +35603,7 @@
             "fair_odds": 211.94,
             "expected_value": -0.5801,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -36000,6 +36052,7 @@
             "fair_odds": 5.92,
             "expected_value": 0.1652,
             "is_positive_ev": true,
+            "is_top_positive_ev": false,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -36651,6 +36704,7 @@
             "fair_odds": 21.41,
             "expected_value": -0.7198,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -37289,6 +37343,7 @@
             "fair_odds": 18.11,
             "expected_value": 0.1598,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -37975,6 +38030,7 @@
             "fair_odds": 56.96,
             "expected_value": -0.5085,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -38622,6 +38678,7 @@
             "fair_odds": 86.9,
             "expected_value": -0.8619,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -39309,6 +39366,7 @@
             "fair_odds": 17.0,
             "expected_value": 0.2941,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -39987,6 +40045,7 @@
             "fair_odds": 7.97,
             "expected_value": 0.6314,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -40804,6 +40863,7 @@
             "fair_odds": 68.57,
             "expected_value": -0.7521,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -41449,6 +41509,7 @@
             "fair_odds": 284.76,
             "expected_value": -0.8244,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -41881,6 +41942,7 @@
             "fair_odds": 32.89,
             "expected_value": -0.2399,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -42447,7 +42509,8 @@
             "model_win_prob": 0.1374,
             "fair_odds": 7.28,
             "expected_value": 0.5116,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -43137,6 +43200,7 @@
             "fair_odds": 19.74,
             "expected_value": 0.2668,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -43805,6 +43869,7 @@
             "fair_odds": 9.88,
             "expected_value": 1.833,
             "is_positive_ev": true,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -44490,6 +44555,7 @@
             "fair_odds": 10.24,
             "expected_value": -0.6973,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -45088,6 +45154,7 @@
             "fair_odds": 12.33,
             "expected_value": -0.4726,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -45744,6 +45811,7 @@
             "fair_odds": 13.51,
             "expected_value": 0.2586,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -46420,6 +46488,7 @@
             "fair_odds": 15.54,
             "expected_value": -0.4529,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -47104,6 +47173,7 @@
             "fair_odds": 4.2,
             "expected_value": 5.6691,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -47781,6 +47851,7 @@
             "fair_odds": 9.36,
             "expected_value": -0.5726,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -48590,6 +48661,7 @@
             "fair_odds": 7.43,
             "expected_value": -0.5694,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -49084,6 +49156,7 @@
             "fair_odds": 26.1,
             "expected_value": -0.2337,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -49694,6 +49767,7 @@
             "fair_odds": 7.93,
             "expected_value": -0.2564,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -50370,6 +50444,7 @@
             "fair_odds": 24.34,
             "expected_value": -0.3425,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -50892,6 +50967,7 @@
             "fair_odds": 3.04,
             "expected_value": 1.4997,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -51305,6 +51381,7 @@
             "fair_odds": 56.2,
             "expected_value": -0.6263,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -51650,6 +51727,7 @@
             "fair_odds": 62.59,
             "expected_value": -0.5047,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -52073,6 +52151,7 @@
             "fair_odds": 486.93,
             "expected_value": -0.8131,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -52716,6 +52795,7 @@
             "fair_odds": 11.54,
             "expected_value": -0.4021,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -53402,6 +53482,7 @@
             "fair_odds": 7.12,
             "expected_value": -0.1017,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -53926,6 +54007,7 @@
             "fair_odds": 49.84,
             "expected_value": 0.0232,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -54561,6 +54643,7 @@
             "fair_odds": 20.75,
             "expected_value": -0.47,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -55314,6 +55397,7 @@
             "fair_odds": 23.0,
             "expected_value": -0.7305,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -55999,6 +56083,7 @@
             "fair_odds": 7.43,
             "expected_value": 0.117,
             "is_positive_ev": true,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -56675,6 +56760,7 @@
             "fair_odds": 9.53,
             "expected_value": -0.2757,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -57366,6 +57452,7 @@
             "fair_odds": 10.88,
             "expected_value": -0.5865,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -58034,6 +58121,7 @@
             "fair_odds": 14.08,
             "expected_value": 0.3493,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -58529,6 +58617,7 @@
             "fair_odds": 299.86,
             "expected_value": -0.8099,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -59165,6 +59254,7 @@
             "fair_odds": 14.68,
             "expected_value": -0.2506,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -59619,6 +59709,7 @@
             "fair_odds": 57.54,
             "expected_value": -0.0268,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -59944,6 +60035,7 @@
             "fair_odds": 49.53,
             "expected_value": -0.8142,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -60337,6 +60429,7 @@
             "fair_odds": 23.27,
             "expected_value": -0.5789,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -60948,6 +61041,7 @@
             "fair_odds": 16.54,
             "expected_value": -0.5163,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -61620,6 +61714,7 @@
             "fair_odds": 2.93,
             "expected_value": 4.4657,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": true
           },
           "live_odds_module": {
@@ -62449,7 +62544,8 @@
             "model_win_prob": 0.1293,
             "fair_odds": 7.73,
             "expected_value": 0.0863,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -63145,6 +63241,7 @@
             "fair_odds": 7.91,
             "expected_value": 0.5165,
             "is_positive_ev": true,
+            "is_top_positive_ev": true,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -63850,6 +63947,7 @@
             "fair_odds": 9.25,
             "expected_value": 0.5134,
             "is_positive_ev": true,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -64534,6 +64632,7 @@
             "fair_odds": 3.64,
             "expected_value": -0.2036,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -65962,6 +66061,7 @@
             "fair_odds": 30.59,
             "expected_value": -0.5751,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -66666,6 +66766,7 @@
             "fair_odds": 23.02,
             "expected_value": -0.2614,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -67276,6 +67377,7 @@
             "fair_odds": 4.98,
             "expected_value": -0.2977,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -67966,6 +68068,7 @@
             "fair_odds": 17.0,
             "expected_value": -0.3529,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -68669,6 +68772,7 @@
             "fair_odds": 66.03,
             "expected_value": -0.7274,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -69288,6 +69392,7 @@
             "fair_odds": 198.66,
             "expected_value": -0.6728,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {
@@ -69978,6 +70083,7 @@
             "fair_odds": 172.44,
             "expected_value": -0.768,
             "is_positive_ev": false,
+            "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_odds_module": {

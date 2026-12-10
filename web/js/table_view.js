@@ -91,9 +91,9 @@ export function renderKpis(container, evaluatedList) {
 
   container.innerHTML = `
     <div class="kpi-card">
-      <div class="kpi-label">參賽馬匹／有效正值博</div>
+      <div class="kpi-label">參賽馬匹／精選正值博</div>
       <div class="kpi-value">${active.length} 匹 / ${posList.length} 匹</div>
-      <div class="kpi-sub">符合 EV &gt; 0%・勝率 ≥ 8%・賠率 ≤ 35</div>
+      <div class="kpi-sub">EV &gt; 0%・勝率 ≥ 8%・賠率 ≤ 35（僅取前 2 高 EV）</div>
     </div>
     <div class="kpi-card highlight">
       <div class="kpi-label">實力值博／半冷高值博</div>
@@ -609,7 +609,7 @@ export function renderRaceTable({
               ${!h.scratched ? `<button type="button" class="btn-quick-bet" data-quick-bet="${h.saddle_no}" title="快速加入個人模擬／實戰注單">+記注</button>` : ""}
             </div>
           </td>
-          <td class="col-num cell-prob" data-label="模型勝率" data-excel-col="J" data-excel-fx="=ROUND(SOFTMAX_PROB(E${excelRowNum}:H${excelRowNum},6.5),4)">
+          <td class="col-num cell-prob" data-label="模型勝率" data-excel-col="J" data-excel-fx="=ROUND(MODEL_PROB(E${excelRowNum}:H${excelRowNum}),4)">
             <div class="prob-cell">
               <strong>${formatPct(item.winProb)}</strong>
               <div class="prob-bar-bg">

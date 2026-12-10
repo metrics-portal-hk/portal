@@ -10,13 +10,14 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210l";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261210l";
-import { renderComparePanel } from "./compare_panel.js?v=20261210l";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210l";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210l";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261210l";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261210l";
+} from "./ev_engine.js?v=20261210m";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261210m";
+import { renderComparePanel } from "./compare_panel.js?v=20261210m";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210m";
+import { initManualFetchController } from "./manual_fetch.js?v=20261210m";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261210m";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261210m";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261210m";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -29,6 +30,7 @@ function loadInitialPresetKey() {
 }
 
 const state = {
+  caps: getRoleCapabilities("preview"),
   indexData: null,
   dataset: null,
   currentFile: "../data/latest_raceday.json",
@@ -81,7 +83,10 @@ function showBanner(msg, type = "info") {
 
 function getCurrentRace() {
   const races = state.dataset?.races || [];
-  return races.find((r) => r.race_no === state.currentRaceNo) || races[0] || null;
+  const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+  const allowedRaces = races.filter((r) => Number(r.race_no) <= maxAllowed);
+  const pool = allowedRaces.length > 0 ? allowedRaces : races;
+  return pool.find((r) => r.race_no === state.currentRaceNo) || pool[0] || null;
 }
 
 async function fetchJsonNoCache(url) {
@@ -95,15 +100,19 @@ async function loadIndexAndDataset(targetFile = null) {
   showBanner("正在載入香港賽馬會真實賽事數據...", false);
   try {
     state.indexData = await fetchJsonNoCache("../data/index.json");
-    const liveRacedays = (state.indexData?.racedays || []).filter(
+    let liveRacedays = (state.indexData?.racedays || []).filter(
       (item) => item.data_mode === "live" && item.total_races > 0
     );
 
+    // 非管理員僅能存取最近 1 個賽馬日
+    if (!state.caps.canViewAllRacedays && liveRacedays.length > 1) {
+      liveRacedays = liveRacedays.slice(0, 1);
+    }
+
     let fileToLoad = targetFile;
-    if (!fileToLoad) {
-      fileToLoad = liveRacedays.length > 0
-        ? `../data/${liveRacedays[0].file}`
-        : "../data/latest_raceday.json";
+    const latestFile = liveRacedays.length > 0 ? `../data/${liveRacedays[0].file}` : "../data/latest_raceday.json";
+    if (!state.caps.canViewAllRacedays || !fileToLoad) {
+      fileToLoad = latestFile;
     }
 
     state.currentFile = fileToLoad;
@@ -112,10 +121,13 @@ async function loadIndexAndDataset(targetFile = null) {
     state.goingOverride = null;
 
     const races = state.dataset.races || [];
-    state.currentRaceNo = races[0]?.race_no || 1;
+    const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+    const firstAllowed = races.find((r) => Number(r.race_no) <= maxAllowed) || races[0];
+    state.currentRaceNo = firstAllowed?.race_no || 1;
 
     renderRacedaySelect(liveRacedays);
     renderHeaderMeta();
+    renderWeightsPanel();
     renderRaceTabs();
     renderAllForCurrentRace();
     showBanner("");
@@ -129,9 +141,13 @@ async function loadIndexAndDataset(targetFile = null) {
 
 function renderRacedaySelect(liveRacedays = null) {
   const select = document.getElementById("racedaySelect");
-  const list = liveRacedays || (state.indexData?.racedays || []).filter(
+  let list = liveRacedays || (state.indexData?.racedays || []).filter(
     (item) => item.data_mode === "live" && item.total_races > 0
   );
+  if (!state.caps.canViewAllRacedays && list.length > 1) {
+    list = list.slice(0, 1);
+  }
+  select.disabled = !state.caps.canViewAllRacedays;
 
   if (list.length === 0) {
     const rd = state.dataset?.raceday;
@@ -185,7 +201,9 @@ function renderHeaderMeta() {
   const count = (state.indexData?.racedays || []).length;
   const retentionDays = state.indexData?.retention_days || 16;
   badge.className = "meta-pill mode-live";
-  badge.textContent = `HKJC 真實數據・近 ${retentionDays} 天共 ${Math.max(count, 1)} 個賽馬日`;
+  badge.textContent = state.caps.canViewAllRacedays
+    ? `HKJC 真實數據・近 ${retentionDays} 天共 ${Math.max(count, 1)} 個賽馬日`
+    : "HKJC 最新賽馬日數據";
 
   renderOddsTimestamp(getCurrentRace());
 
@@ -205,16 +223,26 @@ function renderHeaderMeta() {
 function renderRaceTabs() {
   const tabsEl = document.getElementById("raceTabs");
   const races = state.dataset?.races || [];
+  const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+
   tabsEl.innerHTML = races
     .map((r) => {
-      const active = r.race_no === state.currentRaceNo ? "active" : "";
-      const finPill = r.is_finished
-        ? `<span class="tab-status-fin">已完賽</span>`
-        : `<span class="tab-status-wait">待開跑</span>`;
+      const isLocked = Number(r.race_no) > maxAllowed;
+      const active = !isLocked && r.race_no === state.currentRaceNo ? "active" : "";
+      const finPill = isLocked
+        ? `<span class="tab-status-wait">🔒</span>`
+        : r.is_finished
+          ? `<span class="tab-status-fin">已完賽</span>`
+          : `<span class="tab-status-wait">待開跑</span>`;
       return `
-        <button type="button" class="race-tab ${active}" data-race="${r.race_no}">
+        <button
+          type="button"
+          class="race-tab ${active} ${isLocked ? "locked" : ""}"
+          data-race="${r.race_no}"
+          ${isLocked ? 'aria-disabled="true" title="權限僅開放頭兩場查看"' : ""}
+        >
           <span class="race-tab-top">第 ${r.race_no} 場 ${finPill}</span>
-          <span class="race-tab-sub">${r.distance_m}米 ${r.race_class}</span>
+          <span class="race-tab-sub">${isLocked ? "須登入解鎖" : `${r.distance_m}米 ${r.race_class}`}</span>
         </button>
       `;
     })
@@ -223,10 +251,15 @@ function renderRaceTabs() {
   tabsEl.querySelectorAll(".race-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       const rno = Number(btn.dataset.race);
+      if (rno > maxAllowed) {
+        showBanner("權限僅開放頭兩場查看，請點擊右上角「切換／登入帳號」登入解鎖全部場次。", "info");
+        return;
+      }
       if (rno === state.currentRaceNo) return;
       state.currentRaceNo = rno;
       state.goingOverride = null;
       state.selectedSaddles.clear();
+      showBanner("");
       renderRaceTabs();
       renderAllForCurrentRace();
     });
@@ -237,6 +270,7 @@ function renderWeightsPanel() {
   const btnContainer = document.getElementById("weightPresetButtons");
   const tagsBar = document.getElementById("presetWeightsBar");
   const activePreset = getPresetByKey(state.presetKey);
+  const canViewWeights = Boolean(state.caps?.canViewWeights);
 
   btnContainer.innerHTML = WEIGHT_PRESETS.map((preset) => {
     const isActive = preset.key === activePreset.key;
@@ -266,6 +300,25 @@ function renderWeightsPanel() {
   if (dynBtn) {
     dynBtn.classList.toggle("active", state.useDynamicModule);
     dynBtn.setAttribute("aria-pressed", String(state.useDynamicModule));
+    if (!canViewWeights) {
+      dynBtn.title = "開啟或關閉臨場落飛與多彩池動態加權模組";
+      const spanTxt = dynBtn.querySelector("span:last-child");
+      if (spanTxt) spanTxt.textContent = "啟用臨場落飛模組（動態修正）";
+    } else {
+      dynBtn.title = "開啟後採用：70% 恆常基礎模型分 ＋ 30% 臨場落飛與多彩池分";
+      const spanTxt = dynBtn.querySelector("span:last-child");
+      if (spanTxt) spanTxt.textContent = "啟用臨場落飛模組（30% 動態權重）";
+    }
+  }
+
+  if (!canViewWeights) {
+    const dynTag = state.useDynamicModule
+      ? `<span class="weight-pill weight-pill-dyn"><strong>臨場落飛與多彩池模組（已啟用）</strong></span>`
+      : "";
+    tagsBar.innerHTML =
+      dynTag +
+      `<span class="weight-pill"><span>目前模式：<strong>${activePreset.label}</strong>（權重比例明細僅限管理員查看）</span></span>`;
+    return;
   }
 
   const basePills = WEIGHT_DEFINITIONS.map((def) => {
@@ -434,7 +487,9 @@ function renderAllForCurrentRace() {
   const activeWeights = getActiveWeights();
   const activePreset = getPresetByKey(state.presetKey);
   const modeDisplayName = state.useDynamicModule
-    ? `${activePreset.label}＋臨場30%`
+    ? state.caps.canViewWeights
+      ? `${activePreset.label}＋臨場30%`
+      : `${activePreset.label}＋臨場落飛`
     : activePreset.label;
 
   const evaluated = evaluateRace(
@@ -467,7 +522,8 @@ function renderAllForCurrentRace() {
     state.dataset.races || [],
     activeWeights,
     state.temperature,
-    state.useDynamicModule
+    state.useDynamicModule,
+    state.caps?.maxAllowedRaceNo ?? Infinity
   );
   renderReviewPanel(
     document.getElementById("reviewSection"),
@@ -519,6 +575,7 @@ function renderAllForCurrentRace() {
 
   if (excelStealth) {
     excelStealth.syncFromApp({
+      caps: state.caps,
       racedaysHtml: document.getElementById("racedaySelect")?.innerHTML || "",
       currentFile: state.currentFile,
       races: state.dataset?.races || [],
@@ -668,15 +725,22 @@ const betTracker = initBetTrackerController({
 });
 excelStealth = initExcelStealthController({
   onSelectRaceday: (file) => {
+    if (!state.caps.canViewAllRacedays) return;
     const sel = document.getElementById("racedaySelect");
     if (sel) sel.value = file;
     loadIndexAndDataset(file);
   },
   onSelectRaceNo: (rno) => {
+    const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+    if (rno > maxAllowed) {
+      showBanner("權限僅開放頭兩場查看，請點擊右上角「切換／登入帳號」登入解鎖全部場次。", "info");
+      return;
+    }
     if (rno === state.currentRaceNo) return;
     state.currentRaceNo = rno;
     state.goingOverride = null;
     state.selectedSaddles.clear();
+    showBanner("");
     renderRaceTabs();
     renderAllForCurrentRace();
   },
@@ -734,11 +798,45 @@ initManualFetchController({
   onDataUpdated: async () => {
     const keepRace = state.currentRaceNo;
     await loadIndexAndDataset(null);
-    if ((state.dataset?.races || []).some((r) => r.race_no === keepRace)) {
+    const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+    if (keepRace <= maxAllowed && (state.dataset?.races || []).some((r) => r.race_no === keepRace)) {
       state.currentRaceNo = keepRace;
       renderRaceTabs();
       renderAllForCurrentRace();
     }
   },
 });
-loadIndexAndDataset();
+
+initAuthController({
+  onAuthenticated: (caps) => {
+    state.caps = caps;
+    if (excelStealth) {
+      excelStealth.syncTitleForAuth();
+    }
+    loadIndexAndDataset(null);
+  },
+  onLoggedOut: () => {
+    state.caps = getRoleCapabilities("preview");
+    state.dataset = null;
+    state.indexData = null;
+    state.selectedSaddles.clear();
+    for (const id of [
+      "raceTableBody",
+      "raceTabs",
+      "racedaySelect",
+      "kpiGrid",
+      "raceQuickBrief",
+      "reviewSection",
+      "compareSection",
+      "betTrackerSection",
+      "excelSheetTabs",
+      "presetWeightsBar",
+    ]) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = "";
+    }
+    if (excelStealth && excelStealth.isStealth()) {
+      excelStealth.setStealth(false, { preserveTitle: true });
+    }
+  },
+});

@@ -1,0 +1,282 @@
+/* ==========================================================================
+   三級權限前端登入鎖（Workspace Portal - Sign In）與角色權限隔離樣式
+   ========================================================================== */
+
+/* 未完成身份驗證前，徹底隱藏所有儀表板與 Excel 扮工模式介面 */
+body.auth-locked #excelChromeTop,
+body.auth-locked .topbar,
+body.auth-locked main.container,
+body.auth-locked #compareDock,
+body.auth-locked #excelSheetBar,
+body.auth-locked #excelCommentBox,
+body.auth-locked #tokenModal,
+body.auth-locked #badgeTooltipPopover,
+body.auth-locked .footer {
+  display: none !important;
+}
+
+body.auth-locked {
+  background: #F4F6F9 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden;
+}
+
+/* 全螢幕中性登入畫面 */
+.auth-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(160deg, #EEF2F6 0%, #E2E8F0 100%);
+  font-family: "Segoe UI", "Microsoft JhengHei", "PingFang HK", sans-serif;
+}
+
+.auth-gate-overlay.hidden {
+  display: none !important;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 390px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  padding: 28px 26px 24px;
+}
+
+.auth-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.auth-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #0F172A;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.auth-card-brand h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.auth-card-brand p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auth-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.auth-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #0F172A;
+  background: #FFFFFF;
+}
+
+.auth-input:focus {
+  outline: 2px solid #2563EB;
+  outline-offset: -1px;
+  border-color: #2563EB;
+}
+
+.auth-pwd-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-pwd-wrap .auth-input {
+  padding-right: 54px;
+}
+
+.auth-pwd-toggle {
+  position: absolute;
+  right: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.auth-pwd-toggle:hover {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+
+.auth-remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.auth-remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.auth-remember-label input {
+  accent-color: #003366;
+}
+
+.auth-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #B91C1C;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.auth-error.hidden {
+  display: none;
+}
+
+.auth-submit-btn {
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background: #1E293B;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 12px;
+  font-size: 11.5px;
+  color: #94A3B8;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+}
+
+.auth-preview-btn {
+  width: 100%;
+  height: 36px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.auth-preview-btn:hover {
+  background: #EEF2F6;
+  border-color: #94A3B8;
+  color: #0F172A;
+}
+
+/* 登入後角色標籤與管理按鈕權限隔離 */
+.auth-role-pill.role-admin {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #D4AF37;
+  color: #FDE68A;
+}
+
+.auth-role-pill.role-standard {
+  background: rgba(255, 255, 255, 0.14);
+  color: #E2E8F0;
+}
+
+.auth-role-pill.role-preview {
+  background: rgba(148, 163, 184, 0.22);
+  color: #CBD5E1;
+}
+
+body.role-no-manage .fetch-control-group,
+body.role-no-manage #ghTokenBtn,
+body.role-no-manage #excelRefreshBtn {
+  display: none !important;
+}
+
+/* 訪客預覽第 3 場起鎖定分頁樣式（正常模式 + Excel 扮工模式） */
+.race-tab.locked {
+  opacity: 0.52;
+  cursor: not-allowed;
+  background: rgba(15, 23, 42, 0.14) !important;
+}
+
+.race-tab.locked:hover {
+  background: rgba(15, 23, 42, 0.2) !important;
+}
+
+.excel-sheet-tab.locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+  color: #94A3B8 !important;
+}

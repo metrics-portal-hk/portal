@@ -172,8 +172,11 @@ export function evaluateRace(race, weights, temperature, goingCategory, useDynam
       evDelta: null,
       overlayRatio: null,
       isPositiveEv: false,
+      isTopPositiveEv: false,
+      positiveEvRank: null,
       isStrongValue: false,
       isLongshotValue: false,
+      longshotRank: null,
       evFilterNote: "",
     };
     computedBySaddle.set(h.saddle_no, item);
@@ -191,6 +194,9 @@ export function evaluateRace(race, weights, temperature, goingCategory, useDynam
     const maxScore = Math.max(...activeItems.map((x) => x.composite));
     const exps = activeItems.map((x) => Math.exp((x.composite - maxScore) / tau));
     const sumExp = exps.reduce((a, b) => a + b, 0);
+
+    const eligiblePositive = [];
+    const eligibleLongshot = [];
 
     activeItems.forEach((item, idx) => {
       const baseProb = baseExps[idx] / sumBaseExp;
@@ -211,15 +217,37 @@ export function evaluateRace(race, weights, temperature, goingCategory, useDynam
 
         const passesProb = prob >= EV_MIN_WIN_PROB;
         const passesMaxOdds = item.effectiveOdds <= EV_MAX_ODDS;
-        item.isPositiveEv = ev > 0 && passesProb && passesMaxOdds;
-        item.isStrongValue = item.isPositiveEv && prob >= STRONG_VALUE_MIN_PROB;
-        item.isLongshotValue =
-          item.isPositiveEv && ev >= LONGSHOT_EV_THRESHOLD && item.effectiveOdds >= LONGSHOT_MIN_ODDS;
-
-        if (ev > 0 && !item.isPositiveEv) {
+        if (ev > 0 && passesProb && passesMaxOdds) {
+          eligiblePositive.push(item);
+          if (ev >= LONGSHOT_EV_THRESHOLD && item.effectiveOdds >= LONGSHOT_MIN_ODDS) {
+            eligibleLongshot.push(item);
+          }
+        } else if (ev > 0) {
           if (!passesMaxOdds) item.evFilterNote = "賠率>35略過";
           else if (!passesProb) item.evFilterNote = "勝率<8%略過";
         }
+      }
+    });
+
+    // 正值博策略：按 EV 由高至低只保留前 2 匹（其中第 1 名為覆盤唯一獨贏+位置投注對象）
+    eligiblePositive.sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999));
+    eligiblePositive.forEach((item, rankIdx) => {
+      if (rankIdx < 2) {
+        item.isPositiveEv = true;
+        item.positiveEvRank = rankIdx + 1;
+        item.isTopPositiveEv = rankIdx === 0;
+        item.isStrongValue = item.winProb >= STRONG_VALUE_MIN_PROB;
+      } else {
+        item.evFilterNote = "僅取前2高EV";
+      }
+    });
+
+    // 半冷高值博策略：按 EV 由高至低保留前 3 匹
+    eligibleLongshot.sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999));
+    eligibleLongshot.forEach((item, rankIdx) => {
+      if (rankIdx < 3) {
+        item.isLongshotValue = true;
+        item.longshotRank = rankIdx + 1;
       }
     });
   }

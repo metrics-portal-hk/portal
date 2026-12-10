@@ -312,6 +312,22 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertAlmostEqual(p1 + p2, 1.0, places=3)
         self.assertGreater(race["horses"][1]["ev_snapshot"]["expected_value"], 0.0)
 
+        # 驗證正值博率只保留 EV 最高前 2 匹（第 3 匹即使 EV > 0 亦設為 False）
+        race_cap = {
+            "going_category": "fast",
+            "horses": [
+                {"saddle_no": 1, "scratched": False, "win_odds": 2.0, "model_features": {"rating_score": 70, "form_score": 70, "running_sectional_fast_score": 68, "vet_pedigree_fast_score": 76, "going_fast_score": 68, "pace_matrix_fast_going_score": 68, "trackwork_score": 68, "draw_distance_score": 68}},
+                {"saddle_no": 2, "scratched": False, "win_odds": 12.0, "model_features": {"rating_score": 60, "form_score": 60, "running_sectional_fast_score": 60, "vet_pedigree_fast_score": 76, "going_fast_score": 60, "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60}},
+                {"saddle_no": 3, "scratched": False, "win_odds": 15.0, "model_features": {"rating_score": 60, "form_score": 60, "running_sectional_fast_score": 60, "vet_pedigree_fast_score": 76, "going_fast_score": 60, "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60}},
+                {"saddle_no": 4, "scratched": False, "win_odds": 18.0, "model_features": {"rating_score": 60, "form_score": 60, "running_sectional_fast_score": 60, "vet_pedigree_fast_score": 76, "going_fast_score": 60, "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60}},
+            ],
+        }
+        recalculate_race_ev(race_cap)
+        pos_saddles = [h["saddle_no"] for h in race_cap["horses"] if h["ev_snapshot"]["is_positive_ev"]]
+        top1_saddles = [h["saddle_no"] for h in race_cap["horses"] if h["ev_snapshot"]["is_top_positive_ev"]]
+        self.assertEqual(pos_saddles, [3, 4])
+        self.assertEqual(top1_saddles, [4])
+
     def test_weight_presets_and_practical_opt_default(self) -> None:
         self.assertEqual(DEFAULT_SOFTMAX_TEMP, 6.5)
         self.assertEqual(
@@ -571,6 +587,14 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         )
         self.assertTrue(mod_fake["fake_drop_guard"])
         self.assertLess(mod_fake["module_score"], 55.0)
+
+    def test_auth_module_uses_salted_sha256_only(self) -> None:
+        auth_text = Path("web/js/auth.js").read_text(encoding="utf-8")
+        self.assertIn("crypto.subtle.digest", auth_text)
+        self.assertIn("42765d48a445075d3f3741fd0dfe4e2f", auth_text)
+        self.assertIn("87644c8c8fc20cab0afc90969999c5b5", auth_text)
+        self.assertNotIn("username:", auth_text)
+        self.assertNotIn("pwd:", auth_text)
 
     def test_connections_rail_draw_and_layoff_analyzer(self) -> None:
         self.assertEqual(clean_person_name("周俊樂 (-2)"), "周俊樂")

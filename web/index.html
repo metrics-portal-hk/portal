@@ -5,19 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#003366" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003366' stroke='%23D4AF37' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='14' font-weight='bold' fill='%23D4AF37' font-family='sans-serif'>HK</text></svg>" />
-  <title>香港賽馬賠率與值博率分析儀表板 | HKJC Analytics</title>
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261210l" />
-  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261210l" />
+  <title>Workspace Portal - Sign In</title>
+  <link rel="stylesheet" href="./css/auth.css?v=20261210m" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261210m" />
+  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261210m" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     try {
-      if (localStorage.getItem("hkjc_excel_stealth_v1") === "1") {
+      var hasSess = !!(localStorage.getItem("hkjc_portal_auth_v1") || sessionStorage.getItem("hkjc_portal_auth_v1"));
+      if (hasSess && localStorage.getItem("hkjc_excel_stealth_v1") === "1") {
         document.documentElement.classList.add("excel-stealth-preload");
       }
     } catch (e) {}
   </script>
 </head>
-<body>
+<body class="auth-locked">
+  <!-- 三級權限前端登入鎖（SHA-256 驗證，嚴禁明文） -->
+  <div id="authGateOverlay" class="auth-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="authPortalTitle">
+    <div class="auth-card">
+      <div class="auth-card-brand">
+        <span class="auth-brand-mark">WP</span>
+        <div>
+          <h2 id="authPortalTitle">Workspace Portal</h2>
+          <p>請輸入帳號密碼以存取分析工作區</p>
+        </div>
+      </div>
+
+      <form id="authLoginForm" class="auth-form" autocomplete="on">
+        <div class="auth-field">
+          <label for="authUsername">用戶名稱</label>
+          <input id="authUsername" class="auth-input" type="text" autocomplete="username" placeholder="輸入用戶名稱" required />
+        </div>
+
+        <div class="auth-field">
+          <label for="authPassword">密碼</label>
+          <div class="auth-pwd-wrap">
+            <input id="authPassword" class="auth-input" type="password" autocomplete="current-password" placeholder="輸入密碼" required />
+            <button id="authTogglePwd" type="button" class="auth-pwd-toggle" aria-label="顯示密碼">顯示</button>
+          </div>
+        </div>
+
+        <div class="auth-remember-row">
+          <label class="auth-remember-label">
+            <input id="authRememberCheck" type="checkbox" checked />
+            <span>保持登入 7 天</span>
+          </label>
+        </div>
+
+        <p id="authErrorBox" class="auth-error hidden" role="alert"></p>
+
+        <button id="authSubmitBtn" type="submit" class="auth-submit-btn">登入系統</button>
+      </form>
+
+      <div class="auth-divider">或</div>
+      <button id="authPreviewBtn" type="button" class="auth-preview-btn">訪客預覽（免登入）</button>
+    </div>
+  </div>
   <!-- Excel 扮工模式頂部介面（僅於 body.excel-stealth 顯示） -->
   <div id="excelChromeTop" class="excel-chrome-top" aria-label="Excel 扮工模式工具列">
     <div class="excel-titlebar">
@@ -32,6 +75,7 @@
       <div class="excel-titlebar-right">
         <button id="excelRefreshBtn" type="button" class="excel-top-btn" title="重新載入最新數據">↻ 更新</button>
         <button id="excelExitStealthBtn" type="button" class="excel-top-btn excel-exit-btn" title="退出扮工模式（Alt+E 或連按兩次 Esc）">✕ 退出扮工模式</button>
+        <button id="excelAuthActionBtn" type="button" class="excel-top-btn" title="登出帳號">登出</button>
       </div>
     </div>
 
@@ -88,9 +132,9 @@
         <div class="excel-ribbon-row">
           <label class="excel-ctl-label" for="excelPresetSelect">公式集</label>
           <select id="excelPresetSelect" class="excel-select" aria-label="模型權重模式">
-            <option value="practical_opt">實戰優選 (8維預設)</option>
-            <option value="form_focus">著重近況 (8維近況)</option>
-            <option value="going_focus">著重場地 (8維場地)</option>
+            <option value="practical_opt">實戰優選</option>
+            <option value="form_focus">著重近況</option>
+            <option value="going_focus">著重場地</option>
           </select>
         </div>
         <div class="excel-ribbon-row">
@@ -170,15 +214,19 @@
           <button id="ghTokenBtn" class="btn btn-ghost-dark hidden" type="button" title="管理本機瀏覽器儲存的 GitHub Token">
             設定 Token
           </button>
-          <button id="stealthToggleBtn" class="btn btn-ghost-dark btn-stealth-toggle" type="button" title="一鍵切換 Excel 扮工模式（快捷鍵：Alt+E 或連按兩次 Esc）">
-            📊 扮工模式
-          </button>
         </div>
+        <button id="stealthToggleBtn" class="btn btn-ghost-dark btn-stealth-toggle" type="button" title="一鍵切換 Excel 扮工模式（快捷鍵：Alt+E 或連按兩次 Esc）">
+          📊 扮工模式
+        </button>
 
         <div class="meta-pill" id="dataModeBadge">載入中...</div>
         <div class="meta-pill meta-odds-time num" id="oddsUpdatedBadge">賠率更新：--</div>
+        <div class="meta-pill auth-role-pill" id="authRoleBadge">--</div>
         <button id="reloadBtn" class="btn btn-secondary" type="button" title="重新讀取最新數據">
           重載數據
+        </button>
+        <button id="authActionBtn" class="btn btn-ghost-dark" type="button" title="登出帳號並返回登入頁面">
+          登出
         </button>
       </div>
     </div>
@@ -258,8 +306,8 @@
           <h3>排位表與值博率總覽</h3>
           <div class="filter-pills" id="filterPills">
             <button type="button" class="pill active" data-filter="all">全部馬匹</button>
-            <button type="button" class="pill" data-filter="positive">正值博 (EV &gt; 0%, 勝率 ≥ 8%, 賠率 ≤ 35)</button>
-            <button type="button" class="pill" data-filter="longshot">半冷高值博 (EV ≥ 15%, 6 ≤ 賠率 ≤ 35)</button>
+            <button type="button" class="pill" data-filter="positive">正值博 (EV &gt; 0%・最高前 2 匹)</button>
+            <button type="button" class="pill" data-filter="longshot">半冷高值博 (EV ≥ 15%・最高前 3 匹)</button>
             <button type="button" class="pill" data-filter="signals" id="signalsFilterPill">有異動訊號馬匹</button>
           </div>
           <button type="button" id="hideLowProbBtn" class="pill pill-toggle" aria-pressed="false" title="一鍵收合模型估算勝率低於 5% 的馬匹">
@@ -459,6 +507,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261210l"></script>
+  <script type="module" src="./js/app.js?v=20261210m"></script>
 </body>
 </html>
