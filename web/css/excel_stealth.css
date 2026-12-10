@@ -165,13 +165,45 @@ body.excel-stealth .excel-chrome-top {
   font-weight: 700;
 }
 
-.excel-menu-hint {
+.excel-menu-right {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.excel-menu-hint {
   font-size: 11px;
   color: rgba(255, 255, 255, 0.85);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.excel-inline-reload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.excel-inline-reload:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.excel-inline-reload.is-spinning {
+  animation: spinReload360 0.65s linear infinite;
 }
 
 /* 3. 功能區 Ribbon Bar */
@@ -450,15 +482,74 @@ body.excel-stealth .race-table tbody tr:hover td:not(.excel-row-num) {
   background: #F9FBF9 !important;
 }
 
-/* 隱藏所有賽馬花俏徽章、皇冠、進度條、彩色圓章 */
+/* 扮工模式下還原靜態格線，停用正常模式之粘性陰影與手機 5 欄裁切 */
+body.excel-stealth .sticky-col-check,
+body.excel-stealth .sticky-col-saddle,
+body.excel-stealth .sticky-col-horse {
+  position: static !important;
+  box-shadow: none !important;
+}
+
+body.excel-stealth .col-mobile-only,
+body.excel-stealth .mobile-saddle-chip {
+  display: none !important;
+}
+
+body.excel-stealth .col-mobile-hide {
+  display: table-cell !important;
+}
+
+/* 隱藏所有賽馬花俏徽章、皇冠、進度條、彩色圓章與微型走勢圖 */
 body.excel-stealth .signal-tags-row,
 body.excel-stealth .badge-jt-ace,
 body.excel-stealth .badge-hot,
 body.excel-stealth .badge-strong-value,
 body.excel-stealth .badge-longshot,
 body.excel-stealth .actual-rank-badge,
+body.excel-stealth .odds-sparkline,
+body.excel-stealth .odds-drop-mini,
 body.excel-stealth .prob-bar-bg {
   display: none !important;
+}
+
+body.excel-stealth .row-expand-chevron {
+  font-size: 10px;
+  color: #797775;
+}
+
+body.excel-stealth .horse-detail-row > td {
+  background: #FAFAFA !important;
+  padding: 10px 14px !important;
+  border: 1px solid #D4D4D4 !important;
+}
+
+body.excel-stealth .drawer-col,
+body.excel-stealth .drawer-incident-text {
+  background: #FFFFFF !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 0 !important;
+}
+
+body.excel-stealth .drawer-bar-fill {
+  background: #217346 !important;
+}
+
+body.excel-stealth .r0-header {
+  background: #F3F2F1 !important;
+  border-bottom: 1px solid #D4D4D4 !important;
+  padding: 8px 12px !important;
+}
+
+body.excel-stealth .r0-title-wrap h2 {
+  color: #217346 !important;
+  font-size: 13.5px !important;
+}
+
+body.excel-stealth .r0-strat-chip {
+  background: #F3F2F1 !important;
+  color: #212121 !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 0 !important;
 }
 
 body.excel-stealth .saddle-badge {
@@ -805,7 +896,7 @@ body.excel-stealth .excel-sheet-bar {
   border-left: 1px solid #D4D4D4;
 }
 
-/* 手機窄螢幕下維持真正試算表橫向格線檢視（覆寫正常模式的卡片排版） */
+/* 手機窄螢幕下維持真正試算表橫向格線檢視 */
 @media (max-width: 768px) {
   body.excel-stealth .excel-ribbon-deco,
   body.excel-stealth .excel-qat-btn,
@@ -815,37 +906,22 @@ body.excel-stealth .excel-sheet-bar {
     display: none !important;
   }
 
-  body.excel-stealth .race-table,
-  body.excel-stealth .race-table thead,
-  body.excel-stealth .race-table tbody,
-  body.excel-stealth .race-table tr,
-  body.excel-stealth .race-table th,
-  body.excel-stealth .race-table td {
-    display: revert !important;
+  body.excel-stealth .col-mobile-only,
+  body.excel-stealth .mobile-saddle-chip {
+    display: none !important;
   }
 
-  body.excel-stealth .race-table thead {
-    display: table-header-group !important;
+  body.excel-stealth .col-mobile-hide {
+    display: table-cell !important;
   }
 
-  body.excel-stealth .race-table tbody {
-    display: table-row-group !important;
-  }
-
-  body.excel-stealth .race-table tr {
-    display: table-row !important;
-    border: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
+  body.excel-stealth .race-table {
+    min-width: 960px !important;
   }
 
   body.excel-stealth .race-table td,
   body.excel-stealth .race-table th {
-    display: table-cell !important;
-  }
-
-  body.excel-stealth .race-table td::before {
-    content: none !important;
-    display: none !important;
+    padding: 4px 7px !important;
+    font-size: 12px !important;
   }
 }

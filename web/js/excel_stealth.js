@@ -1,23 +1,44 @@
 /**
  * Excel 扮工模式（Office Stealth Mode）控制器
  * - 一鍵切換與快捷鍵（Alt + E / 連按兩次 Esc）
- * - localStorage 狀態記憶
- * - Excel 功能區下拉選單、底部 R1_Data..RN_Data 工作表分頁同步
- * - 儲存格點擊綠框選取、名稱方塊 (A1) 與公式列 (fx) 動態更新
- * - 儲存格紅／橘小三角批註懸停黃色批註框
+ * - localStorage 狀態記憶 + 動態切換瀏覽器分頁標題與 Favicon（Excel 綠圖示 / HKJC 藍金 / 中性鎖定）
+ * - 鍵盤方向鍵（↑/↓/←/→）移動綠色儲存格選取框，即時同步名稱方塊 (A1) 與公式列 (fx)（非 admin 嚴禁洩露權重百分比）
+ * - 底部工作表分頁包含 Overview (R0) 與 R1_Data..RN_Data（訪客鎖定 R3+）
+ * - 頂部工具列內嵌「↻」重載圖示（所有角色皆可使用）
  */
 
-import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261210m";
+import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211a";
 
 const STEALTH_STORAGE_KEY = "hkjc_excel_stealth_v1";
 const NORMAL_PAGE_TITLE = "香港賽馬賠率與值博率分析儀表板 | HKJC Analytics";
 const EXCEL_PAGE_TITLE = "Q4_Performance_Matrix_2026.xlsx - Excel";
+
+const FAVICON_NEUTRAL =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='bold' fill='%23E2E8F0' font-family='sans-serif'%3EWP%3C/text%3E%3C/svg%3E";
+const FAVICON_HKJC =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23003366' stroke='%23D4AF37' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13.5' font-weight='bold' fill='%23D4AF37' font-family='sans-serif'%3EHK%3C/text%3E%3C/svg%3E";
+const FAVICON_EXCEL =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23217346'/%3E%3Crect x='17' y='5' width='11' height='22' rx='1' fill='%23339966' opacity='0.65'/%3E%3Cpath d='M8 10 L17 22 M17 10 L8 22' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E";
 
 function escHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
+}
+
+function setFavicon(uri) {
+  let link = document.getElementById("appFavicon") || document.querySelector("link[rel~='icon']");
+  if (!link) {
+    link = document.createElement("link");
+    link.id = "appFavicon";
+    link.rel = "icon";
+    link.type = "image/svg+xml";
+    document.head.appendChild(link);
+  }
+  if (link.getAttribute("href") !== uri) {
+    link.setAttribute("href", uri);
+  }
 }
 
 export function initExcelStealthController({
@@ -40,7 +61,7 @@ export function initExcelStealthController({
 
   const toggleBtn = document.getElementById("stealthToggleBtn");
   const exitBtn = document.getElementById("excelExitStealthBtn");
-  const refreshBtn = document.getElementById("excelRefreshBtn");
+  const inlineReloadBtn = document.getElementById("excelInlineReloadBtn");
   const racedaySelect = document.getElementById("excelRacedaySelect");
   const goingSelect = document.getElementById("excelGoingSelect");
   const presetSelect = document.getElementById("excelPresetSelect");
@@ -56,23 +77,36 @@ export function initExcelStealthController({
   const paceMiniEl = document.getElementById("excelPaceMini");
   const commentBox = document.getElementById("excelCommentBox");
   const raceTable = document.getElementById("raceTable");
+  const r0Section = document.getElementById("r0OverviewSection");
+
+  let latestCanViewWeights = false;
+
+  function syncFaviconAndTitle({ preserveTitle = false } = {}) {
+    const isAuthLocked = document.body.classList.contains("auth-locked");
+    if (isAuthLocked) {
+      document.title = AUTH_SIGNIN_TITLE;
+      setFavicon(FAVICON_NEUTRAL);
+      return;
+    }
+    if (!preserveTitle) {
+      document.title = isStealth ? EXCEL_PAGE_TITLE : NORMAL_PAGE_TITLE;
+    }
+    setFavicon(isStealth ? FAVICON_EXCEL : FAVICON_HKJC);
+  }
 
   function applyStealthClass(enabled, { preserveTitle = false } = {}) {
     isStealth = Boolean(enabled);
     const isAuthLocked = document.body.classList.contains("auth-locked");
     document.body.classList.toggle("excel-stealth", isStealth);
     document.documentElement.classList.remove("excel-stealth-preload");
-    if (!preserveTitle && !isAuthLocked) {
-      document.title = isStealth ? EXCEL_PAGE_TITLE : NORMAL_PAGE_TITLE;
-    } else if (isAuthLocked) {
-      document.title = AUTH_SIGNIN_TITLE;
-    }
+
+    syncFaviconAndTitle({ preserveTitle: preserveTitle || isAuthLocked });
 
     if (!isStealth && commentBox) {
       commentBox.classList.add("hidden");
     }
 
-    if (!preserveTitle) {
+    if (!preserveTitle && !isAuthLocked) {
       try {
         localStorage.setItem(STEALTH_STORAGE_KEY, isStealth ? "1" : "0");
       } catch {
@@ -83,7 +117,7 @@ export function initExcelStealthController({
 
   function syncTitleForAuth() {
     if (document.body.classList.contains("auth-locked")) {
-      document.title = AUTH_SIGNIN_TITLE;
+      syncFaviconAndTitle();
       return;
     }
     let stored = false;
@@ -100,21 +134,76 @@ export function initExcelStealthController({
     applyStealthClass(!isStealth);
   }
 
-  // 初始化套用上次記憶模式（未登入前不覆蓋 Sign In 標題）
+  function getActiveStealthTable() {
+    if (r0Section && !r0Section.classList.contains("hidden")) {
+      return document.getElementById("r0Table");
+    }
+    return raceTable;
+  }
+
+  function clearAllActiveCells() {
+    document.querySelectorAll(".excel-cell-active").forEach((el) => el.classList.remove("excel-cell-active"));
+  }
+
+  function selectCell(cell) {
+    if (!cell) return;
+    clearAllActiveCells();
+    cell.classList.add("excel-cell-active");
+
+    const tr = cell.closest("tr");
+    const colLetter =
+      cell.dataset.excelCol ||
+      (() => {
+        const idx = Array.from(tr?.children || []).indexOf(cell);
+        return idx >= 1 ? String.fromCharCode(64 + idx) : "A";
+      })();
+    const rowNum = tr?.dataset?.excelRow || "1";
+    let fxVal = cell.dataset.excelFx || cell.textContent.trim().replace(/\s+/g, " ");
+    // 防護：非 admin 角色確保公式列絕不顯示任何權重百分比設定
+    if (!latestCanViewWeights && /WEIGHT|PRESET_PCT/i.test(fxVal)) {
+      fxVal = cell.textContent.trim().replace(/\s+/g, " ");
+    }
+
+    if (nameBox) nameBox.value = `${colLetter}${rowNum}`;
+    if (formulaInput) formulaInput.value = fxVal;
+  }
+
+  function getNavigableGrid(tbl) {
+    if (!tbl) return [];
+    const dataRows = Array.from(
+      tbl.querySelectorAll("tbody tr.horse-main-row:not(.hidden), tbody tr.r0-row:not(.hidden)")
+    );
+    return dataRows
+      .map((row) =>
+        Array.from(row.children).filter(
+          (td) =>
+            td.tagName === "TD" &&
+            !td.classList.contains("excel-row-num") &&
+            Boolean(td.dataset.excelCol) &&
+            td.offsetParent !== null
+        )
+      )
+      .filter((cells) => cells.length > 0);
+  }
+
+  // 初始化套用上次記憶模式（未登入前嚴格保持中性 Sign In 標題與中性圖示）
   applyStealthClass(isStealth, { preserveTitle: document.body.classList.contains("auth-locked") });
 
-  // 1. 按鈕事件綁定
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => applyStealthClass(true));
   }
   if (exitBtn) {
     exitBtn.addEventListener("click", () => applyStealthClass(false));
   }
-  if (refreshBtn) {
-    refreshBtn.addEventListener("click", () => onRefreshData());
+  if (inlineReloadBtn) {
+    inlineReloadBtn.addEventListener("click", () => {
+      if (typeof onRefreshData === "function") {
+        onRefreshData(inlineReloadBtn);
+      }
+    });
   }
 
-  // 2. 快捷鍵：Alt + E 或 連按兩次 Esc (420ms 內) 瞬間無縫切換
+  // 快捷鍵：Alt + E / 連按兩次 Esc 切換扮工模式；扮工模式下方向鍵移動儲存格
   let lastEscTime = 0;
   document.addEventListener("keydown", (e) => {
     if (document.body.classList.contains("auth-locked")) return;
@@ -124,7 +213,6 @@ export function initExcelStealthController({
       return;
     }
     if (e.key === "Escape") {
-      // 若正在開著 Token 彈窗則優先讓彈窗處理
       const tokenModal = document.getElementById("tokenModal");
       if (tokenModal && !tokenModal.classList.contains("hidden")) {
         return;
@@ -137,10 +225,60 @@ export function initExcelStealthController({
       } else {
         lastEscTime = now;
       }
+      return;
+    }
+
+    // Excel 扮工模式鍵盤方向鍵導覽
+    if (
+      isStealth &&
+      !e.altKey &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight")
+    ) {
+      const activeTag = document.activeElement?.tagName;
+      const isReadonlyBar =
+        document.activeElement === nameBox || document.activeElement === formulaInput;
+      if (!isReadonlyBar && (activeTag === "INPUT" || activeTag === "SELECT" || activeTag === "TEXTAREA")) {
+        return;
+      }
+
+      const tbl = getActiveStealthTable();
+      const grid = getNavigableGrid(tbl);
+      if (grid.length === 0) return;
+
+      e.preventDefault();
+      const curCell = tbl.querySelector("td.excel-cell-active");
+      let curR = 0;
+      let curC = 0;
+      if (curCell) {
+        for (let r = 0; r < grid.length; r += 1) {
+          const c = grid[r].indexOf(curCell);
+          if (c !== -1) {
+            curR = r;
+            curC = c;
+            break;
+          }
+        }
+      }
+
+      let nextR = curR;
+      let nextC = curC;
+      if (e.key === "ArrowUp") nextR = Math.max(0, curR - 1);
+      else if (e.key === "ArrowDown") nextR = Math.min(grid.length - 1, curR + 1);
+      else if (e.key === "ArrowLeft") nextC = Math.max(0, curC - 1);
+      else if (e.key === "ArrowRight") nextC = Math.min(grid[nextR].length - 1, curC + 1);
+
+      nextC = Math.min(nextC, grid[nextR].length - 1);
+      const nextCell = grid[nextR]?.[nextC];
+      if (nextCell) {
+        selectCell(nextCell);
+        nextCell.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
     }
   });
 
-  // 3. Excel Ribbon 控制項事件回傳給主控制器
+  // Excel Ribbon 控制項事件
   if (racedaySelect) {
     racedaySelect.addEventListener("change", (e) => onSelectRaceday(e.target.value));
   }
@@ -163,32 +301,19 @@ export function initExcelStealthController({
     sortSelect.addEventListener("change", (e) => onSelectSort(e.target.value));
   }
 
-  // 4. 點擊排位表任一儲存格：亮起經典 #217346 綠框並同步名稱方塊 (A1) 與公式列 (fx)
-  if (raceTable) {
-    raceTable.addEventListener("click", (e) => {
+  // 表格儲存格點擊選取與批註懸停（同時支援 #raceTable 與 #r0OverviewSection）
+  const bindTableCellHandlers = (containerEl) => {
+    if (!containerEl) return;
+    containerEl.addEventListener("click", (e) => {
       if (!isStealth) return;
       const cell = e.target.closest("td[data-excel-col], th");
       if (!cell || cell.classList.contains("excel-row-num") || cell.classList.contains("excel-row-num-th")) {
         return;
       }
       if (cell.closest("tr.excel-col-letters")) return;
-
-      raceTable.querySelectorAll(".excel-cell-active").forEach((el) => el.classList.remove("excel-cell-active"));
-      cell.classList.add("excel-cell-active");
-
-      const tr = cell.closest("tr");
-      const colLetter = cell.dataset.excelCol || (() => {
-        const idx = Array.from(tr.children).indexOf(cell);
-        return idx >= 1 ? String.fromCharCode(64 + idx) : "A";
-      })();
-      const rowNum = tr?.dataset?.excelRow || "1";
-      const fxVal = cell.dataset.excelFx || cell.textContent.trim().replace(/\s+/g, " ");
-
-      if (nameBox) nameBox.value = `${colLetter}${rowNum}`;
-      if (formulaInput) formulaInput.value = fxVal;
+      selectCell(cell);
     });
 
-    // 5. 懸停含紅／橘小三角批註之儲存格時，顯示經典黃色 Excel 批註框
     const showComment = (cell, evt) => {
       if (!isStealth || !commentBox) return;
       const note = cell.getAttribute("data-excel-note");
@@ -203,7 +328,7 @@ export function initExcelStealthController({
       commentBox.style.top = `${Math.max(pad, y)}px`;
     };
 
-    raceTable.addEventListener("mousemove", (e) => {
+    containerEl.addEventListener("mousemove", (e) => {
       if (!isStealth || !commentBox) return;
       const cell = e.target.closest("td.excel-has-note");
       if (cell) {
@@ -213,17 +338,21 @@ export function initExcelStealthController({
       }
     });
 
-    raceTable.addEventListener("mouseleave", () => {
+    containerEl.addEventListener("mouseleave", () => {
       if (commentBox) commentBox.classList.add("hidden");
     });
-  }
+  };
 
-  // 6. 供主控制器在資料或狀態變動時呼叫的同步 API
+  bindTableCellHandlers(raceTable);
+  bindTableCellHandlers(r0Section);
+
   function syncFromApp({
     caps = null,
     racedaysHtml,
     currentFile,
+    raceday = null,
     races,
+    currentRaceNo = 1,
     currentRace,
     activeGoingCat,
     presetKey,
@@ -232,10 +361,10 @@ export function initExcelStealthController({
     hideLowProb,
     sortMode,
     evaluatedList,
+    oddsTimeText = "",
   }) {
     const canViewAllRacedays = caps ? Boolean(caps.canViewAllRacedays) : true;
-    const canManageData = caps ? Boolean(caps.canManageData) : true;
-    const canViewWeights = caps ? Boolean(caps.canViewWeights) : true;
+    latestCanViewWeights = caps ? Boolean(caps.canViewWeights) : true;
     const maxAllowedRaceNo = caps?.maxAllowedRaceNo ?? Infinity;
 
     if (racedaySelect && typeof racedaysHtml === "string") {
@@ -243,13 +372,10 @@ export function initExcelStealthController({
       if (currentFile) racedaySelect.value = currentFile;
       racedaySelect.disabled = !canViewAllRacedays;
     }
-    if (refreshBtn) {
-      refreshBtn.classList.toggle("hidden", !canManageData);
-    }
     if (dynamicCheck) {
       const dynSpan = dynamicCheck.closest(".excel-check-label")?.querySelector("span");
       if (dynSpan) {
-        dynSpan.textContent = canViewWeights ? "動態修正係數 (30% 落飛)" : "動態修正係數 (落飛)";
+        dynSpan.textContent = latestCanViewWeights ? "動態修正係數 (30% 落飛)" : "動態修正係數 (落飛)";
       }
     }
     if (goingSelect && activeGoingCat) {
@@ -271,24 +397,32 @@ export function initExcelStealthController({
       sortSelect.value = sortMode;
     }
 
-    if (currentRace) {
+    const timeSuffix = oddsTimeText ? ` | ${oddsTimeText}` : "";
+    if (currentRaceNo === 0) {
+      if (raceInfoStripEl) {
+        raceInfoStripEl.textContent = `Overview (R0) | ${raceday?.date || ""} ${raceday?.venue_name || ""}${timeSuffix}`;
+      }
+      if (paceMiniEl) {
+        paceMiniEl.textContent = "全日焦點總覽";
+      }
+    } else if (currentRace) {
       const postStr = currentRace.post_time || currentRace.start_time || "";
       const railStr = currentRace.rail_code ? `Rail ${currentRace.rail_code}` : currentRace.surface || "";
       if (raceInfoStripEl) {
-        raceInfoStripEl.textContent = `R${currentRace.race_no}_Data | ${currentRace.distance_m}m ${currentRace.race_class} | ${railStr}${postStr ? ` | ${postStr}` : ""}`;
+        raceInfoStripEl.textContent = `R${currentRace.race_no}_Data | ${currentRace.distance_m}m ${currentRace.race_class} | ${railStr}${postStr ? ` | ${postStr}` : ""}${timeSuffix}`;
       }
       if (paceMiniEl) {
         paceMiniEl.textContent = currentRace.pace_forecast?.projected_pace || "正常步速";
       }
     }
 
-    // 底部工作表分頁：R1_Data, R2_Data, ...（訪客預覽第 3 場起標示 🔒 並禁止切換）
+    // 底部工作表分頁：最左側納入 Overview (R0)＋ R1_Data..RN_Data（訪客鎖定 R3 起）
     if (sheetTabsEl && Array.isArray(races)) {
-      const curNo = currentRace?.race_no || 1;
-      sheetTabsEl.innerHTML = races
+      const overviewBtnHtml = `<button type="button" class="excel-sheet-tab ${currentRaceNo === 0 ? "active" : ""}" data-excel-race="0" title="全日焦點總覽（R0）">Overview</button>`;
+      const raceTabsHtml = races
         .map((r) => {
           const isLocked = Number(r.race_no) > maxAllowedRaceNo;
-          const active = !isLocked && r.race_no === curNo ? "active" : "";
+          const active = !isLocked && r.race_no === currentRaceNo ? "active" : "";
           const suffix = isLocked ? " 🔒" : r.is_finished ? "" : "*";
           const title = isLocked
             ? "權限僅開放頭兩場查看"
@@ -297,25 +431,39 @@ export function initExcelStealthController({
         })
         .join("");
 
+      sheetTabsEl.innerHTML = overviewBtnHtml + raceTabsHtml;
+
       sheetTabsEl.querySelectorAll(".excel-sheet-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           const rno = Number(btn.dataset.excelRace);
-          if (rno !== curNo || rno > maxAllowedRaceNo) onSelectRaceNo(rno);
+          if (rno !== currentRaceNo || rno > maxAllowedRaceNo) onSelectRaceNo(rno);
         });
       });
     }
 
-    // 底部狀態列計數摘要（模擬 Excel 狀態列）
-    if (statusSummaryEl && Array.isArray(evaluatedList)) {
-      const active = evaluatedList.filter((x) => !x.horse.scratched);
-      const posCount = active.filter((x) => x.isPositiveEv).length;
-      statusSummaryEl.textContent = `計數: ${active.length} 筆 | 正偏差: ${posCount} 筆 | 就緒`;
+    if (statusSummaryEl) {
+      if (currentRaceNo === 0) {
+        const r0RowsCount = document.querySelectorAll("#r0Table tbody tr.r0-row").length;
+        statusSummaryEl.textContent = `工作表: Overview | 焦點: ${r0RowsCount} 筆 | 就緒`;
+      } else if (Array.isArray(evaluatedList)) {
+        const active = evaluatedList.filter((x) => !x.horse.scratched);
+        const posCount = active.filter((x) => x.isPositiveEv).length;
+        statusSummaryEl.textContent = `計數: ${active.length} 筆 | 正偏差: ${posCount} 筆 | 就緒`;
+      }
     }
 
-    // 每次重繪表格後預設選中 L2（首列值博率公式）或重置公式列
-    if (nameBox && formulaInput && currentRace) {
-      nameBox.value = "L2";
-      formulaInput.value = "=ROUND(EV_CALC(I2,J2),2)";
+    if (nameBox && formulaInput) {
+      if (currentRaceNo === 0) {
+        const firstR0Cell = document.querySelector("#r0Table tbody tr.r0-row td[data-excel-col='G']");
+        if (firstR0Cell) selectCell(firstR0Cell);
+        else {
+          nameBox.value = "A1";
+          formulaInput.value = "=OVERVIEW_SUMMARY()";
+        }
+      } else if (currentRace) {
+        nameBox.value = "L2";
+        formulaInput.value = "=ROUND(EV_CALC(I2,J2),2)";
+      }
     }
   }
 

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#003366" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003366' stroke='%23D4AF37' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='14' font-weight='bold' fill='%23D4AF37' font-family='sans-serif'>HK</text></svg>" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='bold' fill='%23E2E8F0' font-family='sans-serif'%3EWP%3C/text%3E%3C/svg%3E" />
   <title>Workspace Portal - Sign In</title>
-  <link rel="stylesheet" href="./css/auth.css?v=20261210m" />
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261210m" />
-  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261210m" />
+  <link rel="stylesheet" href="./css/auth.css?v=20261211a" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261211a" />
+  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261211a" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     try {
@@ -73,7 +73,6 @@
       </div>
       <div class="excel-titlebar-center" id="excelWorkbookTitle">Q4_Performance_Matrix_2026.xlsx - Excel</div>
       <div class="excel-titlebar-right">
-        <button id="excelRefreshBtn" type="button" class="excel-top-btn" title="重新載入最新數據">↻ 更新</button>
         <button id="excelExitStealthBtn" type="button" class="excel-top-btn excel-exit-btn" title="退出扮工模式（Alt+E 或連按兩次 Esc）">✕ 退出扮工模式</button>
         <button id="excelAuthActionBtn" type="button" class="excel-top-btn" title="登出帳號">登出</button>
       </div>
@@ -88,7 +87,10 @@
       <span class="excel-menu-tab">資料</span>
       <span class="excel-menu-tab">檢閱</span>
       <span class="excel-menu-tab">檢視</span>
-      <span class="excel-menu-hint" id="excelRaceInfoStrip">Sheet1 | Ready</span>
+      <span class="excel-menu-right">
+        <span class="excel-menu-hint" id="excelRaceInfoStrip">Sheet1 | Ready</span>
+        <button id="excelInlineReloadBtn" type="button" class="excel-inline-reload" title="重新載入最新數據" aria-label="重新載入最新數據">↻</button>
+      </span>
     </div>
 
     <div class="excel-ribbon">
@@ -203,13 +205,8 @@
         </label>
 
         <div class="fetch-control-group">
-          <select id="fetchModeSelect" class="select-input select-fetch-mode" aria-label="數據提取模式">
-            <option value="odds-only" selected>更新即時賠率</option>
-            <option value="results-only">更新賽後覆盤</option>
-            <option value="full">抓取完整排位</option>
-          </select>
-          <button id="manualFetchBtn" class="btn btn-fetch" type="button" title="手動觸發本地或雲端爬蟲更新數據">
-            手動提取數據
+          <button id="manualFetchBtn" class="btn btn-fetch" type="button" title="透過本地後端或 GitHub Actions 即時更新獨贏與位置賠率">
+            更新即時賠率
           </button>
           <button id="ghTokenBtn" class="btn btn-ghost-dark hidden" type="button" title="管理本機瀏覽器儲存的 GitHub Token">
             設定 Token
@@ -218,21 +215,31 @@
         <button id="stealthToggleBtn" class="btn btn-ghost-dark btn-stealth-toggle" type="button" title="一鍵切換 Excel 扮工模式（快捷鍵：Alt+E 或連按兩次 Esc）">
           📊 扮工模式
         </button>
-
-        <div class="meta-pill" id="dataModeBadge">載入中...</div>
-        <div class="meta-pill meta-odds-time num" id="oddsUpdatedBadge">賠率更新：--</div>
-        <div class="meta-pill auth-role-pill" id="authRoleBadge">--</div>
-        <button id="reloadBtn" class="btn btn-secondary" type="button" title="重新讀取最新數據">
-          重載數據
-        </button>
         <button id="authActionBtn" class="btn btn-ghost-dark" type="button" title="登出帳號並返回登入頁面">
           登出
         </button>
       </div>
     </div>
 
+    <div class="topbar-meta-strip" aria-label="數據與系統狀態">
+      <span class="meta-text" id="dataModeBadge">載入中...</span>
+      <span class="meta-sep" aria-hidden="true">|</span>
+      <span class="meta-odds-wrap">
+        <span class="meta-text meta-odds-time num" id="oddsUpdatedBadge">賠率更新：--</span>
+        <button id="inlineReloadBtn" class="btn-inline-reload" type="button" title="重新載入最新數據" aria-label="重新載入最新數據">↻</button>
+      </span>
+      <span id="nextRaceCountdownSep" class="meta-sep hidden" aria-hidden="true">|</span>
+      <span id="nextRaceCountdown" class="meta-text meta-countdown hidden" aria-live="polite"></span>
+      <span class="meta-sep" aria-hidden="true">|</span>
+      <span class="meta-text auth-role-text" id="authRoleBadge">--</span>
+    </div>
+
     <nav class="race-tabs-bar" aria-label="場次切換">
-      <div class="race-tabs-inner" id="raceTabs"></div>
+      <div class="race-tabs-wrap">
+        <button id="raceTabsPrev" class="race-tabs-arrow race-tabs-arrow-prev hidden" type="button" aria-label="向左捲動場次">‹</button>
+        <div class="race-tabs-inner" id="raceTabs"></div>
+        <button id="raceTabsNext" class="race-tabs-arrow race-tabs-arrow-next hidden" type="button" aria-label="向右捲動場次">›</button>
+      </div>
     </nav>
   </header>
 
@@ -240,8 +247,11 @@
     <!-- 錯誤／提示橫幅 -->
     <div id="statusBanner" class="status-banner hidden" role="status"></div>
 
+    <!-- R0 全日焦點總覽 -->
+    <section id="r0OverviewSection" class="card r0-section hidden" aria-label="全日焦點總覽"></section>
+
     <!-- 本場賽事條件與情境模擬列 -->
-    <section class="card race-header-card">
+    <section id="raceHeaderCard" class="card race-header-card">
       <div class="race-header-main">
         <div>
           <div class="race-title-row">
@@ -300,7 +310,7 @@
     <section id="raceQuickBrief" class="card quick-brief-bar" aria-label="本場速覽摘要"></section>
 
     <!-- 主排位表與值博率總表 -->
-    <section class="card table-card">
+    <section id="raceTableCard" class="card table-card">
       <div class="table-toolbar">
         <div class="toolbar-left">
           <h3>排位表與值博率總覽</h3>
@@ -330,7 +340,7 @@
       </div>
 
       <div class="table-hint">
-        提示：點選左側核取方塊選擇 <strong>2 至 4 匹馬</strong> 展開並排深度對比；所有獨贏與位置賠率均為香港賽馬會官方唯讀數據。
+        提示：點擊任一馬匹列即可展開單駒 8 維分項、賠率軌跡與完整訊號抽屜；勾選左側核取方塊可展開 <strong>2 至 4 匹馬</strong> 並排深度對比；所有賠率皆為香港賽馬會官方唯讀數據。
       </div>
 
       <div class="table-scroll">
@@ -353,18 +363,19 @@
             </tr>
             <tr>
               <th class="excel-row-num-th" aria-hidden="true">1</th>
-              <th class="col-check">對比</th>
-              <th class="col-num">馬號</th>
-              <th class="col-horse">馬名／騎練</th>
-              <th class="col-num">檔／磅</th>
-              <th class="col-rating">評分（對比上次贏馬）</th>
-              <th class="col-form">近 6 仗賽績</th>
-              <th class="col-style">跑法風格</th>
-              <th class="col-going">擅長場地</th>
-              <th class="col-odds">獨贏／位置賠率</th>
+              <th class="col-check sticky-col-check col-mobile-hide">對比</th>
+              <th class="col-num col-saddle sticky-col-saddle col-mobile-hide">馬號</th>
+              <th class="col-horse sticky-col-horse">馬名／騎練</th>
+              <th class="col-num col-mobile-hide">檔／磅</th>
+              <th class="col-rating col-mobile-hide">評分（對比上次贏馬）</th>
+              <th class="col-form col-mobile-hide">近 6 仗賽績</th>
+              <th class="col-style col-mobile-hide">跑法風格</th>
+              <th class="col-going col-mobile-hide">擅長場地</th>
+              <th class="col-odds">賠率＋走勢</th>
               <th class="col-num">模型勝率</th>
-              <th class="col-num">合理賠率</th>
+              <th class="col-num col-mobile-hide">合理賠率</th>
               <th class="col-ev">值博率 (EV)</th>
+              <th class="col-mobile-only col-mobile-tags">核心標籤</th>
             </tr>
           </thead>
           <tbody id="raceTableBody"></tbody>
@@ -507,6 +518,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261210m"></script>
+  <script type="module" src="./js/app.js?v=20261211a"></script>
 </body>
 </html>

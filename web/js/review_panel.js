@@ -6,7 +6,7 @@
  * - 半冷高值博策略（篩選上限前 3 名；保留馬匹全投）：每匹 $10 獨贏 ＋ $50 位置（每匹 $60，最多 $180）
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261210m";
+import { evaluateRace } from "./ev_engine.js?v=20261211a";
 
 const UNIT_STAKE = 10; // 香港賽馬會每注 $10 基本單位
 

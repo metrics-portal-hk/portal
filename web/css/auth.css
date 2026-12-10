@@ -10,7 +10,7 @@ body.auth-locked #compareDock,
 body.auth-locked #excelSheetBar,
 body.auth-locked #excelCommentBox,
 body.auth-locked #tokenModal,
-body.auth-locked #badgeTooltipPopover,
+body.auth-locked #r0OverviewSection,
 body.auth-locked .footer {
   display: none !important;
 }
@@ -241,26 +241,26 @@ body.auth-locked {
   color: #0F172A;
 }
 
-/* 登入後角色標籤與管理按鈕權限隔離 */
-.auth-role-pill.role-admin {
-  background: rgba(212, 175, 55, 0.22);
-  border-color: #D4AF37;
+/* 登入後角色標籤與管理按鈕權限隔離（注意：inlineReloadBtn 開放予所有角色） */
+.auth-role-text.role-admin {
   color: #FDE68A;
+  font-weight: 700;
 }
 
-.auth-role-pill.role-standard {
-  background: rgba(255, 255, 255, 0.14);
-  color: #E2E8F0;
+.auth-role-text.role-standard {
+  color: #E2EEFA;
 }
 
-.auth-role-pill.role-preview {
-  background: rgba(148, 163, 184, 0.22);
+.auth-role-text.role-preview {
   color: #CBD5E1;
 }
 
 body.role-no-manage .fetch-control-group,
-body.role-no-manage #ghTokenBtn,
-body.role-no-manage #excelRefreshBtn {
+body.role-no-manage #ghTokenBtn {
+  display: none !important;
+}
+
+body.role-hide-weights .drawer-weight-pct {
   display: none !important;
 }
 

@@ -10,11 +10,8 @@ const GH_REPO = "portal";
 const GH_WORKFLOW_FILE = "hkjc-auto-update.yml";
 const GH_BRANCH = "main";
 
-const MODE_LABELS = {
-  "odds-only": "更新即時賠率",
-  "results-only": "更新賽後覆盤",
-  full: "抓取完整排位",
-};
+const FIXED_FETCH_MODE = "odds-only";
+const FIXED_MODE_LABEL = "更新即時賠率";
 
 /**
  * 判斷目前頁面是否運行於本地伺服器或區網 IP
@@ -55,7 +52,6 @@ export function clearGhPat() {
 }
 
 export function initManualFetchController({
-  modeSelectEl,
   fetchBtnEl,
   tokenBtnEl,
   modalEl,
@@ -72,11 +68,12 @@ export function initManualFetchController({
   let pollTimer = null;
   let pendingTriggerAfterToken = false;
 
-  function setBusyState(busy, label = "手動提取數據") {
+  function setBusyState(busy, label = FIXED_MODE_LABEL) {
     isBusy = busy;
-    fetchBtnEl.disabled = busy;
-    modeSelectEl.disabled = busy;
-    fetchBtnEl.textContent = label;
+    if (fetchBtnEl) {
+      fetchBtnEl.disabled = busy;
+      fetchBtnEl.textContent = label;
+    }
   }
 
   function updateTokenButtonLabel() {
@@ -116,9 +113,9 @@ export function initManualFetchController({
     }
   }
 
-  async function triggerLocalFetch(mode) {
-    const modeLabel = MODE_LABELS[mode] || mode;
-    setBusyState(true, "本地提取中...");
+  async function triggerLocalFetch(mode = FIXED_FETCH_MODE) {
+    const modeLabel = FIXED_MODE_LABEL;
+    setBusyState(true, "更新賠率中...");
     onStatus(`正在本地背景執行「${modeLabel}」...`, "info");
 
     try {
@@ -166,14 +163,14 @@ export function initManualFetchController({
     }
   }
 
-  async function triggerGitHubActionsFetch(mode) {
+  async function triggerGitHubActionsFetch(mode = FIXED_FETCH_MODE) {
     const token = getSavedGhPat();
     if (!token) {
       openTokenModal(true);
       return;
     }
 
-    const modeLabel = MODE_LABELS[mode] || mode;
+    const modeLabel = FIXED_MODE_LABEL;
     setBusyState(true, "雲端觸發中...");
     onStatus(`正在透過 GitHub Actions 觸發「${modeLabel}」...`, "info");
 
@@ -207,7 +204,7 @@ export function initManualFetchController({
         throw new Error(errBody.message || `GitHub API 回傳 HTTP ${resp.status}`);
       }
 
-      setBusyState(true, "雲端提取中（約 1–2 分鐘）...");
+      setBusyState(true, "雲端更新中（約 1–2 分鐘）...");
       onStatus(`已觸發雲端工作流程（${modeLabel}），將每 15 秒檢查進度，完成後自動重載數據...`, "info");
 
       let pollCount = 0;
@@ -219,7 +216,7 @@ export function initManualFetchController({
         if (pollCount > maxPolls) {
           stopPolling();
           setBusyState(false);
-          onStatus("雲端工作流程執行時間較長，請稍後點擊「重載數據」查看更新。", "info");
+          onStatus("雲端工作流程執行時間較長，請稍後點擊賠率時間旁的「↻」重新載入。", "info");
           return;
         }
 
@@ -247,7 +244,7 @@ export function initManualFetchController({
           if (matched.conclusion === "success") {
             onStatus("雲端工作流程已完成，正在載入最新賽馬數據...", "info");
             await onDataUpdated();
-            onStatus(`數據已更新（雲端完成：${modeLabel}；若 GitHub Pages 快取尚未同步，可於 30 秒後再點「重載數據」）`, "success");
+            onStatus(`數據已更新（雲端完成：${modeLabel}；若 GitHub Pages 快取尚未同步，可於 30 秒後再點「↻」重載）`, "success");
           } else {
             onStatus(
               `雲端提取未成功（狀態：${matched.conclusion || "failed"}），請至 GitHub Actions 查看紀錄。`,
@@ -264,15 +261,16 @@ export function initManualFetchController({
     }
   }
 
-  fetchBtnEl.addEventListener("click", () => {
-    if (isBusy) return;
-    const mode = modeSelectEl.value || "odds-only";
-    if (localMode) {
-      triggerLocalFetch(mode);
-    } else {
-      triggerGitHubActionsFetch(mode);
-    }
-  });
+  if (fetchBtnEl) {
+    fetchBtnEl.addEventListener("click", () => {
+      if (isBusy) return;
+      if (localMode) {
+        triggerLocalFetch(FIXED_FETCH_MODE);
+      } else {
+        triggerGitHubActionsFetch(FIXED_FETCH_MODE);
+      }
+    });
+  }
 
   if (tokenBtnEl) {
     tokenBtnEl.addEventListener("click", () => openTokenModal(false));
@@ -290,7 +288,7 @@ export function initManualFetchController({
     const shouldRun = pendingTriggerAfterToken;
     closeTokenModal();
     if (shouldRun && !isBusy) {
-      triggerGitHubActionsFetch(modeSelectEl.value || "odds-only");
+      triggerGitHubActionsFetch(FIXED_FETCH_MODE);
     } else {
       onStatus("已將 GitHub Token 安全儲存於本機瀏覽器 localStorage。", "success");
     }

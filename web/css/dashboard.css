@@ -57,8 +57,24 @@ body {
   padding-bottom: 72px;
 }
 
-.num, td.col-num, td.col-odds, td.col-ev, .kpi-value, .odds-input {
+.num,
+td.col-num,
+td.col-odds,
+td.col-ev,
+.kpi-value,
+.race-table,
+.r0-table,
+.review-section,
+.compare-section,
+.bet-tracker-section,
+.horse-drawer-grid,
+.meta-countdown,
+.race-tab-sub {
   font-variant-numeric: tabular-nums;
+}
+
+.r0-mode-hidden {
+  display: none !important;
 }
 
 .hidden {
@@ -78,41 +94,41 @@ body {
 .topbar-inner {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 8px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand-badge {
   background: var(--gold);
   color: var(--navy);
   font-weight: 800;
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: 0.06em;
-  padding: 5px 9px;
-  border-radius: 6px;
+  padding: 4px 8px;
+  border-radius: 5px;
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #FFFFFF;
 }
 
 .brand-sub {
-  margin: 1px 0 0;
-  font-size: 12px;
+  margin: 0;
+  font-size: 11.5px;
   color: #B8D0E8;
 }
 
@@ -187,25 +203,108 @@ body {
   font-size: 12.5px;
 }
 
-.meta-pill {
+/* 頂部去膠囊無框狀態列 ＋ 內嵌 ↻ 重載 ＋ 倒數 T-5 呼吸燈 */
+.topbar-meta-strip {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 3px 20px 6px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
   font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--navy-soft);
-  border: 1px solid #2A5B8C;
-  color: #D6E4F0;
+  color: #B8D0E8;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-.meta-pill.mode-live {
-  background: rgba(212, 175, 55, 0.14);
-  border-color: rgba(212, 175, 55, 0.65);
-  color: #F5E1A4;
+.meta-sep {
+  color: rgba(255, 255, 255, 0.28);
+  user-select: none;
 }
 
-.meta-pill.meta-odds-time {
-  background: rgba(0, 85, 165, 0.38);
-  border-color: #4A89C7;
-  color: #E2EFFA;
+.meta-text {
+  font-size: 12px;
+  color: #C2D6EA;
+  line-height: 1.3;
+}
+
+.meta-text.mode-live {
+  color: #E2EEFA;
+}
+
+.meta-odds-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-inline-reload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #E2EEFA;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-inline-reload:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--gold);
+  color: #FFFFFF;
+}
+
+.btn-inline-reload.is-spinning {
+  animation: spinReload360 0.65s linear infinite;
+}
+
+@keyframes spinReload360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.meta-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #E2EEFA;
+}
+
+.meta-countdown.is-t5-live {
+  color: #FDE68A;
+  font-weight: 700;
+}
+
+.t5-breathing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F59E0B;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+  animation: t5Breathe 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes t5Breathe {
+  0% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 0 5px rgba(245, 158, 11, 0);
+  }
+  100% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
 }
 
 .badge-hot {
@@ -244,29 +343,75 @@ body {
   border-top: 1px solid var(--navy-border);
 }
 
-.race-tabs-inner {
+.race-tabs-wrap {
+  position: relative;
   max-width: 1440px;
   margin: 0 auto;
+}
+
+.race-tabs-inner {
   padding: 0 20px;
   display: flex;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+.race-tabs-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.race-tabs-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  z-index: 6;
+  border: none;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.race-tabs-arrow-prev {
+  left: 0;
+  background: linear-gradient(90deg, rgba(0, 38, 77, 0.95) 55%, rgba(0, 38, 77, 0));
+}
+
+.race-tabs-arrow-next {
+  right: 0;
+  background: linear-gradient(270deg, rgba(0, 38, 77, 0.95) 55%, rgba(0, 38, 77, 0));
 }
 
 .race-tab {
+  position: relative;
   border: none;
   background: transparent;
   color: #C7D9EC;
-  padding: 9px 14px;
+  padding: 6px 11px;
+  min-width: 72px;
   cursor: pointer;
   font-family: inherit;
-  font-size: 13px;
-  border-bottom: 3px solid transparent;
+  font-size: 12.5px;
+  border-bottom: 2px solid transparent;
   white-space: nowrap;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1px;
+}
+
+.race-tab-r0 {
+  min-width: 76px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  margin-right: 2px;
 }
 
 .race-tab:hover {
@@ -281,14 +426,59 @@ body {
   background: rgba(0, 85, 165, 0.5);
 }
 
+.race-tab-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
 .race-tab-sub {
-  font-size: 11px;
+  font-size: 10.5px;
   color: #9BB8D6;
   font-weight: 400;
 }
 
 .race-tab.active .race-tab-sub {
   color: #F5E1A4;
+}
+
+.tab-status-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.tab-status-dot.fin {
+  background: rgba(148, 163, 184, 0.72);
+}
+
+.tab-status-dot.wait {
+  background: #38BDF8;
+}
+
+.tab-signal-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tab-signal-dot.sig-gold {
+  background: var(--gold);
+  box-shadow: 0 0 0 1px rgba(0, 38, 77, 0.45);
+}
+
+.tab-signal-dot.sig-green {
+  background: #22C55E;
+  box-shadow: 0 0 0 1px rgba(0, 38, 77, 0.45);
+}
+
+.tab-lock {
+  font-size: 10px;
 }
 
 /* 主容器與卡片 */
@@ -601,10 +791,11 @@ body {
   color: #075985;
 }
 
-/* 排位異動標籤（降班首戰 / 增縮程 / 配備異動） */
+/* 排位異動標籤（色彩分層：高飽和留給決策訊號，其餘低飽和統一細字） */
 .signal-tags-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
   margin-top: 4px;
 }
@@ -612,11 +803,38 @@ body {
 .sig-badge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 4px;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 600;
   white-space: nowrap;
+}
+
+.sig-muted {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+
+.sig-muted-gold {
+  background: #FAF6EA;
+  color: #785B12;
+  border-color: #E2D5A5;
+}
+
+.sig-more-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  color: #334155;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.sig-hot {
+  font-weight: 700;
 }
 
 .badge-class-drop {
@@ -1414,10 +1632,391 @@ body {
   background: #f8fafc;
 }
 
-.col-check { width: 46px; text-align: center !important; }
+.col-check { width: 42px; text-align: center !important; }
+.col-saddle { width: 44px; }
 .col-num { text-align: right !important; }
-.col-odds { width: 110px; }
+.col-odds { width: 132px; }
 .col-ev { width: 130px; text-align: right !important; }
+
+.col-mobile-only,
+.mobile-saddle-chip {
+  display: none;
+}
+
+/* 排位表左側馬號／馬名橫向捲動固定 */
+.sticky-col-check {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+}
+
+.sticky-col-saddle {
+  position: sticky;
+  left: 42px;
+  z-index: 4;
+}
+
+.sticky-col-horse {
+  position: sticky;
+  left: 86px;
+  z-index: 4;
+  box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.08);
+}
+
+.race-table th.sticky-col-check,
+.race-table th.sticky-col-saddle,
+.race-table th.sticky-col-horse {
+  background: #F8FAFC;
+  z-index: 5;
+}
+
+.race-table tbody tr.horse-main-row td.sticky-col-check,
+.race-table tbody tr.horse-main-row td.sticky-col-saddle,
+.race-table tbody tr.horse-main-row td.sticky-col-horse {
+  background: #FFFFFF;
+}
+
+.race-table tbody tr.horse-main-row.row-positive td.sticky-col-check,
+.race-table tbody tr.horse-main-row.row-positive td.sticky-col-saddle,
+.race-table tbody tr.horse-main-row.row-positive td.sticky-col-horse {
+  background: #F7FEF9;
+}
+
+.race-table tbody tr.horse-main-row.row-strong-value td.sticky-col-check,
+.race-table tbody tr.horse-main-row.row-strong-value td.sticky-col-saddle,
+.race-table tbody tr.horse-main-row.row-strong-value td.sticky-col-horse {
+  background: #F3F8FD;
+}
+
+.race-table tbody tr.horse-main-row.row-longshot td.sticky-col-check,
+.race-table tbody tr.horse-main-row.row-longshot td.sticky-col-saddle,
+.race-table tbody tr.horse-main-row.row-longshot td.sticky-col-horse {
+  background: var(--ev-high-bg);
+}
+
+.race-table tbody tr.horse-main-row:hover td.sticky-col-check,
+.race-table tbody tr.horse-main-row:hover td.sticky-col-saddle,
+.race-table tbody tr.horse-main-row:hover td.sticky-col-horse {
+  background: #F1F5F9;
+}
+
+/* 賠率走勢線 (Inline SVG Sparkline) */
+.odds-readonly-win {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.odds-sparkline {
+  width: 44px;
+  height: 16px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.odds-drop-mini {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #15803D;
+  background: #DCFCE7;
+  padding: 0 4px;
+  border-radius: 3px;
+  line-height: 1.35;
+}
+
+.odds-drop-mini.is-sharp {
+  color: #8A6508;
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+}
+
+/* 單駒展開明細抽屜 (Row Accordion) */
+.horse-main-row {
+  cursor: pointer;
+}
+
+.row-expand-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  font-size: 11px;
+  color: #64748B;
+  flex-shrink: 0;
+}
+
+.horse-main-row.row-expanded .row-expand-chevron {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.horse-detail-row > td {
+  background: #F8FAFC;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.horse-detail-row:hover > td {
+  background: #F8FAFC !important;
+}
+
+.horse-drawer-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1.15fr;
+  gap: 14px;
+}
+
+.drawer-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.drawer-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--navy);
+}
+
+.drawer-score-summary {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.drawer-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.drawer-bar-row {
+  display: grid;
+  grid-template-columns: 126px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.drawer-bar-label {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drawer-weight-pct {
+  color: var(--text-muted);
+  font-size: 10.5px;
+  margin-left: 2px;
+}
+
+.drawer-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.drawer-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.drawer-bar-fill.bar-high { background: #15803D; }
+.drawer-bar-fill.bar-mid { background: #0055A5; }
+.drawer-bar-fill.bar-low { background: #94A3B8; }
+
+.drawer-bar-val {
+  text-align: right;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.drawer-odds-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+  margin-bottom: 8px;
+}
+
+.drawer-spark-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-kv {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.drawer-sub-head {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 7px 0 4px;
+}
+
+.drawer-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.drawer-signals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drawer-signal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.drawer-signal-desc {
+  color: var(--text-secondary);
+}
+
+.drawer-incident-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 6px 8px;
+}
+
+.drawer-meta-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.drawer-muted {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+@keyframes rowJumpFlash {
+  0% { box-shadow: inset 0 0 0 2px var(--gold); background: #FEF9E7; }
+  100% { box-shadow: none; }
+}
+
+.row-jump-flash > td {
+  animation: rowJumpFlash 1.5s ease-out;
+}
+
+/* R0 全日焦點總覽區塊 */
+.r0-section {
+  overflow: hidden;
+}
+
+.r0-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.r0-title-wrap h2 {
+  margin: 0;
+  font-size: 16.5px;
+  color: var(--navy);
+}
+
+.r0-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.r0-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.r0-table {
+  min-width: 720px;
+}
+
+.r0-row {
+  cursor: pointer;
+}
+
+.r0-race-pill {
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.r0-dist-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.r0-horse-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.r0-strat-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.r0-strat-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.r0-strat-pos { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.r0-strat-ls { background: var(--gold-bg); color: var(--gold-text); border: 1px solid var(--gold); }
+.r0-strat-model { background: var(--accent-bg); color: var(--navy); border: 1px solid #BFDBFE; }
+
+.r0-lock-notice {
+  padding: 10px 16px;
+  background: #F8FAFC;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: #475569;
+  font-weight: 600;
+}
 
 .saddle-badge {
   display: inline-flex;
@@ -2113,7 +2712,8 @@ body {
   }
   .charts-grid,
   .podium-grid,
-  .review-strategies-grid {
+  .review-strategies-grid,
+  .horse-drawer-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -2124,15 +2724,21 @@ body {
   }
 
   .topbar-inner {
-    padding: 10px 12px;
-    gap: 10px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .topbar-meta-strip {
+    padding: 4px 12px 6px;
+    gap: 6px;
+    font-size: 11px;
   }
 
   .topbar-controls {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 8px;
+    gap: 6px;
   }
 
   .control-group {
@@ -2148,11 +2754,6 @@ body {
     gap: 6px;
   }
 
-  .fetch-control-group .select-fetch-mode {
-    flex: 1;
-    min-width: 125px;
-  }
-
   .fetch-control-group .btn-fetch {
     flex: 1;
     white-space: nowrap;
@@ -2164,10 +2765,8 @@ body {
     min-width: 0;
   }
 
-  .meta-pill {
-    font-size: 11px;
-    padding: 4px 8px;
-    text-align: center;
+  .race-tabs-inner {
+    padding: 0 12px;
   }
 
   .container {
@@ -2203,119 +2802,128 @@ body {
     justify-content: space-between;
   }
 
-  /* 手機版卡片式排位列表：完全免除大幅橫向滑動 */
-  .table-scroll {
-    overflow-x: visible;
+  /* 手機精簡視圖：僅保留 5 個核心欄位（馬號/馬名、賠率+走勢、勝率、EV、核心標籤） */
+  .col-mobile-hide {
+    display: none !important;
   }
 
-  .race-table {
-    min-width: 0;
+  .col-mobile-only {
+    display: table-cell !important;
+  }
+
+  .mobile-saddle-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 3px;
+    border-radius: 4px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .race-table:not(.r0-table) {
+    min-width: 0 !important;
     width: 100%;
-    display: block;
   }
 
-  .race-table thead {
+  .race-table:not(.r0-table) th,
+  .race-table:not(.r0-table) td {
+    padding: 6px 4px;
+    font-size: 11.5px;
+  }
+
+  .race-table:not(.r0-table) th.sticky-col-horse,
+  .race-table:not(.r0-table) td.sticky-col-horse {
+    left: 0 !important;
+    min-width: 96px;
+    max-width: 118px;
+  }
+
+  .race-table:not(.r0-table) .cell-horse .signal-tags-row {
     display: none;
   }
 
-  .race-table tbody {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 10px;
-    background: var(--bg);
+  .race-table:not(.r0-table) .horse-name-line {
+    font-size: 12px;
+    gap: 3px;
   }
 
-  .race-table tbody tr {
-    display: grid;
-    grid-template-columns: 28px 36px 1fr auto;
-    grid-template-areas:
-      "check saddle horse ev"
-      "odds odds odds odds"
-      "draw draw rating rating"
-      "prob prob prob fair"
-      "style style going going"
-      "form form form form";
-    gap: 8px 8px;
-    align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 11px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .race-table tbody tr.row-strong-value {
-    border-color: var(--gold);
-    background: #F3F8FD;
-  }
-
-  .race-table tbody tr.row-longshot {
-    border-color: var(--ev-high-border);
-    background: var(--ev-high-bg);
-  }
-
-  .race-table td {
-    border: none;
-    padding: 0;
-    text-align: left !important;
-    width: auto !important;
-  }
-
-  .race-table td.col-check { grid-area: check; }
-  .race-table td.cell-saddle { grid-area: saddle; }
-  .race-table td.cell-horse { grid-area: horse; min-width: 0; }
-  .race-table td.cell-ev { grid-area: ev; text-align: right !important; }
-  .race-table td.cell-draw { grid-area: draw; }
-  .race-table td.cell-odds {
-    grid-area: odds;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 6px;
-    border-top: 1px dashed var(--border);
-  }
-  .race-table td.cell-rating { grid-area: rating; }
-  .race-table td.cell-prob { grid-area: prob; }
-  .race-table td.cell-fair { grid-area: fair; text-align: right !important; }
-  .race-table td.cell-style { grid-area: style; }
-  .race-table td.cell-going { grid-area: going; text-align: right !important; }
-  .race-table td.cell-form { grid-area: form; justify-self: start; }
-
-  .race-table td.cell-prob::before,
-  .race-table td.cell-fair::before,
-  .race-table td.cell-rating::before,
-  .race-table td.cell-draw::before {
-    content: attr(data-label);
-    display: block;
+  .race-table:not(.r0-table) .horse-sub-line {
     font-size: 10.5px;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-bottom: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .prob-cell {
-    align-items: flex-start;
+  .race-table:not(.r0-table) .col-odds {
+    width: auto;
   }
 
-  .prob-bar-bg {
-    width: 56px;
+  .race-table:not(.r0-table) .odds-sparkline {
+    width: 30px;
+    height: 13px;
   }
 
-  .odds-input {
-    width: 64px;
+  .race-table:not(.r0-table) .odds-win-val {
     font-size: 13px;
   }
 
-  .pla-odds-line {
-    margin-top: 0;
-    white-space: nowrap;
+  .race-table:not(.r0-table) .col-ev {
+    width: auto;
   }
 
-  .form-strip {
+  .race-table:not(.r0-table) .ev-value {
+    font-size: 12px;
+  }
+
+  .race-table:not(.r0-table) .ev-delta-line {
+    font-size: 9.5px;
+    white-space: normal;
+  }
+
+  .race-table:not(.r0-table) .ev-sub {
+    display: none;
+  }
+
+  .race-table:not(.r0-table) .prob-bar-bg {
+    width: 38px;
+  }
+
+  .mobile-tags-stack {
+    display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    gap: 3px;
+    max-width: 78px;
+  }
+
+  .race-table:not(.r0-table) .horse-detail-row > td {
+    padding: 8px 6px;
+  }
+
+  .horse-drawer-grid {
+    position: sticky;
+    left: 6px;
+    width: calc(100vw - 36px);
+    max-width: calc(100vw - 36px);
+    box-sizing: border-box;
+    gap: 8px;
+  }
+
+  .drawer-bar-row {
+    grid-template-columns: 98px 1fr 30px;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .pla-odds-line {
+    margin-top: 1px;
+    white-space: nowrap;
+    font-size: 10.5px;
   }
 
   .podium-item {
@@ -2326,7 +2934,6 @@ body {
     padding: 8px 12px;
   }
 
-  /* 並排對比內的 2x2 矩陣表保留順暢局部滑動 */
   .compare-section .table-scroll {
     overflow-x: auto;
   }

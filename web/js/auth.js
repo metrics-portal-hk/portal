@@ -172,8 +172,8 @@ export function initAuthController({ onAuthenticated, onLoggedOut }) {
       excelAuthActionBtn.title = btnTitle;
     }
     if (roleBadgeEl) {
-      roleBadgeEl.textContent = caps.label;
-      roleBadgeEl.className = `meta-pill auth-role-pill role-${caps.role}`;
+      roleBadgeEl.textContent = `角色：${caps.label}`;
+      roleBadgeEl.className = `meta-text auth-role-text role-${caps.role}`;
     }
   }
 

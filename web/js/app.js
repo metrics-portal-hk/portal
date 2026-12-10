@@ -1,6 +1,7 @@
 /**
  * 香港賽馬賠率與值博率分析 WebApp 主控制器
  * 嚴格遵守前後端分離規範：僅透過 fetch 讀取 data/latest_raceday.json 與 data/index.json
+ * P1–P3：無框頂部狀態列與時間旁 ↻ 重載、60 秒靜默輪詢、R0 全日焦點、單駒明細抽屜、開跑倒數與 T-5 呼吸燈
  */
 
 import {
@@ -10,45 +11,22 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261210m";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261210m";
-import { renderComparePanel } from "./compare_panel.js?v=20261210m";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261210m";
-import { initManualFetchController } from "./manual_fetch.js?v=20261210m";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261210m";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261210m";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261210m";
+} from "./ev_engine.js?v=20261211a";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211a";
+import { renderComparePanel } from "./compare_panel.js?v=20261211a";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261211a";
+import { initManualFetchController } from "./manual_fetch.js?v=20261211a";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211a";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261211a";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211a";
+import { renderR0Overview } from "./overview_panel.js?v=20261211a";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
   dynamicModule: "hkjc_dynamic_module_v1",
 };
 
-function loadInitialPresetKey() {
-  const saved = loadJsonStorage(STORAGE_KEYS.preset, DEFAULT_PRESET_KEY);
-  return WEIGHT_PRESETS.some((p) => p.key === saved) ? saved : DEFAULT_PRESET_KEY;
-}
-
-const state = {
-  caps: getRoleCapabilities("preview"),
-  indexData: null,
-  dataset: null,
-  currentFile: "../data/latest_raceday.json",
-  currentRaceNo: 1,
-  goingOverride: null, // null = 依該場官方場地，或 'fast' / 'slow'
-  presetKey: loadInitialPresetKey(),
-  useDynamicModule: Boolean(loadJsonStorage(STORAGE_KEYS.dynamicModule, false)),
-  temperature: DEFAULT_TEMPERATURE,
-  filterMode: "all",
-  hideLowProb: false,
-  sortMode: "saddle_no",
-  selectedSaddles: new Set(),
-  matrixMetric: "avg_rank",
-};
-
-function getActiveWeights() {
-  return getPresetByKey(state.presetKey).weights;
-}
+const AUTO_REFRESH_INTERVAL_MS = 60_000;
 
 function loadJsonStorage(key, fallback) {
   try {
@@ -67,8 +45,54 @@ function saveJsonStorage(key, value) {
   }
 }
 
+function loadInitialPresetKey() {
+  const saved = loadJsonStorage(STORAGE_KEYS.preset, DEFAULT_PRESET_KEY);
+  return WEIGHT_PRESETS.some((p) => p.key === saved) ? saved : DEFAULT_PRESET_KEY;
+}
+
+const state = {
+  caps: getRoleCapabilities("preview"),
+  indexData: null,
+  dataset: null,
+  currentFile: "../data/latest_raceday.json",
+  currentRaceNo: 1, // 0 = R0 全日焦點；1..N = 單場次
+  goingOverride: null,
+  presetKey: loadInitialPresetKey(),
+  useDynamicModule: Boolean(loadJsonStorage(STORAGE_KEYS.dynamicModule, false)),
+  temperature: DEFAULT_TEMPERATURE,
+  filterMode: "all",
+  hideLowProb: false,
+  sortMode: "saddle_no",
+  selectedSaddles: new Set(),
+  expandedSaddles: new Set(),
+  matrixMetric: "avg_rank",
+  autoRefreshTimer: null,
+  countdownTimer: null,
+  lastDataStamp: "",
+  isReloading: false,
+};
+
+function getActiveWeights() {
+  return getPresetByKey(state.presetKey).weights;
+}
+
+function getDatasetStamp(ds) {
+  if (!ds) return "";
+  const rdTs = ds.raceday?.odds_updated_at || "";
+  const genTs = ds.generated_at || "";
+  const raceStamps = (ds.races || [])
+    .map((r) => `${r.race_no}:${r.is_finished ? 1 : 0}:${r.odds_updated_at || ""}`)
+    .join(",");
+  return `${rdTs}|${genTs}|${raceStamps}`;
+}
+
+function hasUnfinishedRaces(ds = state.dataset) {
+  return Boolean((ds?.races || []).some((r) => !r.is_finished));
+}
+
 function showBanner(msg, type = "info") {
   const el = document.getElementById("statusBanner");
+  if (!el) return;
   if (!msg) {
     el.classList.add("hidden");
     return;
@@ -96,15 +120,160 @@ async function fetchJsonNoCache(url) {
   return resp.json();
 }
 
-async function loadIndexAndDataset(targetFile = null) {
-  showBanner("正在載入香港賽馬會真實賽事數據...", false);
+/**
+ * 計算距離最近一場未開跑賽事的倒數資訊（純函式，便於精準驗證 T-5 邏輯）
+ */
+export function computeNextRaceCountdown(dataset, nowMs = Date.now()) {
+  const races = dataset?.races || [];
+  const rdDate = dataset?.raceday?.date;
+  if (!rdDate || !races.some((r) => !r.is_finished)) return null;
+
+  const unfinished = races.filter((r) => !r.is_finished);
+  const parsed = [];
+  for (const r of unfinished) {
+    const postRaw = String(r.post_time || r.start_time || "").trim();
+    const match = postRaw.match(/^(\d{1,2}):(\d{2})/);
+    if (!match) continue;
+    const hh = match[1].padStart(2, "0");
+    const mm = match[2];
+    const targetMs = Date.parse(`${rdDate}T${hh}:${mm}:00+08:00`);
+    if (Number.isNaN(targetMs)) continue;
+    parsed.push({
+      raceNo: r.race_no,
+      postTime: `${hh}:${mm}`,
+      diffMs: targetMs - nowMs,
+    });
+  }
+  if (parsed.length === 0) return null;
+
+  // 優先挑選尚未開跑（diffMs >= 0）之最近一場；若已微幅超時開跑（2 分鐘內）則提示即將開跑
+  const upcoming = parsed.find((x) => x.diffMs >= -120_000);
+  const target = upcoming || (parsed[0].diffMs >= -1800_000 ? parsed[0] : null);
+  if (!target) return null;
+
+  const diffSec = Math.max(0, Math.floor(target.diffMs / 1000));
+  return {
+    raceNo: target.raceNo,
+    postTime: target.postTime,
+    diffSec,
+    isT5: diffSec >= 0 && diffSec <= 300,
+  };
+}
+
+function formatCountdownClock(diffSec) {
+  const s = Math.max(0, Number(diffSec || 0));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  if (hrs > 0) {
+    return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function renderCountdownTick() {
+  const sepEl = document.getElementById("nextRaceCountdownSep");
+  const cdEl = document.getElementById("nextRaceCountdown");
+  if (!sepEl || !cdEl) return;
+
+  if (document.body.classList.contains("auth-locked") || !hasUnfinishedRaces()) {
+    sepEl.classList.add("hidden");
+    cdEl.classList.add("hidden");
+    cdEl.classList.remove("is-t5-live");
+    cdEl.innerHTML = "";
+    return;
+  }
+
+  const info = computeNextRaceCountdown(state.dataset, Date.now());
+  if (!info) {
+    sepEl.classList.add("hidden");
+    cdEl.classList.add("hidden");
+    cdEl.classList.remove("is-t5-live");
+    cdEl.innerHTML = "";
+    return;
+  }
+
+  sepEl.classList.remove("hidden");
+  cdEl.classList.remove("hidden");
+  const clockStr = formatCountdownClock(info.diffSec);
+
+  if (info.isT5) {
+    cdEl.classList.add("is-t5-live");
+    cdEl.innerHTML = `<span class="t5-breathing-dot" aria-hidden="true"></span><span>T-5 高頻追蹤中・距 R${info.raceNo} 開跑 ${clockStr}</span>`;
+  } else {
+    cdEl.classList.remove("is-t5-live");
+    cdEl.textContent = `距 R${info.raceNo} 開跑 ${clockStr}`;
+  }
+}
+
+function stopCountdownTimer() {
+  if (state.countdownTimer) {
+    clearInterval(state.countdownTimer);
+    state.countdownTimer = null;
+  }
+}
+
+function syncCountdownTimer() {
+  stopCountdownTimer();
+  renderCountdownTick();
+  if (!document.body.classList.contains("auth-locked") && hasUnfinishedRaces()) {
+    state.countdownTimer = setInterval(renderCountdownTick, 1000);
+  }
+}
+
+function stopAutoRefreshTimer() {
+  if (state.autoRefreshTimer) {
+    clearInterval(state.autoRefreshTimer);
+    state.autoRefreshTimer = null;
+  }
+  window.__HKJC_AUTO_REFRESH_ACTIVE__ = false;
+}
+
+async function silentAutoRefreshTick() {
+  if (document.body.classList.contains("auth-locked") || state.isReloading) return;
+  if (!hasUnfinishedRaces()) {
+    stopAutoRefreshTimer();
+    return;
+  }
+  try {
+    const fresh = await fetchJsonNoCache(state.currentFile);
+    const nextStamp = getDatasetStamp(fresh);
+    if (!nextStamp || nextStamp === state.lastDataStamp) return;
+
+    state.dataset = fresh;
+    state.lastDataStamp = nextStamp;
+    renderHeaderMeta();
+    renderRaceTabs();
+    renderAllForCurrentRace();
+    syncCountdownTimer();
+    if (!hasUnfinishedRaces()) {
+      stopAutoRefreshTimer();
+    }
+  } catch {
+    // 靜默背景更新遇到單次網路抖動時保持現狀
+  }
+}
+
+function syncAutoRefreshTimer() {
+  stopAutoRefreshTimer();
+  if (document.body.classList.contains("auth-locked") || !hasUnfinishedRaces()) {
+    window.__HKJC_AUTO_REFRESH_ACTIVE__ = false;
+    return;
+  }
+  window.__HKJC_AUTO_REFRESH_ACTIVE__ = true;
+  state.autoRefreshTimer = setInterval(silentAutoRefreshTick, AUTO_REFRESH_INTERVAL_MS);
+}
+
+async function loadIndexAndDataset(targetFile = null, { preserveState = false } = {}) {
+  if (!preserveState) {
+    showBanner("正在載入香港賽馬會真實賽事數據...", false);
+  }
   try {
     state.indexData = await fetchJsonNoCache("../data/index.json");
     let liveRacedays = (state.indexData?.racedays || []).filter(
       (item) => item.data_mode === "live" && item.total_races > 0
     );
 
-    // 非管理員僅能存取最近 1 個賽馬日
     if (!state.caps.canViewAllRacedays && liveRacedays.length > 1) {
       liveRacedays = liveRacedays.slice(0, 1);
     }
@@ -115,22 +284,44 @@ async function loadIndexAndDataset(targetFile = null) {
       fileToLoad = latestFile;
     }
 
+    const prevRaceNo = state.currentRaceNo;
     state.currentFile = fileToLoad;
     state.dataset = await fetchJsonNoCache(fileToLoad);
-    state.selectedSaddles.clear();
-    state.goingOverride = null;
+    state.lastDataStamp = getDatasetStamp(state.dataset);
 
     const races = state.dataset.races || [];
     const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
-    const firstAllowed = races.find((r) => Number(r.race_no) <= maxAllowed) || races[0];
-    state.currentRaceNo = firstAllowed?.race_no || 1;
+
+    if (preserveState) {
+      if (prevRaceNo === 0) {
+        state.currentRaceNo = 0;
+      } else if (
+        prevRaceNo <= maxAllowed &&
+        races.some((r) => r.race_no === prevRaceNo)
+      ) {
+        state.currentRaceNo = prevRaceNo;
+      } else {
+        const firstAllowed = races.find((r) => Number(r.race_no) <= maxAllowed) || races[0];
+        state.currentRaceNo = firstAllowed?.race_no || 1;
+      }
+    } else {
+      state.selectedSaddles.clear();
+      state.expandedSaddles.clear();
+      state.goingOverride = null;
+      const firstAllowed = races.find((r) => Number(r.race_no) <= maxAllowed) || races[0];
+      state.currentRaceNo = firstAllowed?.race_no || 1;
+    }
 
     renderRacedaySelect(liveRacedays);
     renderHeaderMeta();
     renderWeightsPanel();
     renderRaceTabs();
     renderAllForCurrentRace();
-    showBanner("");
+    syncCountdownTimer();
+    syncAutoRefreshTimer();
+    if (!preserveState) {
+      showBanner("");
+    }
   } catch (err) {
     showBanner(
       `無法載入香港賽馬會賽事數據（${err.message}）。請先執行「py -m scraper.run」抓取最新真實賽馬日並透過本地伺服器開啟本頁。`,
@@ -139,11 +330,41 @@ async function loadIndexAndDataset(targetFile = null) {
   }
 }
 
+async function handleInlineReload() {
+  if (state.isReloading || document.body.classList.contains("auth-locked")) return;
+  state.isReloading = true;
+  const btns = [
+    document.getElementById("inlineReloadBtn"),
+    document.getElementById("excelInlineReloadBtn"),
+  ].filter(Boolean);
+  btns.forEach((b) => {
+    b.classList.add("is-spinning");
+    b.disabled = true;
+  });
+
+  const startedAt = Date.now();
+  try {
+    await loadIndexAndDataset(state.currentFile, { preserveState: true });
+  } finally {
+    const elapsed = Date.now() - startedAt;
+    const waitMore = Math.max(0, 420 - elapsed);
+    setTimeout(() => {
+      btns.forEach((b) => {
+        b.classList.remove("is-spinning");
+        b.disabled = false;
+      });
+      state.isReloading = false;
+    }, waitMore);
+  }
+}
+
 function renderRacedaySelect(liveRacedays = null) {
   const select = document.getElementById("racedaySelect");
-  let list = liveRacedays || (state.indexData?.racedays || []).filter(
-    (item) => item.data_mode === "live" && item.total_races > 0
-  );
+  let list =
+    liveRacedays ||
+    (state.indexData?.racedays || []).filter(
+      (item) => item.data_mode === "live" && item.total_races > 0
+    );
   if (!state.caps.canViewAllRacedays && list.length > 1) {
     list = list.slice(0, 1);
   }
@@ -189,21 +410,27 @@ function formatHKDCompact(amount) {
   return `$${n.toLocaleString("zh-HK")}`;
 }
 
+function getLatestOddsTimestampText(race) {
+  const ts = race?.odds_updated_at || state.dataset?.raceday?.odds_updated_at || state.dataset?.generated_at;
+  return formatTimeHK(ts);
+}
+
 function renderOddsTimestamp(race) {
   const el = document.getElementById("oddsUpdatedBadge");
   if (!el) return;
-  const ts = race?.odds_updated_at || state.dataset?.raceday?.odds_updated_at || state.dataset?.generated_at;
-  el.textContent = `賠率更新：${formatTimeHK(ts)}`;
+  el.textContent = `賠率更新：${getLatestOddsTimestampText(race)}`;
 }
 
 function renderHeaderMeta() {
   const badge = document.getElementById("dataModeBadge");
   const count = (state.indexData?.racedays || []).length;
   const retentionDays = state.indexData?.retention_days || 16;
-  badge.className = "meta-pill mode-live";
-  badge.textContent = state.caps.canViewAllRacedays
-    ? `HKJC 真實數據・近 ${retentionDays} 天共 ${Math.max(count, 1)} 個賽馬日`
-    : "HKJC 最新賽馬日數據";
+  if (badge) {
+    badge.className = "meta-text mode-live";
+    badge.textContent = state.caps.canViewAllRacedays
+      ? `HKJC 真實數據 · 近 ${retentionDays} 天共 ${Math.max(count, 1)} 個賽馬日`
+      : "HKJC 最新賽馬日數據";
+  }
 
   renderOddsTimestamp(getCurrentRace());
 
@@ -214,10 +441,54 @@ function renderHeaderMeta() {
   }
 
   const footerUpdated = document.getElementById("footerUpdated");
-  if (state.dataset?.generated_at) {
+  if (footerUpdated && state.dataset?.generated_at) {
     const dt = new Date(state.dataset.generated_at);
     footerUpdated.textContent = `最後更新：${dt.toLocaleString("zh-HK")}`;
   }
+}
+
+function shortenRaceClass(raceClass) {
+  if (!raceClass) return "";
+  return String(raceClass)
+    .replace(/^第([一二三四五])班$/, "$1班")
+    .replace(/新馬賽/g, "新馬")
+    .replace(/國際一級賽/g, "G1")
+    .replace(/國際二級賽/g, "G2")
+    .replace(/國際三級賽/g, "G3");
+}
+
+function detectRaceSignalDot(race) {
+  const weights = getActiveWeights();
+  const goingCat = race.going_category || "fast";
+  const evaluated = evaluateRace(race, weights, state.temperature, goingCat, state.useDynamicModule);
+  const active = evaluated.filter((x) => !x.horse.scratched);
+
+  const hasGold = active.some((x) => {
+    if (x.isLongshotValue || x.isStrongValue) return true;
+    const signals = x.horse.live_odds_module?.market_signals || [];
+    return signals.some((m) => m.kind === "smart_money" || m.kind === "steamer" || m.kind === "qin_stealth");
+  });
+  if (hasGold) return "gold";
+
+  const hasGreen = active.some((x) => x.isPositiveEv);
+  if (hasGreen) return "green";
+  return null;
+}
+
+function updateRaceTabsArrows() {
+  const tabsEl = document.getElementById("raceTabs");
+  const prevBtn = document.getElementById("raceTabsPrev");
+  const nextBtn = document.getElementById("raceTabsNext");
+  if (!tabsEl || !prevBtn || !nextBtn) return;
+
+  const hasOverflow = tabsEl.scrollWidth > tabsEl.clientWidth + 4;
+  if (!hasOverflow) {
+    prevBtn.classList.add("hidden");
+    nextBtn.classList.add("hidden");
+    return;
+  }
+  prevBtn.classList.toggle("hidden", tabsEl.scrollLeft <= 4);
+  nextBtn.classList.toggle("hidden", tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 4);
 }
 
 function renderRaceTabs() {
@@ -225,28 +496,67 @@ function renderRaceTabs() {
   const races = state.dataset?.races || [];
   const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
 
-  tabsEl.innerHTML = races
+  const r0Active = state.currentRaceNo === 0 ? "active" : "";
+  const r0TabHtml = `
+    <button
+      type="button"
+      class="race-tab race-tab-r0 ${r0Active}"
+      data-race="0"
+      title="彙整可查看場次之模型首選、正值博及半冷焦點"
+    >
+      <span class="race-tab-top">R0</span>
+      <span class="race-tab-sub">全日焦點</span>
+    </button>
+  `;
+
+  const raceTabsHtml = races
     .map((r) => {
       const isLocked = Number(r.race_no) > maxAllowed;
       const active = !isLocked && r.race_no === state.currentRaceNo ? "active" : "";
-      const finPill = isLocked
-        ? `<span class="tab-status-wait">🔒</span>`
-        : r.is_finished
-          ? `<span class="tab-status-fin">已完賽</span>`
-          : `<span class="tab-status-wait">待開跑</span>`;
+      if (isLocked) {
+        return `
+          <button
+            type="button"
+            class="race-tab locked"
+            data-race="${r.race_no}"
+            aria-disabled="true"
+            title="權限僅開放頭兩場查看"
+          >
+            <span class="race-tab-top">R${r.race_no} <span class="tab-lock">🔒</span></span>
+            <span class="race-tab-sub">已鎖定</span>
+          </button>
+        `;
+      }
+
+      const sigTone = detectRaceSignalDot(r);
+      const signalDotHtml =
+        sigTone === "gold"
+          ? `<span class="tab-signal-dot sig-gold" title="本場具高值博／強烈落飛訊號"></span>`
+          : sigTone === "green"
+            ? `<span class="tab-signal-dot sig-green" title="本場具正值博馬匹"></span>`
+            : "";
+
+      const statusDotHtml = r.is_finished
+        ? `<span class="tab-status-dot fin" title="已完賽"></span>`
+        : `<span class="tab-status-dot wait" title="待開跑"></span>`;
+
+      const shortCls = shortenRaceClass(r.race_class);
       return `
         <button
           type="button"
-          class="race-tab ${active} ${isLocked ? "locked" : ""}"
+          class="race-tab ${active}"
           data-race="${r.race_no}"
-          ${isLocked ? 'aria-disabled="true" title="權限僅開放頭兩場查看"' : ""}
+          title="第 ${r.race_no} 場 ${r.race_name}（${r.distance_m}米 ${r.race_class}）"
         >
-          <span class="race-tab-top">第 ${r.race_no} 場 ${finPill}</span>
-          <span class="race-tab-sub">${isLocked ? "須登入解鎖" : `${r.distance_m}米 ${r.race_class}`}</span>
+          ${signalDotHtml}
+          <span class="race-tab-top">R${r.race_no}${statusDotHtml}</span>
+          <span class="race-tab-sub num">${r.distance_m}m ${shortCls}</span>
         </button>
       `;
     })
     .join("");
+
+  tabsEl.innerHTML = r0TabHtml + raceTabsHtml;
 
   tabsEl.querySelectorAll(".race-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -259,11 +569,14 @@ function renderRaceTabs() {
       state.currentRaceNo = rno;
       state.goingOverride = null;
       state.selectedSaddles.clear();
+      state.expandedSaddles.clear();
       showBanner("");
       renderRaceTabs();
       renderAllForCurrentRace();
     });
   });
+
+  requestAnimationFrame(updateRaceTabsArrows);
 }
 
 function renderWeightsPanel() {
@@ -292,6 +605,7 @@ function renderWeightsPanel() {
       state.presetKey = nextKey;
       saveJsonStorage(STORAGE_KEYS.preset, state.presetKey);
       renderWeightsPanel();
+      renderRaceTabs();
       renderAllForCurrentRace();
     });
   });
@@ -379,14 +693,110 @@ function renderCompareDock(evaluatedList) {
   }
 }
 
+function toggleR0LayoutVisibility(isR0) {
+  const r0El = document.getElementById("r0OverviewSection");
+  if (r0El) r0El.classList.toggle("hidden", !isR0);
+
+  const singleRaceIds = [
+    "raceHeaderCard",
+    "kpiGrid",
+    "reviewSection",
+    "raceQuickBrief",
+    "raceTableCard",
+    "compareSection",
+    "betTrackerSection",
+    "compareDock",
+  ];
+  for (const id of singleRaceIds) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("r0-mode-hidden", isR0);
+  }
+}
+
 function renderAllForCurrentRace() {
+  if (!state.dataset) return;
+  const rd = state.dataset.raceday;
+
+  // R0 全日焦點總覽分支
+  if (state.currentRaceNo === 0) {
+    toggleR0LayoutVisibility(true);
+    const r0El = document.getElementById("r0OverviewSection");
+    renderR0Overview(r0El, {
+      dataset: state.dataset,
+      presetKey: state.presetKey,
+      useDynamicModule: state.useDynamicModule,
+      temperature: state.temperature,
+      caps: state.caps,
+      onSelectPreset: (nextKey) => {
+        if (nextKey === state.presetKey) return;
+        state.presetKey = nextKey;
+        saveJsonStorage(STORAGE_KEYS.preset, state.presetKey);
+        renderWeightsPanel();
+        renderRaceTabs();
+        renderAllForCurrentRace();
+      },
+      onToggleDynamic: (enabled) => {
+        state.useDynamicModule = Boolean(enabled);
+        saveJsonStorage(STORAGE_KEYS.dynamicModule, state.useDynamicModule);
+        renderWeightsPanel();
+        renderRaceTabs();
+        renderAllForCurrentRace();
+      },
+      onSelectHorse: (raceNo, saddleNo) => {
+        const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+        if (raceNo > maxAllowed) {
+          showBanner("權限僅開放頭兩場查看，請點擊右上角「切換／登入帳號」登入解鎖全部場次。", "info");
+          return;
+        }
+        state.currentRaceNo = raceNo;
+        state.goingOverride = null;
+        state.selectedSaddles.clear();
+        state.expandedSaddles = new Set([saddleNo]);
+        showBanner("");
+        renderRaceTabs();
+        renderAllForCurrentRace();
+
+        requestAnimationFrame(() => {
+          const targetRow = document.querySelector(`tr.horse-main-row[data-saddle="${saddleNo}"]`);
+          if (targetRow) {
+            targetRow.classList.add("row-jump-flash");
+            targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => targetRow.classList.remove("row-jump-flash"), 1600);
+          }
+        });
+      },
+    });
+
+    renderOddsTimestamp(getCurrentRace());
+    if (excelStealth) {
+      excelStealth.syncFromApp({
+        caps: state.caps,
+        racedaysHtml: document.getElementById("racedaySelect")?.innerHTML || "",
+        currentFile: state.currentFile,
+        raceday: rd,
+        races: state.dataset?.races || [],
+        currentRaceNo: 0,
+        currentRace: null,
+        activeGoingCat: "fast",
+        presetKey: state.presetKey,
+        useDynamicModule: state.useDynamicModule,
+        filterMode: state.filterMode,
+        hideLowProb: state.hideLowProb,
+        sortMode: state.sortMode,
+        evaluatedList: [],
+        oddsTimeText: getLatestOddsTimestampText(getCurrentRace()),
+      });
+    }
+    return;
+  }
+
+  // 單場排位與值博視圖分支
+  toggleR0LayoutVisibility(false);
   const race = getCurrentRace();
   if (!race) return;
 
-  const rd = state.dataset.raceday;
   const activeGoingCat = state.goingOverride || race.going_category || "fast";
 
-  // 賽事標題與條件列
   document.getElementById("raceTitle").textContent = `第 ${race.race_no} 場 - ${race.race_name}`;
   const statusBadge = document.getElementById("raceStatusBadge");
   if (statusBadge) {
@@ -398,7 +808,6 @@ function renderAllForCurrentRace() {
     ? `評分 ${race.rating_band}`
     : "條件賽";
 
-  // 跑道移欄標題徽章（明確標示 A / A+3 / B / B+2 / C / C+3，草地 C / C+3 高亮為窄跑道）
   const railBadge = document.getElementById("raceRailBadge");
   if (railBadge) {
     const railCode = (race.rail_code || "").toUpperCase();
@@ -444,12 +853,10 @@ function renderAllForCurrentRace() {
   `;
   renderOddsTimestamp(race);
 
-  // 場地模擬按鈕狀態
   document.querySelectorAll("#goingSwitch .seg-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.going === activeGoingCat);
   });
 
-  // 同場步速壓力預測徽章與前領馬名單
   const pf = race.pace_forecast || {
     projected_pace: "正常步速（均勢）",
     pace_shape_code: "even_pace",
@@ -476,14 +883,12 @@ function renderAllForCurrentRace() {
     </div>
   `;
 
-  // 更新「有異動訊號馬匹」篩選計數
   const signalCount = (race.horses || []).filter((h) => !h.scratched && h.has_change_signal).length;
   const sigPill = document.getElementById("signalsFilterPill");
   if (sigPill) {
     sigPill.textContent = `有異動訊號馬匹 (${signalCount})`;
   }
 
-  // 執行值博率評估（純馬會官方唯讀賠率，支援 30% 臨場落飛與分段時間動態模組開關）
   const activeWeights = getActiveWeights();
   const activePreset = getPresetByKey(state.presetKey);
   const modeDisplayName = state.useDynamicModule
@@ -507,7 +912,6 @@ function renderAllForCurrentRace() {
     evaluatedList: evaluated,
   });
 
-  // 更新「隱藏低勝算 (<5%)」按鈕狀態與隱藏匹數提示
   const lowProbCount = evaluated.filter((x) => !x.horse.scratched && (x.winProb ?? 0) < 0.05).length;
   const hideLowBtn = document.getElementById("hideLowProbBtn");
   if (hideLowBtn) {
@@ -537,15 +941,27 @@ function renderAllForCurrentRace() {
     tbody: document.getElementById("raceTableBody"),
     evaluatedList: evaluated,
     selectedSaddles: state.selectedSaddles,
+    expandedSaddles: state.expandedSaddles,
     filterMode: state.filterMode,
     sortMode: state.sortMode,
     hideLowProb: state.hideLowProb,
     useDynamicModule: state.useDynamicModule,
+    goingCategory: activeGoingCat,
+    weights: activeWeights,
+    canViewWeights: Boolean(state.caps?.canViewWeights),
     onToggleCompare: (saddle, checked) => {
       if (checked) {
         if (state.selectedSaddles.size < 4) state.selectedSaddles.add(saddle);
       } else {
         state.selectedSaddles.delete(saddle);
+      }
+      renderAllForCurrentRace();
+    },
+    onToggleExpand: (saddle) => {
+      if (state.expandedSaddles.has(saddle)) {
+        state.expandedSaddles.delete(saddle);
+      } else {
+        state.expandedSaddles.add(saddle);
       }
       renderAllForCurrentRace();
     },
@@ -578,7 +994,9 @@ function renderAllForCurrentRace() {
       caps: state.caps,
       racedaysHtml: document.getElementById("racedaySelect")?.innerHTML || "",
       currentFile: state.currentFile,
+      raceday: rd,
       races: state.dataset?.races || [],
+      currentRaceNo: race.race_no,
       currentRace: race,
       activeGoingCat,
       presetKey: state.presetKey,
@@ -587,6 +1005,7 @@ function renderAllForCurrentRace() {
       hideLowProb: state.hideLowProb,
       sortMode: state.sortMode,
       evaluatedList: evaluated,
+      oddsTimeText: getLatestOddsTimestampText(race),
     });
   }
 }
@@ -596,9 +1015,28 @@ function bindGlobalEvents() {
     loadIndexAndDataset(e.target.value);
   });
 
-  document.getElementById("reloadBtn").addEventListener("click", () => {
-    loadIndexAndDataset(state.currentFile);
-  });
+  const inlineReloadBtn = document.getElementById("inlineReloadBtn");
+  if (inlineReloadBtn) {
+    inlineReloadBtn.addEventListener("click", handleInlineReload);
+  }
+
+  const tabsEl = document.getElementById("raceTabs");
+  const prevArrow = document.getElementById("raceTabsPrev");
+  const nextArrow = document.getElementById("raceTabsNext");
+  if (tabsEl) {
+    tabsEl.addEventListener("scroll", updateRaceTabsArrows, { passive: true });
+    window.addEventListener("resize", updateRaceTabsArrows, { passive: true });
+  }
+  if (prevArrow && tabsEl) {
+    prevArrow.addEventListener("click", () => {
+      tabsEl.scrollBy({ left: -240, behavior: "smooth" });
+    });
+  }
+  if (nextArrow && tabsEl) {
+    nextArrow.addEventListener("click", () => {
+      tabsEl.scrollBy({ left: 240, behavior: "smooth" });
+    });
+  }
 
   document.querySelectorAll("#goingSwitch .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -635,6 +1073,7 @@ function bindGlobalEvents() {
       state.useDynamicModule = !state.useDynamicModule;
       saveJsonStorage(STORAGE_KEYS.dynamicModule, state.useDynamicModule);
       renderWeightsPanel();
+      renderRaceTabs();
       renderAllForCurrentRace();
     });
   }
@@ -659,60 +1098,14 @@ function bindGlobalEvents() {
   document.getElementById("scrollCompareBtn").addEventListener("click", () => {
     document.getElementById("compareSection").scrollIntoView({ behavior: "smooth", block: "start" });
   });
-
-  // 騎練／人馬徽章點擊提示（兼顧桌面點擊與手機觸控檢視完整冠亞季與勝率明細）
-  const popover = document.createElement("div");
-  popover.id = "badgeTooltipPopover";
-  popover.className = "conn-tooltip-popover hidden";
-  popover.setAttribute("role", "tooltip");
-  document.body.appendChild(popover);
-
-  let activeTooltipAnchor = null;
-  let popoverOpenedAt = 0;
-  const hidePopover = () => {
-    popover.classList.add("hidden");
-    activeTooltipAnchor = null;
-  };
-  const showPopoverFor = (target) => {
-    const text = target.getAttribute("data-tooltip");
-    if (!text) return;
-    if (activeTooltipAnchor === target && !popover.classList.contains("hidden")) {
-      hidePopover();
-      return;
-    }
-    popover.textContent = text;
-    popover.classList.remove("hidden");
-    const rect = target.getBoundingClientRect();
-    const popW = Math.min(320, window.innerWidth - 24);
-    popover.style.maxWidth = `${popW}px`;
-    const left = Math.max(12, Math.min(rect.left + window.scrollX, window.innerWidth + window.scrollX - popW - 12));
-    const top = rect.bottom + window.scrollY + 6;
-    popover.style.left = `${left}px`;
-    popover.style.top = `${top}px`;
-    activeTooltipAnchor = target;
-    popoverOpenedAt = Date.now();
-  };
-
-  document.addEventListener("click", (e) => {
-    const badge = e.target.closest(".sig-badge[data-tooltip]");
-    if (badge) {
-      e.stopPropagation();
-      showPopoverFor(badge);
-    } else if (!e.target.closest("#badgeTooltipPopover")) {
-      hidePopover();
-    }
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") hidePopover();
-  });
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (Date.now() - popoverOpenedAt > 250) hidePopover();
-    },
-    { passive: true }
-  );
 }
+
+// 唯讀檢視輔助接口（便於倒數與自動輪詢行為驗證）
+window.__HKJC_PORTAL_UTILS__ = {
+  computeNextRaceCountdown,
+  formatCountdownClock,
+  isAutoRefreshActive: () => Boolean(state.autoRefreshTimer),
+};
 
 // 初始化應用程式
 let excelStealth = null;
@@ -723,6 +1116,7 @@ const betTracker = initBetTrackerController({
     race: getCurrentRace(),
   }),
 });
+
 excelStealth = initExcelStealthController({
   onSelectRaceday: (file) => {
     if (!state.caps.canViewAllRacedays) return;
@@ -740,6 +1134,7 @@ excelStealth = initExcelStealthController({
     state.currentRaceNo = rno;
     state.goingOverride = null;
     state.selectedSaddles.clear();
+    state.expandedSaddles.clear();
     showBanner("");
     renderRaceTabs();
     renderAllForCurrentRace();
@@ -753,12 +1148,14 @@ excelStealth = initExcelStealthController({
     state.presetKey = presetKey;
     saveJsonStorage(STORAGE_KEYS.preset, state.presetKey);
     renderWeightsPanel();
+    renderRaceTabs();
     renderAllForCurrentRace();
   },
   onToggleDynamic: (enabled) => {
     state.useDynamicModule = Boolean(enabled);
     saveJsonStorage(STORAGE_KEYS.dynamicModule, state.useDynamicModule);
     renderWeightsPanel();
+    renderRaceTabs();
     renderAllForCurrentRace();
   },
   onSelectFilter: (filterMode) => {
@@ -779,13 +1176,14 @@ excelStealth = initExcelStealthController({
     renderAllForCurrentRace();
   },
   onRefreshData: () => {
-    loadIndexAndDataset(state.currentFile);
+    handleInlineReload();
   },
 });
+
 renderWeightsPanel();
 bindGlobalEvents();
+
 initManualFetchController({
-  modeSelectEl: document.getElementById("fetchModeSelect"),
   fetchBtnEl: document.getElementById("manualFetchBtn"),
   tokenBtnEl: document.getElementById("ghTokenBtn"),
   modalEl: document.getElementById("tokenModal"),
@@ -796,14 +1194,7 @@ initManualFetchController({
   tokenErrorEl: document.getElementById("tokenModalError"),
   onStatus: (msg, type) => showBanner(msg, type),
   onDataUpdated: async () => {
-    const keepRace = state.currentRaceNo;
-    await loadIndexAndDataset(null);
-    const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
-    if (keepRace <= maxAllowed && (state.dataset?.races || []).some((r) => r.race_no === keepRace)) {
-      state.currentRaceNo = keepRace;
-      renderRaceTabs();
-      renderAllForCurrentRace();
-    }
+    await loadIndexAndDataset(null, { preserveState: true });
   },
 });
 
@@ -813,13 +1204,19 @@ initAuthController({
     if (excelStealth) {
       excelStealth.syncTitleForAuth();
     }
-    loadIndexAndDataset(null);
+    loadIndexAndDataset(null, { preserveState: false });
   },
   onLoggedOut: () => {
+    stopAutoRefreshTimer();
+    stopCountdownTimer();
+    renderCountdownTick();
     state.caps = getRoleCapabilities("preview");
     state.dataset = null;
     state.indexData = null;
+    state.lastDataStamp = "";
     state.selectedSaddles.clear();
+    state.expandedSaddles.clear();
+    toggleR0LayoutVisibility(false);
     for (const id of [
       "raceTableBody",
       "raceTabs",
@@ -831,12 +1228,16 @@ initAuthController({
       "betTrackerSection",
       "excelSheetTabs",
       "presetWeightsBar",
+      "r0OverviewSection",
     ]) {
       const el = document.getElementById(id);
       if (el) el.innerHTML = "";
     }
-    if (excelStealth && excelStealth.isStealth()) {
-      excelStealth.setStealth(false, { preserveTitle: true });
+    if (excelStealth) {
+      if (excelStealth.isStealth()) {
+        excelStealth.setStealth(false, { preserveTitle: true });
+      }
+      excelStealth.syncTitleForAuth();
     }
   },
 });

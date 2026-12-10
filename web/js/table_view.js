@@ -1,8 +1,17 @@
 /**
- * 主排位表與 KPI 渲染模組（含即時手動修改獨贏賠率、冷門值博高亮與對比勾選）
+ * 主排位表、單駒明細抽屜（Row Accordion）、賠率微型走勢線與 KPI 渲染模組
+ * - 嚴格唯讀馬會官方賠率
+ * - 訊號降噪：高飽和色僅保留給核心決策（正 EV / 急跌落飛 / 頭三名），其餘標籤低飽和且每列預設上限 2 個＋(+N)
+ * - 點擊馬匹列平滑展開 3 欄明細抽屜（8 維分項 / 賠率軌跡與多彩池 / 完整訊號與上仗事件）
  */
 
-function escapeHtml(str) {
+import {
+  DEFAULT_WEIGHTS,
+  WEIGHT_DEFINITIONS,
+  extractActiveFeatureScores,
+} from "./ev_engine.js?v=20261211a";
+
+export function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -78,6 +87,476 @@ function renderGoingCell(goingStats) {
 }
 
 /**
+ * 提取並排序單駒所有異動與市場訊號，依優先度降序回傳：
+ * - tier: "hot"（核心決策／強烈落飛高飽和標示）| "muted"（低飽和輔助標籤）
+ */
+export function collectPrioritizedBadges(horse, item = null) {
+  const list = [];
+  const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
+  const clsDist = horse.class_distance_changes || {};
+  const gearChg = horse.gear_changes || {};
+  const conn = horse.connections || {};
+  const rl = horse.rail_layoff || {};
+  const inc = horse.last_run_incident || {};
+  const kick = horse.closing_kick || {};
+  const rs = horse.running_sectional || {};
+  const vp = horse.vet_pedigree || {};
+
+  // 1. 臨場落飛與多彩池異動（強烈資金訊號保留高飽和）
+  const qinHint = liveMod.has_multipool
+    ? `連贏熱度 ${((liveMod.qin_implied_prob || 0) * 100).toFixed(1)}%（前10熱配搭 ${liveMod.qin_top10_count || 0} 次）`
+    : "";
+  const oddsLine =
+    liveMod.opening_win_odds && liveMod.latest_win_odds
+      ? `初賠 ${liveMod.opening_win_odds} → 中段 ${liveMod.mid_win_odds ?? liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}`
+      : "";
+  const marketDetail = [oddsLine, qinHint].filter(Boolean).join("｜");
+
+  for (const ms of liveMod.market_signals || []) {
+    let prio = 54;
+    let tier = "muted";
+    let cls = "sig-muted";
+    if (ms.kind === "smart_money") {
+      prio = 100;
+      tier = "hot";
+      cls = "sig-hot badge-smart-money";
+    } else if (ms.kind === "steamer") {
+      prio = 98;
+      tier = "hot";
+      cls = "sig-hot badge-steamer";
+    } else if (ms.kind === "qin_stealth") {
+      prio = 94;
+      tier = "hot";
+      cls = "sig-hot badge-qin-stealth";
+    } else if (ms.kind === "mild_steamer") {
+      prio = 55;
+    } else if (ms.kind === "place_money") {
+      prio = 52;
+    } else if (ms.kind === "drift") {
+      prio = 42;
+    }
+    list.push({
+      text: ms.label,
+      tier,
+      cls,
+      detail: marketDetail || ms.label,
+      priority: prio,
+    });
+  }
+
+  // 2. 降班首戰（輔助高優先）
+  if (clsDist.is_class_drop) {
+    list.push({
+      text: clsDist.class_drop_label || "降班首戰",
+      tier: "muted",
+      cls: "sig-muted sig-muted-gold",
+      detail: clsDist.class_change_detail || "由較高班次降班出戰",
+      priority: 78,
+    });
+  }
+
+  // 3. 上仗競賽事件受阻／走外疊
+  for (const ib of inc.badges || []) {
+    list.push({
+      text: ib.label,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: inc.tooltip || ib.label,
+      priority: ib.kind === "blocked" ? 74 : 64,
+    });
+  }
+
+  // 4. 沿途走位與末段衝刺結構
+  if (rs.badge) {
+    list.push({
+      text: rs.badge,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: rs.tooltip || rs.badge,
+      priority: rs.badge_kind === "surge" ? 72 : 58,
+    });
+  } else if (kick.has_closing_kick && kick.badge) {
+    list.push({
+      text: kick.badge,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: kick.tooltip || kick.badge,
+      priority: 70,
+    });
+  }
+
+  // 5. 配備異動（B1 / CP1 / TT1 / B-）
+  for (const tag of gearChg.tags || []) {
+    list.push({
+      text: tag.label,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: `配備異動：${tag.label}（上仗配備：${gearChg.prev_gear || "無"}）`,
+      priority: tag.kind === "remove" ? 63 : 68,
+    });
+  }
+
+  // 6. 健康紀錄／喘鳴症與血統適應性
+  for (const vb of vp.badges || []) {
+    const isHealth = vb.kind === "roarer" || vb.kind === "vet";
+    list.push({
+      text: vb.label,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: vp.tooltip || vb.label,
+      priority: isHealth ? 67 : 50,
+    });
+  }
+
+  // 7. 騎練與人馬合作關係
+  if (conn.jockey_trainer?.is_ace && conn.jockey_trainer?.badge) {
+    list.push({
+      text: conn.jockey_trainer.badge,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: conn.jockey_trainer.tooltip || conn.jockey_trainer.badge,
+      priority: 62,
+    });
+  }
+  if (conn.horse_jockey?.badge) {
+    list.push({
+      text: conn.horse_jockey.badge,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: conn.horse_jockey.tooltip || conn.horse_jockey.badge,
+      priority: conn.horse_jockey.has_won ? 61 : 57,
+    });
+  }
+  if (conn.jockey_upgrade?.is_upgrade && conn.jockey_upgrade?.badge) {
+    list.push({
+      text: conn.jockey_upgrade.badge,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: conn.jockey_upgrade.tooltip || conn.jockey_upgrade.badge,
+      priority: 56,
+    });
+  }
+
+  // 8. 跑道移欄內檔、久休復出、增縮程
+  if (rl.is_narrow_inner_draw && rl.rail_badge) {
+    list.push({
+      text: rl.rail_badge,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: rl.rail_tooltip || rl.rail_badge,
+      priority: 48,
+    });
+  }
+  if (rl.is_long_layoff_warn && rl.layoff_badge) {
+    list.push({
+      text: rl.layoff_badge,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: rl.layoff_tooltip || rl.layoff_badge,
+      priority: 45,
+    });
+  }
+  if (clsDist.distance_change_type && clsDist.distance_change_type !== "same" && clsDist.distance_change_label) {
+    list.push({
+      text: clsDist.distance_change_label,
+      tier: "muted",
+      cls: "sig-muted",
+      detail: `途程異動：${clsDist.distance_change_label}（上仗 ${clsDist.prev_distance_m ?? "-"} 米）`,
+      priority: 40,
+    });
+  }
+
+  // 若為 R0 等呼叫端需要，附掛高價值摘要標籤屬性但不重複塞入超過上限
+  if (item && list.length === 0) {
+    if (item.isStrongValue) {
+      list.push({
+        text: "實力值博",
+        tier: "hot",
+        cls: "sig-hot badge-strong-value",
+        detail: "EV > 0% 且模型勝率 ≥ 15%（賠率 ≤ 35）",
+        priority: 85,
+      });
+    } else if (item.isLongshotValue) {
+      list.push({
+        text: "半冷高值博",
+        tier: "hot",
+        cls: "sig-hot badge-longshot",
+        detail: "EV ≥ 15% 且賠率 ≥ 6.0、勝率 ≥ 8%",
+        priority: 84,
+      });
+    }
+  }
+
+  list.sort((a, b) => b.priority - a.priority);
+  return list;
+}
+
+function renderLimitedBadgesHtml(badges, maxVisible = 2, { allowDetailTitle = true } = {}) {
+  if (!badges || badges.length === 0) return "";
+  const visible = badges.slice(0, maxVisible);
+  const extraCount = badges.length - visible.length;
+
+  const chipsHtml = visible
+    .map((b) => {
+      const tip = allowDetailTitle && b.detail ? ` title="${escapeHtml(b.detail)}"` : "";
+      return `<span class="sig-badge ${b.cls}"${tip}>${escapeHtml(b.text)}</span>`;
+    })
+    .join("");
+
+  const moreHtml =
+    extraCount > 0
+      ? `<span class="sig-more-chip" title="點擊該列展開查看全部 ${badges.length} 項訊號">+${extraCount}</span>`
+      : "";
+
+  return `${chipsHtml}${moreHtml}`;
+}
+
+/**
+ * 抽取該駒合法獨贏賠率時間序列點
+ */
+export function extractOddsSeries(horse) {
+  const pts = [];
+  for (const entry of horse.odds_history || []) {
+    const v = typeof entry === "number" ? entry : Number(entry?.win_odds ?? entry?.win);
+    if (Number.isFinite(v) && v > 1.0) pts.push(v);
+  }
+  const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
+  if (pts.length < 2) {
+    const seq = [
+      liveMod.opening_win_odds,
+      liveMod.mid_win_odds,
+      liveMod.prev_win_odds,
+      liveMod.latest_win_odds ?? horse.win_odds,
+    ]
+      .map(Number)
+      .filter((v) => Number.isFinite(v) && v > 1.0);
+    if (seq.length >= 2) {
+      return seq;
+    }
+  }
+  if (pts.length === 0 && typeof horse.win_odds === "number" && horse.win_odds > 1.0) {
+    pts.push(horse.win_odds);
+  }
+  return pts;
+}
+
+/**
+ * 繪製內嵌極簡 SVG 獨贏賠率走勢折線圖（預設 44×16px）
+ */
+export function renderOddsSparklineSvg(horse, width = 44, height = 16) {
+  const pts = extractOddsSeries(horse);
+  const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
+  const dropPct = typeof liveMod.odds_drop_pct === "number" ? liveMod.odds_drop_pct : null;
+
+  if (pts.length === 0) {
+    return `<svg class="odds-sparkline" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true"></svg>`;
+  }
+
+  const padX = 2;
+  const padY = 2.5;
+  const minV = Math.min(...pts);
+  const maxV = Math.max(...pts);
+  const span = maxV - minV;
+
+  // 單點或完全無波動：柔和虛線或水平線
+  if (pts.length === 1 || span < 1e-6) {
+    const flatColor = dropPct !== null && dropPct >= 20 ? "#B8860B" : "#CBD5E1";
+    const dash = pts.length === 1 ? ' stroke-dasharray="2 2"' : "";
+    const midY = (height / 2).toFixed(1);
+    return `
+      <svg class="odds-sparkline" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="賠率走勢平穩">
+        <line x1="${padX}" y1="${midY}" x2="${width - padX}" y2="${midY}" stroke="${flatColor}" stroke-width="1.4"${dash} stroke-linecap="round" />
+      </svg>
+    `;
+  }
+
+  const first = pts[0];
+  const last = pts[pts.length - 1];
+  let stroke = "#94A3B8";
+  let trendDesc = "平穩";
+  if (last < first * 0.98) {
+    const isSharpDrop = (first - last) / first >= 0.2 || (dropPct !== null && dropPct >= 20);
+    stroke = isSharpDrop ? "#B8860B" : "#15803D";
+    trendDesc = "落飛下跌";
+  } else if (last > first * 1.02) {
+    stroke = "#C07A7A";
+    trendDesc = "回飛走冷";
+  }
+
+  const innerW = width - padX * 2;
+  const innerH = height - padY * 2;
+  const coords = pts.map((v, idx) => {
+    const x = padX + (pts.length === 1 ? innerW / 2 : (idx / (pts.length - 1)) * innerW);
+    // 賠率數字較高在上方、跌賠往下沉，視覺直觀對應「急跌落飛」
+    const norm = (v - minV) / span;
+    const y = padY + (1 - norm) * innerH;
+    return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+  });
+
+  const pointsAttr = coords.map(([x, y]) => `${x},${y}`).join(" ");
+  const [lastX, lastY] = coords[coords.length - 1];
+  const tip = `賠率軌跡 (${trendDesc})：${pts.map((v) => v.toFixed(1)).join(" → ")}`;
+
+  return `
+    <svg class="odds-sparkline" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(tip)}">
+      <title>${escapeHtml(tip)}</title>
+      <polyline fill="none" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="${pointsAttr}" />
+      <circle cx="${lastX}" cy="${lastY}" r="1.9" fill="${stroke}" />
+    </svg>
+  `;
+}
+
+/**
+ * 渲染單駒展開明細抽屜（Row Accordion — 3 欄排版）
+ */
+function renderHorseDetailDrawer({
+  item,
+  goingCategory,
+  weights,
+  canViewWeights,
+  useDynamicModule,
+  badges,
+}) {
+  const h = item.horse;
+  const liveMod = h.live_odds_module || h.live_sectional_module || {};
+  const conn = h.connections || {};
+  const rl = h.rail_layoff || {};
+  const inc = h.last_run_incident || {};
+  const vp = h.vet_pedigree || {};
+  const ped = vp.pedigree || {};
+  const rs = h.running_sectional || {};
+  const trials = h.barrier_trials || [];
+  const gallops = h.fast_gallops || [];
+  const scores = item.scores || extractActiveFeatureScores(h, goingCategory);
+  const wMap = weights || DEFAULT_WEIGHTS;
+
+  // 左欄：8 維恆常評分橫條圖（嚴守 RBAC：非 admin 絕不渲染百分比數字）
+  const barsHtml = WEIGHT_DEFINITIONS.map((def) => {
+    const score = Number(scores[def.key] ?? 50);
+    const barW = Math.max(0, Math.min(100, score)).toFixed(0);
+    const tierCls = score >= 75 ? "bar-high" : score >= 58 ? "bar-mid" : "bar-low";
+    const weightBadge = canViewWeights
+      ? `<span class="drawer-weight-pct num">(${wMap[def.key] ?? 0}%)</span>`
+      : "";
+    return `
+      <div class="drawer-bar-row">
+        <span class="drawer-bar-label">${escapeHtml(def.label)}${weightBadge}</span>
+        <div class="drawer-bar-track">
+          <div class="drawer-bar-fill ${tierCls}" style="width:${barW}%"></div>
+        </div>
+        <span class="drawer-bar-val num">${score.toFixed(1)}</span>
+      </div>
+    `;
+  }).join("");
+
+  const dynLine = useDynamicModule
+    ? `<div class="drawer-score-summary num">綜合評分 <strong>${item.composite.toFixed(1)}</strong>（基礎 ${item.baseComposite.toFixed(1)}・臨場 ${item.dynamicScore.toFixed(1)}）</div>`
+    : `<div class="drawer-score-summary num">綜合評分 <strong>${item.composite.toFixed(1)}</strong></div>`;
+
+  // 中欄：賠率軌跡、多彩池資金、騎練人馬明細
+  const openOdds = liveMod.opening_win_odds ?? h.win_odds;
+  const midOdds = liveMod.mid_win_odds ?? openOdds;
+  const curOdds = liveMod.latest_win_odds ?? h.win_odds;
+  const fmtO = (v) => (typeof v === "number" && v > 0 ? v.toFixed(1) : "--");
+  const dropPct = typeof liveMod.odds_drop_pct === "number" ? liveMod.odds_drop_pct : null;
+  const dropStr =
+    dropPct !== null && Math.abs(dropPct) >= 1
+      ? `<span class="${dropPct > 0 ? "ev-pos" : "ev-neg"} num">${dropPct > 0 ? `↓-${dropPct.toFixed(1)}%` : `↑+${Math.abs(dropPct).toFixed(1)}%`}</span>`
+      : `<span class="drawer-muted">平穩</span>`;
+
+  const qinProb = liveMod.has_multipool ? `${((liveMod.qin_implied_prob || 0) * 100).toFixed(1)}%` : "無即時矩陣";
+  const qplProb = liveMod.has_multipool ? `${((liveMod.qpl_implied_prob || 0) * 100).toFixed(1)}%` : "無即時矩陣";
+  const qinTop10 = liveMod.has_multipool ? `前10熱配搭 ${liveMod.qin_top10_count || 0} 次` : "歷史賽日僅含終賠";
+
+  const connItems = [
+    conn.jockey_trainer?.tooltip || `騎練組合：${h.jockey || "-"} × ${h.trainer || "-"}`,
+    conn.horse_jockey?.tooltip || null,
+    conn.jockey_upgrade?.tooltip || null,
+  ].filter(Boolean);
+
+  // 右欄：全部訊號標籤展開 + 上仗競賽事件原文 + 試閘快跳 & 健康血統
+  const allBadgesHtml =
+    badges.length > 0
+      ? badges
+          .map(
+            (b) => `
+          <div class="drawer-signal-item">
+            <span class="sig-badge ${b.cls}">${escapeHtml(b.text)}</span>
+            <span class="drawer-signal-desc">${escapeHtml(b.detail || "")}</span>
+          </div>`
+          )
+          .join("")
+      : `<div class="drawer-muted">本場暫無特殊配備、降班或異動訊號</div>`;
+
+  const incidentText =
+    inc.incident_text || inc.summary_excerpt || "上仗無異常受阻、勒避或外疊紀錄。";
+
+  const latestTrial = trials[0];
+  const trialText = latestTrial
+    ? `${latestTrial.date} ${latestTrial.venue || ""}${latestTrial.distance_m || ""}m ${latestTrial.finish_time || ""}${latestTrial.jockey ? ` (${latestTrial.jockey})` : ""}・${latestTrial.comment || "試閘紀錄"}`
+    : "近期無試閘紀錄";
+
+  const latestGallop = gallops[0];
+  const gallopText = latestGallop
+    ? `${latestGallop.date} ${latestGallop.track || ""} ${latestGallop.section_times || ""}${latestGallop.rider ? `・操練：${latestGallop.rider}` : ""}`
+    : "近期無快跳紀錄";
+
+  const pedLine =
+    ped.sire || ped.damsire
+      ? `父系 ${ped.sire || "--"} / 外祖父 ${ped.damsire || "--"}`
+      : "血統資料待補充";
+  const healthLine = `${vp.health_summary || "健康紀錄正常"}${rl.days_off != null ? `・休戰 ${rl.days_off} 日` : ""}`;
+
+  return `
+    <tr class="horse-detail-row" data-detail-for="${h.saddle_no}">
+      <td colspan="14">
+        <div class="horse-drawer-grid">
+          <div class="drawer-col">
+            <div class="drawer-col-head">
+              <strong>8 維恆常評分結構</strong>
+              ${dynLine}
+            </div>
+            <div class="drawer-bars">${barsHtml}</div>
+          </div>
+
+          <div class="drawer-col">
+            <div class="drawer-col-head">
+              <strong>賠率軌跡、多彩池與騎練</strong>
+            </div>
+            <div class="drawer-odds-box">
+              <div class="drawer-spark-wrap">${renderOddsSparklineSvg(h, 92, 22)} ${dropStr}</div>
+              <div class="drawer-kv num">初賠 <strong>${fmtO(openOdds)}</strong> → 中段 <strong>${fmtO(midOdds)}</strong> → 現賠 <strong>${fmtO(curOdds)}</strong></div>
+              <div class="drawer-kv num">連贏 QIN 熱度 <strong>${qinProb}</strong>・位置Q <strong>${qplProb}</strong>（${escapeHtml(qinTop10)}）</div>
+              ${rs.detail ? `<div class="drawer-kv">${escapeHtml(rs.detail)}</div>` : ""}
+            </div>
+            <div class="drawer-sub-head">騎練與人馬戰績</div>
+            <ul class="drawer-list">
+              ${connItems.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="drawer-col">
+            <div class="drawer-col-head">
+              <strong>完整訊號（${badges.length} 項）與上仗事件</strong>
+            </div>
+            <div class="drawer-signals-list">${allBadgesHtml}</div>
+            <div class="drawer-sub-head">上仗競賽事件原文</div>
+            <p class="drawer-incident-text">${escapeHtml(incidentText)}</p>
+            <div class="drawer-sub-head">晨操與健康血統</div>
+            <div class="drawer-meta-lines">
+              <div><strong>試閘：</strong>${escapeHtml(trialText)}</div>
+              <div><strong>快跳：</strong>${escapeHtml(gallopText)}</div>
+              <div><strong>健康：</strong>${escapeHtml(healthLine)}</div>
+              <div><strong>血統：</strong>${escapeHtml(pedLine)}</div>
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+/**
  * 渲染本場 4 張摘要 KPI 卡片
  */
 export function renderKpis(container, evaluatedList) {
@@ -92,12 +571,12 @@ export function renderKpis(container, evaluatedList) {
   container.innerHTML = `
     <div class="kpi-card">
       <div class="kpi-label">參賽馬匹／精選正值博</div>
-      <div class="kpi-value">${active.length} 匹 / ${posList.length} 匹</div>
+      <div class="kpi-value num">${active.length} 匹 / ${posList.length} 匹</div>
       <div class="kpi-sub">EV &gt; 0%・勝率 ≥ 8%・賠率 ≤ 35（僅取前 2 高 EV）</div>
     </div>
     <div class="kpi-card highlight">
       <div class="kpi-label">實力值博／半冷高值博</div>
-      <div class="kpi-value">${strongList.length} 匹 / ${longshots.length} 匹</div>
+      <div class="kpi-value num">${strongList.length} 匹 / ${longshots.length} 匹</div>
       <div class="kpi-sub">${
         strongList.length > 0
           ? `實力值博：${strongList.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")}`
@@ -111,7 +590,7 @@ export function renderKpis(container, evaluatedList) {
       <div class="kpi-value">${
         topModel ? `${topModel.horse.saddle_no}號 ${escapeHtml(topModel.horse.horse_name)}` : "--"
       }</div>
-      <div class="kpi-sub">${
+      <div class="kpi-sub num">${
         topModel
           ? `模型勝率 ${formatPct(topModel.winProb)}・合理賠率 ${topModel.fairOdds?.toFixed(1) ?? "--"}`
           : "--"
@@ -122,7 +601,7 @@ export function renderKpis(container, evaluatedList) {
       <div class="kpi-value">${
         topEv ? `${topEv.horse.saddle_no}號 ${escapeHtml(topEv.horse.horse_name)}` : "--"
       }</div>
-      <div class="kpi-sub">${
+      <div class="kpi-sub num">${
         topEv
           ? `值博率 ${formatEv(topEv.ev)}・勝率 ${formatPct(topEv.winProb)}・賠率 ${topEv.effectiveOdds?.toFixed(1)}`
           : "本場無符合過濾門檻之正值博馬"
@@ -132,7 +611,7 @@ export function renderKpis(container, evaluatedList) {
 }
 
 /**
- * 渲染每場頂部「本場速覽」摘要列（預期步速與移欄重點、最多 2 匹焦點正值博、主要風險提示）
+ * 渲染每場頂部「本場速覽」摘要列
  */
 export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
   if (!container || !race) return;
@@ -144,7 +623,6 @@ export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
     ? `草地 ${railCode} 窄跑道（利 1–3 檔內檔）`
     : race.rail_config || raceday?.rail_config || race.surface || "草地";
 
-  // 焦點正值博（最多 2 匹）
   const topValList = active
     .filter((x) => x.isPositiveEv)
     .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))
@@ -160,9 +638,10 @@ export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
           .join("；")
       : `<span style="color:#64748b;">本場暫無符合門檻（勝率 ≥ 8% 且賠率 ≤ 35）之正值博馬，宜謹慎觀望</span>`;
 
-  // 自動歸納主要風險提示
   const risks = [];
-  const fav = active.find((x) => x.horse.hot_favourite) || [...active].sort((a, b) => (a.effectiveOdds ?? 999) - (b.effectiveOdds ?? 999))[0];
+  const fav =
+    active.find((x) => x.horse.hot_favourite) ||
+    [...active].sort((a, b) => (a.effectiveOdds ?? 999) - (b.effectiveOdds ?? 999))[0];
   if (fav && fav.ev !== null && fav.ev < -0.15) {
     risks.push(`大熱 ${fav.horse.saddle_no}號${fav.horse.horse_name} 偏熱（EV ${formatEv(fav.ev)}）`);
   }
@@ -207,138 +686,13 @@ export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
     </div>
     <div class="quick-brief-item qb-focus">
       <span class="qb-label">焦點正值博</span>
-      <span class="qb-text">${valueText}</span>
+      <span class="qb-text num">${valueText}</span>
     </div>
     <div class="quick-brief-item qb-risk">
       <span class="qb-label">風險提示</span>
       <span class="qb-text">${escapeHtml(risks.slice(0, 2).join("；"))}</span>
     </div>
   `;
-}
-
-function renderSignalBadges(horse) {
-  const badges = [];
-  const clsDist = horse.class_distance_changes || {};
-  const gearChg = horse.gear_changes || {};
-  const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
-  const conn = horse.connections || {};
-  const rl = horse.rail_layoff || {};
-  const inc = horse.last_run_incident || {};
-  const kick = horse.closing_kick || {};
-  const rs = horse.running_sectional || {};
-  const vp = horse.vet_pedigree || {};
-
-  // 走位與末段衝刺結構標籤（末段強衝 / 搶放透支）
-  if (rs.badge) {
-    const rsCls = rs.badge_kind === "surge" ? "badge-closing-kick" : "badge-early-burnout";
-    const tip = rs.tooltip || "";
-    const tipAttrs = tip
-      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
-      : "";
-    badges.push(`<span class="sig-badge ${rsCls}"${tipAttrs}>${escapeHtml(rs.badge)}</span>`);
-  } else if (kick.has_closing_kick && kick.badge) {
-    const tip = kick.tooltip || "";
-    const tipAttrs = tip
-      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
-      : "";
-    badges.push(`<span class="sig-badge badge-closing-kick"${tipAttrs}>${escapeHtml(kick.badge)}</span>`);
-  }
-
-  // 健康紀錄／喘鳴症與血統適應性標籤
-  for (const vb of vp.badges || []) {
-    const vCls =
-      vb.kind === "roarer" || vb.kind === "vet"
-        ? "badge-vet-warn"
-        : "badge-pedigree-fit";
-    const tip = vp.tooltip || "";
-    const tipAttrs = tip
-      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
-      : "";
-    badges.push(`<span class="sig-badge ${vCls}"${tipAttrs}>${escapeHtml(vb.label)}</span>`);
-  }
-
-  // 上仗競賽事件受阻／走外疊提示
-  for (const ib of inc.badges || []) {
-    const cls = ib.kind === "blocked" ? "badge-incident-blocked" : "badge-incident-wide";
-    const tip = inc.tooltip || "";
-    const tipAttrs = tip
-      ? ` title="${escapeHtml(tip)}" data-tooltip="${escapeHtml(tip)}" tabindex="0" role="button"`
-      : "";
-    badges.push(`<span class="sig-badge ${cls}"${tipAttrs}>${escapeHtml(ib.label)}</span>`);
-  }
-
-  // 人馬合作（人馬曾勝 / 人馬合拍）與強配升級徽章
-  if (conn.horse_jockey?.badge) {
-    const jhCls = conn.horse_jockey.has_won ? "badge-jh-win" : "badge-jh-synergy";
-    const tipText = conn.horse_jockey.tooltip || "";
-    const tipAttrs = tipText
-      ? ` title="${escapeHtml(tipText)}" data-tooltip="${escapeHtml(tipText)}" tabindex="0" role="button"`
-      : "";
-    badges.push(`<span class="sig-badge ${jhCls}"${tipAttrs}>${escapeHtml(conn.horse_jockey.badge)}</span>`);
-  }
-  if (conn.jockey_upgrade?.is_upgrade && conn.jockey_upgrade?.badge) {
-    const tipText = conn.jockey_upgrade.tooltip || "";
-    const tipAttrs = tipText
-      ? ` title="${escapeHtml(tipText)}" data-tooltip="${escapeHtml(tipText)}" tabindex="0" role="button"`
-      : "";
-    badges.push(`<span class="sig-badge badge-jockey-up"${tipAttrs}>${escapeHtml(conn.jockey_upgrade.badge)}</span>`);
-  }
-
-  // 跑道窄欄利內檔與久休復出提示
-  if (rl.is_narrow_inner_draw && rl.rail_badge) {
-    const tip = rl.rail_tooltip ? ` title="${escapeHtml(rl.rail_tooltip)}"` : "";
-    badges.push(`<span class="sig-badge badge-rail-draw"${tip}>${escapeHtml(rl.rail_badge)}</span>`);
-  }
-  if (rl.is_long_layoff_warn && rl.layoff_badge) {
-    const tip = rl.layoff_tooltip ? ` title="${escapeHtml(rl.layoff_tooltip)}"` : "";
-    badges.push(`<span class="sig-badge badge-layoff"${tip}>${escapeHtml(rl.layoff_badge)}</span>`);
-  }
-
-  // 臨場落飛與多彩池資金異動徽章（大戶全面落飛 / 連贏暗飛 / 急跌落飛 / 臨門加速落飛 / 尾盤回飛 / 位置有飛）
-  for (const ms of liveMod.market_signals || []) {
-    const cls =
-      ms.kind === "smart_money"
-        ? "badge-smart-money"
-        : ms.kind === "qin_stealth"
-          ? "badge-qin-stealth"
-          : ms.kind === "steamer"
-            ? "badge-steamer"
-            : ms.kind === "mild_steamer"
-              ? "badge-mild-steamer"
-              : ms.kind === "drift"
-                ? "badge-late-drift"
-                : "badge-place-money";
-    const qinHint = liveMod.has_multipool
-      ? `｜連贏熱度 ${((liveMod.qin_implied_prob || 0) * 100).toFixed(1)}%（前10熱配搭 ${liveMod.qin_top10_count || 0} 次）`
-      : "";
-    const tipText =
-      liveMod.opening_win_odds && liveMod.latest_win_odds
-        ? `初賠 ${liveMod.opening_win_odds} → 中段 ${liveMod.mid_win_odds ?? liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}${qinHint}`
-        : qinHint.replace(/^｜/, "");
-    const tip = tipText
-      ? ` title="${escapeHtml(tipText)}" data-tooltip="${escapeHtml(tipText)}" tabindex="0" role="button"`
-      : "";
-    badges.push(`<span class="sig-badge ${cls}"${tip}>${escapeHtml(ms.label)}</span>`);
-  }
-
-  if (clsDist.is_class_drop) {
-    const tip = clsDist.class_change_detail ? ` title="${escapeHtml(clsDist.class_change_detail)}"` : "";
-    badges.push(`<span class="sig-badge badge-class-drop"${tip}>${escapeHtml(clsDist.class_drop_label || "降班首戰")}</span>`);
-  }
-
-  if (clsDist.distance_change_type === "step_up" && clsDist.distance_change_label) {
-    badges.push(`<span class="sig-badge badge-dist-up" title="上仗 ${clsDist.prev_distance_m}米">${escapeHtml(clsDist.distance_change_label)}</span>`);
-  } else if (clsDist.distance_change_type === "step_down" && clsDist.distance_change_label) {
-    badges.push(`<span class="sig-badge badge-dist-down" title="上仗 ${clsDist.prev_distance_m}米">${escapeHtml(clsDist.distance_change_label)}</span>`);
-  }
-
-  for (const tag of gearChg.tags || []) {
-    const cls = tag.kind === "remove" ? "badge-gear-rem" : "badge-gear-pos";
-    badges.push(`<span class="sig-badge ${cls}" title="上仗配備：${escapeHtml(gearChg.prev_gear || "無")}">${escapeHtml(tag.label)}</span>`);
-  }
-
-  if (badges.length === 0) return "";
-  return `<div class="signal-tags-row">${badges.join("")}</div>`;
 }
 
 function buildExcelNoteInfo(horse, item) {
@@ -389,7 +743,7 @@ function buildExcelNoteInfo(horse, item) {
   const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
   for (const ms of liveMod.market_signals || []) {
     lines.push(`【臨場落飛】${ms.label}`);
-    if (ms.kind === "steamer") isHot = true;
+    if (ms.kind === "steamer" || ms.kind === "smart_money") isHot = true;
   }
 
   const conn = horse.connections || {};
@@ -441,16 +795,20 @@ export function renderRaceTable({
   tbody,
   evaluatedList,
   selectedSaddles,
+  expandedSaddles = new Set(),
   filterMode,
   sortMode,
   hideLowProb = false,
   useDynamicModule = false,
+  goingCategory = "fast",
+  weights = DEFAULT_WEIGHTS,
+  canViewWeights = false,
   onToggleCompare,
+  onToggleExpand,
   onQuickBet,
 }) {
   let rows = [...evaluatedList];
 
-  // 篩選
   if (filterMode === "positive") {
     rows = rows.filter((x) => !x.horse.scratched && x.isPositiveEv);
   } else if (filterMode === "longshot") {
@@ -459,12 +817,10 @@ export function renderRaceTable({
     rows = rows.filter((x) => !x.horse.scratched && Boolean(x.horse.has_change_signal));
   }
 
-  // 一鍵收合低勝算馬匹（模型估算勝率 < 5%）
   if (hideLowProb) {
     rows = rows.filter((x) => !x.horse.scratched && (x.winProb ?? 0) >= 0.05);
   }
 
-  // 排序
   rows.sort((a, b) => {
     if (a.horse.scratched !== b.horse.scratched) return a.horse.scratched ? 1 : -1;
     switch (sortMode) {
@@ -485,8 +841,8 @@ export function renderRaceTable({
     tbody.innerHTML = `
       <tr>
         <td class="excel-row-num" aria-hidden="true">2</td>
-        <td colspan="12" style="text-align:center; padding: 28px; color: #64748b;">
-          目前篩選條件下沒有符合的馬匹，請切換「全部馬匹」或調整權重與賠率。
+        <td colspan="13" style="text-align:center; padding: 28px; color: #64748b;">
+          目前篩選條件下沒有符合的馬匹，請切換「全部馬匹」或調整篩選條件。
         </td>
       </tr>
     `;
@@ -500,7 +856,10 @@ export function renderRaceTable({
       const h = item.horse;
       const excelRowNum = rowIdx + 2;
       const isSelected = selectedSaddles.has(h.saddle_no);
-      const rowClasses = [];
+      const isExpanded = expandedSaddles.has(h.saddle_no);
+
+      const rowClasses = ["horse-main-row"];
+      if (isExpanded) rowClasses.push("row-expanded");
       if (h.scratched) rowClasses.push("row-scratched");
       else if (item.isStrongValue) rowClasses.push("row-strong-value");
       else if (item.isLongshotValue) rowClasses.push("row-longshot");
@@ -530,22 +889,21 @@ export function renderRaceTable({
           ? `倍數 ${item.overlayRatio.toFixed(2)}x`
           : "待輸入賠率";
 
-      const jtAce = h.connections?.jockey_trainer;
-      const jtAceTip = jtAce?.tooltip || "";
-      const jtAceHtml =
-        jtAce?.is_ace && jtAce?.badge
-          ? ` <span class="sig-badge badge-jt-ace" title="${escapeHtml(jtAceTip)}" data-tooltip="${escapeHtml(jtAceTip)}" tabindex="0" role="button">${escapeHtml(jtAce.badge)}</span>`
-          : "";
-
       const excelNote = buildExcelNoteInfo(h, item);
       const horseCellCls = excelNote.hasNote
-        ? `cell-horse excel-has-note ${excelNote.isHot ? "excel-note-red" : "excel-note-orange"}`
-        : "cell-horse";
+        ? `cell-horse sticky-col-horse excel-has-note ${excelNote.isHot ? "excel-note-red" : "excel-note-orange"}`
+        : "cell-horse sticky-col-horse";
       const horseNoteAttr = excelNote.hasNote ? ` data-excel-note="${escapeHtml(excelNote.text)}"` : "";
       const formPlain = (h.recent_runs || []).slice(0, 6).map((r) => r.rank ?? "-").join("-") || "-";
       const winOddsDisplay = oddsVal !== "" ? Number(oddsVal).toFixed(oddsVal < 20 ? 1 : 0) : "--";
 
-      // 開啟 30% 臨場落飛模組時，於 EV 旁清晰呈現調整前後數值對比
+      const liveMod = h.live_odds_module || h.live_sectional_module || {};
+      const dropPct = typeof liveMod.odds_drop_pct === "number" ? liveMod.odds_drop_pct : null;
+      const dropBadgeHtml =
+        dropPct !== null && dropPct >= 10
+          ? `<span class="odds-drop-mini ${dropPct >= 20 ? "is-sharp" : ""} num">-${Math.round(dropPct)}%</span>`
+          : "";
+
       let evDeltaHtml = "";
       if (
         useDynamicModule &&
@@ -559,10 +917,20 @@ export function renderRaceTable({
         evDeltaHtml = `<div class="ev-delta-line num" title="未啟用落飛模組基礎 EV：${formatEv(item.baseEv)} → 啟用後：${formatEv(item.ev)}">原 ${formatEv(item.baseEv)} <span class="${deltaCls}">${arrow}${diffPct > 0 ? "+" : ""}${diffPct.toFixed(1)}%</span></div>`;
       }
 
-      return `
-        <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}" data-excel-row="${excelRowNum}">
+      // 優先度排序與每列上限 2 個標籤＋(+N) 收合
+      const prioritizedBadges = collectPrioritizedBadges(h, item);
+      const desktopSignalRow =
+        prioritizedBadges.length > 0
+          ? `<div class="signal-tags-row">${renderLimitedBadgesHtml(prioritizedBadges, 2)}</div>`
+          : "";
+
+      // 手機精簡第 5 欄「核心標籤」（最多 1–2 個＋收合）
+      const mobileCoreTagsHtml = renderLimitedBadgesHtml(prioritizedBadges, 2);
+
+      const mainRowHtml = `
+        <tr class="${rowClasses.join(" ")}" data-saddle="${h.saddle_no}" data-excel-row="${excelRowNum}" data-expanded="${isExpanded ? "true" : "false"}">
           <td class="excel-row-num num" aria-hidden="true">${excelRowNum}</td>
-          <td class="col-check" data-label="對比" data-excel-col="A" data-excel-fx="${isSelected ? "TRUE" : "FALSE"}">
+          <td class="col-check sticky-col-check col-mobile-hide" data-label="對比" data-excel-col="A" data-excel-fx="${isSelected ? "TRUE" : "FALSE"}">
             <input
               type="checkbox"
               class="compare-checkbox"
@@ -572,12 +940,14 @@ export function renderRaceTable({
               aria-label="選擇 ${escapeHtml(h.horse_name)} 加入對比"
             />
           </td>
-          <td class="col-num cell-saddle" data-label="馬號" data-excel-col="B" data-excel-fx="${h.saddle_no}">
+          <td class="col-num cell-saddle sticky-col-saddle col-mobile-hide" data-label="馬號" data-excel-col="B" data-excel-fx="${h.saddle_no}">
             <span class="saddle-badge">${h.saddle_no}</span>
           </td>
           <td class="${horseCellCls}" data-label="馬名" data-excel-col="C" data-excel-fx="${escapeHtml(`${h.horse_name} (${h.jockey || "-"}/${h.trainer || "-"})`)}"${horseNoteAttr}>
             <div class="horse-name-line">
-              <span>${escapeHtml(h.horse_name)}</span>
+              <span class="row-expand-chevron" title="點擊展開或收合單駒明細抽屜" aria-hidden="true">${isExpanded ? "▾" : "▸"}</span>
+              <span class="mobile-saddle-chip num">${h.saddle_no}</span>
+              <span class="horse-title-txt">${escapeHtml(h.horse_name)}</span>
               ${h.hot_favourite ? `<span class="badge-hot">大熱</span>` : ""}
               ${actualBadge}
               ${item.isStrongValue ? `<span class="badge-strong-value" title="EV > 0% 且模型勝率 ≥ 15%（賠率 ≤ 35）">實力值博</span>` : ""}
@@ -585,53 +955,71 @@ export function renderRaceTable({
               ${h.scratched ? `<span class="badge-scratched">退出</span>` : ""}
             </div>
             <div class="horse-sub-line horse-jt-line">
-              <span>${escapeHtml(h.jockey || "-")} / ${escapeHtml(h.trainer || "-")}${h.gear ? `・${escapeHtml(h.gear)}` : ""}</span>${jtAceHtml}
+              <span>${escapeHtml(h.jockey || "-")} / ${escapeHtml(h.trainer || "-")}${h.gear ? `・${escapeHtml(h.gear)}` : ""}</span>
             </div>
-            ${renderSignalBadges(h)}
+            ${desktopSignalRow}
           </td>
-          <td class="col-num cell-draw" data-label="檔／磅" data-excel-col="D" data-excel-fx="=CONCAT(${h.draw ?? 0},&quot;/&quot;,${h.weight_lb ?? 0})">
+          <td class="col-num cell-draw col-mobile-hide" data-label="檔／磅" data-excel-col="D" data-excel-fx="=CONCAT(${h.draw ?? 0},&quot;/&quot;,${h.weight_lb ?? 0})">
             <strong>${h.draw ?? "-"}檔</strong>
             <div class="horse-sub-line">${h.weight_lb ?? "-"}磅</div>
           </td>
-          <td class="cell-rating" data-label="評分" data-excel-col="E" data-excel-fx="=${h.rating?.current ?? 0}${typeof h.rating?.diff_from_last_win === "number" ? (h.rating.diff_from_last_win >= 0 ? `-${h.rating.last_win_rating}` : `-${h.rating.last_win_rating}`) : ""}">${renderRatingCell(h.rating)}</td>
-          <td class="cell-form" data-label="近 6 仗" data-excel-col="F" data-excel-fx="${escapeHtml(formPlain)}">${renderFormStrip(h.recent_runs)}</td>
-          <td class="cell-style" data-label="跑法" data-excel-col="G" data-excel-fx="${escapeHtml(style.label)}">
+          <td class="cell-rating col-mobile-hide" data-label="評分" data-excel-col="E" data-excel-fx="=${h.rating?.current ?? 0}${typeof h.rating?.diff_from_last_win === "number" ? `-${h.rating.last_win_rating}` : ""}">${renderRatingCell(h.rating)}</td>
+          <td class="cell-form col-mobile-hide" data-label="近 6 仗" data-excel-col="F" data-excel-fx="${escapeHtml(formPlain)}">${renderFormStrip(h.recent_runs)}</td>
+          <td class="cell-style col-mobile-hide" data-label="跑法" data-excel-col="G" data-excel-fx="${escapeHtml(style.label)}">
             <span class="tag ${getStyleClass(style.code)}">${escapeHtml(style.label)}</span>
           </td>
-          <td class="cell-going" data-label="擅長場地" data-excel-col="H" data-excel-fx="${escapeHtml(h.going_stats?.specialty_label || "樣本不足")}">${renderGoingCell(h.going_stats)}</td>
-          <td class="col-odds cell-odds" data-label="獨贏／位置" data-excel-col="I" data-excel-fx="${winOddsDisplay !== "--" ? winOddsDisplay : "N/A"}">
+          <td class="cell-going col-mobile-hide" data-label="擅長場地" data-excel-col="H" data-excel-fx="${escapeHtml(h.going_stats?.specialty_label || "樣本不足")}">${renderGoingCell(h.going_stats)}</td>
+          <td class="col-odds cell-odds" data-label="賠率＋走勢" data-excel-col="I" data-excel-fx="${winOddsDisplay !== "--" ? winOddsDisplay : "N/A"}">
             <div class="odds-readonly-win num">
-              <span class="odds-prefix">獨贏</span>
               <strong class="odds-win-val">${winOddsDisplay}</strong>
+              ${renderOddsSparklineSvg(h, 44, 16)}
+              ${dropBadgeHtml}
             </div>
             <div class="pla-odds-line num">
-              位置 <strong>${plaVal ?? "--"}</strong>
+              位 <strong>${plaVal ?? "--"}</strong>
               ${!h.scratched ? `<button type="button" class="btn-quick-bet" data-quick-bet="${h.saddle_no}" title="快速加入個人模擬／實戰注單">+記注</button>` : ""}
             </div>
           </td>
           <td class="col-num cell-prob" data-label="模型勝率" data-excel-col="J" data-excel-fx="=ROUND(MODEL_PROB(E${excelRowNum}:H${excelRowNum}),4)">
-            <div class="prob-cell">
+            <div class="prob-cell num">
               <strong>${formatPct(item.winProb)}</strong>
               <div class="prob-bar-bg">
                 <div class="prob-bar-fill" style="width:${probWidth.toFixed(0)}%"></div>
               </div>
             </div>
           </td>
-          <td class="col-num cell-fair" data-label="合理賠率" data-excel-col="K" data-excel-fx="=ROUND(1/J${excelRowNum},1)">
+          <td class="col-num cell-fair col-mobile-hide" data-label="合理賠率" data-excel-col="K" data-excel-fx="=ROUND(1/J${excelRowNum},1)">
             <strong>${item.fairOdds ? item.fairOdds.toFixed(1) : "--"}</strong>
           </td>
           <td class="col-ev cell-ev" data-label="值博率 (EV)" data-excel-col="L" data-excel-fx="=ROUND(EV_CALC(I${excelRowNum},J${excelRowNum}),2)">
-            <div class="ev-value ${evCls}">${formatEv(item.ev)}</div>
+            <div class="ev-value num ${evCls}">${formatEv(item.ev)}</div>
             ${evDeltaHtml}
             <div class="ev-sub">${evSubText}</div>
           </td>
+          <td class="col-mobile-only cell-mobile-tags" data-label="核心標籤">
+            <div class="mobile-tags-stack">${mobileCoreTagsHtml || `<span class="drawer-muted">--</span>`}</div>
+          </td>
         </tr>
       `;
+
+      const drawerHtml = isExpanded
+        ? renderHorseDetailDrawer({
+            item,
+            goingCategory,
+            weights,
+            canViewWeights,
+            useDynamicModule,
+            badges: prioritizedBadges,
+          })
+        : "";
+
+      return mainRowHtml + drawerHtml;
     })
     .join("");
 
-  // 綁定對比勾選與快速記注事件
+  // 綁定對比勾選與快速記注事件（阻止冒泡以免誤開合明細抽屜）
   tbody.querySelectorAll(".compare-checkbox").forEach((cb) => {
+    cb.addEventListener("click", (e) => e.stopPropagation());
     cb.addEventListener("change", (e) => {
       const saddle = Number(e.target.dataset.saddle);
       onToggleCompare(saddle, e.target.checked);
@@ -645,6 +1033,27 @@ export function renderRaceTable({
         const saddle = Number(btn.dataset.quickBet);
         const hit = evaluatedList.find((x) => x.horse.saddle_no === saddle);
         if (hit) onQuickBet(hit.horse);
+      });
+    });
+  }
+
+  // 點擊馬匹列展開／收合單駒明細抽屜
+  if (typeof onToggleExpand === "function") {
+    tbody.querySelectorAll("tr.horse-main-row").forEach((tr) => {
+      tr.addEventListener("click", (e) => {
+        if (e.target.closest(".compare-checkbox, .btn-quick-bet, input, button")) return;
+        const isStealth = document.body.classList.contains("excel-stealth");
+        // 扮工模式下：點擊展開箭頭才切換抽屜，避免單擊儲存格選取時頻繁跳動
+        if (isStealth && !e.target.closest(".row-expand-chevron")) return;
+        const saddle = Number(tr.dataset.saddle);
+        onToggleExpand(saddle);
+      });
+
+      tr.addEventListener("dblclick", (e) => {
+        if (!document.body.classList.contains("excel-stealth")) return;
+        if (e.target.closest(".compare-checkbox, .btn-quick-bet, input, button")) return;
+        const saddle = Number(tr.dataset.saddle);
+        onToggleExpand(saddle);
       });
     });
   }
