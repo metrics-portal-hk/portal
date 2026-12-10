@@ -5,6 +5,13 @@
  * - preview（免登入訪客預覽）：繼承 standard 限制，且僅開放最近 1 個賽馬日第 1 與第 2 場數據
  */
 
+import {
+  logAccessEvent,
+  logSessionResumeOnce,
+  prefetchClientIp,
+  resetSessionResumeFlag,
+} from "./access_logger.js?v=20261211b";
+
 export const AUTH_SIGNIN_TITLE = "Workspace Portal - Sign In";
 const AUTH_STORAGE_KEY = "hkjc_portal_auth_v1";
 const REMEMBER_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -92,7 +99,9 @@ function readStoredSession() {
         continue;
       }
       if (parsed.role === "admin" || parsed.role === "standard" || parsed.role === "preview") {
-        return parsed.role;
+        const defaultAcct = parsed.role === "preview" ? "guest" : parsed.role;
+        const acct = typeof parsed.acct === "string" && parsed.acct.trim() ? parsed.acct.trim() : defaultAcct;
+        return { role: parsed.role, acct };
       }
     } catch {
       // 略過儲存讀取異常
@@ -101,11 +110,13 @@ function readStoredSession() {
   return null;
 }
 
-function writeStoredSession(role, remember7Days) {
+function writeStoredSession(role, remember7Days, acct = "") {
   clearStoredSession();
   const useLocal = Boolean(remember7Days) && role !== "preview";
+  const cleanAcct = String(acct || "").trim().slice(0, 80) || (role === "preview" ? "guest" : role);
   const payload = JSON.stringify({
     role,
+    acct: cleanAcct,
     issuedAt: Date.now(),
     expiresAt: Date.now() + (useLocal ? REMEMBER_TTL_MS : SESSION_TTL_MS),
   });
@@ -145,6 +156,10 @@ export function initAuthController({ onAuthenticated, onLoggedOut }) {
   const roleBadgeEl = document.getElementById("authRoleBadge");
 
   let currentRole = null;
+  let currentAccount = "";
+
+  // 背景預先查詢並快取公開 IP（1500ms 上限），避免後續事件等待
+  prefetchClientIp();
 
   function setError(msg) {
     if (!errEl) return;
@@ -177,8 +192,17 @@ export function initAuthController({ onAuthenticated, onLoggedOut }) {
     }
   }
 
-  function lockToSignIn() {
+  function lockToSignIn({ emitLogout = false } = {}) {
+    if (emitLogout && currentRole) {
+      const logoutAcct = currentAccount || (currentRole === "preview" ? "guest" : currentRole);
+      // 必須在移除 stealth 樣式前紀錄，以正確保留 [stealth] 頁面標記
+      logAccessEvent("logout", currentRole, logoutAcct);
+    }
+    if (emitLogout) {
+      resetSessionResumeFlag();
+    }
     currentRole = null;
+    currentAccount = "";
     clearStoredSession();
     document.body.classList.add("auth-locked");
     document.body.classList.remove("role-hide-weights", "role-no-manage");
@@ -193,8 +217,9 @@ export function initAuthController({ onAuthenticated, onLoggedOut }) {
     if (userInput) userInput.focus();
   }
 
-  function unlockWithRole(role) {
+  function unlockWithRole(role, acct = "") {
     currentRole = role;
+    currentAccount = String(acct || "").trim() || (role === "preview" ? "guest" : role);
     document.body.classList.remove("auth-locked");
     if (overlayEl) overlayEl.classList.add("hidden");
     setError("");
@@ -219,17 +244,20 @@ export function initAuthController({ onAuthenticated, onLoggedOut }) {
       setError("");
       if (submitBtn) submitBtn.disabled = true;
       try {
-        const matchedRole = await verifyCredentials(userInput?.value, pwdInput?.value);
+        const enteredUser = String(userInput?.value || "").trim();
+        const matchedRole = await verifyCredentials(enteredUser, pwdInput?.value);
         if (!matchedRole) {
           setError("帳號或密碼錯誤，請重新確認。");
           if (pwdInput) {
             pwdInput.focus();
             pwdInput.select();
           }
+          logAccessEvent("login_failed", "unknown", enteredUser);
           return;
         }
-        writeStoredSession(matchedRole, Boolean(rememberCheck?.checked));
-        unlockWithRole(matchedRole);
+        writeStoredSession(matchedRole, Boolean(rememberCheck?.checked), enteredUser);
+        unlockWithRole(matchedRole, enteredUser);
+        logAccessEvent("login_success", matchedRole, enteredUser);
       } catch (err) {
         setError(`驗證程序發生錯誤：${err.message || "請使用支援 WebCrypto 的瀏覽器開啟"}`);
       } finally {
@@ -240,27 +268,29 @@ export function initAuthController({ onAuthenticated, onLoggedOut }) {
 
   if (previewBtn) {
     previewBtn.addEventListener("click", () => {
-      writeStoredSession("preview", false);
-      unlockWithRole("preview");
+      writeStoredSession("preview", false, "guest");
+      unlockWithRole("preview", "guest");
+      logAccessEvent("guest_preview", "preview", "guest");
     });
   }
 
   [authActionBtn, excelAuthActionBtn].forEach((btn) => {
     if (btn) {
-      btn.addEventListener("click", () => lockToSignIn());
+      btn.addEventListener("click", () => lockToSignIn({ emitLogout: true }));
     }
   });
 
   // 啟動時檢查是否已有有效登入階段
-  const existingRole = readStoredSession();
-  if (existingRole) {
-    unlockWithRole(existingRole);
+  const existingSession = readStoredSession();
+  if (existingSession) {
+    unlockWithRole(existingSession.role, existingSession.acct);
+    logSessionResumeOnce(existingSession.role, existingSession.acct);
   } else {
-    lockToSignIn();
+    lockToSignIn({ emitLogout: false });
   }
 
   return {
     getCurrentRole: () => currentRole,
-    logout: lockToSignIn,
+    logout: () => lockToSignIn({ emitLogout: true }),
   };
 }

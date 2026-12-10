@@ -16,9 +16,9 @@ import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v
 import { renderComparePanel } from "./compare_panel.js?v=20261211a";
 import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261211a";
 import { initManualFetchController } from "./manual_fetch.js?v=20261211a";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211a";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211b";
 import { initBetTrackerController } from "./bet_tracker.js?v=20261211a";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211a";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211b";
 import { renderR0Overview } from "./overview_panel.js?v=20261211a";
 
 const STORAGE_KEYS = {
