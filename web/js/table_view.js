@@ -9,7 +9,11 @@ import {
   DEFAULT_WEIGHTS,
   WEIGHT_DEFINITIONS,
   extractActiveFeatureScores,
-} from "./ev_engine.js?v=20261211e";
+} from "./ev_engine.js?v=20261211f";
+
+function stripInternalCopy(str) {
+  return String(str ?? "").replace(/P1b\s*/gi, "").trim();
+}
 
 export function escapeHtml(str) {
   return String(str ?? "")
@@ -126,7 +130,7 @@ export function collectPrioritizedBadges(horse, item = null, { preRaceOnly = fal
         text: "15x+ 純位置",
         tier: "muted",
         cls: "sig-muted",
-        detail: rf.detail || "P1b 規則禁止冷門獨贏，僅限純位置",
+        detail: stripInternalCopy(rf.detail || "規則限制冷門獨贏，僅限純位置"),
         priority: 51,
       });
     }
@@ -540,8 +544,9 @@ function renderHorseDetailDrawer({
   const vetRedReasons = (h.vet_red_90d_reasons || []).join("；");
   const healthLine = `${vp.health_summary || "健康紀錄正常"}${rl.days_off != null ? `・休戰 ${rl.days_off} 日` : ""}${vetRedReasons ? `・⚠️ 90日紅燈：${vetRedReasons}` : ""}`;
   const p1b = h.p1b_staking || {};
+  const cleanP1bNote = stripInternalCopy(p1b.note || "");
   const p1bLine = p1b.label && p1b.label !== "--"
-    ? `${p1b.label}${p1b.note ? `（${p1b.note}）` : ""}`
+    ? `${stripInternalCopy(p1b.label)}${cleanP1bNote ? `（${cleanP1bNote}）` : ""}`
     : "--";
   const preProbStr =
     typeof h.pre_race_win_prob === "number"
@@ -585,7 +590,7 @@ function renderHorseDetailDrawer({
             <p class="drawer-incident-text">${escapeHtml(incidentText)}</p>
             <div class="drawer-sub-head">晨操與健康血統</div>
             <div class="drawer-meta-lines">
-              <div><strong>事前基準／P1b：</strong>Linear_F 勝率 ${preProbStr}・${escapeHtml(p1bLine)}</div>
+              <div><strong>事前基準／注碼：</strong>Linear_F 勝率 ${preProbStr}・${escapeHtml(p1bLine)}</div>
               <div><strong>試閘：</strong>${escapeHtml(trialText)}</div>
               <div><strong>快跳：</strong>${escapeHtml(gallopText)}</div>
               <div><strong>健康：</strong>${escapeHtml(healthLine)}</div>
@@ -628,7 +633,7 @@ export function renderKpis(container, evaluatedList) {
       }</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">模型估算首選（τ=6.5）</div>
+      <div class="kpi-label">模型估算首選</div>
       <div class="kpi-value">${
         topModel ? `${topModel.horse.saddle_no}號 ${escapeHtml(topModel.horse.horse_name)}` : "--"
       }</div>
@@ -723,8 +728,8 @@ export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
 
   const rTags = race.race_tags || {};
   const envBadgesHtml = [
-    ...(rTags.soft_spots || []).map((s) => `<span class="env-chip env-soft" title="${escapeHtml(s.detail || "")}">${escapeHtml(s.label)}</span>`),
-    ...(rTags.minefields || []).map((m) => `<span class="env-chip env-mine" title="${escapeHtml(m.detail || "")}">${escapeHtml(m.label)}</span>`),
+    ...(rTags.soft_spots || []).map((s) => `<span class="env-chip env-soft" title="${escapeHtml(stripInternalCopy(s.detail || ""))}">${escapeHtml(s.label)}</span>`),
+    ...(rTags.minefields || []).map((m) => `<span class="env-chip env-mine" title="${escapeHtml(stripInternalCopy(m.detail || ""))}">${escapeHtml(m.label)}</span>`),
   ].join("");
 
   container.innerHTML = `

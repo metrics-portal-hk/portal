@@ -9,7 +9,12 @@
 import {
   escapeHtml,
   collectPrioritizedBadges,
-} from "./table_view.js?v=20261211e";
+} from "./table_view.js?v=20261211f";
+import { computeRaceQuinellaRef } from "./quinella_ref.js?v=20261211f";
+
+function stripInternalTag(str) {
+  return String(str ?? "").replace(/P1b\s*/gi, "").trim();
+}
 
 function fmtPct(prob) {
   if (prob === null || prob === undefined) return "--";
@@ -189,6 +194,8 @@ export function renderPreRaceFocusOverview(
     )
     .join("");
 
+  const seenQinRaces = new Set();
+
   const rowsHtml =
     filteredRows.length === 0
       ? `
@@ -206,10 +213,25 @@ export function renderPreRaceFocusOverview(
             const postStr = race.post_time || race.start_time || "--";
             const oddsStr = odds !== null ? Number(odds).toFixed(odds < 20 ? 1 : 0) : "--";
 
+            let focusQinHtml = "";
+            if (!seenQinRaces.has(race.race_no)) {
+              seenQinRaces.add(race.race_no);
+              const qRef = computeRaceQuinellaRef(race);
+              if (qRef && qRef.ready) {
+                if (qRef.tier === "priority") {
+                  focusQinHtml = `<span class="focus-qin-chip qin-priority" title="前 2 單注連贏參考（高勝算環境）">連贏參考：${escapeHtml(qRef.pairShort)}</span>`;
+                } else if (qRef.tier === "standard") {
+                  focusQinHtml = `<span class="focus-qin-chip qin-standard" title="前 2 單注連贏參考（一般場次）">連贏參考：${escapeHtml(qRef.pairShort)}</span>`;
+                } else if (qRef.tier === "chaos") {
+                  focusQinHtml = `<span class="focus-qin-chip qin-chaos" title="大熱 >4.5x 混戰局，連贏建議觀望">連贏：混戰觀望</span>`;
+                }
+              }
+            }
+
             // 高勝算環境／地雷微標籤（事前可知，最多各顯示重點）
             const envTags = [
-              ...softSpots.slice(0, 2).map((s) => `<span class="env-chip env-soft" title="${escapeHtml(s.detail || "")}">${escapeHtml(s.label)}</span>`),
-              ...minefields.slice(0, 2).map((m) => `<span class="env-chip env-mine" title="${escapeHtml(m.detail || "")}">${escapeHtml(m.label)}</span>`),
+              ...softSpots.slice(0, 2).map((s) => `<span class="env-chip env-soft" title="${escapeHtml(stripInternalTag(s.detail || ""))}">${escapeHtml(s.label)}</span>`),
+              ...minefields.slice(0, 2).map((m) => `<span class="env-chip env-mine" title="${escapeHtml(stripInternalTag(m.detail || ""))}">${escapeHtml(m.label)}</span>`),
             ];
             const envHtml = envTags.length > 0 ? `<div class="focus-tags-stack">${envTags.join("")}</div>` : `<span class="drawer-muted">常規結構</span>`;
             const envPlain = [...softSpots, ...minefields].map((x) => x.label).join(" / ") || "常規結構";
@@ -227,13 +249,13 @@ export function renderPreRaceFocusOverview(
                 ? `<div class="focus-tags-stack">${preBadges
                     .map(
                       (b) =>
-                        `<span class="sig-badge ${b.cls}" title="${escapeHtml(b.detail || "")}">${escapeHtml(b.text)}</span>`
+                        `<span class="sig-badge ${b.cls}" title="${escapeHtml(stripInternalTag(b.detail || ""))}">${escapeHtml(b.text)}</span>`
                     )
                     .join("")}</div>`
                 : `<span class="drawer-muted">--</span>`;
             const sigPlain = preBadges.map((b) => b.text).join(" / ") || "--";
 
-            const stakeLabel = p1b.label || "--";
+            const stakeLabel = stripInternalTag(p1b.label || "--");
             const isPlaceOnly15 = odds !== null && odds >= 15.0 && (p1b.place_stake || 0) > 0 && (p1b.win_stake || 0) === 0;
             const stakeCls =
               (p1b.total_stake || 0) === 0
@@ -241,7 +263,8 @@ export function renderPreRaceFocusOverview(
                 : isPlaceOnly15
                   ? "stake-place-only"
                   : "stake-core";
-            const stakeNote = p1b.note ? `<span class="focus-sub-note">${escapeHtml(p1b.note)}</span>` : "";
+            const cleanNote = stripInternalTag(p1b.note || "");
+            const stakeNote = cleanNote ? `<span class="focus-sub-note">${escapeHtml(cleanNote)}</span>` : "";
 
             const actualRank = h.actual_result?.rank;
             const actualTag =
@@ -262,6 +285,7 @@ export function renderPreRaceFocusOverview(
                   <div class="focus-race-cell">
                     <strong class="focus-race-pill">第 ${race.race_no} 場</strong>
                     <span class="focus-race-sub">${race.distance_m}m ${escapeHtml(shortCls)}・${escapeHtml(postStr)}</span>
+                    ${focusQinHtml}
                   </div>
                 </td>
                 <td class="col-mobile-hide" data-excel-col="B" data-excel-fx="${escapeHtml(envPlain)}">${envHtml}</td>
@@ -356,7 +380,7 @@ export function renderPreRaceFocusOverview(
             <th>馬號與馬名</th>
             <th class="col-num">參考賠率</th>
             <th class="col-num">事前勝率</th>
-            <th>P1b 建議注碼</th>
+            <th>建議注碼</th>
             <th class="col-mobile-hide">核心事前訊號</th>
           </tr>
         </thead>

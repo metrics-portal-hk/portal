@@ -7,7 +7,8 @@
  * - 頂部工具列內嵌「↻」重載圖示（所有角色皆可使用）
  */
 
-import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211e";
+import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211f";
+import { computeRaceQuinellaRef, formatExcelQuinellaStrip } from "./quinella_ref.js?v=20261211f";
 
 const STEALTH_STORAGE_KEY = "hkjc_excel_stealth_v1";
 const NORMAL_PAGE_TITLE = "香港賽馬賠率與值博率分析儀表板 | HKJC Analytics";
@@ -409,8 +410,10 @@ export function initExcelStealthController({
     } else if (currentRace) {
       const postStr = currentRace.post_time || currentRace.start_time || "";
       const railStr = currentRace.rail_code ? `Rail ${currentRace.rail_code}` : currentRace.surface || "";
+      const qinStrip = formatExcelQuinellaStrip(computeRaceQuinellaRef(currentRace));
+      const qinSuffix = qinStrip ? ` | ${qinStrip}` : "";
       if (raceInfoStripEl) {
-        raceInfoStripEl.textContent = `R${currentRace.race_no}_Data | ${currentRace.distance_m}m ${currentRace.race_class} | ${railStr}${postStr ? ` | ${postStr}` : ""}${timeSuffix}`;
+        raceInfoStripEl.textContent = `R${currentRace.race_no}_Data | ${currentRace.distance_m}m ${currentRace.race_class} | ${railStr}${postStr ? ` | ${postStr}` : ""}${qinSuffix}${timeSuffix}`;
       }
       if (paceMiniEl) {
         paceMiniEl.textContent = currentRace.pace_forecast?.projected_pace || "正常步速";

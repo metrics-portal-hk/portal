@@ -11,19 +11,20 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261211e";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211e";
-import { renderComparePanel } from "./compare_panel.js?v=20261211e";
+} from "./ev_engine.js?v=20261211f";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211f";
+import { renderComparePanel } from "./compare_panel.js?v=20261211f";
 import {
   computeRacedayReviewSummary,
   evaluateModelTopPickBet,
   renderReviewPanel,
-} from "./review_panel.js?v=20261211e";
-import { initManualFetchController } from "./manual_fetch.js?v=20261211e";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211e";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261211e";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211e";
-import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211e";
+} from "./review_panel.js?v=20261211f";
+import { initManualFetchController } from "./manual_fetch.js?v=20261211f";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211f";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261211f";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211f";
+import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211f";
+import { renderQuinellaRefBar } from "./quinella_ref.js?v=20261211f";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -729,6 +730,7 @@ function toggleR0LayoutVisibility(isR0) {
   const singleRaceIds = [
     "raceHeaderCard",
     "kpiGrid",
+    "quinellaRefBar",
     "reviewSection",
     "raceQuickBrief",
     "raceTableCard",
@@ -923,6 +925,7 @@ function renderAllForCurrentRace() {
   );
 
   renderKpis(document.getElementById("kpiGrid"), evaluated);
+  renderQuinellaRefBar(document.getElementById("quinellaRefBar"), race);
   renderQuickBrief(document.getElementById("raceQuickBrief"), {
     race,
     raceday: rd,

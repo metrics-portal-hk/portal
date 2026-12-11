@@ -910,7 +910,29 @@ body.excel-stealth .focus-title-meta h2 {
 
 body.excel-stealth .env-chip,
 body.excel-stealth .focus-role-chip,
-body.excel-stealth .p1b-stake-badge {
+body.excel-stealth .p1b-stake-badge,
+body.excel-stealth .focus-qin-chip {
+  background: #F3F2F1 !important;
+  color: #212121 !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 2px !important;
+}
+
+body.excel-stealth .qin-ref-bar {
+  background: #FFFFFF !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 2px !important;
+  padding: 5px 10px !important;
+}
+
+body.excel-stealth .qin-ref-bar.qin-tier-priority {
+  border-left: 3px solid #217346 !important;
+}
+
+body.excel-stealth .qin-tier-badge,
+body.excel-stealth .qin-sub-chip,
+body.excel-stealth .qin-horse-pill,
+body.excel-stealth .qin-settle-badge {
   background: #F3F2F1 !important;
   color: #212121 !important;
   border: 1px solid #D4D4D4 !important;

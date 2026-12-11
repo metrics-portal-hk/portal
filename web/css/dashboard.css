@@ -2074,6 +2074,226 @@ td.col-ev,
   white-space: nowrap;
 }
 
+.focus-qin-chip {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.focus-qin-chip.qin-priority {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #6EE7B7;
+}
+
+.focus-qin-chip.qin-standard {
+  background: #F8FAFC;
+  color: #64748B;
+  border: 1px solid #E2E8F0;
+  font-weight: 500;
+}
+
+.focus-qin-chip.qin-chaos {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  font-weight: 500;
+}
+
+/* 全場次「前 2 單注連贏參考」三級分層橫幅 */
+.qin-ref-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.qin-ref-bar.qin-tier-priority {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  border-left: 3px solid #047857;
+}
+
+.qin-ref-bar.qin-tier-standard {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.qin-ref-bar.qin-tier-chaos {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+
+.qin-ref-bar.qin-tier-pending {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+.qin-ref-left,
+.qin-ref-pair,
+.qin-ref-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.qin-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.qin-tier-priority .qin-title {
+  color: #065F46;
+}
+
+.qin-tier-standard .qin-title {
+  color: #334155;
+}
+
+.qin-tier-chaos .qin-title {
+  color: #92400E;
+}
+
+.qin-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.qin-tier-priority .qin-tier-badge {
+  background: #065F46;
+  color: #FFFFFF;
+}
+
+.qin-tier-standard .qin-tier-badge {
+  background: #E2E8F0;
+  color: #475569;
+  font-weight: 600;
+}
+
+.qin-tier-chaos .qin-tier-badge {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+}
+
+.qin-tier-pending .qin-tier-badge {
+  background: #E2E8F0;
+  color: #64748B;
+}
+
+.qin-sub-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.qin-sub-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+  white-space: nowrap;
+}
+
+.qin-sub-chip.qin-sub-muted {
+  color: #475569;
+  border-color: #CBD5E1;
+}
+
+.qin-horse-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  font-size: 12.5px;
+  color: #0F172A;
+  white-space: nowrap;
+}
+
+.qin-tier-priority .qin-horse-pill {
+  border-color: #6EE7B7;
+}
+
+.qin-pair-muted .qin-horse-pill {
+  opacity: 0.72;
+  color: #64748B;
+  border-color: #FDE68A;
+}
+
+.qin-odds {
+  font-size: 11px;
+  color: #64748B;
+}
+
+.qin-cross {
+  font-weight: 700;
+  color: #64748B;
+}
+
+.qin-ref-right {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.qin-tier-priority .qin-hint-text {
+  color: #065F46;
+  font-weight: 600;
+}
+
+.qin-tier-chaos .qin-hint-text {
+  color: #92400E;
+  font-weight: 600;
+}
+
+.qin-settle-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.qin-settle-badge.hit {
+  background: #15803D;
+  color: #FFFFFF;
+}
+
+.qin-settle-badge.miss {
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px solid #CBD5E1;
+  font-weight: 600;
+}
+
 .focus-horse-cell {
   display: flex;
   align-items: center;
@@ -3033,6 +3253,28 @@ td.col-ev,
   .focus-filter-pill {
     padding: 4px 8px;
     font-size: 11px;
+  }
+
+  .focus-qin-chip {
+    font-size: 9.5px;
+    padding: 1px 4px;
+  }
+
+  .qin-ref-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .qin-ref-right {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 11px;
+  }
+
+  .qin-horse-pill {
+    font-size: 11.5px;
+    padding: 2px 6px;
   }
 
   .focus-table {

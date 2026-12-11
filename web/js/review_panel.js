@@ -7,7 +7,7 @@
  * - 少馬只派2位（出賽馬匹 <= 6 匹）：所有位置注碼自動轉為純獨贏
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261211e";
+import { evaluateRace } from "./ev_engine.js?v=20261211f";
 
 const UNIT_STAKE = 10; // 香港賽馬會每注 $10 基本單位
 const LONGSHOT_BUDGET_CAP = 120;
@@ -484,9 +484,9 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
     <div class="review-header">
       <div class="review-title-wrap">
         <span class="badge-finished">已完賽</span>
-        <h3>賽後覆盤與 P1b 止血回顧（第 ${race.race_no} 場・${esc(presetLabel)}）</h3>
+        <h3>賽後覆盤與策略回顧（第 ${race.race_no} 場・${esc(presetLabel)}）</h3>
       </div>
-      <span class="review-note">套用 P1b 注碼（首選&lt;6x 才出手 / 15x+ 嚴格純位 / 半冷封頂 $120${rev.fieldSize <= 6 ? " / ≤6匹轉獨贏" : ""}）</span>
+      <span class="review-note">止血注碼規則（首選&lt;6x 才出手 / 15x+ 嚴格純位 / 半冷封頂 $120${rev.fieldSize <= 6 ? " / ≤6匹轉獨贏" : ""}）</span>
     </div>
 
     <div class="podium-grid">${podiumHtml}</div>
@@ -494,7 +494,7 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
     <div class="review-strategies-grid">
       <div class="strategy-card">
         <div class="strategy-head">
-          <span>模型首選（P1b：&lt;6x 投 $10W+$30P）</span>
+          <span>模型首選（&lt;6x 投 $10W+$30P）</span>
           ${tpBadge}
         </div>
         <div class="strategy-main">
@@ -538,7 +538,7 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
       <span class="day-summary-label">${scopeLabel}：</span>
       <span>首選&lt;6x <strong>${daySummary.topPickBets}注 ${daySummary.topPickWinHits}W/${daySummary.topPickPlaceHits}P</strong>（本金 ${fmtMoney(daySummary.topPickStake)}・派彩 ${fmtMoney(daySummary.topPickPayout)}）｜<strong class="${dayTpProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayTpProfit)} (${fmtRoi(daySummary.topPickStake, daySummary.topPickPayout)})</strong></span>
       <span>正值博（${daySummary.evBets} 注・${daySummary.evWinHits}W/${daySummary.evPlaceHits}P・本金 ${fmtMoney(daySummary.evStake)}）｜<strong class="${dayEvProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayEvProfit)} (${fmtRoi(daySummary.evStake, daySummary.evPayout)})</strong></span>
-      <span>半冷 P1b（${daySummary.lsBets} 注・${daySummary.lsWinHits}W/${daySummary.lsPlaceHits}P・本金 ${fmtMoney(daySummary.lsStake)}）｜<strong class="${dayLsProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayLsProfit)} (${fmtRoi(daySummary.lsStake, daySummary.lsPayout)})</strong></span>
+      <span>半冷高值博（${daySummary.lsBets} 注・${daySummary.lsWinHits}W/${daySummary.lsPlaceHits}P・本金 ${fmtMoney(daySummary.lsStake)}）｜<strong class="${dayLsProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayLsProfit)} (${fmtRoi(daySummary.lsStake, daySummary.lsPayout)})</strong></span>
     </div>
   `;
 }
