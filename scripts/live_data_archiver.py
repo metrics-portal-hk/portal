@@ -39,6 +39,12 @@ from analyzer.data_sanitizer import (
     sanitize_going_category,
     sanitize_race_data,
 )
+from analyzer.data_validator import (
+    extract_result_page_date_venue,
+    is_race_eligible_for_results,
+    validate_and_heal_archive_doc,
+    verify_result_horses_match,
+)
 from analyzer.linear_f_engine import apply_linear_f_and_tags_to_raceday
 from scraper.analytics.connections_analyzer import analyze_connections, analyze_rail_and_layoff, build_jockey_trainer_stats
 from scraper.analytics.feature_scorer import compute_race_model_features
@@ -146,6 +152,8 @@ def load_archive_gz(path: Path) -> dict[str, Any]:
 
 
 def save_archive_gz(path: Path, payload: dict[str, Any]) -> int:
+    if isinstance(payload, dict) and "races" in payload and "meta" in payload:
+        validate_and_heal_archive_doc(payload, verbose=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     compressed = gzip.compress(serialized, compresslevel=6)
@@ -843,19 +851,38 @@ def parse_full_post_race_results_html(
     html: str,
     expected_date: str,
     expected_race_no: int,
+    expected_venue: Optional[str] = None,
 ) -> Optional[dict[str, Any]]:
-    """解析馬會 localresults 頁面之完整賽果表與 4 彩池派彩（獨贏／位置／連贏／位置Q）。"""
+    """解析馬會 localresults 頁面之完整賽果表與 4 彩池派彩（具 3 層防錯配日期／馬場校驗）。"""
     if not html or "沒有相關資料" in html:
         return None
 
+    exp_iso = expected_date.replace("/", "-")[:10]
+    exp_venue = (expected_venue or "").strip().upper() or None
+    actual_date, actual_venue = extract_result_page_date_venue(html)
+    if actual_date is None or actual_date != exp_iso:
+        logger.warning(
+            "[GUARD][ARCHIVE] Rejected mismatched result page: expected %s %s, got %s %s",
+            exp_iso,
+            exp_venue or "*",
+            actual_date or "None",
+            actual_venue or "?",
+        )
+        return None
+    if exp_venue and actual_venue and actual_venue != exp_venue:
+        logger.warning(
+            "[GUARD][ARCHIVE] Rejected mismatched result page: expected %s %s, got %s %s",
+            exp_iso,
+            exp_venue,
+            actual_date,
+            actual_venue,
+        )
+        return None
+
     soup = BeautifulSoup(html, "lxml")
+    for tag in soup.find_all(["select", "option", "script", "style", "nav", "footer"]):
+        tag.decompose()
     page_text = soup.get_text(" ", strip=True)
-    parts = expected_date.replace("/", "-").split("-")
-    if len(parts) == 3:
-        dd_mm_yyyy = f"{parts[2]}/{parts[1]}/{parts[0]}"
-        zh_date = f"{int(parts[0])}年{int(parts[1])}月{int(parts[2])}日"
-        if dd_mm_yyyy not in page_text and zh_date not in page_text:
-            return None
     if not re.search(rf"第\s*{expected_race_no}\s*場\s*\(\d+\)", page_text):
         return None
 
@@ -1822,15 +1849,48 @@ def reconcile_raceday_post_race(
     for rno_str in sorted(races.keys(), key=lambda x: int(x)):
         rno = int(rno_str)
         r_obj = races[rno_str]
+        post_time = str((r_obj.get("race_info") or {}).get("scheduled_post_time_hkt") or "")
+        eligible, elig_reason = is_race_eligible_for_results(date_iso, post_time)
+        if not eligible:
+            logger.info("[GUARD][ARCHIVE] %s %s R%d 尚未開跑／未來賽日，跳過賽後對賬：%s", date_iso, venue_code, rno, elig_reason)
+            continue
+
         html_res = client.fetch_html(
             LOCAL_RESULTS_URL,
             category="results",
             params={"racedate": date_iso.replace("-", "/"), "Racecourse": venue_code.upper(), "RaceNo": str(rno)},
         )
-        res_parsed = parse_full_post_race_results_html(html_res, expected_date=date_iso, expected_race_no=rno)
+        res_parsed = parse_full_post_race_results_html(
+            html_res,
+            expected_date=date_iso,
+            expected_race_no=rno,
+            expected_venue=venue_code,
+        )
         if not res_parsed:
             logger.warning("[post_race] %s %s R%d 尚無官方賽果，略過。", date_iso, venue_code, rno)
             continue
+
+        card_horses = r_obj.get("pre_race_card") or []
+        top3_check = [
+            {
+                "saddle_no": rr.get("saddle_no"),
+                "horse_name": rr.get("horse_name"),
+                "brand_no": rr.get("brand_no"),
+            }
+            for rr in (res_parsed.get("runners") or [])
+            if isinstance(rr.get("rank"), int) and rr["rank"] <= 3
+        ]
+        if card_horses:
+            ok_match, mismatches = verify_result_horses_match(card_horses, {"top3": top3_check})
+            if not ok_match:
+                logger.warning(
+                    "[GUARD][ARCHIVE] %s %s R%d 馬名錯配，拒絕寫入：%s",
+                    date_iso,
+                    venue_code,
+                    rno,
+                    "; ".join(mismatches),
+                )
+                continue
 
         sec_map = fetch_race_sectionals(client, date_iso, rno)
 

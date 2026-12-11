@@ -7,8 +7,9 @@
  * - 頂部工具列內嵌「↻」重載圖示（所有角色皆可使用）
  */
 
-import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211f";
-import { computeRaceQuinellaRef, formatExcelQuinellaStrip } from "./quinella_ref.js?v=20261211f";
+import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211g";
+import { computeRaceQuinellaRef, formatExcelQuinellaStrip } from "./quinella_ref.js?v=20261211g";
+import { isValidRaceResult } from "./review_panel.js?v=20261211g";
 
 const STEALTH_STORAGE_KEY = "hkjc_excel_stealth_v1";
 const NORMAL_PAGE_TITLE = "香港賽馬賠率與值博率分析儀表板 | HKJC Analytics";
@@ -427,7 +428,7 @@ export function initExcelStealthController({
         .map((r) => {
           const isLocked = Number(r.race_no) > maxAllowedRaceNo;
           const active = !isLocked && r.race_no === currentRaceNo ? "active" : "";
-          const suffix = isLocked ? " 🔒" : r.is_finished ? "" : "*";
+          const suffix = isLocked ? " 🔒" : isValidRaceResult(r) ? "" : "*";
           const isBettable = !isLocked && bettableRaceNos instanceof Set && bettableRaceNos.has(r.race_no);
           const dotHtml = isBettable
             ? `<span class="excel-sheet-dot" title="模型首選會投注"></span>`

@@ -7,7 +7,41 @@
  * - 少馬只派2位（出賽馬匹 <= 6 匹）：所有位置注碼自動轉為純獨贏
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261211f";
+import { evaluateRace } from "./ev_engine.js?v=20261211g";
+
+function normalizeHorseName(name) {
+  return String(name ?? "")
+    .replace(/\s*\([A-Z0-9]+\)\s*$/i, "")
+    .replace(/[\s・·\-_.'’"()（）]+/g, "")
+    .trim()
+    .toUpperCase();
+}
+
+/**
+ * 前端最後防線：核對賽果頭三名馬號與馬名是否確實存在於本場排位表 horses，防止跨日錯配顯示錯誤覆盤／派彩
+ */
+export function isValidRaceResult(race) {
+  if (!race || race.is_finished !== true || !race.actual_result) return false;
+  const top3 = race.actual_result.top3;
+  if (!Array.isArray(top3) || top3.length === 0) return false;
+  const horses = race.horses || [];
+  if (horses.length === 0) return false;
+
+  const bySaddle = new Map();
+  for (const h of horses) {
+    if (h?.saddle_no != null) bySaddle.set(Number(h.saddle_no), h);
+  }
+
+  for (const entry of top3) {
+    if (!entry || entry.saddle_no == null) return false;
+    const cardHorse = bySaddle.get(Number(entry.saddle_no));
+    if (!cardHorse) return false;
+    const resName = normalizeHorseName(entry.horse_name);
+    const cardName = normalizeHorseName(cardHorse.horse_name);
+    if (!resName || !cardName || resName !== cardName) return false;
+  }
+  return true;
+}
 
 const UNIT_STAKE = 10; // 香港賽馬會每注 $10 基本單位
 const LONGSHOT_BUDGET_CAP = 120;
@@ -178,7 +212,7 @@ function evaluateP1bBasket(
  * 計算單場已完賽賽事的 P1b 覆盤指標
  */
 export function computeRaceReview(race, evaluatedList) {
-  if (!race || !race.is_finished || !race.actual_result) return null;
+  if (!isValidRaceResult(race)) return null;
 
   const actual = race.actual_result;
   const top3 = actual.top3 || [];
@@ -318,7 +352,7 @@ export function computeRacedayReviewSummary(
   let lsBets = 0;
 
   for (const race of scopedRaces) {
-    if (!race.is_finished || !race.actual_result) continue;
+    if (!isValidRaceResult(race)) continue;
     const evaluated = evaluateRace(
       race,
       weights,
@@ -391,7 +425,7 @@ export function computeRacedayReviewSummary(
  * 渲染已完賽場次覆盤面板（套用 P1b 止血注碼與馬會官方派彩）
  */
 export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, presetLabel = "實戰優選") {
-  if (!race || !race.is_finished || !race.actual_result) {
+  if (!isValidRaceResult(race)) {
     sectionEl.classList.add("hidden");
     sectionEl.innerHTML = "";
     return;

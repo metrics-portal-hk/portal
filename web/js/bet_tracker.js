@@ -3,6 +3,8 @@
  * 與模型理論 ROI 完全分開計算，自動對照馬會官方賽果與派彩結算個人實際淨盈虧與 ROI%。
  */
 
+import { isValidRaceResult } from "./review_panel.js?v=20261211g";
+
 const BET_STORAGE_KEY = "hkjc_personal_bets_v1";
 
 function esc(str) {
@@ -47,7 +49,7 @@ function settleBetAgainstDataset(bet, dataset) {
     return { status: "unmatched", payout: null, net: null, label: "其他賽馬日" };
   }
   const race = (dataset.races || []).find((r) => Number(r.race_no) === Number(bet.race_no));
-  if (!race || !race.is_finished || !race.actual_result) {
+  if (!isValidRaceResult(race)) {
     return { status: "pending", payout: null, net: null, label: "待開跑／未結算" };
   }
 

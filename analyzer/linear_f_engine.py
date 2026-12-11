@@ -28,6 +28,7 @@ from analyzer.data_sanitizer import (
     infer_race_class,
     sanitize_raceday_payload,
 )
+from analyzer.data_validator import validate_and_heal_raceday
 from scraper.analytics.feature_scorer import (
     DEFAULT_SOFTMAX_TEMP,
     DEFAULT_WEIGHTS,
@@ -726,7 +727,8 @@ def apply_linear_f_and_tags_to_raceday(
     dataset: dict[str, Any],
     model_cfg: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
-    """對整份賽馬日 JSON 套用資料清洗 + Linear_F 事前推論 + 高勝算環境／地雷標記。"""
+    """對整份賽馬日 JSON 套用自我檢測自癒 + 資料清洗 + Linear_F 事前推論 + 高勝算環境／地雷標記。"""
+    validate_and_heal_raceday(dataset, verbose=True)
     sanitize_raceday_payload(dataset)
     rd = dataset.get("raceday") or {}
     rd_date = str(rd.get("date") or "")

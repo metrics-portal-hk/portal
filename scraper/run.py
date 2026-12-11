@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from analyzer.data_sanitizer import sanitize_raceday_payload
+from analyzer.data_validator import validate_and_heal_raceday, verify_result_horses_match
 from analyzer.linear_f_engine import apply_linear_f_and_tags_to_raceday
 from scraper.analytics.connections_analyzer import (
     analyze_connections,
@@ -188,9 +189,17 @@ def prune_and_rebuild_history_index(
 
 
 def save_raceday_outputs(dataset: dict[str, Any]) -> Path:
-    """輸出至 data/history/YYYY-MM-DD.json、同步 data/latest_raceday.json 並維護 16 天滾動索引。"""
+    """寫檔前自我檢測＋自動更正，並輸出至 data/history/YYYY-MM-DD.json 與 data/latest_raceday.json。"""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     HISTORY_DIR.mkdir(parents=True, exist_ok=True)
+
+    report = validate_and_heal_raceday(dataset, verbose=True)
+    cleared_nos = set(report.get("cleared_odds_race_nos") or [])
+    if cleared_nos:
+        for race in dataset.get("races") or []:
+            if int(race.get("race_no") or 0) in cleared_nos:
+                recalculate_race_ev(race)
+        apply_linear_f_and_tags_to_raceday(dataset)
 
     rd = dataset["raceday"]
     date_str = rd.get("date") or datetime.now().strftime("%Y-%m-%d")
@@ -214,8 +223,15 @@ def save_raceday_outputs(dataset: dict[str, Any]) -> Path:
 def _apply_race_result_to_horses(
     horses: list[dict[str, Any]],
     race_result: dict[str, Any],
-) -> None:
-    """將已完賽場次的實際名次與開跑最終賠率套用至各馬匹資料。"""
+) -> bool:
+    """將已完賽場次的實際名次與開跑最終賠率套用至各馬匹資料（先作馬名／馬號防錯配核對）。"""
+    ok_match, mismatches = verify_result_horses_match(horses, race_result)
+    if not ok_match:
+        logger.warning("[GUARD] 拒絕套用錯配馬匹賽果：%s", "; ".join(mismatches))
+        for h in horses:
+            h["actual_result"] = None
+        return False
+
     runners_map = race_result.get("runners") or {}
     for h in horses:
         sno = h["saddle_no"]
@@ -233,6 +249,7 @@ def _apply_race_result_to_horses(
                 h["win_odds"] = res["win_odds"]
         else:
             h["actual_result"] = None
+    return True
 
 
 def run_live_scrape(
@@ -312,7 +329,15 @@ def run_live_scrape(
             hot_favs = set(wp_info.get("hot_favourites") or [])
             odds_ts = wp_info.get("odds_updated_at")
 
-            race_result = fetch_race_result(client, rd_date, rd_venue, rno)
+            rc_post_time = rc.get("post_time") or rc.get("start_time") or ""
+            race_result = fetch_race_result(
+                client,
+                rd_date,
+                rd_venue,
+                rno,
+                post_time_hkt=rc_post_time,
+                expected_horses=rc.get("horses") or [],
+            )
             race_incidents_map = fetch_race_last_incidents(client, rno)
             race_vet_map = fetch_race_vet_records(client, rno)
             is_finished = bool(race_result.get("is_finished"))
@@ -538,7 +563,14 @@ def run_live_scrape(
                 horses_out.append(horse_obj)
 
             if is_finished:
-                _apply_race_result_to_horses(horses_out, race_result)
+                if not _apply_race_result_to_horses(horses_out, race_result):
+                    is_finished = False
+                    race_result = {
+                        "is_finished": False,
+                        "top3": [],
+                        "runners": {},
+                        "dividends": {"win": [], "place": [], "quinella": []},
+                    }
 
             # 計算獨立「臨場落飛與多彩池（WIN/PLA + QIN/QPL）」模組（30% 動態權重）
             win_inv_sum = sum(
@@ -702,6 +734,7 @@ def run_odds_only_update(
         raise FileNotFoundError(f"找不到 {source_path}，請先執行完整抓取 py -m scraper.run。")
 
     dataset = json.loads(source_path.read_text(encoding="utf-8"))
+    validate_and_heal_raceday(dataset, verbose=True)
     rd = dataset["raceday"]
     rd_date = rd["date"]
     rd_venue = rd["venue_code"]
@@ -789,17 +822,25 @@ def run_odds_only_update(
                     len(qpl_metrics_map),
                 )
 
-            # 針對尚未完賽的場次順帶檢查是否剛完賽，即時補齊賽果與派彩
+            # 針對尚未完賽的場次順帶檢查是否剛完賽，即時補齊賽果與派彩（具 3 層防錯配閘門）
             if check_results and not race.get("is_finished"):
-                race_result = fetch_race_result(client, rd_date, rd_venue, rno)
+                rc_post_time = race.get("post_time") or race.get("start_time") or ""
+                race_result = fetch_race_result(
+                    client,
+                    rd_date,
+                    rd_venue,
+                    rno,
+                    post_time_hkt=rc_post_time,
+                    expected_horses=race.get("horses") or [],
+                )
                 if race_result.get("is_finished"):
-                    race["is_finished"] = True
-                    race["actual_result"] = {
-                        "top3": race_result.get("top3") or [],
-                        "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": []},
-                    }
-                    _apply_race_result_to_horses(race.get("horses") or [], race_result)
-                    logger.info("第 %d 場已更新為完賽並寫入賽果派彩。", rno)
+                    if _apply_race_result_to_horses(race.get("horses") or [], race_result):
+                        race["is_finished"] = True
+                        race["actual_result"] = {
+                            "top3": race_result.get("top3") or [],
+                            "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": []},
+                        }
+                        logger.info("第 %d 場已更新為完賽並寫入賽果派彩。", rno)
 
             recalculate_race_ev(race)
 

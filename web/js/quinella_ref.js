@@ -8,6 +8,8 @@
  *   * 層級 C（chaos）：min_win_odds > 4.5（大熱 >4.5x 混戰局）
  */
 
+import { isValidRaceResult } from "./review_panel.js?v=20261211g";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -123,7 +125,7 @@ export function computeRaceQuinellaRef(race) {
   }
 
   let settled = null;
-  if (race.is_finished && race.actual_result) {
+  if (isValidRaceResult(race)) {
     const qDivs = race.actual_result.dividends?.quinella || [];
     let matchedDiv = null;
     const actualList = [];

@@ -9,8 +9,9 @@
 import {
   escapeHtml,
   collectPrioritizedBadges,
-} from "./table_view.js?v=20261211f";
-import { computeRaceQuinellaRef } from "./quinella_ref.js?v=20261211f";
+} from "./table_view.js?v=20261211g";
+import { computeRaceQuinellaRef } from "./quinella_ref.js?v=20261211g";
+import { isValidRaceResult } from "./review_panel.js?v=20261211g";
 
 function stripInternalTag(str) {
   return String(str ?? "").replace(/P1b\s*/gi, "").trim();
@@ -266,7 +267,7 @@ export function renderPreRaceFocusOverview(
             const cleanNote = stripInternalTag(p1b.note || "");
             const stakeNote = cleanNote ? `<span class="focus-sub-note">${escapeHtml(cleanNote)}</span>` : "";
 
-            const actualRank = h.actual_result?.rank;
+            const actualRank = isValidRaceResult(race) ? h.actual_result?.rank : null;
             const actualTag =
               actualRank === 1
                 ? `<span class="actual-rank-badge r1">冠軍</span>`

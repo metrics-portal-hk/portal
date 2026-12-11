@@ -14,6 +14,13 @@ from analyzer.data_sanitizer import (
     sanitize_going_category,
     sanitize_race_data,
 )
+from analyzer.data_validator import (
+    HK_TZ,
+    extract_result_page_date_venue,
+    is_race_eligible_for_results,
+    validate_and_heal_raceday,
+    verify_result_horses_match,
+)
 from analyzer.linear_f_engine import apply_linear_f_and_tags_to_race, load_linear_f_model
 from scripts.live_data_archiver import (
     _parse_full_graphql_snapshot,
@@ -943,6 +950,148 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
             save_archive_gz(p_gz, race_entry)
             loaded = load_archive_gz(p_gz)
             self.assertEqual(loaded["race_info"]["field_size"], 7)
+
+    def test_future_result_guard_and_self_healing_validator(self) -> None:
+        # 1. 時間閘門（Time Guard）：未來賽馬日與未過開跑 +3 分鐘皆拒絕
+        now_dec11 = datetime(2026, 12, 11, 12, 20, tzinfo=HK_TZ)
+        ok_future, _ = is_race_eligible_for_results("2026-12-13", "12:25", now_hkt=now_dec11)
+        self.assertFalse(ok_future)
+
+        now_raceday_early = datetime(2026, 12, 13, 12, 27, tzinfo=HK_TZ)  # 開跑後僅 +2 分鐘
+        ok_early, _ = is_race_eligible_for_results("2026-12-13", "12:25", now_hkt=now_raceday_early)
+        self.assertFalse(ok_early)
+
+        now_raceday_ready = datetime(2026, 12, 13, 12, 29, tzinfo=HK_TZ)  # 開跑後 +4 分鐘
+        ok_ready, _ = is_race_eligible_for_results("2026-12-13", "12:25", now_hkt=now_raceday_ready)
+        self.assertTrue(ok_ready)
+
+        # 2. 頁面日期與馬場強校驗：忽略 <select>/<option> 內的 13/12/2026，拒絕回退至 09/12/2026 HV 的假頁面
+        fallback_html = """
+        <html><body>
+          <select name="racedate"><option value="13/12/2026" selected>13/12/2026</option></select>
+          <div class="raceMeeting_select">
+            <span class="f_fl f_fs13">賽事日期: 09/12/2026  跑馬地</span>
+          </div>
+          <div>09/12/2026 第 1 場 (258)</div>
+          <table>
+            <tr><th>名次</th><th>馬號</th><th>馬名</th><th>騎師</th><th>練馬師</th>
+                <th>實際負磅</th><th>排位體重</th><th>檔位</th><th>頭馬距離</th>
+                <th>沿途走位</th><th>完成時間</th><th>獨贏賠率</th></tr>
+            <tr><td>1</td><td>1</td><td>領航多福 (L201)</td><td>艾道拿</td><td>鄭俊偉</td>
+                <td>135</td><td>1055</td><td>7</td><td>---</td><td>6 7 1</td><td>1:10.48</td><td>3.3</td></tr>
+            <tr><td>2</td><td>11</td><td>果然僥倖 (H252)</td><td>巴米高</td><td>蘇偉賢</td>
+                <td>123</td><td>1107</td><td>2</td><td>1</td><td>4 3 2</td><td>1:10.64</td><td>4.5</td></tr>
+            <tr><td>3</td><td>7</td><td>海鑽石 (L072)</td><td>黎應揚</td><td>伍鵬志</td>
+                <td>130</td><td>1154</td><td>4</td><td>1-3/4</td><td>3 4 3</td><td>1:10.78</td><td>14</td></tr>
+          </table>
+        </body></html>
+        """
+        dt_parsed, venue_parsed = extract_result_page_date_venue(fallback_html)
+        self.assertEqual((dt_parsed, venue_parsed), ("2026-12-09", "HV"))
+
+        rejected = parse_local_results_html(
+            fallback_html,
+            expected_date="2026-12-13",
+            expected_race_no=1,
+            expected_venue="ST",
+        )
+        self.assertFalse(rejected["is_finished"])
+
+        # 3. 馬名／ID 交叉核對：12/13 R1 真實馬名與 12/09 賽果頭三名不符必須拒絕
+        dec13_horses = [
+            {"saddle_no": 1, "horse_id": "HK_2024_K001", "horse_name": "健康快車"},
+            {"saddle_no": 7, "horse_id": "HK_2024_K007", "horse_name": "萬勝君子"},
+            {"saddle_no": 11, "horse_id": "HK_2024_K011", "horse_name": "維港盛勢"},
+        ]
+        mismatched_res = {
+            "top3": [
+                {"rank": 1, "saddle_no": 1, "horse_name": "領航多福", "win_odds": 3.3},
+                {"rank": 2, "saddle_no": 11, "horse_name": "果然僥倖", "win_odds": 4.5},
+                {"rank": 3, "saddle_no": 7, "horse_name": "海鑽石", "win_odds": 14.0},
+            ]
+        }
+        ok_match, reasons = verify_result_horses_match(dec13_horses, mismatched_res)
+        self.assertFalse(ok_match)
+        self.assertEqual(len(reasons), 3)
+
+        # 4. 自我檢測與自動更正 (validate_and_heal_raceday)：異常 A + 異常 B + 異常 D 自癒，且 0 誤殺已完賽歷史檔
+        polluted_payload = {
+            "raceday": {"date": "2026-12-13", "venue_code": "ST", "total_races": 2, "finished_races": 1},
+            "races": [
+                {
+                    "race_no": 1,
+                    "post_time": "12:25",
+                    "odds_source": "playwright",
+                    "is_finished": True,
+                    "actual_result": {
+                        "top3": mismatched_res["top3"],
+                        "dividends": {"win": [{"saddle_no": 1, "payout_per_10": 33.0}], "place": [], "quinella": [{"combination": "1,11", "payout_per_10": 69.0}]},
+                    },
+                    "horses": [
+                        {
+                            "saddle_no": 1,
+                            "horse_id": "HK_2024_K001",
+                            "horse_name": "健康快車",
+                            "win_odds": 3.3,
+                            "place_odds": None,
+                            "odds_history": [{"ts": "", "win_odds": 3.3, "place_odds": None}],
+                            "actual_result": {"rank": 1, "win_odds": 3.3},
+                        },
+                        {
+                            "saddle_no": 7,
+                            "horse_id": "HK_2024_K007",
+                            "horse_name": "萬勝君子",
+                            "win_odds": 14.0,
+                            "place_odds": None,
+                            "odds_history": [{"ts": "", "win_odds": 14.0, "place_odds": None}],
+                            "actual_result": {"rank": 3, "win_odds": 14.0},
+                        },
+                        {
+                            "saddle_no": 11,
+                            "horse_id": "HK_2024_K011",
+                            "horse_name": "維港盛勢",
+                            "win_odds": 4.5,
+                            "place_odds": None,
+                            "odds_history": [{"ts": "", "win_odds": 4.5, "place_odds": None}],
+                            "actual_result": {"rank": 2, "win_odds": 4.5},
+                        },
+                    ],
+                },
+                {
+                    "race_no": 2,
+                    "post_time": "12:55",
+                    "is_finished": False,
+                    "actual_result": None,
+                    "horses": [{"saddle_no": 1, "horse_name": "測試馬", "win_odds": None, "actual_result": None}],
+                },
+            ],
+        }
+        rep_future = validate_and_heal_raceday(polluted_payload, now_hkt=now_dec11, verbose=False)
+        self.assertEqual(len(rep_future["healed_races"]), 1)
+        self.assertEqual(rep_future["new_finished"], 0)
+        self.assertFalse(polluted_payload["races"][0]["is_finished"])
+        self.assertIsNone(polluted_payload["races"][0]["actual_result"])
+        self.assertIsNone(polluted_payload["races"][0]["horses"][0]["actual_result"])
+        self.assertIsNone(polluted_payload["races"][0]["horses"][0]["win_odds"])
+
+        # 驗證即使時間設於賽後（模擬時間到達），異常 B（馬名錯配）依然會自動自癒清除
+        polluted_b = json.loads(json.dumps(polluted_payload))
+        polluted_b["races"][0]["is_finished"] = True
+        polluted_b["races"][0]["actual_result"] = {"top3": mismatched_res["top3"], "dividends": {"win": [], "place": [], "quinella": []}}
+        polluted_b["races"][0]["horses"][0]["win_odds"] = 3.3
+        polluted_b["races"][0]["horses"][0]["actual_result"] = {"rank": 1, "win_odds": 3.3}
+        rep_b = validate_and_heal_raceday(polluted_b, now_hkt=now_raceday_ready, verbose=False)
+        self.assertEqual(len(rep_b["healed_races"]), 1)
+        self.assertFalse(polluted_b["races"][0]["is_finished"])
+
+        # 確認已完賽之真實歷史檔案（2026-12-09 / 2026-12-06 / 2026-12-02）0 誤殺
+        for hist_file, exp_fin in (("2026-12-09.json", 9), ("2026-12-06.json", 11), ("2026-12-02.json", 9)):
+            hist_path = Path("data/history") / hist_file
+            if hist_path.exists():
+                ds = json.loads(hist_path.read_text(encoding="utf-8"))
+                rep_hist = validate_and_heal_raceday(ds, now_hkt=now_dec11, verbose=False)
+                self.assertEqual(rep_hist["healed_races"], [], f"{hist_file} should have 0 healed races")
+                self.assertEqual(rep_hist["new_finished"], exp_fin)
 
 
 if __name__ == "__main__":

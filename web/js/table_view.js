@@ -9,7 +9,7 @@ import {
   DEFAULT_WEIGHTS,
   WEIGHT_DEFINITIONS,
   extractActiveFeatureScores,
-} from "./ev_engine.js?v=20261211f";
+} from "./ev_engine.js?v=20261211g";
 
 function stripInternalCopy(str) {
   return String(str ?? "").replace(/P1b\s*/gi, "").trim();
@@ -748,11 +748,11 @@ export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
   `;
 }
 
-function buildExcelNoteInfo(horse, item) {
+function buildExcelNoteInfo(horse, item, isValidResult = true) {
   const lines = [];
   let isHot = false;
 
-  const actualRank = horse.actual_result?.rank;
+  const actualRank = isValidResult ? horse.actual_result?.rank : null;
   if (actualRank === 1) {
     lines.push("【實際賽果】冠軍");
     isHot = true;
@@ -856,6 +856,7 @@ export function renderRaceTable({
   goingCategory = "fast",
   weights = DEFAULT_WEIGHTS,
   canViewWeights = false,
+  isValidResult = true,
   onToggleCompare,
   onToggleExpand,
   onQuickBet,
@@ -929,7 +930,7 @@ export function renderRaceTable({
       const oddsVal = item.effectiveOdds !== null ? item.effectiveOdds : "";
       const plaVal = typeof h.place_odds === "number" && h.place_odds > 1.0 ? h.place_odds.toFixed(1) : null;
       const disableCheck = !isSelected && selectedSaddles.size >= 4;
-      const actualRank = h.actual_result?.rank;
+      const actualRank = isValidResult ? h.actual_result?.rank : null;
       let actualBadge = "";
       if (actualRank === 1) actualBadge = `<span class="actual-rank-badge r1">實際 冠軍</span>`;
       else if (actualRank === 2) actualBadge = `<span class="actual-rank-badge r2">實際 亞軍</span>`;
@@ -942,7 +943,7 @@ export function renderRaceTable({
           ? `倍數 ${item.overlayRatio.toFixed(2)}x`
           : "待輸入賠率";
 
-      const excelNote = buildExcelNoteInfo(h, item);
+      const excelNote = buildExcelNoteInfo(h, item, isValidResult);
       const horseCellCls = excelNote.hasNote
         ? `cell-horse sticky-col-horse excel-has-note ${excelNote.isHot ? "excel-note-red" : "excel-note-orange"}`
         : "cell-horse sticky-col-horse";

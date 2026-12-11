@@ -9,6 +9,11 @@ from typing import Any, Optional
 from bs4 import BeautifulSoup
 
 from analyzer.data_sanitizer import RE_DEAD_HEAT_RANK
+from analyzer.data_validator import (
+    extract_result_page_date_venue,
+    is_race_eligible_for_results,
+    verify_result_horses_match,
+)
 from scraper.config import LOCAL_RESULTS_URL
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import parse_beaten_lengths
@@ -35,8 +40,9 @@ def parse_local_results_html(
     html: str,
     expected_date: str,
     expected_race_no: int,
+    expected_venue: Optional[str] = None,
 ) -> dict[str, Any]:
-    """解析 HKJC localresults 頁面；若該場尚未完賽或日期／場次不符則回傳 is_finished=False。"""
+    """解析 HKJC localresults 頁面；若該場尚未完賽或日期／馬場／場次不符則回傳 is_finished=False。"""
     empty_result: dict[str, Any] = {
         "is_finished": False,
         "top3": [],
@@ -50,17 +56,33 @@ def parse_local_results_html(
     if not html or "沒有相關資料" in html:
         return empty_result
 
-    soup = BeautifulSoup(html, "lxml")
-    page_text = soup.get_text(" ", strip=True)
+    # 層級 2 強校驗：排除 <select>/<option>/<nav>/<footer> 後解析真實賽果日期與馬場
+    exp_iso = expected_date.replace("/", "-")[:10]
+    exp_venue = (expected_venue or "").strip().upper() or None
+    actual_date, actual_venue = extract_result_page_date_venue(html)
+    if actual_date is None or actual_date != exp_iso:
+        logger.warning(
+            "[GUARD] Rejected mismatched result page: expected %s %s, got %s %s",
+            exp_iso,
+            exp_venue or "*",
+            actual_date or "None",
+            actual_venue or "?",
+        )
+        return empty_result
+    if exp_venue and actual_venue and actual_venue != exp_venue:
+        logger.warning(
+            "[GUARD] Rejected mismatched result page: expected %s %s, got %s %s",
+            exp_iso,
+            exp_venue,
+            actual_date,
+            actual_venue,
+        )
+        return empty_result
 
-    # 嚴格核對日期與場次，避免未完賽場次被 HKJC 重導至其他場次或前一個賽馬日
-    date_parts = expected_date.replace("/", "-").split("-")
-    if len(date_parts) == 3:
-        yyyy, mm, dd = date_parts[0], date_parts[1], date_parts[2]
-        dd_mm_yyyy = f"{dd}/{mm}/{yyyy}"
-        zh_date = f"{int(yyyy)}年{int(mm)}月{int(dd)}日"
-        if dd_mm_yyyy not in page_text and zh_date not in page_text:
-            return empty_result
+    soup = BeautifulSoup(html, "lxml")
+    for tag in soup.find_all(["select", "option", "script", "style", "nav", "footer"]):
+        tag.decompose()
+    page_text = soup.get_text(" ", strip=True)
 
     if not re.search(rf"第\s*{expected_race_no}\s*場\s*\(\d+\)", page_text):
         return empty_result
@@ -188,8 +210,24 @@ def fetch_race_result(
     race_date: str,
     venue_code: str,
     race_no: int,
+    post_time_hkt: str = "",
+    expected_horses: Optional[list[dict[str, Any]]] = None,
+    now_hkt: Optional[Any] = None,
 ) -> dict[str, Any]:
-    """抓取指定賽馬日與場次的實際賽果與派彩；若未完賽則回傳 is_finished=False。"""
+    """抓取指定賽馬日與場次的實際賽果與派彩（具 3 層防錯配閘門）；未完賽或錯配則回傳 is_finished=False。"""
+    empty_result = {
+        "is_finished": False,
+        "top3": [],
+        "runners": {},
+        "dividends": {"win": [], "place": [], "quinella": []},
+    }
+
+    # 層級 1：時間閘門（未來日期或未過開跑後 3 分鐘直接跳過）
+    eligible, elig_reason = is_race_eligible_for_results(race_date, post_time_hkt, now_hkt=now_hkt)
+    if not eligible:
+        logger.info("[GUARD] 跳過第 %d 場賽果抓取：%s", race_no, elig_reason)
+        return empty_result
+
     params = {
         "racedate": race_date.replace("-", "/"),
         "Racecourse": venue_code.upper(),
@@ -197,12 +235,24 @@ def fetch_race_result(
     }
     try:
         html = client.fetch_html(LOCAL_RESULTS_URL, category="results", params=params)
-        return parse_local_results_html(html, expected_date=race_date, expected_race_no=race_no)
+        parsed = parse_local_results_html(
+            html,
+            expected_date=race_date,
+            expected_race_no=race_no,
+            expected_venue=venue_code,
+        )
+        if parsed.get("is_finished") and expected_horses is not None:
+            ok_match, mismatches = verify_result_horses_match(expected_horses, parsed)
+            if not ok_match:
+                logger.warning(
+                    "[GUARD] Rejected mismatched horses on %s %s R%d: %s",
+                    race_date,
+                    venue_code,
+                    race_no,
+                    "; ".join(mismatches),
+                )
+                return empty_result
+        return parsed
     except Exception as exc:
         logger.warning("抓取第 %d 場賽果失敗：%s", race_no, exc)
-        return {
-            "is_finished": False,
-            "top3": [],
-            "runners": {},
-            "dividends": {"win": [], "place": [], "quinella": []},
-        }
+        return empty_result

@@ -11,20 +11,21 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261211f";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211f";
-import { renderComparePanel } from "./compare_panel.js?v=20261211f";
+} from "./ev_engine.js?v=20261211g";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211g";
+import { renderComparePanel } from "./compare_panel.js?v=20261211g";
 import {
   computeRacedayReviewSummary,
   evaluateModelTopPickBet,
+  isValidRaceResult,
   renderReviewPanel,
-} from "./review_panel.js?v=20261211f";
-import { initManualFetchController } from "./manual_fetch.js?v=20261211f";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211f";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261211f";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211f";
-import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211f";
-import { renderQuinellaRefBar } from "./quinella_ref.js?v=20261211f";
+} from "./review_panel.js?v=20261211g";
+import { initManualFetchController } from "./manual_fetch.js?v=20261211g";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211g";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261211g";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211g";
+import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211g";
+import { renderQuinellaRefBar } from "./quinella_ref.js?v=20261211g";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -87,13 +88,13 @@ function getDatasetStamp(ds) {
   const rdTs = ds.raceday?.odds_updated_at || "";
   const genTs = ds.generated_at || "";
   const raceStamps = (ds.races || [])
-    .map((r) => `${r.race_no}:${r.is_finished ? 1 : 0}:${r.odds_updated_at || ""}`)
+    .map((r) => `${r.race_no}:${isValidRaceResult(r) ? 1 : 0}:${r.odds_updated_at || ""}`)
     .join(",");
   return `${rdTs}|${genTs}|${raceStamps}`;
 }
 
 function hasUnfinishedRaces(ds = state.dataset) {
-  return Boolean((ds?.races || []).some((r) => !r.is_finished));
+  return Boolean((ds?.races || []).some((r) => !isValidRaceResult(r)));
 }
 
 function showBanner(msg, type = "info") {
@@ -132,9 +133,9 @@ async function fetchJsonNoCache(url) {
 export function computeNextRaceCountdown(dataset, nowMs = Date.now()) {
   const races = dataset?.races || [];
   const rdDate = dataset?.raceday?.date;
-  if (!rdDate || !races.some((r) => !r.is_finished)) return null;
+  if (!rdDate || !races.some((r) => !isValidRaceResult(r))) return null;
 
-  const unfinished = races.filter((r) => !r.is_finished);
+  const unfinished = races.filter((r) => !isValidRaceResult(r));
   const parsed = [];
   for (const r of unfinished) {
     const postRaw = String(r.post_time || r.start_time || "").trim();
@@ -565,7 +566,7 @@ function renderRaceTabs() {
         ? `<span class="tab-signal-dot sig-green" title="模型首選會投注"></span>`
         : "";
 
-      const statusDotHtml = r.is_finished
+      const statusDotHtml = isValidRaceResult(r)
         ? `<span class="tab-status-dot fin" title="已完賽"></span>`
         : `<span class="tab-status-dot wait" title="待開跑"></span>`;
 
@@ -818,9 +819,10 @@ function renderAllForCurrentRace() {
 
   document.getElementById("raceTitle").textContent = `第 ${race.race_no} 場 - ${race.race_name}`;
   const statusBadge = document.getElementById("raceStatusBadge");
+  const raceFinished = isValidRaceResult(race);
   if (statusBadge) {
-    statusBadge.textContent = race.is_finished ? "已完賽" : "待開跑";
-    statusBadge.className = race.is_finished ? "tag badge-finished" : "tag badge-upcoming";
+    statusBadge.textContent = raceFinished ? "已完賽" : "待開跑";
+    statusBadge.className = raceFinished ? "tag badge-finished" : "tag badge-upcoming";
   }
   document.getElementById("raceClassBadge").textContent = race.race_class || "--";
   document.getElementById("raceRatingBand").textContent = race.rating_band
@@ -969,6 +971,7 @@ function renderAllForCurrentRace() {
     goingCategory: activeGoingCat,
     weights: activeWeights,
     canViewWeights: Boolean(state.caps?.canViewWeights),
+    isValidResult: raceFinished,
     onToggleCompare: (saddle, checked) => {
       if (checked) {
         if (state.selectedSaddles.size < 4) state.selectedSaddles.add(saddle);

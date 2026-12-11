@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-11T03:41:14.037978+00:00",
+  "generated_at": "2026-12-11T04:15:56.740404+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-13",
@@ -11,8 +11,8 @@
     "going_forecast": "好地",
     "going_category": "fast",
     "total_races": 10,
-    "finished_races": 1,
-    "odds_updated_at": "2026-12-11T03:41:14.037962+00:00"
+    "finished_races": 0,
+    "odds_updated_at": "2026-12-11T04:15:56.740404+00:00"
   },
   "races": [
     {
@@ -55,79 +55,8 @@
       "odds_source": "playwright",
       "win_pool_investment": null,
       "place_pool_investment": null,
-      "is_finished": true,
-      "actual_result": {
-        "top3": [
-          {
-            "rank": 1,
-            "rank_text": "1",
-            "is_dead_heat": false,
-            "saddle_no": 1,
-            "horse_name": "領航多福",
-            "jockey": "艾道拿",
-            "trainer": "鄭俊偉",
-            "beaten_lengths": 0.0,
-            "finish_time": "1:10.48",
-            "win_odds": 3.3
-          },
-          {
-            "rank": 2,
-            "rank_text": "2",
-            "is_dead_heat": false,
-            "saddle_no": 11,
-            "horse_name": "果然僥倖",
-            "jockey": "巴米高",
-            "trainer": "蘇偉賢",
-            "beaten_lengths": 1.0,
-            "finish_time": "1:10.64",
-            "win_odds": 4.5
-          },
-          {
-            "rank": 3,
-            "rank_text": "3",
-            "is_dead_heat": false,
-            "saddle_no": 7,
-            "horse_name": "海鑽石",
-            "jockey": "黎應揚",
-            "trainer": "伍鵬志",
-            "beaten_lengths": 1.75,
-            "finish_time": "1:10.78",
-            "win_odds": 14.0
-          }
-        ],
-        "dividends": {
-          "win": [
-            {
-              "saddle_no": 1,
-              "combination": "1",
-              "payout_per_10": 33.0
-            }
-          ],
-          "place": [
-            {
-              "saddle_no": 1,
-              "combination": "1",
-              "payout_per_10": 14.5
-            },
-            {
-              "saddle_no": 11,
-              "combination": "11",
-              "payout_per_10": 16.0
-            },
-            {
-              "saddle_no": 7,
-              "combination": "7",
-              "payout_per_10": 38.0
-            }
-          ],
-          "quinella": [
-            {
-              "combination": "1,11",
-              "payout_per_10": 69.0
-            }
-          ]
-        }
-      },
+      "is_finished": false,
+      "actual_result": null,
       "horses": [
         {
           "saddle_no": 1,
@@ -377,15 +306,9 @@
             "reason": "預計單頭領放，此駒屬「居中」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 3.3,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 3.3,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -393,11 +316,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 3.3,
-            "mid_win_odds": 3.3,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 3.3,
-            "latest_win_odds": 3.3,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -409,15 +332,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 1,
-            "rank_text": "1",
-            "beaten_lengths": 0.0,
-            "finish_time": "1:10.48",
-            "win_odds": 3.3
-          },
+          "actual_result": null,
           "rating": {
             "current": 59,
             "season_start": 63,
@@ -767,17 +686,17 @@
             "composite_score": 59.86,
             "model_win_prob": 0.0868,
             "fair_odds": 11.53,
-            "expected_value": -0.7137,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0929,
           "live_fair_odds": 10.76,
-          "live_ev": -0.6934,
+          "live_ev": null,
           "pre_race_win_prob": 0.0458,
           "pre_race_fair_odds": 21.82,
-          "pre_race_ev": -0.8487,
+          "pre_race_ev": null,
           "ortho_score": -0.788,
           "ortho_rank": 12,
           "has_vet_red_90d": false,
@@ -964,15 +883,9 @@
             "reason": "預計單頭領放，此駒屬「居中」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 9.8,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 9.8,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -980,11 +893,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 9.8,
-            "mid_win_odds": 9.8,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 9.8,
-            "latest_win_odds": 9.8,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -996,15 +909,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 9,
-            "rank_text": "9",
-            "beaten_lengths": 5.5,
-            "finish_time": "1:11.35",
-            "win_odds": 9.8
-          },
+          "actual_result": null,
           "rating": {
             "current": 59,
             "season_start": 52,
@@ -1199,17 +1108,17 @@
             "composite_score": 69.0,
             "model_win_prob": 0.3542,
             "fair_odds": 2.82,
-            "expected_value": 2.4715,
-            "is_positive_ev": true,
+            "expected_value": null,
+            "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": true
+            "is_strong_value": false
           },
           "live_win_prob": 0.2487,
           "live_fair_odds": 4.02,
-          "live_ev": 1.4375,
+          "live_ev": null,
           "pre_race_win_prob": 0.1943,
           "pre_race_fair_odds": 5.15,
-          "pre_race_ev": 0.9045,
+          "pre_race_ev": null,
           "ortho_score": 0.026,
           "ortho_rank": 6,
           "has_vet_red_90d": false,
@@ -1217,14 +1126,13 @@
           "risk_flags": [],
           "p1b_staking": {
             "roles": [
-              "高賠首選觀望",
-              "半冷高值博"
+              "高賠首選觀望"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "label": "建議觀望",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": "高賠首選・建議觀望"
           }
         },
         {
@@ -1477,15 +1385,9 @@
             "reason": "預計單頭領放，此駒屬「居中」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 17.0,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 17.0,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -1493,11 +1395,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 17.0,
-            "mid_win_odds": 17.0,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 17.0,
-            "latest_win_odds": 17.0,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -1509,15 +1411,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 11,
-            "rank_text": "11",
-            "beaten_lengths": 18.5,
-            "finish_time": "1:13.45",
-            "win_odds": 17.0
-          },
+          "actual_result": null,
           "rating": {
             "current": 58,
             "season_start": 58,
@@ -1873,29 +1771,22 @@
             "composite_score": 62.22,
             "model_win_prob": 0.1249,
             "fair_odds": 8.01,
-            "expected_value": 1.1236,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.1199,
           "live_fair_odds": 8.34,
-          "live_ev": 1.0384,
+          "live_ev": null,
           "pre_race_win_prob": 0.0871,
           "pre_race_fair_odds": 11.48,
-          "pre_race_ev": 0.4804,
+          "pre_race_ev": null,
           "ortho_score": -0.944,
           "ortho_rank": 13,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
-          "risk_flags": [
-            {
-              "code": "longshot_no_win",
-              "label": "冷門獨贏禁區",
-              "severity": "rule",
-              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
-            }
-          ],
+          "risk_flags": [],
           "p1b_staking": {
             "roles": [],
             "label": "--",
@@ -2138,15 +2029,9 @@
             "reason": "預計單頭領放，跟前守好位不致落後太遠，直路率先發力佔優。"
           },
           "scratched": false,
-          "win_odds": 6.9,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 6.9,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -2154,11 +2039,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 6.9,
-            "mid_win_odds": 6.9,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 6.9,
-            "latest_win_odds": 6.9,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -2170,15 +2055,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 7,
-            "rank_text": "7",
-            "beaten_lengths": 4.5,
-            "finish_time": "1:11.22",
-            "win_odds": 6.9
-          },
+          "actual_result": null,
           "rating": {
             "current": 56,
             "season_start": 55,
@@ -2531,17 +2412,17 @@
             "composite_score": 56.76,
             "model_win_prob": 0.0539,
             "fair_odds": 18.54,
-            "expected_value": -0.6279,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0666,
           "live_fair_odds": 15.01,
-          "live_ev": -0.5404,
+          "live_ev": null,
           "pre_race_win_prob": 0.0493,
           "pre_race_fair_odds": 20.26,
-          "pre_race_ev": -0.6595,
+          "pre_race_ev": null,
           "ortho_score": -0.027,
           "ortho_rank": 7,
           "has_vet_red_90d": false,
@@ -2703,15 +2584,9 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 8.6,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 8.6,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -2719,11 +2594,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 8.6,
-            "mid_win_odds": 8.6,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 8.6,
-            "latest_win_odds": 8.6,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -2735,15 +2610,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 8,
-            "rank_text": "8",
-            "beaten_lengths": 4.75,
-            "finish_time": "1:11.25",
-            "win_odds": 8.6
-          },
+          "actual_result": null,
           "rating": {
             "current": 52,
             "season_start": 52,
@@ -2906,17 +2777,17 @@
             "composite_score": 49.92,
             "model_win_prob": 0.0188,
             "fair_odds": 53.11,
-            "expected_value": -0.8381,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0319,
           "live_fair_odds": 31.36,
-          "live_ev": -0.7258,
+          "live_ev": null,
           "pre_race_win_prob": 0.0547,
           "pre_race_fair_odds": 18.27,
-          "pre_race_ev": -0.5292,
+          "pre_race_ev": null,
           "ortho_score": -0.573,
           "ortho_rank": 9,
           "has_vet_red_90d": false,
@@ -3093,15 +2964,9 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 49.0,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 49.0,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -3109,11 +2974,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 49.0,
-            "mid_win_odds": 49.0,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 49.0,
-            "latest_win_odds": 49.0,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -3125,15 +2990,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 12,
-            "rank_text": "12",
-            "beaten_lengths": 29.5,
-            "finish_time": "1:15.21",
-            "win_odds": 49.0
-          },
+          "actual_result": null,
           "rating": {
             "current": 52,
             "season_start": 52,
@@ -3324,29 +3185,22 @@
             "composite_score": 49.75,
             "model_win_prob": 0.0183,
             "fair_odds": 54.56,
-            "expected_value": -0.1019,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0313,
           "live_fair_odds": 31.96,
-          "live_ev": 0.5332,
+          "live_ev": null,
           "pre_race_win_prob": 0.0287,
           "pre_race_fair_odds": 34.81,
-          "pre_race_ev": 0.4078,
+          "pre_race_ev": null,
           "ortho_score": -0.524,
           "ortho_rank": 8,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
-          "risk_flags": [
-            {
-              "code": "longshot_no_win",
-              "label": "冷門獨贏禁區",
-              "severity": "rule",
-              "detail": "獨贏賠率 49.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
-            }
-          ],
+          "risk_flags": [],
           "p1b_staking": {
             "roles": [],
             "label": "--",
@@ -3503,15 +3357,9 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 14.0,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 14.0,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -3519,11 +3367,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 14.0,
-            "mid_win_odds": 14.0,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 14.0,
-            "latest_win_odds": 14.0,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -3535,15 +3383,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 3,
-            "rank_text": "3",
-            "beaten_lengths": 1.75,
-            "finish_time": "1:10.78",
-            "win_odds": 14.0
-          },
+          "actual_result": null,
           "rating": {
             "current": 52,
             "season_start": 52,
@@ -3706,17 +3550,17 @@
             "composite_score": 50.4,
             "model_win_prob": 0.0203,
             "fair_odds": 49.37,
-            "expected_value": -0.7164,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0336,
           "live_fair_odds": 29.8,
-          "live_ev": -0.5302,
+          "live_ev": null,
           "pre_race_win_prob": 0.0512,
           "pre_race_fair_odds": 19.54,
-          "pre_race_ev": -0.2835,
+          "pre_race_ev": null,
           "ortho_score": -0.573,
           "ortho_rank": 10,
           "has_vet_red_90d": false,
@@ -3878,15 +3722,9 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 33.0,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 33.0,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -3894,11 +3732,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 33.0,
-            "mid_win_odds": 33.0,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 33.0,
-            "latest_win_odds": 33.0,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -3910,15 +3748,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 10,
-            "rank_text": "10",
-            "beaten_lengths": 7.5,
-            "finish_time": "1:11.68",
-            "win_odds": 33.0
-          },
+          "actual_result": null,
           "rating": {
             "current": 52,
             "season_start": 52,
@@ -4081,29 +3915,22 @@
             "composite_score": 50.3,
             "model_win_prob": 0.0199,
             "fair_odds": 50.13,
-            "expected_value": -0.3418,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0332,
           "live_fair_odds": 30.12,
-          "live_ev": 0.0955,
+          "live_ev": null,
           "pre_race_win_prob": 0.0464,
           "pre_race_fair_odds": 21.55,
-          "pre_race_ev": 0.5311,
+          "pre_race_ev": null,
           "ortho_score": -0.573,
           "ortho_rank": 11,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
-          "risk_flags": [
-            {
-              "code": "longshot_no_win",
-              "label": "冷門獨贏禁區",
-              "severity": "rule",
-              "detail": "獨贏賠率 33.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
-            }
-          ],
+          "risk_flags": [],
           "p1b_staking": {
             "roles": [],
             "label": "--",
@@ -4354,15 +4181,9 @@
             "reason": "預計單頭領放，此駒屬前領跑法，有望輕鬆控制早段步速。"
           },
           "scratched": false,
-          "win_odds": 22.0,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 22.0,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -4370,11 +4191,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 22.0,
-            "mid_win_odds": 22.0,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 22.0,
-            "latest_win_odds": 22.0,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -4386,15 +4207,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 4,
-            "rank_text": "4",
-            "beaten_lengths": 2.0,
-            "finish_time": "1:10.80",
-            "win_odds": 22.0
-          },
+          "actual_result": null,
           "rating": {
             "current": 52,
             "season_start": 53,
@@ -4744,39 +4561,29 @@
             "composite_score": 64.84,
             "model_win_prob": 0.1869,
             "fair_odds": 5.35,
-            "expected_value": 3.1125,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": true
+            "expected_value": null,
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false
           },
           "live_win_prob": 0.159,
           "live_fair_odds": 6.29,
-          "live_ev": 2.4979,
+          "live_ev": null,
           "pre_race_win_prob": 0.1653,
           "pre_race_fair_odds": 6.05,
-          "pre_race_ev": 2.6371,
+          "pre_race_ev": null,
           "ortho_score": 2.9,
           "ortho_rank": 1,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
-          "risk_flags": [
-            {
-              "code": "longshot_no_win",
-              "label": "冷門獨贏禁區",
-              "severity": "rule",
-              "detail": "獨贏賠率 22.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
-            }
-          ],
+          "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -5010,15 +4817,9 @@
             "reason": "預計單頭領放，此駒屬「居中」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 22.0,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 22.0,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -5026,11 +4827,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 22.0,
-            "mid_win_odds": 22.0,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 22.0,
-            "latest_win_odds": 22.0,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -5042,15 +4843,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 6,
-            "rank_text": "6",
-            "beaten_lengths": 4.0,
-            "finish_time": "1:11.13",
-            "win_odds": 22.0
-          },
+          "actual_result": null,
           "rating": {
             "current": 52,
             "season_start": 56,
@@ -5401,39 +5198,29 @@
             "composite_score": 52.19,
             "model_win_prob": 0.0267,
             "fair_odds": 37.51,
-            "expected_value": -0.4136,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0407,
           "live_fair_odds": 24.59,
-          "live_ev": -0.1053,
+          "live_ev": null,
           "pre_race_win_prob": 0.0934,
           "pre_race_fair_odds": 10.71,
-          "pre_race_ev": 1.0538,
+          "pre_race_ev": null,
           "ortho_score": 0.182,
           "ortho_rank": 5,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
-          "risk_flags": [
-            {
-              "code": "longshot_no_win",
-              "label": "冷門獨贏禁區",
-              "severity": "rule",
-              "detail": "獨贏賠率 22.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
-            }
-          ],
+          "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -5583,15 +5370,9 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 4.5,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 4.5,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -5599,11 +5380,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 4.5,
-            "mid_win_odds": 4.5,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 4.5,
-            "latest_win_odds": 4.5,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -5615,15 +5396,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 2,
-            "rank_text": "2",
-            "beaten_lengths": 1.0,
-            "finish_time": "1:10.64",
-            "win_odds": 4.5
-          },
+          "actual_result": null,
           "rating": {
             "current": 52,
             "season_start": 52,
@@ -5786,17 +5563,17 @@
             "composite_score": 50.62,
             "model_win_prob": 0.021,
             "fair_odds": 47.69,
-            "expected_value": -0.9056,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0344,
           "live_fair_odds": 29.09,
-          "live_ev": -0.8453,
+          "live_ev": null,
           "pre_race_win_prob": 0.0401,
           "pre_race_fair_odds": 24.95,
-          "pre_race_ev": -0.8196,
+          "pre_race_ev": null,
           "ortho_score": 0.6,
           "ortho_rank": 3,
           "has_vet_red_90d": false,
@@ -6034,15 +5811,9 @@
             "reason": "預計單頭領放，此駒屬「居中」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 18.0,
+          "win_odds": null,
           "place_odds": null,
-          "odds_history": [
-            {
-              "ts": "",
-              "win_odds": 18.0,
-              "place_odds": null
-            }
-          ],
+          "odds_history": [],
           "hot_favourite": false,
           "odds_updated_at": null,
           "live_odds_module": {
@@ -6050,11 +5821,11 @@
             "odds_drop_score": 50.0,
             "multipool_score": null,
             "has_multipool": false,
-            "opening_win_odds": 18.0,
-            "mid_win_odds": 18.0,
+            "opening_win_odds": null,
+            "mid_win_odds": null,
             "prev_win_odds": 18.0,
-            "latest_win_odds": 18.0,
-            "odds_drop_pct": 0.0,
+            "latest_win_odds": null,
+            "odds_drop_pct": null,
             "rebound_pct": 0.0,
             "drop_rate_per_min": null,
             "hkjc_odds_drop_value": null,
@@ -6066,15 +5837,11 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [],
+            "live_module_score": 50.0,
+            "has_signal": false
           },
-          "actual_result": {
-            "rank": 5,
-            "rank_text": "5",
-            "beaten_lengths": 2.25,
-            "finish_time": "1:10.85",
-            "win_odds": 18.0
-          },
+          "actual_result": null,
           "rating": {
             "current": 49,
             "season_start": 50,
@@ -6389,29 +6156,22 @@
             "composite_score": 50.07,
             "model_win_prob": 0.0193,
             "fair_odds": 51.94,
-            "expected_value": -0.6534,
+            "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false
           },
           "live_win_prob": 0.0324,
           "live_fair_odds": 30.88,
-          "live_ev": -0.417,
+          "live_ev": null,
           "pre_race_win_prob": 0.0188,
           "pre_race_fair_odds": 53.07,
-          "pre_race_ev": -0.6608,
+          "pre_race_ev": null,
           "ortho_score": -1.104,
           "ortho_rank": 14,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
-          "risk_flags": [
-            {
-              "code": "longshot_no_win",
-              "label": "冷門獨贏禁區",
-              "severity": "rule",
-              "detail": "獨贏賠率 18.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
-            }
-          ],
+          "risk_flags": [],
           "p1b_staking": {
             "roles": [],
             "label": "--",
