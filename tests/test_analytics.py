@@ -3,7 +3,7 @@
 import json
 import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from analyzer.data_sanitizer import (
@@ -15,6 +15,16 @@ from analyzer.data_sanitizer import (
     sanitize_race_data,
 )
 from analyzer.linear_f_engine import apply_linear_f_and_tags_to_race, load_linear_f_model
+from scripts.live_data_archiver import (
+    _parse_full_graphql_snapshot,
+    compute_derived_live_signals,
+    compute_hk_season,
+    compute_qin_implied_probs,
+    compute_stern_place_probs,
+    decide_live_window_cadence,
+    load_archive_gz,
+    save_archive_gz,
+)
 from scraper.analytics.connections_analyzer import (
     analyze_connections,
     analyze_rail_and_layoff,
@@ -802,6 +812,137 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         apply_linear_f_and_tags_to_race(race, rd_date="2026-12-09", venue_code="HV", model_cfg=cfg)
         self.assertEqual([h["pre_race_win_prob"] for h in race["horses"]], pre_before)
         self.assertNotEqual([h["live_win_prob"] for h in race["horses"]], live_before)
+
+    def test_live_data_archiver_math_compression_and_cadence(self) -> None:
+        self.assertEqual(compute_hk_season("2026-12-09"), "2026-27")
+        self.assertEqual(compute_hk_season("2027-02-15"), "2026-27")
+
+        # 驗證 "---" 未開盤不等同於 "SCR" 退出馬
+        pm_mock = {
+            "data": {
+                "raceMeetings": [
+                    {
+                        "pmPools": [
+                            {
+                                "oddsType": "WIN",
+                                "oddsNodes": [
+                                    {"combString": "01", "oddsValue": "4.0"},
+                                    {"combString": "02", "oddsValue": "8.0"},
+                                    {"combString": "03", "oddsValue": "SCR"},
+                                    {"combString": "04", "oddsValue": "---"},
+                                ],
+                            },
+                            {
+                                "oddsType": "PLA",
+                                "oddsNodes": [
+                                    {"combString": "01", "oddsValue": "1.6"},
+                                    {"combString": "02", "oddsValue": "2.4"},
+                                ],
+                            },
+                            {
+                                "oddsType": "QIN",
+                                "oddsNodes": [
+                                    {"combString": "01,02", "oddsValue": "9.5"},
+                                ],
+                            },
+                            {
+                                "oddsType": "QPL",
+                                "oddsNodes": [
+                                    {"combString": "01,02", "oddsValue": "4.2"},
+                                ],
+                            },
+                        ]
+                    }
+                ]
+            }
+        }
+        inv_mock = {
+            "data": {
+                "raceMeetings": [
+                    {
+                        "poolInvs": [
+                            {"oddsType": "WIN", "investment": "1000000"},
+                            {"oddsType": "PLA", "investment": "800000"},
+                            {"oddsType": "QIN", "investment": "500000"},
+                            {"combString": "", "oddsType": "QPL", "investment": "400000"},
+                        ]
+                    }
+                ]
+            }
+        }
+        snap = _parse_full_graphql_snapshot(pm_mock, inv_mock, going_fallback="好地")
+        self.assertIsNotNone(snap)
+        self.assertEqual(snap["scratched_nos"], [3])  # 只有 SCR，不含 "---"
+        self.assertEqual(snap["win"], {"1": 4.0, "2": 8.0})
+        self.assertEqual(snap["pla"], {"1": 1.6, "2": 2.4})
+        self.assertEqual(snap["qin"], {"1-2": 9.5})
+        self.assertEqual(snap["pools"]["qin_total"], 500000)
+
+        # Stern gamma=0.81 位置總機率應等於名額數 (2 if field<=6 else 3)
+        stern = compute_stern_place_probs({1: 2.5, 2: 4.0, 3: 6.0, 4: 10.0, 5: 15.0, 6: 20.0, 7: 30.0}, field_size=7)
+        self.assertAlmostEqual(sum(stern.values()), 3.0, places=3)
+        qin_p = compute_qin_implied_probs({"1-2": 6.0, "1-3": 12.0, "2-3": 18.0})
+        self.assertAlmostEqual(sum(qin_p.values()), 1.0, places=4)
+
+        # Derived T-5 -> T-1 急跌與彩池湧入計算
+        race_entry = {
+            "race_info": {"field_size": 7},
+            "pre_race_card": [{"saddle_no": i, "scratched": False} for i in range(1, 8)],
+            "odds_snapshots": [
+                {
+                    "ts_hkt": "2026-12-13T12:45:00+08:00",
+                    "mins_to_post": 15.0,
+                    "pools": {"win_total": 1000000, "pla_total": 500000, "qin_total": 300000, "qpl_total": 200000},
+                    "win": {"1": 5.0, "2": 4.0, "3": 6.0, "4": 8.0, "5": 10.0, "6": 15.0, "7": 20.0},
+                    "pla": {"1": 2.0, "2": 1.7, "3": 2.2, "4": 2.6, "5": 3.0, "6": 4.0, "7": 5.0},
+                    "qin": {"1-2": 8.0, "1-3": 12.0},
+                    "qpl": {},
+                },
+                {
+                    "ts_hkt": "2026-12-13T12:55:00+08:00",
+                    "mins_to_post": 5.0,
+                    "pools": {"win_total": 1500000, "pla_total": 700000, "qin_total": 500000, "qpl_total": 300000},
+                    "win": {"1": 4.0, "2": 4.5, "3": 6.0, "4": 8.0, "5": 10.0, "6": 15.0, "7": 20.0},
+                    "pla": {"1": 1.8, "2": 1.8, "3": 2.2, "4": 2.6, "5": 3.0, "6": 4.0, "7": 5.0},
+                    "qin": {"1-2": 6.0, "1-3": 10.0},
+                    "qpl": {},
+                },
+                {
+                    "ts_hkt": "2026-12-13T12:59:00+08:00",
+                    "mins_to_post": 1.0,
+                    "pools": {"win_total": 3000000, "pla_total": 1400000, "qin_total": 1000000, "qpl_total": 600000},
+                    "win": {"1": 3.0, "2": 5.0, "3": 6.5, "4": 8.0, "5": 10.0, "6": 15.0, "7": 20.0},
+                    "pla": {"1": 1.4, "2": 1.9, "3": 2.3, "4": 2.6, "5": 3.0, "6": 4.0, "7": 5.0},
+                    "qin": {"1-2": 5.0, "1-3": 8.0},
+                    "qpl": {},
+                },
+            ],
+            "post_race_result": None,
+        }
+        derived = compute_derived_live_signals(race_entry)
+        self.assertEqual(derived["horses"]["1"]["win_drop_t5_t1_pct"], 25.0)
+        self.assertEqual(derived["horses"]["1"]["win_drop_t15_t1_pct"], 40.0)
+        self.assertEqual(derived["late_pool_surge_pct"], 50.0)
+        self.assertIsNotNone(derived["horses"]["1"]["pla_win_divergence"])
+        self.assertIsNotNone(derived["horses"]["1"]["qin_win_divergence"])
+
+        # 動態輪詢間隔判斷（30s / 120s / single_then_exit / exit）
+        base_now = datetime(2026, 12, 13, 13, 0, tzinfo=timezone(timedelta(hours=8)))
+        c_t5 = decide_live_window_cadence({1: base_now + timedelta(minutes=3)}, base_now)
+        self.assertEqual((c_t5["action"], c_t5["sleep_sec"]), ("loop", 30))
+        c_warm = decide_live_window_cadence({1: base_now + timedelta(minutes=10)}, base_now)
+        self.assertEqual((c_warm["action"], c_warm["sleep_sec"]), ("loop", 120))
+        c_far = decide_live_window_cadence({1: base_now + timedelta(minutes=30)}, base_now)
+        self.assertEqual(c_far["action"], "single_then_exit")
+        c_done = decide_live_window_cadence({1: base_now - timedelta(minutes=20)}, base_now)
+        self.assertEqual(c_done["action"], "exit")
+
+        # Gzip 讀寫往返測試
+        with tempfile.TemporaryDirectory() as tmp:
+            p_gz = Path(tmp) / "test.json.gz"
+            save_archive_gz(p_gz, race_entry)
+            loaded = load_archive_gz(p_gz)
+            self.assertEqual(loaded["race_info"]["field_size"], 7)
 
 
 if __name__ == "__main__":

@@ -458,3 +458,34 @@ flowchart TD
 - **併發保護與安全推送**：
   - 工作流程設定 `permissions: contents: write` 與全域佇列保護 `concurrency: { group: hkjc-auto-update, cancel-in-progress: false }`，確保相鄰觸發的工作流程依序排隊不互搶鎖定。
   - 每次提交前先以 `git diff --staged --quiet` 檢查 `data/` 是否確實有內容變動，並於每次推送前強制執行 `git pull --rebase origin main` 再 `git push origin HEAD:main`，防止雲端遠端分叉衝突。
+
+---
+
+## 8. 獨立持續數據歸檔與實盤軌跡系統（Pre-Race ＋ T-5 全盤口 ＋ T+24h 對賬）
+
+為長期累積馬會開跑後即清除之揮發性臨場盤口結構數據（供未來達 150–300 場後進行實盤 Alpha 研究與回測），專案另建置完全獨立於前端網頁與既有 `odds-only` 流程的持續歸檔管線：
+
+### 8.1 儲存隔離與 Gzip 壓縮設計
+- **檔案路徑**：`data/live_archive/{season}/{date}_{venue}.json.gz`（例如 `data/live_archive/2026-27/2026-12-09_HV.json.gz`）搭配輕量索引 [archive_index.json](../data/live_archive/archive_index.json)。
+- **體積控管**：採緊湊 JSON ＋ `gzip`（`compresslevel=6`）壓縮，單個已對賬賽馬日僅約 **30–250 KB**，不影響網站載入亦不膨脹倉庫體積。
+
+### 8.2 核心腳本與 4 種執行模式（[scripts/live_data_archiver.py](../scripts/live_data_archiver.py)）
+1. `--mode pre_race`：鎖定賽前排位完整狀態（包含精準評分、負磅、減磅、排位體重與變化、配備歷史、透過 `btresult` 補齊之近 90 日試閘真實名次與總匹數、近期獸醫與喘鳴紀錄、預期跑法、以及封存無未來函數之事前 `Linear_F` 勝率、`ortho_score` 與軟肋／地雷標籤），並寫入首筆開盤全盤口快照。
+2. `--mode live_window --max-minutes 13`（防 Cron 延遲滑動輪詢器）：
+   - 嚴格僅於香港本地賽馬日執行；透過 `decide_live_window_cadence` 依各場距離預計開跑分鐘數動態調整頻率：
+     * `-2.0 <= mins_to_post <= +6.0`（T-5 黃金急跌區）：每 **30 秒** 錄製一筆全盤口快照（`WIN`／`PLA` 全場每駒位置賠率／`QIN`／`QPL` 兩兩矩陣 ＋ 四池投注總額 ＋ 場地掛牌與退出馬號）。
+     * `+6.0 < mins_to_post <= +16.0`：每 **2 分鐘** 錄製一筆。
+     * `+16.0 < mins_to_post <= +65.0`：僅錄製 **1 筆**後立即結束以節省雲端時數。
+     * 超過尾場開跑 +15 分鐘或非本地賽馬日：安全退出。
+3. `--mode post_race`（T+24h 完整對賬）：檢查過去 3 天內待對賬或多駒欠缺 `incident_text` 的歸檔賽日，補齊 `localresults` 完整名次（含平頭馬補救）、四池官方派彩（含 `位置Q`）、`沿途走位`、經 `analyzer/data_sanitizer.py` 清洗之 `sectional` 與 `racereportfull` 全文競賽事件報告。
+4. `--mode local_daemon`：供本機於賽馬日長駐背景執行（T-5 區間每 20 秒錄製一筆），每輪自動寫入壓縮歸檔。
+
+### 8.3 衍生臨場資金指標（`derived_live_signals`）
+於盤口快照更新與賽後對賬時同步封存每駒結構訊號：
+- **多時段軌跡與急跌幅度**：`open_win_odds`、`t60`、`t15`、`t5`、`t1`、`final_win_odds`，以及 `win_drop_t15_t1_pct`、`win_drop_t5_t1_pct`。
+- **Stern ($\gamma=0.81$) 位置－獨贏結構偏離（`pla_win_divergence`）**：以真實 `PLA` 隱含入位率減去由同快照 `WIN` 賠率依 Stern-Harville 順序抽樣推算的理論入位率。
+- **連贏矩陣隱含勝率偏離（`qin_win_divergence`）**：由全場 `QIN` 兩兩配對倒數和邊際反推隱含勝率，對比同快照 `WIN` 隱含勝率。
+- **尾段彩池湧入佔比（`late_pool_surge_pct`）**：T-5 至最終快照新增投注額佔最終總池比例。
+
+### 8.4 獨立雲端排程（[.github/workflows/archive_live_odds.yml](../.github/workflows/archive_live_odds.yml)）
+設定獨立佇列 `concurrency: hkjc-live-archive` 與最多 3 次重試之 `git pull --rebase --autostash && git push`，僅提交 `data/live_archive/` 變更，確保與網站既有 `hkjc-auto-update.yml` 完全零衝突（支援 `02:00 UTC` 賽前、`*/15` 盤中滑動窗口、`02:30 UTC` 賽後對賬，以及 `workflow_dispatch` 指定日期支援公眾假期賽日）。
