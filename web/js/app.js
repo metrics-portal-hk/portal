@@ -11,15 +11,19 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261211c";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211c";
-import { renderComparePanel } from "./compare_panel.js?v=20261211c";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261211c";
-import { initManualFetchController } from "./manual_fetch.js?v=20261211c";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211c";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261211c";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211c";
-import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211c";
+} from "./ev_engine.js?v=20261211d";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211d";
+import { renderComparePanel } from "./compare_panel.js?v=20261211d";
+import {
+  computeRacedayReviewSummary,
+  evaluateModelTopPickBet,
+  renderReviewPanel,
+} from "./review_panel.js?v=20261211d";
+import { initManualFetchController } from "./manual_fetch.js?v=20261211d";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211d";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261211d";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211d";
+import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211d";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -473,13 +477,34 @@ function shortenRaceClass(raceClass, ratingBand = "", raceName = "") {
   return b || "班際";
 }
 
-function detectRaceSignalDot(race) {
-  const rTags = race?.race_tags;
-  if (rTags && typeof rTags.is_priority_tab === "boolean") {
-    if (!rTags.is_priority_tab) return null;
-    return rTags.has_win_soft_spot ? "gold" : "green";
+function evaluateRaceTopPickBet(race) {
+  if (!race || !Array.isArray(race.horses) || race.horses.length === 0) {
+    return { isBettable: false, item: null, stake: 0 };
   }
-  return null;
+  const goingCat =
+    (race.race_no === state.currentRaceNo && state.goingOverride) ||
+    race.going_category ||
+    "fast";
+  const evaluated = evaluateRace(
+    race,
+    getActiveWeights(),
+    state.temperature,
+    goingCat,
+    state.useDynamicModule
+  );
+  return evaluateModelTopPickBet(evaluated);
+}
+
+function getUnlockedBettableRaceNos() {
+  const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+  const set = new Set();
+  for (const r of state.dataset?.races || []) {
+    if (Number(r.race_no) > maxAllowed) continue;
+    if (evaluateRaceTopPickBet(r).isBettable) {
+      set.add(r.race_no);
+    }
+  }
+  return set;
 }
 
 function updateRaceTabsArrows() {
@@ -534,25 +559,23 @@ function renderRaceTabs() {
         `;
       }
 
-      const sigTone = detectRaceSignalDot(r);
-      const signalDotHtml =
-        sigTone === "gold"
-          ? `<span class="tab-signal-dot sig-gold" title="軟肋優先場次（結構優勢較高）"></span>`
-          : sigTone === "green"
-            ? `<span class="tab-signal-dot sig-green" title="事前焦點（首選<6x 且無大混戰地雷）"></span>`
-            : "";
+      const topPickBet = evaluateRaceTopPickBet(r);
+      const signalDotHtml = topPickBet.isBettable
+        ? `<span class="tab-signal-dot sig-green" title="模型首選會投注"></span>`
+        : "";
 
       const statusDotHtml = r.is_finished
         ? `<span class="tab-status-dot fin" title="已完賽"></span>`
         : `<span class="tab-status-dot wait" title="待開跑"></span>`;
 
       const shortCls = shortenRaceClass(r.race_class, r.rating_band, r.race_name);
+      const bettableSuffix = topPickBet.isBettable ? "｜模型首選會投注" : "";
       return `
         <button
           type="button"
           class="race-tab ${active}"
           data-race="${r.race_no}"
-          title="第 ${r.race_no} 場 ${r.race_name}（${r.distance_m}米 ${r.race_class}）"
+          title="第 ${r.race_no} 場 ${r.race_name}（${r.distance_m}米 ${r.race_class}${bettableSuffix}）"
         >
           ${signalDotHtml}
           <span class="race-tab-top">R${r.race_no}${statusDotHtml}</span>
@@ -778,6 +801,7 @@ function renderAllForCurrentRace() {
         sortMode: state.sortMode,
         evaluatedList: [],
         oddsTimeText: getLatestOddsTimestampText(getCurrentRace()),
+        bettableRaceNos: getUnlockedBettableRaceNos(),
       });
     }
     return;
@@ -999,6 +1023,7 @@ function renderAllForCurrentRace() {
       sortMode: state.sortMode,
       evaluatedList: evaluated,
       oddsTimeText: getLatestOddsTimestampText(race),
+      bettableRaceNos: getUnlockedBettableRaceNos(),
     });
   }
 }
@@ -1034,6 +1059,7 @@ function bindGlobalEvents() {
   document.querySelectorAll("#goingSwitch .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.goingOverride = btn.dataset.going;
+      renderRaceTabs();
       renderAllForCurrentRace();
     });
   });
@@ -1134,6 +1160,7 @@ excelStealth = initExcelStealthController({
   },
   onSelectGoing: (goingCat) => {
     state.goingOverride = goingCat;
+    renderRaceTabs();
     renderAllForCurrentRace();
   },
   onSelectPreset: (presetKey) => {

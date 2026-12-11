@@ -867,6 +867,15 @@ body.excel-stealth .excel-sheet-bar {
   border-right: 1px solid #D4D4D4;
 }
 
+.excel-sheet-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #22C55E;
+  margin-left: 5px;
+  flex-shrink: 0;
+}
+
 body.excel-stealth .focus-banner,
 body.excel-stealth .focus-toolbar {
   padding: 6px 10px !important;

@@ -10,7 +10,7 @@ import {
   logSessionResumeOnce,
   prefetchClientIp,
   resetSessionResumeFlag,
-} from "./access_logger.js?v=20261211c";
+} from "./access_logger.js?v=20261211d";
 
 export const AUTH_SIGNIN_TITLE = "Workspace Portal - Sign In";
 const AUTH_STORAGE_KEY = "hkjc_portal_auth_v1";

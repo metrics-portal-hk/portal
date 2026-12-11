@@ -483,11 +483,6 @@ td.col-ev,
   border-radius: 50%;
 }
 
-.tab-signal-dot.sig-gold {
-  background: var(--gold);
-  box-shadow: 0 0 0 1px rgba(0, 38, 77, 0.45);
-}
-
 .tab-signal-dot.sig-green {
   background: #22C55E;
   box-shadow: 0 0 0 1px rgba(0, 38, 77, 0.45);

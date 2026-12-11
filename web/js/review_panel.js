@@ -7,7 +7,7 @@
  * - 少馬只派2位（出賽馬匹 <= 6 匹）：所有位置注碼自動轉為純獨贏
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261211c";
+import { evaluateRace } from "./ev_engine.js?v=20261211d";
 
 const UNIT_STAKE = 10; // 香港賽馬會每注 $10 基本單位
 const LONGSHOT_BUDGET_CAP = 120;
@@ -35,6 +35,32 @@ function fmtRoi(stake, payout) {
   if (!stake || stake <= 0) return "--";
   const roi = ((payout - stake) / stake) * 100;
   return `${roi >= 0 ? "+" : ""}${roi.toFixed(1)}%`;
+}
+
+/**
+ * 評估單場「模型預測首選（策略 A）」是否符合實際投注條件（P1b：獨贏 < 6.0x 且出賽數 > 0）
+ * 作為分頁亮燈與覆盤／注碼結算的唯一共同判定邏輯（Single Source of Truth）
+ */
+export function evaluateModelTopPickBet(evaluatedList) {
+  const active = (evaluatedList || []).filter((x) => !x?.horse?.scratched);
+  const fieldSize = active.length;
+  const item = [...active].sort((a, b) => (b.winProb ?? -1) - (a.winProb ?? -1))[0] || null;
+  const rawOdds = item?.effectiveOdds ?? null;
+  const oddsNum = rawOdds !== null && rawOdds !== undefined ? Number(rawOdds) : NaN;
+  const qualified = Boolean(item && Number.isFinite(oddsNum) && oddsNum > 0 && oddsNum < 6.0);
+  const winStake = qualified ? (fieldSize <= 6 ? 40 : 10) : 0;
+  const placeStake = qualified ? (fieldSize <= 6 ? 0 : 30) : 0;
+  const stake = winStake + placeStake;
+  return {
+    item,
+    fieldSize,
+    odds: Number.isFinite(oddsNum) ? oddsNum : null,
+    qualified,
+    winStake,
+    placeStake,
+    stake,
+    isBettable: stake > 0,
+  };
 }
 
 /**
@@ -179,10 +205,10 @@ export function computeRaceReview(race, evaluatedList) {
   }
 
   const active = evaluatedList.filter((x) => !x.horse.scratched);
-  const fieldSize = active.length;
-  const topPick = [...active].sort((a, b) => (b.winProb ?? -1) - (a.winProb ?? -1))[0] || null;
-  const topPickOdds = topPick?.effectiveOdds ?? null;
-  const topPickQualified = Boolean(topPick && topPickOdds !== null && topPickOdds < 6.0);
+  const topPickDecision = evaluateModelTopPickBet(evaluatedList);
+  const fieldSize = topPickDecision.fieldSize;
+  const topPick = topPickDecision.item;
+  const topPickQualified = topPickDecision.qualified;
 
   const positiveEvList = active
     .filter((x) => x.isPositiveEv)
@@ -195,7 +221,7 @@ export function computeRaceReview(race, evaluatedList) {
 
   // 1. 模型預測首選：僅於 < 6.0x 時下注（$10W + $30P）；>= 6.0x 則建議觀望（$0）
   const topPickBasket = evaluateP1bBasket(
-    topPickQualified ? [topPick] : [],
+    topPickDecision.isBettable ? [topPick] : [],
     winnerSaddles,
     top3Saddles,
     winPayoutMap,

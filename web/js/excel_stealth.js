@@ -7,7 +7,7 @@
  * - 頂部工具列內嵌「↻」重載圖示（所有角色皆可使用）
  */
 
-import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211c";
+import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211d";
 
 const STEALTH_STORAGE_KEY = "hkjc_excel_stealth_v1";
 const NORMAL_PAGE_TITLE = "香港賽馬賠率與值博率分析儀表板 | HKJC Analytics";
@@ -362,6 +362,7 @@ export function initExcelStealthController({
     sortMode,
     evaluatedList,
     oddsTimeText = "",
+    bettableRaceNos = null,
   }) {
     const canViewAllRacedays = caps ? Boolean(caps.canViewAllRacedays) : true;
     latestCanViewWeights = caps ? Boolean(caps.canViewWeights) : true;
@@ -424,10 +425,15 @@ export function initExcelStealthController({
           const isLocked = Number(r.race_no) > maxAllowedRaceNo;
           const active = !isLocked && r.race_no === currentRaceNo ? "active" : "";
           const suffix = isLocked ? " 🔒" : r.is_finished ? "" : "*";
+          const isBettable = !isLocked && bettableRaceNos instanceof Set && bettableRaceNos.has(r.race_no);
+          const dotHtml = isBettable
+            ? `<span class="excel-sheet-dot" title="模型首選會投注"></span>`
+            : "";
+          const bettableHint = isBettable ? "｜模型首選會投注" : "";
           const title = isLocked
             ? "權限僅開放頭兩場查看"
-            : `第 ${r.race_no} 場 ${escHtml(r.race_name)} (${r.distance_m}米)`;
-          return `<button type="button" class="excel-sheet-tab ${active} ${isLocked ? "locked" : ""}" data-excel-race="${r.race_no}" title="${title}" ${isLocked ? 'aria-disabled="true"' : ""}>R${r.race_no}_Data${suffix}</button>`;
+            : `第 ${r.race_no} 場 ${escHtml(r.race_name)} (${r.distance_m}米${bettableHint})`;
+          return `<button type="button" class="excel-sheet-tab ${active} ${isLocked ? "locked" : ""}" data-excel-race="${r.race_no}" title="${title}" ${isLocked ? 'aria-disabled="true"' : ""}>R${r.race_no}_Data${suffix}${dotHtml}</button>`;
         })
         .join("");
 

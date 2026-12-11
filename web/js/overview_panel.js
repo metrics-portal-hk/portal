@@ -9,7 +9,7 @@
 import {
   escapeHtml,
   collectPrioritizedBadges,
-} from "./table_view.js?v=20261211c";
+} from "./table_view.js?v=20261211d";
 
 function fmtPct(prob) {
   if (prob === null || prob === undefined) return "--";
