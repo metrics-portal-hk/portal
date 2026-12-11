@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-11T04:15:56.740404+00:00",
+  "generated_at": "2026-12-11T14:57:48.986677+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-13",
@@ -12,7 +12,7 @@
     "going_category": "fast",
     "total_races": 10,
     "finished_races": 0,
-    "odds_updated_at": "2026-12-11T04:15:56.740404+00:00"
+    "odds_updated_at": "2026-12-11T14:57:48.986663+00:00"
   },
   "races": [
     {
@@ -318,7 +318,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 3.3,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -332,9 +332,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -896,7 +894,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 9.8,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -910,9 +908,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -1399,7 +1395,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 17.0,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -1413,9 +1409,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -2044,7 +2038,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 6.9,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -2058,9 +2052,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -2600,7 +2592,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 8.6,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -2614,9 +2606,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -2981,7 +2971,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 49.0,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -2995,9 +2985,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -3375,7 +3363,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 14.0,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -3389,9 +3377,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -3741,7 +3727,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 33.0,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -3755,9 +3741,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -4201,7 +4185,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 22.0,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -4215,9 +4199,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -4838,7 +4820,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 22.0,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -4852,9 +4834,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -5392,7 +5372,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 4.5,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -5406,9 +5386,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
@@ -5834,7 +5812,7 @@
             "has_multipool": false,
             "opening_win_odds": null,
             "mid_win_odds": null,
-            "prev_win_odds": 18.0,
+            "prev_win_odds": null,
             "latest_win_odds": null,
             "odds_drop_pct": null,
             "rebound_pct": 0.0,
@@ -5848,9 +5826,7 @@
             "qpl_top10_count": 0,
             "qin_heat_ratio": null,
             "fake_drop_guard": false,
-            "market_signals": [],
-            "live_module_score": 50.0,
-            "has_signal": false
+            "market_signals": []
           },
           "actual_result": null,
           "rating": {
