@@ -15,21 +15,29 @@ on:
           - results-only
 
   schedule:
-    # 1. 完整排位、往績與開售初賠（full）：
+    # 1. 完整排位、往績與開售初賠（full；由 --check-raceday --mode full 把關，非更新窗口約 10 秒內安全跳過）：
     #    - 逢星期二、五 21:00 HKT（UTC 13:00）
     - cron: "0 13 * * 2,5"
-    #    - 逢星期三、六、日 10:00 HKT（UTC 02:00）：賽日早上校對排位異動、配備與退出馬匹
-    - cron: "0 2 * * 3,6,0"
+    #    - 每日 10:00 HKT（UTC 02:00）：賽日早上（含所有特別假期）校對最新排位、配備與退出馬匹
+    - cron: "0 2 * * *"
 
-    # 2. 盤中即時賠率與開跑前最後 5 分鐘高頻監控（live-window，每 5 分鐘觸發；進入 T-5 分鐘自動每 60 秒抓一次直至開跑）：
+    # 2. 盤中即時賠率與開跑前最後 5 分鐘高頻監控（live-window；非本地賽日數秒內安全跳過）：
     #    - 逢星期三夜賽 18:00–23:55 HKT（UTC 10:00–15:55）每 5 分鐘觸發
     - cron: "*/5 10-15 * * 3"
-    #    - 逢星期六、日日賽 12:00–18:55 HKT（UTC 04:00–10:55）每 5 分鐘觸發（無本地賽時 15 秒內安全跳過）
-    - cron: "*/5 4-10 * * 6,0"
+    #    - 逢星期六、日日賽／夏季黃昏賽 12:00–22:55 HKT（UTC 04:00–14:55）每 5 分鐘觸發
+    - cron: "*/5 4-14 * * 6,0"
+    #    - 2026/27 餘下賽季非星期三／六／日特別假期與調動賽馬日（HKT 12:00–23:45 = UTC 04:00–15:45）：
+    - cron: "*/15 4-15 29 12 *"  # 2026-12-29 (週二) 跑馬地除夕前夕特別調動夜賽
+    - cron: "*/15 4-15 1 1 *"    # 2027-01-01 (週五) 元旦賽馬日（沙田日賽）
+    - cron: "*/15 4-15 8 2 *"    # 2027-02-08 (週一) 農曆年初三賀歲賽馬日（沙田日賽）
+    - cron: "*/15 4-15 11 2 *"   # 2027-02-11 (週四) 農曆新年後週四調動夜賽（跑馬地夜賽）
+    - cron: "*/15 4-15 29 3 *"   # 2027-03-29 (週一) 復活節星期一（假期保底備援）
+    - cron: "*/15 4-15 5 4 *"    # 2027-04-05 (週一) 清明節（假期保底備援）
+    - cron: "*/15 4-15 1 7 *"    # 2027-07-01 (週四) 香港回歸紀念日／七一賽馬日（沙田黃昏賽）
 
     # 3. 賽後覆盤與最終派彩（results-only，維持 16 天滾動歷史存檔）：
-    #    - 逢星期三 23:30 HKT（UTC 15:30）及星期六、日 18:45 HKT（UTC 10:45）
-    - cron: "30 15 * * 3"
+    #    - 每日 23:30 HKT（UTC 15:30，覆蓋夜賽、黃昏賽及假期賽事；非賽馬日自動跳過）與週末 18:45 HKT（UTC 10:45）
+    - cron: "30 15 * * *"
     - cron: "45 10 * * 6,0"
 
 permissions:
@@ -43,7 +51,7 @@ jobs:
   # Job 1: 臨場高頻監控與即時賠率更新（timeout-minutes: 10，每 5 分鐘排程；進入開跑前 5 分鐘內每 60 秒自動提取並即時推送直至開跑）
   live-odds-window:
     if: >-
-      (github.event_name == 'schedule' && (github.event.schedule == '*/5 10-15 * * 3' || github.event.schedule == '*/5 4-10 * * 6,0')) ||
+      (github.event_name == 'schedule' && !(github.event.schedule == '0 13 * * 2,5' || github.event.schedule == '0 2 * * *' || github.event.schedule == '30 15 * * *' || github.event.schedule == '45 10 * * 6,0')) ||
       (github.event_name == 'workflow_dispatch' && (github.event.inputs.mode == 'odds-only' || github.event.inputs.mode == 'live-window'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -101,7 +109,7 @@ jobs:
             git add data/
             if ! git diff --staged --quiet; then
               git commit -m "chore: initial raceday ${RD_DATE}"
-              git pull --rebase origin main
+              git pull --rebase --autostash origin main
               git push origin HEAD:main
             fi
           fi
@@ -112,7 +120,7 @@ jobs:
             if ! git diff --staged --quiet; then
               HK_TIME=$(TZ="Asia/Hong_Kong" date "+%Y-%m-%d %H:%M HKT")
               git commit -m "Auto update HKJC (odds-only) - ${HK_TIME}"
-              git pull --rebase origin main
+              git pull --rebase --autostash origin main
               git push origin HEAD:main
             fi
           else
@@ -122,7 +130,7 @@ jobs:
   # Job 2: 完整排位與往績抓取（full）及賽後最終覆盤結算（results-only）
   scheduled-full-or-results:
     if: >-
-      (github.event_name == 'schedule' && (github.event.schedule == '0 13 * * 2,5' || github.event.schedule == '0 2 * * 3,6,0' || github.event.schedule == '30 15 * * 3' || github.event.schedule == '45 10 * * 6,0')) ||
+      (github.event_name == 'schedule' && (github.event.schedule == '0 13 * * 2,5' || github.event.schedule == '0 2 * * *' || github.event.schedule == '30 15 * * *' || github.event.schedule == '45 10 * * 6,0')) ||
       (github.event_name == 'workflow_dispatch' && (github.event.inputs.mode == 'full' || github.event.inputs.mode == 'results-only'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -151,7 +159,7 @@ jobs:
           else
             CRON="${{ github.event.schedule }}"
             case "$CRON" in
-              "0 13 * * 2,5"|"0 2 * * 3,6,0")
+              "0 13 * * 2,5"|"0 2 * * *")
                 RUN_MODE="full"
                 ;;
               *)
@@ -213,5 +221,5 @@ jobs:
           fi
           HK_TIME=$(TZ="Asia/Hong_Kong" date "+%Y-%m-%d %H:%M HKT")
           git commit -m "Auto update HKJC (${{ steps.mode.outputs.run_mode }}) - ${HK_TIME}"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin HEAD:main

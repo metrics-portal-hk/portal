@@ -77,7 +77,44 @@ from scraper.parsers.workout_parser import fetch_horse_workouts
 HK_TZ = timezone(timedelta(hours=8))
 LIVE_ARCHIVE_DIR = DATA_DIR / "live_archive"
 ARCHIVE_INDEX_PATH = LIVE_ARCHIVE_DIR / "archive_index.json"
+FIXTURES_PATH = LIVE_ARCHIVE_DIR / "fixtures_2026_27.json"
+FIXTURE_URL = "https://racing.hkjc.com/racing/information/Chinese/Racing/Fixture.aspx"
 STERN_GAMMA = 0.81
+
+WEEKDAY_ZH = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"]
+
+HOLIDAY_FALLBACK_2027: dict[str, dict[str, str]] = {
+    "2027-01-01": {
+        "venue_code": "ST",
+        "meeting_type": "日賽",
+        "note": "元旦賽馬日（法定假期）",
+    },
+    "2027-02-08": {
+        "venue_code": "ST",
+        "meeting_type": "日賽",
+        "note": "農曆年初三賀歲賽馬日（法定假期）",
+    },
+    "2027-03-29": {
+        "venue_code": "ST",
+        "meeting_type": "日賽",
+        "note": "復活節星期一（假期保底備援）",
+    },
+    "2027-04-05": {
+        "venue_code": "ST",
+        "meeting_type": "日賽",
+        "note": "清明節（假期保底備援）",
+    },
+    "2027-07-01": {
+        "venue_code": "ST",
+        "meeting_type": "黃昏賽",
+        "note": "香港回歸紀念日／七一賽馬日（法定假期）",
+    },
+}
+
+OFFICIAL_SPECIAL_NOTES: dict[str, str] = {
+    "2026-12-29": "除夕前夕特別調動夜賽",
+    "2027-02-11": "農曆新年後週四調動夜賽",
+}
 
 logging.basicConfig(
     level=logging.INFO,
@@ -1214,11 +1251,18 @@ def run_pre_race(
         if date_iso is None:
             det = detect_local_raceday_lightweight(client)
             if not det.get("is_local_meeting") or det.get("venue_code") not in ("ST", "HV"):
-                logger.info("[pre_race] 目前無香港本地賽馬排位，安全跳過。")
+                logger.info("[pre_race] 今日（%s）無香港本地賽事，安全跳過。", today_str)
                 return None
             target_date = det["date"]
             target_venue = det["venue_code"]
             if target_date != today_str:
+                if not dry_run:
+                    logger.info(
+                        "[pre_race] 今日（%s）非香港本地賽馬日（最近：%s），安全跳過。",
+                        today_str,
+                        target_date,
+                    )
+                    return None
                 delta_days = (date.fromisoformat(target_date) - date.fromisoformat(today_str)).days
                 if delta_days < 0 or delta_days > 2:
                     logger.info("[pre_race] 今日（%s）非賽前 48 小時窗口（最近：%s），安全跳過。", today_str, target_date)
@@ -1925,13 +1969,125 @@ def run_post_race(
     return written
 
 
+def fetch_and_save_fixtures_2026_27(
+    start_date: str = "2026-12-12",
+    end_date: str = "2027-07-31",
+) -> dict[str, Any]:
+    """從馬會官方 Fixture.aspx 抓取 2026/27 餘下本地賽馬日，與 2027 法定假期保底日期合併並存為 fixtures_2026_27.json。"""
+    months = [(2026, 12), (2027, 1), (2027, 2), (2027, 3), (2027, 4), (2027, 5), (2027, 6), (2027, 7)]
+    merged: dict[str, dict[str, Any]] = {}
+
+    with HKJCClient(force_refresh=False, use_playwright_fallback=False) as client:
+        for yr, mo in months:
+            html = client.fetch_html(
+                FIXTURE_URL,
+                category="racecard",
+                params={"CalYear": str(yr), "CalMonth": f"{mo:02d}"},
+            )
+            soup = BeautifulSoup(html, "lxml")
+            cal = soup.select_one("table.calendar") or next(
+                (t for t in soup.find_all("table") if "星期日" in t.get_text()),
+                None,
+            )
+            if not cal:
+                continue
+
+            for td in cal.find_all("td"):
+                alts = [(img.get("alt") or "").upper() for img in td.find_all("img")]
+                srcs = [(img.get("src") or "").lower() for img in td.find_all("img")]
+                vcode = (
+                    "ST"
+                    if ("ST" in alts or any("st.gif" in s for s in srcs))
+                    else ("HV" if ("HV" in alts or any("hv.gif" in s for s in srcs)) else None)
+                )
+                if vcode not in ("ST", "HV"):
+                    continue
+                m_day = re.match(r"^\s*(\d{1,2})\b", td.get_text(" ", strip=True))
+                if not m_day:
+                    continue
+                d_obj = date(yr, mo, int(m_day.group(1)))
+                d_str = d_obj.isoformat()
+                if not (start_date <= d_str <= end_date):
+                    continue
+
+                mtype = (
+                    "黃昏賽"
+                    if (any("dusk" in s or "twilight" in s for s in srcs) or "T" in alts)
+                    else ("夜賽" if ("N" in alts or any("night.gif" in s for s in srcs)) else "日賽")
+                )
+                wd = d_obj.weekday()  # 0=Mon..6=Sun; Wed=2, Sat=5, Sun=6
+                is_non_std = wd not in (2, 5, 6)
+                fb_note = (HOLIDAY_FALLBACK_2027.get(d_str) or {}).get("note") or OFFICIAL_SPECIAL_NOTES.get(d_str) or ""
+                merged[d_str] = {
+                    "date": d_str,
+                    "month": mo,
+                    "day": int(d_str.split("-")[2]),
+                    "weekday": WEEKDAY_ZH[wd],
+                    "venue_code": vcode,
+                    "venue_name": VENUE_CODE_TO_ZH.get(vcode, vcode),
+                    "meeting_type": mtype,
+                    "is_non_standard_day": is_non_std,
+                    "needs_wed_day_window": bool(wd == 2 and mtype in ("日賽", "黃昏賽")),
+                    "source": "hkjc_official",
+                    "note": fb_note,
+                }
+
+    # 與 2027 法定假期核心保底日期做聯集合併（避免官方尚待公佈或調整）
+    for d_str, info in HOLIDAY_FALLBACK_2027.items():
+        if not (start_date <= d_str <= end_date) or d_str in merged:
+            continue
+        d_obj = date.fromisoformat(d_str)
+        wd = d_obj.weekday()
+        vcode = info["venue_code"]
+        mtype = info["meeting_type"]
+        merged[d_str] = {
+            "date": d_str,
+            "month": d_obj.month,
+            "day": d_obj.day,
+            "weekday": WEEKDAY_ZH[wd],
+            "venue_code": vcode,
+            "venue_name": VENUE_CODE_TO_ZH.get(vcode, vcode),
+            "meeting_type": mtype,
+            "is_non_standard_day": wd not in (2, 5, 6),
+            "needs_wed_day_window": bool(wd == 2 and mtype in ("日賽", "黃昏賽")),
+            "source": "holiday_fallback",
+            "note": info["note"],
+        }
+
+    fixtures_list = [merged[k] for k in sorted(merged.keys())]
+    non_std_list = [f for f in fixtures_list if f["is_non_standard_day"]]
+    wed_day_list = [f for f in fixtures_list if f["needs_wed_day_window"]]
+
+    payload = {
+        "season": "2026-27",
+        "range": {"start": start_date, "end": end_date},
+        "updated_at_hkt": now_hkt_iso(),
+        "total_racedays": len(fixtures_list),
+        "non_standard_count": len(non_std_list),
+        "wed_day_or_twilight_count": len(wed_day_list),
+        "non_standard_dates": non_std_list,
+        "wed_day_or_twilight_dates": wed_day_list,
+        "fixtures": fixtures_list,
+    }
+    LIVE_ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+    FIXTURES_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    logger.info(
+        "[fetch_fixtures] 已儲存 %s：共 %d 個本地賽馬日（非三／六／日特別日 %d 個，週三日／黃昏賽 %d 個）",
+        FIXTURES_PATH,
+        len(fixtures_list),
+        len(non_std_list),
+        len(wed_day_list),
+    )
+    return payload
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="HKJC 賽前＋T-5全盤口＋賽後T+24h 持續數據歸檔器")
     parser.add_argument(
         "--mode",
         required=True,
-        choices=["pre_race", "live_window", "post_race", "local_daemon"],
-        help="執行模式：pre_race / live_window / post_race / local_daemon",
+        choices=["pre_race", "live_window", "post_race", "local_daemon", "fetch_fixtures"],
+        help="執行模式：pre_race / live_window / post_race / local_daemon / fetch_fixtures",
     )
     parser.add_argument("--date", type=str, default=None, help="指定賽馬日（YYYY-MM-DD）")
     parser.add_argument("--venue", type=str, default=None, help="指定馬場（ST 或 HV）")
@@ -1939,7 +2095,9 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="測試模式（不覆寫正式 data/live_archive/）")
     args = parser.parse_args()
 
-    if args.mode == "pre_race":
+    if args.mode == "fetch_fixtures":
+        fetch_and_save_fixtures_2026_27()
+    elif args.mode == "pre_race":
         run_pre_race(date_iso=args.date, venue_code=args.venue, dry_run=args.dry_run)
     elif args.mode == "live_window":
         run_live_window_or_daemon(
