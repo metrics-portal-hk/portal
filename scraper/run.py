@@ -19,6 +19,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
+from analyzer.data_sanitizer import sanitize_raceday_payload
+from analyzer.linear_f_engine import apply_linear_f_and_tags_to_raceday
 from scraper.analytics.connections_analyzer import (
     analyze_connections,
     analyze_rail_and_layoff,
@@ -678,6 +680,7 @@ def run_live_scrape(
             },
             "races": races_out,
         }
+        apply_linear_f_and_tags_to_raceday(dataset)
         logger.info(
             "完成爬取：共 %d 場（其中 %d 場已完賽）；網路請求 %d 次，本地快取命中 %d 次。",
             len(races_out),
@@ -808,6 +811,7 @@ def run_odds_only_update(
     dataset["schema_version"] = "1.2.0"
     dataset["generated_at"] = now_iso
 
+    apply_linear_f_and_tags_to_raceday(dataset)
     save_raceday_outputs(dataset)
     logger.info("快速賠率與值博率更新完成（共刷新 %d 場，更新時間 %s）。", updated_races, rd["odds_updated_at"])
     return dataset

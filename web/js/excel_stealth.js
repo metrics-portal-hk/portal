@@ -3,11 +3,11 @@
  * - 一鍵切換與快捷鍵（Alt + E / 連按兩次 Esc）
  * - localStorage 狀態記憶 + 動態切換瀏覽器分頁標題與 Favicon（Excel 綠圖示 / HKJC 藍金 / 中性鎖定）
  * - 鍵盤方向鍵（↑/↓/←/→）移動綠色儲存格選取框，即時同步名稱方塊 (A1) 與公式列 (fx)（非 admin 嚴禁洩露權重百分比）
- * - 底部工作表分頁包含 Overview (R0) 與 R1_Data..RN_Data（訪客鎖定 R3+）
+ * - 底部工作表分頁包含「全場焦點」（純事前）與 R1_Data..RN_Data（訪客鎖定 R3+）
  * - 頂部工具列內嵌「↻」重載圖示（所有角色皆可使用）
  */
 
-import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211b";
+import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211c";
 
 const STEALTH_STORAGE_KEY = "hkjc_excel_stealth_v1";
 const NORMAL_PAGE_TITLE = "香港賽馬賠率與值博率分析儀表板 | HKJC Analytics";
@@ -136,7 +136,7 @@ export function initExcelStealthController({
 
   function getActiveStealthTable() {
     if (r0Section && !r0Section.classList.contains("hidden")) {
-      return document.getElementById("r0Table");
+      return document.getElementById("focusTable");
     }
     return raceTable;
   }
@@ -171,7 +171,7 @@ export function initExcelStealthController({
   function getNavigableGrid(tbl) {
     if (!tbl) return [];
     const dataRows = Array.from(
-      tbl.querySelectorAll("tbody tr.horse-main-row:not(.hidden), tbody tr.r0-row:not(.hidden)")
+      tbl.querySelectorAll("tbody tr.horse-main-row:not(.hidden), tbody tr.focus-row:not(.hidden)")
     );
     return dataRows
       .map((row) =>
@@ -400,10 +400,10 @@ export function initExcelStealthController({
     const timeSuffix = oddsTimeText ? ` | ${oddsTimeText}` : "";
     if (currentRaceNo === 0) {
       if (raceInfoStripEl) {
-        raceInfoStripEl.textContent = `Overview (R0) | ${raceday?.date || ""} ${raceday?.venue_name || ""}${timeSuffix}`;
+        raceInfoStripEl.textContent = `全場焦點 (事前基本面) | ${raceday?.date || ""} ${raceday?.venue_name || ""}${timeSuffix}`;
       }
       if (paceMiniEl) {
-        paceMiniEl.textContent = "全日焦點總覽";
+        paceMiniEl.textContent = "純事前基準";
       }
     } else if (currentRace) {
       const postStr = currentRace.post_time || currentRace.start_time || "";
@@ -416,9 +416,9 @@ export function initExcelStealthController({
       }
     }
 
-    // 底部工作表分頁：最左側納入 Overview (R0)＋ R1_Data..RN_Data（訪客鎖定 R3 起）
+    // 底部工作表分頁：最左側納入粗體「全場焦點」（純事前）＋ R1_Data..RN_Data（訪客鎖定 R3 起）
     if (sheetTabsEl && Array.isArray(races)) {
-      const overviewBtnHtml = `<button type="button" class="excel-sheet-tab ${currentRaceNo === 0 ? "active" : ""}" data-excel-race="0" title="全日焦點總覽（R0）">Overview</button>`;
+      const focusBtnHtml = `<button type="button" class="excel-sheet-tab excel-sheet-tab-focus ${currentRaceNo === 0 ? "active" : ""}" data-excel-race="0" title="事前基本面全場焦點（不計入臨場落飛）"><strong>全場焦點</strong></button>`;
       const raceTabsHtml = races
         .map((r) => {
           const isLocked = Number(r.race_no) > maxAllowedRaceNo;
@@ -431,7 +431,7 @@ export function initExcelStealthController({
         })
         .join("");
 
-      sheetTabsEl.innerHTML = overviewBtnHtml + raceTabsHtml;
+      sheetTabsEl.innerHTML = focusBtnHtml + raceTabsHtml;
 
       sheetTabsEl.querySelectorAll(".excel-sheet-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -443,8 +443,8 @@ export function initExcelStealthController({
 
     if (statusSummaryEl) {
       if (currentRaceNo === 0) {
-        const r0RowsCount = document.querySelectorAll("#r0Table tbody tr.r0-row").length;
-        statusSummaryEl.textContent = `工作表: Overview | 焦點: ${r0RowsCount} 筆 | 就緒`;
+        const focusRowsCount = document.querySelectorAll("#focusTable tbody tr.focus-row").length;
+        statusSummaryEl.textContent = `工作表: 全場焦點 | 事前焦點: ${focusRowsCount} 筆 | 就緒`;
       } else if (Array.isArray(evaluatedList)) {
         const active = evaluatedList.filter((x) => !x.horse.scratched);
         const posCount = active.filter((x) => x.isPositiveEv).length;
@@ -454,11 +454,11 @@ export function initExcelStealthController({
 
     if (nameBox && formulaInput) {
       if (currentRaceNo === 0) {
-        const firstR0Cell = document.querySelector("#r0Table tbody tr.r0-row td[data-excel-col='G']");
-        if (firstR0Cell) selectCell(firstR0Cell);
+        const firstFocusCell = document.querySelector("#focusTable tbody tr.focus-row td[data-excel-col='F']");
+        if (firstFocusCell) selectCell(firstFocusCell);
         else {
           nameBox.value = "A1";
-          formulaInput.value = "=OVERVIEW_SUMMARY()";
+          formulaInput.value = "=PRE_RACE_FOCUS_SUMMARY()";
         }
       } else if (currentRace) {
         nameBox.value = "L2";

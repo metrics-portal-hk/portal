@@ -1,21 +1,15 @@
 /**
- * 全日焦點（R0 總覽）渲染模組
- * - 自動彙整當前角色有權查看場次中之「模型首選」、「正值博（最高 EV 1 匹）」與「半冷高值博（最多 3 匹）」
- * - 嚴格把關權限：preview 只渲染第 1–2 場焦點；standard / preview 嚴禁顯示任何權重百分比
+ * 全場焦點（純事前基本面參考）渲染模組
+ * - 嚴格鎖定「純事前 16 維 Linear_F 與 5 維正交共振」數值（pre_race_win_prob / pre_race_ev / ortho_score / p1b_staking）
+ * - 完全不計入臨場落飛：單場切換 30% 臨場落飛開關或權重預設，絕不影響本頁任何數字與名單
+ * - 嚴格權限把關：preview 僅渲染第 1–2 場；standard / preview 嚴禁顯示任何模型係數或權重百分比
  * - 兼容正常馬會藍模式與 Excel 扮工模式（A..H 欄標與列號）
  */
 
 import {
-  DEFAULT_TEMPERATURE,
-  WEIGHT_PRESETS,
-  evaluateRace,
-  getPresetByKey,
-} from "./ev_engine.js?v=20261211a";
-import {
-  collectPrioritizedBadges,
   escapeHtml,
-  renderOddsSparklineSvg,
-} from "./table_view.js?v=20261211a";
+  collectPrioritizedBadges,
+} from "./table_view.js?v=20261211c";
 
 function fmtPct(prob) {
   if (prob === null || prob === undefined) return "--";
@@ -28,61 +22,107 @@ function fmtEv(ev) {
   return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
 }
 
-/**
- * 彙整當日所有合法授權場次之焦點馬匹清單
- */
-export function buildR0FocusRows(
-  dataset,
-  {
-    weights,
-    temperature = DEFAULT_TEMPERATURE,
-    useDynamicModule = false,
-    maxAllowedRaceNo = Infinity,
+function shortClassLabel(clsStr, ratingBand = "") {
+  const s = String(clsStr || "").trim();
+  if (s && s !== "讓賽") {
+    return s
+      .replace(/^第([一二三四五])班$/, "$1班")
+      .replace(/國際一級賽/g, "G1")
+      .replace(/國際二級賽/g, "G2")
+      .replace(/國際三級賽/g, "G3")
+      .replace(/四歲馬經典賽事/g, "經典")
+      .replace(/級際賽/g, "級際");
   }
-) {
+  const b = String(ratingBand || "");
+  if (b === "40-0") return "五班";
+  if (b === "60-40") return "四班";
+  if (b === "80-60") return "三班";
+  if (b === "100-80") return "二班";
+  return b || "班際";
+}
+
+function getPreRaceStats(horse) {
+  const prob =
+    typeof horse.pre_race_win_prob === "number"
+      ? horse.pre_race_win_prob
+      : typeof horse.ev_snapshot?.model_win_prob === "number"
+        ? horse.ev_snapshot.model_win_prob
+        : null;
+  const odds = typeof horse.win_odds === "number" && horse.win_odds > 1.0 ? horse.win_odds : null;
+  let ev = typeof horse.pre_race_ev === "number" ? horse.pre_race_ev : null;
+  if (ev === null && prob !== null && odds !== null) {
+    ev = prob * odds - 1.0;
+  }
+  return { prob, odds, ev };
+}
+
+/**
+ * 彙整所有合法授權場次之純事前「全場焦點」資料（嚴格 0% 臨場落飛）
+ */
+export function buildPreRaceFocusData(dataset, { maxAllowedRaceNo = Infinity } = {}) {
   const allRaces = dataset?.races || [];
   const allowedRaces = allRaces.filter((r) => Number(r.race_no) <= maxAllowedRaceNo);
   const rows = [];
 
+  let softPriorityRaceCount = 0;
+  let minefieldAlertCount = 0;
+
   for (const race of allowedRaces) {
-    const goingCat = race.going_category || "fast";
-    const evaluated = evaluateRace(race, weights, temperature, goingCat, useDynamicModule);
-    const active = evaluated.filter((x) => !x.horse.scratched);
+    const active = (race.horses || []).filter((h) => !h.scratched);
     if (active.length === 0) continue;
 
-    const topModel = [...active].sort((a, b) => (b.winProb ?? -1) - (a.winProb ?? -1))[0];
-    const topPosEv = [...active]
-      .filter((x) => x.isPositiveEv)
-      .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))[0];
-    const longshots = active
-      .filter((x) => x.isLongshotValue)
-      .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))
-      .slice(0, 3);
+    const tags = race.race_tags || {};
+    const softSpots = tags.soft_spots || [];
+    const minefields = tags.minefields || [];
+    const hasWinSoftSpot =
+      typeof tags.has_win_soft_spot === "boolean"
+        ? tags.has_win_soft_spot
+        : softSpots.some((s) => ["high_class", "small_field", "awt_dirt", "solo_lead"].includes(s.code));
+
+    if (hasWinSoftSpot) softPriorityRaceCount += 1;
+    minefieldAlertCount += minefields.length;
 
     const bySaddle = new Map();
-    const registerPick = (item, strategyLabel, strategyCls, orderScore) => {
-      if (!item) return;
-      const sno = item.horse.saddle_no;
-      if (!bySaddle.has(sno)) {
-        bySaddle.set(sno, {
-          race,
-          item,
-          strategies: [],
-          orderScore: 0,
-        });
+    for (const h of active) {
+      const p1b = h.p1b_staking || {};
+      const roles = p1b.roles || [];
+      const riskFlags = h.risk_flags || [];
+      const hasAlert = Boolean(h.has_vet_red_90d) || riskFlags.length > 0;
+      if (hasAlert && h.has_vet_red_90d) {
+        minefieldAlertCount += 1;
       }
-      const rec = bySaddle.get(sno);
-      rec.strategies.push({ label: strategyLabel, cls: strategyCls });
-      rec.orderScore = Math.max(rec.orderScore, orderScore);
-    };
 
-    registerPick(topPosEv, "正值博首選", "r0-strat-pos", 3);
-    longshots.forEach((ls) => registerPick(ls, "半冷高值博", "r0-strat-ls", 2));
-    registerPick(topModel, "模型首選", "r0-strat-model", 1);
+      if (roles.length === 0) continue;
+
+      const { prob, odds, ev } = getPreRaceStats(h);
+      // 決定排序優先度：首選<6x (4) > 正交共振/半冷純位 (3) > 正值博 (2) > 高賠觀望 (1)
+      let orderScore = 1;
+      if (roles.includes("首選<6x")) orderScore = 4;
+      else if (roles.includes("正交共振") || roles.includes("半冷純位") || roles.includes("半冷高值博")) orderScore = 3;
+      else if (roles.includes("正值博")) orderScore = 2;
+
+      bySaddle.set(h.saddle_no, {
+        race,
+        horse: h,
+        prob,
+        odds,
+        ev,
+        roles,
+        p1b,
+        softSpots,
+        minefields,
+        hasWinSoftSpot,
+        hasChaosMinefield: minefields.some((m) => m.code === "c34_chaos"),
+        isTop1Sub6: roles.includes("首選<6x"),
+        hasHorseMinefield: riskFlags.length > 0 || Boolean(h.has_vet_red_90d),
+        riskFlags,
+        orderScore,
+      });
+    }
 
     const raceRows = Array.from(bySaddle.values()).sort((a, b) => {
       if (b.orderScore !== a.orderScore) return b.orderScore - a.orderScore;
-      return (b.item.ev ?? -999) - (a.item.ev ?? -999);
+      return (b.prob ?? -1) - (a.prob ?? -1);
     });
     rows.push(...raceRows);
   }
@@ -91,121 +131,164 @@ export function buildR0FocusRows(
     rows,
     allowedCount: allowedRaces.length,
     totalCount: allRaces.length,
+    softPriorityRaceCount,
+    focusHorseCount: rows.filter((r) => (r.p1b?.total_stake || 0) > 0).length,
+    minefieldAlertCount,
   };
 }
 
+function getRoleChipCls(role) {
+  if (role === "首選<6x") return "focus-role-top1";
+  if (role === "正交共振") return "focus-role-ortho";
+  if (role === "半冷純位" || role === "半冷高值博") return "focus-role-ls";
+  if (role === "正值博") return "focus-role-ev";
+  return "focus-role-watch";
+}
+
 /**
- * 渲染全日焦點（R0 總覽）區塊
+ * 渲染純事前「全場焦點」區塊（完全不受單場臨場落飛切換影響）
  */
-export function renderR0Overview(
+export function renderPreRaceFocusOverview(
   sectionEl,
   {
     dataset,
-    presetKey,
-    useDynamicModule,
-    temperature = DEFAULT_TEMPERATURE,
+    focusFilter = "all",
     caps,
-    onSelectPreset,
-    onToggleDynamic,
+    onChangeFocusFilter,
     onSelectHorse,
   }
 ) {
   if (!sectionEl || !dataset) return;
   const rd = dataset.raceday || {};
   const maxAllowed = caps?.maxAllowedRaceNo ?? Infinity;
-  const canViewWeights = Boolean(caps?.canViewWeights);
-  const activePreset = getPresetByKey(presetKey);
+  const isPreview = Number.isFinite(maxAllowed);
 
-  const { rows, allowedCount, totalCount } = buildR0FocusRows(dataset, {
-    weights: activePreset.weights,
-    temperature,
-    useDynamicModule,
-    maxAllowedRaceNo: maxAllowed,
-  });
+  const data = buildPreRaceFocusData(dataset, { maxAllowedRaceNo: maxAllowed });
+  const lockedCount = Math.max(0, data.totalCount - data.allowedCount);
 
-  const posCount = rows.filter((r) => r.strategies.some((s) => s.cls === "r0-strat-pos")).length;
-  const lsCount = rows.filter((r) => r.strategies.some((s) => s.cls === "r0-strat-ls")).length;
-  const lockedCount = Math.max(0, totalCount - allowedCount);
+  let filteredRows = data.rows;
+  if (focusFilter === "soft_spot") {
+    filteredRows = filteredRows.filter((r) => r.hasWinSoftSpot);
+  } else if (focusFilter === "top1_sub6") {
+    filteredRows = filteredRows.filter((r) => r.isTop1Sub6);
+  } else if (focusFilter === "hide_minefield") {
+    filteredRows = filteredRows.filter((r) => !r.hasHorseMinefield && !r.hasChaosMinefield);
+  }
 
-  const presetButtonsHtml = WEIGHT_PRESETS.map((p) => {
-    const active = p.key === activePreset.key ? "active" : "";
-    return `<button type="button" class="seg-btn preset-btn ${active}" data-r0-preset="${p.key}">${escapeHtml(p.label)}</button>`;
-  }).join("");
+  const filterPills = [
+    { key: "all", label: `全部焦點 (${data.rows.length})` },
+    { key: "soft_spot", label: "僅看軟肋優先場" },
+    { key: "top1_sub6", label: "僅看首選 <6x" },
+    { key: "hide_minefield", label: "隱藏地雷馬" },
+  ];
 
-  const dynText = canViewWeights
-    ? "臨場落飛模組（30% 動態）"
-    : "臨場落飛模組（動態）";
+  const pillsHtml = filterPills
+    .map(
+      (p) =>
+        `<button type="button" class="pill focus-filter-pill ${focusFilter === p.key ? "active" : ""}" data-focus-filter="${p.key}">${escapeHtml(p.label)}</button>`
+    )
+    .join("");
 
   const rowsHtml =
-    rows.length === 0
+    filteredRows.length === 0
       ? `
       <tr>
         <td class="excel-row-num" aria-hidden="true">2</td>
         <td colspan="8" style="text-align:center; padding:24px; color:#64748b;">
-          目前可檢視場次暫無焦點馬匹數據。
+          目前篩選條件下暫無符合事前焦點條件之馬匹。
         </td>
       </tr>`
-      : rows
+      : filteredRows
           .map((rec, idx) => {
-            const { race, item, strategies } = rec;
-            const h = item.horse;
+            const { race, horse: h, prob, odds, ev, roles, p1b, softSpots, minefields } = rec;
             const excelRow = idx + 2;
+            const shortCls = shortClassLabel(race.race_class, race.rating_band);
             const postStr = race.post_time || race.start_time || "--";
-            const oddsVal = item.effectiveOdds;
-            const winStr = oddsVal !== null ? Number(oddsVal).toFixed(oddsVal < 20 ? 1 : 0) : "--";
-            const topSignals = collectPrioritizedBadges(h, item).slice(0, 1);
-            const sigHtml =
-              topSignals.length > 0
-                ? `<span class="sig-badge ${topSignals[0].cls}" title="${escapeHtml(topSignals[0].detail || "")}">${escapeHtml(topSignals[0].text)}</span>`
-                : `<span class="drawer-muted">--</span>`;
+            const oddsStr = odds !== null ? Number(odds).toFixed(odds < 20 ? 1 : 0) : "--";
 
-            const stratHtml = strategies
-              .map((s) => `<span class="r0-strat-chip ${s.cls}">${escapeHtml(s.label)}</span>`)
+            // 環境軟肋／地雷微標籤（事前可知，最多各顯示重點）
+            const envTags = [
+              ...softSpots.slice(0, 2).map((s) => `<span class="env-chip env-soft" title="${escapeHtml(s.detail || "")}">${escapeHtml(s.label)}</span>`),
+              ...minefields.slice(0, 2).map((m) => `<span class="env-chip env-mine" title="${escapeHtml(m.detail || "")}">${escapeHtml(m.label)}</span>`),
+            ];
+            const envHtml = envTags.length > 0 ? `<div class="focus-tags-stack">${envTags.join("")}</div>` : `<span class="drawer-muted">常規結構</span>`;
+            const envPlain = [...softSpots, ...minefields].map((x) => x.label).join(" / ") || "常規結構";
+
+            // 事前策略定位標籤
+            const stratHtml = roles
+              .map((rLabel) => `<span class="focus-role-chip ${getRoleChipCls(rLabel)}">${escapeHtml(rLabel)}</span>`)
               .join("");
+            const stratPlain = roles.join(" / ");
 
-            const evCls =
-              item.isStrongValue || item.isLongshotValue
-                ? "ev-high"
-                : item.isPositiveEv
-                  ? "ev-pos"
-                  : item.ev !== null && item.ev < -0.15
-                    ? "ev-neg"
-                    : "ev-neutral";
+            // 純事前訊號（嚴格排除臨場落飛訊號，最多 2 個，優先納入 90 日紅燈／過熱警號）
+            const preBadges = collectPrioritizedBadges(h, null, { preRaceOnly: true }).slice(0, 2);
+            const sigHtml =
+              preBadges.length > 0
+                ? `<div class="focus-tags-stack">${preBadges
+                    .map(
+                      (b) =>
+                        `<span class="sig-badge ${b.cls}" title="${escapeHtml(b.detail || "")}">${escapeHtml(b.text)}</span>`
+                    )
+                    .join("")}</div>`
+                : `<span class="drawer-muted">--</span>`;
+            const sigPlain = preBadges.map((b) => b.text).join(" / ") || "--";
 
-            const stratPlain = strategies.map((s) => s.label).join(" / ");
-            const sigPlain = topSignals[0]?.text || "--";
+            const stakeLabel = p1b.label || "--";
+            const isPlaceOnly15 = odds !== null && odds >= 15.0 && (p1b.place_stake || 0) > 0 && (p1b.win_stake || 0) === 0;
+            const stakeCls =
+              (p1b.total_stake || 0) === 0
+                ? "stake-watch"
+                : isPlaceOnly15
+                  ? "stake-place-only"
+                  : "stake-core";
+            const stakeNote = p1b.note ? `<span class="focus-sub-note">${escapeHtml(p1b.note)}</span>` : "";
+
+            const actualRank = h.actual_result?.rank;
+            const actualTag =
+              actualRank === 1
+                ? `<span class="actual-rank-badge r1">冠軍</span>`
+                : actualRank === 2
+                  ? `<span class="actual-rank-badge r2">亞軍</span>`
+                  : actualRank === 3
+                    ? `<span class="actual-rank-badge r3">季軍</span>`
+                    : "";
+
+            const evCls = ev !== null ? (ev >= 0.15 ? "ev-high" : ev > 0 ? "ev-pos" : "ev-neutral") : "ev-neutral";
 
             return `
-              <tr class="r0-row ${item.isPositiveEv ? "row-positive" : ""}" data-r0-race="${race.race_no}" data-r0-saddle="${h.saddle_no}" data-excel-row="${excelRow}" title="點擊跳轉第 ${race.race_no} 場並展開 ${escapeHtml(h.horse_name)} 明細抽屜">
+              <tr class="focus-row ${rec.isTop1Sub6 ? "row-strong-value" : (p1b.total_stake || 0) > 0 ? "row-positive" : ""}" data-focus-race="${race.race_no}" data-focus-saddle="${h.saddle_no}" data-excel-row="${excelRow}" title="點擊跳轉第 ${race.race_no} 場並展開 ${escapeHtml(h.horse_name)} 明細">
                 <td class="excel-row-num num" aria-hidden="true">${excelRow}</td>
-                <td class="num" data-excel-col="A" data-excel-fx="R${race.race_no}">
-                  <strong class="r0-race-pill">R${race.race_no}</strong>
-                  <span class="r0-dist-sub">${race.distance_m}m</span>
+                <td class="num" data-excel-col="A" data-excel-fx="第${race.race_no}場 ${race.distance_m}m ${escapeHtml(shortCls)}">
+                  <div class="focus-race-cell">
+                    <strong class="focus-race-pill">第 ${race.race_no} 場</strong>
+                    <span class="focus-race-sub">${race.distance_m}m ${escapeHtml(shortCls)}・${escapeHtml(postStr)}</span>
+                  </div>
                 </td>
-                <td class="num" data-excel-col="B" data-excel-fx="${escapeHtml(postStr)}">${escapeHtml(postStr)}</td>
+                <td class="col-mobile-hide" data-excel-col="B" data-excel-fx="${escapeHtml(envPlain)}">${envHtml}</td>
                 <td data-excel-col="C" data-excel-fx="${escapeHtml(stratPlain)}">
-                  <div class="r0-strat-wrap">${stratHtml}</div>
+                  <div class="focus-tags-stack">${stratHtml}</div>
                 </td>
                 <td data-excel-col="D" data-excel-fx="${escapeHtml(`${h.saddle_no}號 ${h.horse_name}`)}">
-                  <div class="r0-horse-cell">
+                  <div class="focus-horse-cell">
                     <span class="saddle-badge">${h.saddle_no}</span>
-                    <strong>${escapeHtml(h.horse_name)}</strong>
-                    <span class="horse-sub-line">${escapeHtml(h.jockey || "-")}</span>
+                    <div>
+                      <div class="focus-horse-name"><strong>${escapeHtml(h.horse_name)}</strong> ${actualTag}</div>
+                      <span class="horse-sub-line">${escapeHtml(h.jockey || "-")} / ${h.draw ?? "-"}檔</span>
+                    </div>
                   </div>
                 </td>
-                <td class="num" data-excel-col="E" data-excel-fx="${winStr}">
-                  <div class="odds-readonly-win">
-                    <strong class="odds-win-val">${winStr}</strong>
-                    ${renderOddsSparklineSvg(h, 44, 16)}
-                  </div>
+                <td class="col-num num" data-excel-col="E" data-excel-fx="${oddsStr}">
+                  <strong class="odds-win-val">${oddsStr}</strong>
                 </td>
-                <td class="col-num num" data-excel-col="F" data-excel-fx="${fmtPct(item.winProb)}">
-                  <strong>${fmtPct(item.winProb)}</strong>
+                <td class="col-num num" data-excel-col="F" data-excel-fx="${fmtPct(prob)}">
+                  <strong>${fmtPct(prob)}</strong>
+                  <div class="focus-ev-sub ${evCls}">EV ${fmtEv(ev)}</div>
                 </td>
-                <td class="col-num num" data-excel-col="G" data-excel-fx="${fmtEv(item.ev)}">
-                  <span class="ev-value ${evCls}">${fmtEv(item.ev)}</span>
+                <td class="num" data-excel-col="G" data-excel-fx="${escapeHtml(stakeLabel)}">
+                  <span class="p1b-stake-badge ${stakeCls}">${escapeHtml(stakeLabel)}</span>
+                  ${stakeNote}
                 </td>
-                <td data-excel-col="H" data-excel-fx="${escapeHtml(sigPlain)}">${sigHtml}</td>
+                <td class="col-mobile-hide" data-excel-col="H" data-excel-fx="${escapeHtml(sigPlain)}">${sigHtml}</td>
               </tr>
             `;
           })
@@ -213,50 +296,68 @@ export function renderR0Overview(
 
   const lockBanner =
     lockedCount > 0
-      ? `<div class="r0-lock-notice">🔒 訪客預覽模式僅顯示第 1–2 場焦點馬匹；第 3 場起（共 ${lockedCount} 場）已鎖定，請登入帳號查看完整全日焦點。</div>`
+      ? `<div class="focus-lock-notice">🔒 第 3 場起已鎖定（共 ${lockedCount} 場），請點擊右上角「切換／登入帳號」登入查看全日事前焦點。</div>`
       : "";
 
   sectionEl.innerHTML = `
-    <div class="r0-header">
-      <div class="r0-title-wrap">
-        <h2>全日焦點（R0 總覽）</h2>
-        <span class="r0-meta num">${escapeHtml(rd.date || "")} ${escapeHtml(rd.venue_name || "")}・涵蓋 ${allowedCount} 場・共 ${rows.length} 匹焦點馬（正值博 ${posCount}／半冷 ${lsCount}）</span>
+    <div class="focus-banner">
+      <span class="focus-banner-dot" aria-hidden="true"></span>
+      <span><strong>事前基本面參考</strong>｜採用清洗後 16 維 Linear_F 與 5 維正交共振（不計入臨場落飛；單場切換臨場開關不影響本表數值）</span>
+    </div>
+
+    <div class="focus-summary-strip num">
+      <div class="focus-stat-cell">
+        <span class="focus-stat-label">今日有效場次</span>
+        <strong class="focus-stat-val">${data.allowedCount} 場${isPreview ? " (頭2場)" : ""}</strong>
       </div>
-      <div class="r0-controls">
-        <div class="segmented preset-segmented" role="group" aria-label="R0 模型權重切換">
-          ${presetButtonsHtml}
-        </div>
-        <button type="button" class="btn btn-dynamic-toggle ${useDynamicModule ? "active" : ""}" data-r0-dyn="1" aria-pressed="${useDynamicModule}">
-          <span class="toggle-dot"></span>
-          <span>${dynText}</span>
-        </button>
+      <div class="focus-stat-cell">
+        <span class="focus-stat-label">軟肋優先場數</span>
+        <strong class="focus-stat-val">${data.softPriorityRaceCount} 場</strong>
+      </div>
+      <div class="focus-stat-cell">
+        <span class="focus-stat-label">事前焦點馬數</span>
+        <strong class="focus-stat-val">${data.focusHorseCount} 匹</strong>
+      </div>
+      <div class="focus-stat-cell">
+        <span class="focus-stat-label">地雷警號提示數</span>
+        <strong class="focus-stat-val">${data.minefieldAlertCount} 項</strong>
+      </div>
+    </div>
+
+    <div class="focus-toolbar">
+      <div class="focus-title-meta">
+        <h2>全場焦點</h2>
+        <span class="focus-meta-sub num">${escapeHtml(rd.date || "")} ${escapeHtml(rd.venue_name || "")}・顯示 ${filteredRows.length} 筆事前焦點</span>
+      </div>
+      <div class="filter-pills focus-filter-pills" role="group" aria-label="全場焦點篩選">
+        ${pillsHtml}
       </div>
     </div>
 
     <div class="table-scroll">
-      <table class="r0-table race-table" id="r0Table">
+      <table class="focus-table race-table" id="focusTable">
         <thead>
           <tr class="excel-col-letters" aria-hidden="true">
             <th class="excel-corner-cell">◢</th>
             <th>A</th>
-            <th>B</th>
+            <th class="col-mobile-hide">B</th>
             <th>C</th>
             <th>D</th>
             <th>E</th>
             <th>F</th>
             <th>G</th>
-            <th>H</th>
+            <th class="col-mobile-hide">H</th>
           </tr>
           <tr>
             <th class="excel-row-num-th" aria-hidden="true">1</th>
-            <th>場次</th>
-            <th>開跑</th>
-            <th>策略分類</th>
-            <th>馬號／馬名</th>
-            <th>獨贏＋走勢</th>
-            <th class="col-num">模型勝率</th>
-            <th class="col-num">EV%</th>
-            <th>最高優先度訊號</th>
+            <th>場次與班次</th>
+            <th class="col-mobile-hide">環境軟肋／地雷</th>
+            <th>事前策略定位</th>
+            <th>馬號與馬名</th>
+            <th class="col-num">參考賠率</th>
+            <th class="col-num">事前勝率</th>
+            <th>P1b 建議注碼</th>
+            <th class="col-mobile-hide">核心事前訊號</th>
           </tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
@@ -265,38 +366,28 @@ export function renderR0Overview(
     ${lockBanner}
   `;
 
-  sectionEl.querySelectorAll("button[data-r0-preset]").forEach((btn) => {
+  sectionEl.querySelectorAll("button[data-focus-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (typeof onSelectPreset === "function") {
-        onSelectPreset(btn.dataset.r0Preset);
+      if (typeof onChangeFocusFilter === "function") {
+        onChangeFocusFilter(btn.dataset.focusFilter);
       }
     });
   });
 
-  const dynBtn = sectionEl.querySelector("button[data-r0-dyn]");
-  if (dynBtn) {
-    dynBtn.addEventListener("click", () => {
-      if (typeof onToggleDynamic === "function") {
-        onToggleDynamic(!useDynamicModule);
-      }
-    });
-  }
-
-  sectionEl.querySelectorAll("tr.r0-row").forEach((tr) => {
+  sectionEl.querySelectorAll("tr.focus-row").forEach((tr) => {
     tr.addEventListener("click", (e) => {
       const isStealth = document.body.classList.contains("excel-stealth");
-      // 扮工模式下：點擊馬名或場次連結直接跳轉，單擊一般數值格保留儲存格選取，雙擊任一格亦可跳轉
-      if (isStealth && !e.target.closest(".r0-race-pill, .r0-horse-cell")) return;
-      const raceNo = Number(tr.dataset.r0Race);
-      const saddleNo = Number(tr.dataset.r0Saddle);
+      if (isStealth && !e.target.closest(".focus-race-cell, .focus-horse-cell")) return;
+      const raceNo = Number(tr.dataset.focusRace);
+      const saddleNo = Number(tr.dataset.focusSaddle);
       if (typeof onSelectHorse === "function") {
         onSelectHorse(raceNo, saddleNo);
       }
     });
     tr.addEventListener("dblclick", () => {
       if (!document.body.classList.contains("excel-stealth")) return;
-      const raceNo = Number(tr.dataset.r0Race);
-      const saddleNo = Number(tr.dataset.r0Saddle);
+      const raceNo = Number(tr.dataset.focusRace);
+      const saddleNo = Number(tr.dataset.focusSaddle);
       if (typeof onSelectHorse === "function") {
         onSelectHorse(raceNo, saddleNo);
       }

@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlparse
 
 from bs4 import BeautifulSoup
 
+from analyzer.data_sanitizer import infer_race_class, sanitize_going_category
 from scraper.config import (
     FAST_GOING_LABELS,
     GOING_CODE_TO_ZH,
@@ -271,6 +272,9 @@ def parse_racecard_html(html: str) -> dict[str, Any]:
     )
     if m_cls:
         race_class = m_cls.group(1)
+
+    race_class = infer_race_class(race_class, rating_band, race_name)
+    going_category = sanitize_going_category(surface, going, going_category)
 
     # 2. 解析排位表馬匹列表 (table.starter)
     horses: list[dict[str, Any]] = []

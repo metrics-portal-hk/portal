@@ -9,7 +9,7 @@ import {
   DEFAULT_WEIGHTS,
   WEIGHT_DEFINITIONS,
   extractActiveFeatureScores,
-} from "./ev_engine.js?v=20261211a";
+} from "./ev_engine.js?v=20261211c";
 
 export function escapeHtml(str) {
   return String(str ?? "")
@@ -89,8 +89,9 @@ function renderGoingCell(goingStats) {
 /**
  * 提取並排序單駒所有異動與市場訊號，依優先度降序回傳：
  * - tier: "hot"（核心決策／強烈落飛高飽和標示）| "muted"（低飽和輔助標籤）
+ * - options.preRaceOnly: true 時嚴格過濾所有臨場賠率落飛訊號，並優先凸顯 90日健康紅燈／風險旗標
  */
-export function collectPrioritizedBadges(horse, item = null) {
+export function collectPrioritizedBadges(horse, item = null, { preRaceOnly = false } = {}) {
   const list = [];
   const liveMod = horse.live_odds_module || horse.live_sectional_module || {};
   const clsDist = horse.class_distance_changes || {};
@@ -102,46 +103,77 @@ export function collectPrioritizedBadges(horse, item = null) {
   const rs = horse.running_sectional || {};
   const vp = horse.vet_pedigree || {};
 
-  // 1. 臨場落飛與多彩池異動（強烈資金訊號保留高飽和）
-  const qinHint = liveMod.has_multipool
-    ? `連贏熱度 ${((liveMod.qin_implied_prob || 0) * 100).toFixed(1)}%（前10熱配搭 ${liveMod.qin_top10_count || 0} 次）`
-    : "";
-  const oddsLine =
-    liveMod.opening_win_odds && liveMod.latest_win_odds
-      ? `初賠 ${liveMod.opening_win_odds} → 中段 ${liveMod.mid_win_odds ?? liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}`
-      : "";
-  const marketDetail = [oddsLine, qinHint].filter(Boolean).join("｜");
-
-  for (const ms of liveMod.market_signals || []) {
-    let prio = 54;
-    let tier = "muted";
-    let cls = "sig-muted";
-    if (ms.kind === "smart_money") {
-      prio = 100;
-      tier = "hot";
-      cls = "sig-hot badge-smart-money";
-    } else if (ms.kind === "steamer") {
-      prio = 98;
-      tier = "hot";
-      cls = "sig-hot badge-steamer";
-    } else if (ms.kind === "qin_stealth") {
-      prio = 94;
-      tier = "hot";
-      cls = "sig-hot badge-qin-stealth";
-    } else if (ms.kind === "mild_steamer") {
-      prio = 55;
-    } else if (ms.kind === "place_money") {
-      prio = 52;
-    } else if (ms.kind === "drift") {
-      prio = 42;
+  // 0. 90 日健康紅燈與單駒風險旗標（最高警示優先度）
+  for (const rf of horse.risk_flags || []) {
+    if (rf.code === "vet_red_90d") {
+      list.push({
+        text: "90日健康紅燈",
+        tier: "hot",
+        cls: "sig-danger",
+        detail: rf.detail || "近 90 日內有傷患／退出紅燈紀錄",
+        priority: 99,
+      });
+    } else if (rf.code === "hv_inner_trap") {
+      list.push({
+        text: "谷草內檔過熱",
+        tier: "muted",
+        cls: "sig-warn",
+        detail: rf.detail || "谷草短途內檔前置熱門過度擁擠警號",
+        priority: 89,
+      });
+    } else if (!preRaceOnly && rf.code === "longshot_no_win") {
+      list.push({
+        text: "15x+ 純位置",
+        tier: "muted",
+        cls: "sig-muted",
+        detail: rf.detail || "P1b 規則禁止冷門獨贏，僅限純位置",
+        priority: 51,
+      });
     }
-    list.push({
-      text: ms.label,
-      tier,
-      cls,
-      detail: marketDetail || ms.label,
-      priority: prio,
-    });
+  }
+
+  if (!preRaceOnly) {
+    // 1. 臨場落飛與多彩池異動（僅供單場即時檢視，絕不進入純事前全場焦點）
+    const qinHint = liveMod.has_multipool
+      ? `連贏熱度 ${((liveMod.qin_implied_prob || 0) * 100).toFixed(1)}%（前10熱配搭 ${liveMod.qin_top10_count || 0} 次）`
+      : "";
+    const oddsLine =
+      liveMod.opening_win_odds && liveMod.latest_win_odds
+        ? `初賠 ${liveMod.opening_win_odds} → 中段 ${liveMod.mid_win_odds ?? liveMod.opening_win_odds} → 現賠 ${liveMod.latest_win_odds}`
+        : "";
+    const marketDetail = [oddsLine, qinHint].filter(Boolean).join("｜");
+
+    for (const ms of liveMod.market_signals || []) {
+      let prio = 54;
+      let tier = "muted";
+      let cls = "sig-muted";
+      if (ms.kind === "smart_money") {
+        prio = 100;
+        tier = "hot";
+        cls = "sig-hot badge-smart-money";
+      } else if (ms.kind === "steamer") {
+        prio = 98;
+        tier = "hot";
+        cls = "sig-hot badge-steamer";
+      } else if (ms.kind === "qin_stealth") {
+        prio = 94;
+        tier = "hot";
+        cls = "sig-hot badge-qin-stealth";
+      } else if (ms.kind === "mild_steamer") {
+        prio = 55;
+      } else if (ms.kind === "place_money") {
+        prio = 52;
+      } else if (ms.kind === "drift") {
+        prio = 42;
+      }
+      list.push({
+        text: ms.label,
+        tier,
+        cls,
+        detail: marketDetail || ms.label,
+        priority: prio,
+      });
+    }
   }
 
   // 2. 降班首戰（輔助高優先）
@@ -505,7 +537,16 @@ function renderHorseDetailDrawer({
     ped.sire || ped.damsire
       ? `父系 ${ped.sire || "--"} / 外祖父 ${ped.damsire || "--"}`
       : "血統資料待補充";
-  const healthLine = `${vp.health_summary || "健康紀錄正常"}${rl.days_off != null ? `・休戰 ${rl.days_off} 日` : ""}`;
+  const vetRedReasons = (h.vet_red_90d_reasons || []).join("；");
+  const healthLine = `${vp.health_summary || "健康紀錄正常"}${rl.days_off != null ? `・休戰 ${rl.days_off} 日` : ""}${vetRedReasons ? `・⚠️ 90日紅燈：${vetRedReasons}` : ""}`;
+  const p1b = h.p1b_staking || {};
+  const p1bLine = p1b.label && p1b.label !== "--"
+    ? `${p1b.label}${p1b.note ? `（${p1b.note}）` : ""}`
+    : "--";
+  const preProbStr =
+    typeof h.pre_race_win_prob === "number"
+      ? `${(h.pre_race_win_prob * 100).toFixed(1)}%`
+      : "--";
 
   return `
     <tr class="horse-detail-row" data-detail-for="${h.saddle_no}">
@@ -544,6 +585,7 @@ function renderHorseDetailDrawer({
             <p class="drawer-incident-text">${escapeHtml(incidentText)}</p>
             <div class="drawer-sub-head">晨操與健康血統</div>
             <div class="drawer-meta-lines">
+              <div><strong>事前基準／P1b：</strong>Linear_F 勝率 ${preProbStr}・${escapeHtml(p1bLine)}</div>
               <div><strong>試閘：</strong>${escapeHtml(trialText)}</div>
               <div><strong>快跳：</strong>${escapeHtml(gallopText)}</div>
               <div><strong>健康：</strong>${escapeHtml(healthLine)}</div>
@@ -679,10 +721,16 @@ export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
     risks.push("本場數據樣本完整、步速形勢平穩，無明顯極端風險");
   }
 
+  const rTags = race.race_tags || {};
+  const envBadgesHtml = [
+    ...(rTags.soft_spots || []).map((s) => `<span class="env-chip env-soft" title="${escapeHtml(s.detail || "")}">${escapeHtml(s.label)}</span>`),
+    ...(rTags.minefields || []).map((m) => `<span class="env-chip env-mine" title="${escapeHtml(m.detail || "")}">${escapeHtml(m.label)}</span>`),
+  ].join("");
+
   container.innerHTML = `
     <div class="quick-brief-item">
       <span class="qb-label">形勢與移欄</span>
-      <span class="qb-text"><strong>${escapeHtml(pf.projected_pace || "正常步速（均勢）")}</strong>・${escapeHtml(railNote)}・${escapeHtml(race.going || "好地")}</span>
+      <span class="qb-text"><strong>${escapeHtml(pf.projected_pace || "正常步速（均勢）")}</strong>・${escapeHtml(railNote)}・${escapeHtml(race.going || "好地")} ${envBadgesHtml ? `<span class="qb-env-chips">${envBadgesHtml}</span>` : ""}</span>
     </div>
     <div class="quick-brief-item qb-focus">
       <span class="qb-label">焦點正值博</span>

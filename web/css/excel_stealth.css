@@ -861,6 +861,43 @@ body.excel-stealth .excel-sheet-bar {
   align-items: center;
 }
 
+.excel-sheet-tab-focus {
+  font-weight: 700;
+  color: #1E293B;
+  border-right: 1px solid #D4D4D4;
+}
+
+body.excel-stealth .focus-banner,
+body.excel-stealth .focus-toolbar {
+  padding: 6px 10px !important;
+  background: #FAFAFA !important;
+  border-color: #D4D4D4 !important;
+}
+
+body.excel-stealth .focus-summary-strip {
+  background: #FFFFFF !important;
+  border-color: #D4D4D4 !important;
+}
+
+body.excel-stealth .focus-stat-cell {
+  padding: 5px 10px !important;
+  border-color: #D4D4D4 !important;
+}
+
+body.excel-stealth .focus-stat-val,
+body.excel-stealth .focus-title-meta h2 {
+  color: #217346 !important;
+}
+
+body.excel-stealth .env-chip,
+body.excel-stealth .focus-role-chip,
+body.excel-stealth .p1b-stake-badge {
+  background: #F3F2F1 !important;
+  color: #212121 !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 2px !important;
+}
+
 .excel-sheet-tab:hover {
   background: #E8E6E4;
 }

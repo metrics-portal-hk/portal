@@ -10,7 +10,8 @@
     "rail_config": "A 跑道",
     "total_races": 9,
     "finished_races": 9,
-    "odds_updated_at": "2026-12-02T22:55:00+08:00"
+    "odds_updated_at": "2026-12-02T22:55:00+08:00",
+    "going_category": "fast"
   },
   "races": [
     {
@@ -763,59 +764,7 @@
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（A 欄利末段強衝）",
-            "recent_splits": [
-              {
-                "date": "2026-04-08",
-                "venue": "跑馬地",
-                "distance_m": 1000,
-                "rank": 9,
-                "running_positions": [
-                  7,
-                  7,
-                  9
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-03-15",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 11,
-                "running_positions": [
-                  7,
-                  8,
-                  11
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-02-22",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 6,
-                "running_positions": [
-                  5,
-                  6,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -834,6 +783,32 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Toronado / 外祖父 I Am Invincible"
+          },
+          "live_win_prob": 0.1103,
+          "live_fair_odds": 9.07,
+          "live_ev": -0.0737,
+          "pre_race_win_prob": 0.0746,
+          "pre_race_fair_odds": 13.4,
+          "pre_race_ev": -0.373,
+          "ortho_score": 1.205,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1000m 排 2 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -1452,24 +1427,6 @@
             "tooltip": "走位結構：早段搶放透支（A 欄利末段強衝），近仗末400m均差 +1.02s",
             "recent_splits": [
               {
-                "date": "2026-11-22",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 13,
-                "running_positions": [
-                  2,
-                  4,
-                  11,
-                  13
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
-              },
-              {
                 "date": "2026-10-14",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -1522,6 +1479,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Darci Brahma / 外祖父 No Excuse Needed"
+          },
+          "live_win_prob": 0.0173,
+          "live_fair_odds": 57.78,
+          "live_ev": 0.3154,
+          "pre_race_win_prob": 0.0243,
+          "pre_race_fair_odds": 41.17,
+          "pre_race_ev": 0.8461,
+          "ortho_score": 1.113,
+          "ortho_rank": 3,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 76.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -2207,6 +2190,28 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Sweynesse / 外祖父 Mozart"
+          },
+          "live_win_prob": 0.1248,
+          "live_fair_odds": 8.01,
+          "live_ev": 0.3729,
+          "pre_race_win_prob": 0.1148,
+          "pre_race_fair_odds": 8.71,
+          "pre_race_ev": 0.2626,
+          "ortho_score": 0.293,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷高值博"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -2855,23 +2860,6 @@
                 "last_200m_rank": 11,
                 "diff_vs_std_sec": 0.73,
                 "pattern": "early_burnout"
-              },
-              {
-                "date": "2026-06-24",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 9,
-                "running_positions": [
-                  2,
-                  3,
-                  9
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
               }
             ]
           },
@@ -2892,6 +2880,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Cosmic Force / 外祖父 Stratum"
+          },
+          "live_win_prob": 0.0639,
+          "live_fair_odds": 15.64,
+          "live_ev": -0.3733,
+          "pre_race_win_prob": 0.0446,
+          "pre_race_fair_odds": 22.4,
+          "pre_race_ev": -0.5624,
+          "ortho_score": -2.079,
+          "ortho_rank": 12,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -3536,23 +3543,6 @@
                 "pattern": "steady_mid"
               },
               {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 2,
-                "running_positions": [
-                  5,
-                  3,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-04",
                 "venue": "沙田",
                 "distance_m": 1400,
@@ -3589,6 +3579,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Ace High / 外祖父 Encosta de Lago"
+          },
+          "live_win_prob": 0.0703,
+          "live_fair_odds": 14.22,
+          "live_ev": -0.1559,
+          "pre_race_win_prob": 0.0538,
+          "pre_race_fair_odds": 18.58,
+          "pre_race_ev": -0.3542,
+          "ortho_score": -0.218,
+          "ortho_rank": 8,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -4220,40 +4229,6 @@
                 "last_200m_rank": 8,
                 "diff_vs_std_sec": 0.13,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-06-24",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 11,
-                "running_positions": [
-                  6,
-                  8,
-                  11
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-05-31",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 6,
-                "running_positions": [
-                  2,
-                  1,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
               }
             ]
           },
@@ -4274,6 +4249,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Zousain / 外祖父 So You Think"
+          },
+          "live_win_prob": 0.0341,
+          "live_fair_odds": 29.33,
+          "live_ev": -0.6863,
+          "pre_race_win_prob": 0.0687,
+          "pre_race_fair_odds": 14.55,
+          "pre_race_ev": -0.3678,
+          "ortho_score": -0.3,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -4930,23 +4924,6 @@
                 "last_200m_rank": 5,
                 "diff_vs_std_sec": 0.03,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-06-21",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 9,
-                "running_positions": [
-                  3,
-                  3,
-                  9
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
               }
             ]
           },
@@ -4973,6 +4950,41 @@
             "slow_score": 71.0,
             "health_summary": "近180天曾有紀錄但已通過 2 次試閘：上仗賽後獸醫檢驗異常（出血／心律／不良於行）",
             "tooltip": "健康與血統：近180天曾有紀錄但已通過 2 次試閘：上仗賽後獸醫檢驗異常（出血／心律／不良於行）｜父系 Zousain / 外祖父 Stratum"
+          },
+          "live_win_prob": 0.0249,
+          "live_fair_odds": 40.21,
+          "live_ev": -0.5275,
+          "pre_race_win_prob": 0.0259,
+          "pre_race_fair_odds": 38.65,
+          "pre_race_ev": -0.5085,
+          "ortho_score": -0.183,
+          "ortho_rank": 7,
+          "has_vet_red_90d": true,
+          "vet_red_90d_reasons": [
+            "上仗事件：氣管內有很多血",
+            "2026-10-04 不良於行"
+          ],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 19.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            },
+            {
+              "code": "vet_red_90d",
+              "label": "90日健康紅燈",
+              "severity": "danger",
+              "detail": "上仗事件：氣管內有很多血；2026-10-04 不良於行"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -5650,6 +5662,35 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Capitalist / 外祖父 Dissident"
+          },
+          "live_win_prob": 0.1748,
+          "live_fair_odds": 5.72,
+          "live_ev": 2.322,
+          "pre_race_win_prob": 0.1283,
+          "pre_race_fair_odds": 7.79,
+          "pre_race_ev": 1.4378,
+          "ortho_score": 0.41,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 19.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷純位"
+            ],
+            "label": "純位置 $30P",
+            "win_stake": 0,
+            "place_stake": 30,
+            "total_stake": 30,
+            "note": "15x+ 禁買獨贏・純位置止血"
           }
         },
         {
@@ -6327,6 +6368,34 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Anders / 外祖父 Stravinsky"
+          },
+          "live_win_prob": 0.0743,
+          "live_fair_odds": 13.46,
+          "live_ev": -0.7845,
+          "pre_race_win_prob": 0.1774,
+          "pre_race_fair_odds": 5.64,
+          "pre_race_ev": -0.4855,
+          "ortho_score": -1.285,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1000m 排 5 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "首選<6x"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -7007,6 +7076,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Havana Grey / 外祖父 Carnegie"
+          },
+          "live_win_prob": 0.1739,
+          "live_fair_odds": 5.75,
+          "live_ev": 0.3738,
+          "pre_race_win_prob": 0.1223,
+          "pre_race_fair_odds": 8.18,
+          "pre_race_ev": -0.034,
+          "ortho_score": 0.084,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1000m 排 3 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -7615,40 +7710,6 @@
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝），近仗末400m均差 -0.53s；04-22 走位 9-9-5（第5名），末400m 23.20s（全場第3快、快標準0.53s）",
             "recent_splits": [
               {
-                "date": "2026-06-27",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 10,
-                "running_positions": [
-                  5,
-                  3,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-05-17",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 11,
-                "running_positions": [
-                  9,
-                  7,
-                  11
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-04-22",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -7684,6 +7745,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Capitalist / 外祖父 Onemorenomore"
+          },
+          "live_win_prob": 0.087,
+          "live_fair_odds": 11.5,
+          "live_ev": 0.1305,
+          "pre_race_win_prob": 0.0909,
+          "pre_race_fair_odds": 11.0,
+          "pre_race_ev": 0.1819,
+          "ortho_score": 1.584,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "半冷高值博"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -8301,23 +8383,6 @@
                 "pattern": "late_surge"
               },
               {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 9,
-                "running_positions": [
-                  3,
-                  4,
-                  9
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
-              },
-              {
                 "date": "2026-10-11",
                 "venue": "沙田",
                 "distance_m": 1200,
@@ -8353,10 +8418,57 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Playing God / 外祖父 Snitzel"
+          },
+          "live_win_prob": 0.0443,
+          "live_fair_odds": 22.55,
+          "live_ev": -0.2462,
+          "pre_race_win_prob": 0.0743,
+          "pre_race_fair_odds": 13.46,
+          "pre_race_ev": 0.2634,
+          "ortho_score": -0.624,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [
+          {
+            "code": "class5_qin",
+            "label": "五班連贏觀察",
+            "detail": "第五班僅適宜連贏結構觀察，不宜獨贏盲買"
+          }
+        ],
+        "minefields": [
+          {
+            "code": "hv_inner_trap",
+            "label": "谷草內檔過熱警號",
+            "detail": "谷草短途 1–5 檔前領熱門易被過熱壓低回報"
+          }
+        ],
+        "is_priority_tab": false,
+        "has_win_soft_spot": false,
+        "leader_count": 3,
+        "debut_count": 0,
+        "field_size": 12
+      }
     },
     {
       "race_no": 2,
@@ -9097,62 +9209,7 @@
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（A 欄利末段強衝）",
-            "recent_splits": [
-              {
-                "date": "2026-11-11",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 8,
-                "running_positions": [
-                  11,
-                  12,
-                  12,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-25",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 13,
-                "running_positions": [
-                  13,
-                  12,
-                  10,
-                  13
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-04",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 8,
-                "running_positions": [
-                  13,
-                  12,
-                  11,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -9171,6 +9228,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Not A Single Doubt / 外祖父 Mastercraftsman"
+          },
+          "live_win_prob": 0.0354,
+          "live_fair_odds": 28.28,
+          "live_ev": 0.7327,
+          "pre_race_win_prob": 0.0257,
+          "pre_race_fair_odds": 38.95,
+          "pre_race_ev": 0.2581,
+          "ortho_score": -1.694,
+          "ortho_rank": 12,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 49.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -9796,66 +9879,7 @@
             "slow_score": 65.0,
             "detail": "跟前守好位",
             "tooltip": "走位結構：跟前守好位（A 欄利末段強衝）",
-            "recent_splits": [
-              {
-                "date": "2026-11-18",
-                "venue": "跑馬地",
-                "distance_m": 2200,
-                "rank": 4,
-                "running_positions": [
-                  1,
-                  1,
-                  1,
-                  2,
-                  2,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
-              },
-              {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 12,
-                "running_positions": [
-                  5,
-                  4,
-                  3,
-                  3,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 7,
-                "running_positions": [
-                  5,
-                  4,
-                  4,
-                  4,
-                  7
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -9874,6 +9898,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Preferment / 外祖父 Pentire"
+          },
+          "live_win_prob": 0.0409,
+          "live_fair_odds": 24.43,
+          "live_ev": 0.1872,
+          "pre_race_win_prob": 0.0752,
+          "pre_race_fair_odds": 13.3,
+          "pre_race_ev": 1.18,
+          "ortho_score": 0.422,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 29.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -10500,25 +10550,6 @@
             "tooltip": "走位結構：跟前守好位（A 欄利末段強衝），近仗末400m均差 +0.89s",
             "recent_splits": [
               {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 3,
-                "running_positions": [
-                  4,
-                  2,
-                  2,
-                  2,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
-              },
-              {
                 "date": "2026-10-19",
                 "venue": "沙田",
                 "distance_m": 1800,
@@ -10535,25 +10566,6 @@
                 "last_200m_sec": 12.75,
                 "last_200m_rank": 9,
                 "diff_vs_std_sec": 0.89,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-01",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 8,
-                "running_positions": [
-                  7,
-                  2,
-                  2,
-                  2,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
                 "pattern": "steady_mid"
               }
             ]
@@ -10575,6 +10587,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Savabeel / 外祖父 Pins"
+          },
+          "live_win_prob": 0.0648,
+          "live_fair_odds": 15.43,
+          "live_ev": 1.333,
+          "pre_race_win_prob": 0.107,
+          "pre_race_fair_odds": 9.35,
+          "pre_race_ev": 2.8504,
+          "ortho_score": 1.166,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 36.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -11203,63 +11241,7 @@
             "slow_score": 76.0,
             "detail": "11-04 走位 11-12-11-5（第5名），直路追越 6 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；11-04 走位 11-12-11-5（第5名），直路追越 6 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-25",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 3,
-                "running_positions": [
-                  5,
-                  5,
-                  5,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-11-04",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 5,
-                "running_positions": [
-                  11,
-                  12,
-                  11,
-                  5
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 8,
-                "running_positions": [
-                  6,
-                  5,
-                  5,
-                  5,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -11278,6 +11260,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Per Incanto / 外祖父 O'Reilly"
+          },
+          "live_win_prob": 0.1241,
+          "live_fair_odds": 8.06,
+          "live_ev": 0.2406,
+          "pre_race_win_prob": 0.0886,
+          "pre_race_fair_odds": 11.29,
+          "pre_race_ev": -0.114,
+          "ortho_score": 0.381,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -11916,64 +11917,7 @@
             "slow_score": 82.0,
             "detail": "04-12 走位 14-13-13-4（第4名），直路追越 9 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；04-12 走位 14-13-13-4（第4名），直路追越 9 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 7,
-                "running_positions": [
-                  14,
-                  11,
-                  10,
-                  12,
-                  7
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-04-12",
-                "venue": "沙田",
-                "distance_m": 1600,
-                "rank": 4,
-                "running_positions": [
-                  14,
-                  13,
-                  13,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-02-22",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 1,
-                "running_positions": [
-                  11,
-                  10,
-                  10,
-                  9,
-                  1
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -11992,6 +11936,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Foxwedge / 外祖父 More Than Ready"
+          },
+          "live_win_prob": 0.0901,
+          "live_fair_odds": 11.1,
+          "live_ev": 0.6218,
+          "pre_race_win_prob": 0.0762,
+          "pre_race_fair_odds": 13.12,
+          "pre_race_ev": 0.3723,
+          "ortho_score": -1.222,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 18.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -12610,63 +12580,7 @@
             "slow_score": 82.0,
             "detail": "11-11 走位 12-11-11-2（第2名），直路追越 9 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；11-11 走位 12-11-11-2（第2名），直路追越 9 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-11",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 2,
-                "running_positions": [
-                  12,
-                  11,
-                  11,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 6,
-                "running_positions": [
-                  10,
-                  11,
-                  12,
-                  12,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-01",
-                "venue": "沙田",
-                "distance_m": 1600,
-                "rank": 2,
-                "running_positions": [
-                  12,
-                  10,
-                  9,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -12685,6 +12599,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Deep Field / 外祖父 Smart Missile"
+          },
+          "live_win_prob": 0.1138,
+          "live_fair_odds": 8.79,
+          "live_ev": -0.613,
+          "pre_race_win_prob": 0.1558,
+          "pre_race_fair_odds": 6.42,
+          "pre_race_ev": -0.4702,
+          "ortho_score": -1.428,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "首選<6x"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -13318,45 +13253,6 @@
             "tooltip": "走位結構：中游均速推進（A 欄利末段強衝），近仗末400m均差 +0.58s",
             "recent_splits": [
               {
-                "date": "2026-11-18",
-                "venue": "跑馬地",
-                "distance_m": 2200,
-                "rank": 10,
-                "running_positions": [
-                  4,
-                  4,
-                  3,
-                  3,
-                  4,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-07",
-                "venue": "跑馬地",
-                "distance_m": 1800,
-                "rank": 12,
-                "running_positions": [
-                  8,
-                  7,
-                  7,
-                  7,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-09-23",
                 "venue": "跑馬地",
                 "distance_m": 1650,
@@ -13393,6 +13289,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Toronado / 外祖父 Encosta de Lago"
+          },
+          "live_win_prob": 0.0068,
+          "live_fair_odds": 147.62,
+          "live_ev": -0.3429,
+          "pre_race_win_prob": 0.0119,
+          "pre_race_fair_odds": 84.03,
+          "pre_race_ev": 0.1544,
+          "ortho_score": 0.378,
+          "ortho_rank": 7,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 97.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -14022,44 +13944,6 @@
             "tooltip": "走位結構：跟前守好位（A 欄利末段強衝），近仗末400m均差 -0.34s",
             "recent_splits": [
               {
-                "date": "2026-11-18",
-                "venue": "跑馬地",
-                "distance_m": 2200,
-                "rank": 2,
-                "running_positions": [
-                  2,
-                  2,
-                  2,
-                  1,
-                  1,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
-              },
-              {
-                "date": "2026-11-11",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 6,
-                "running_positions": [
-                  3,
-                  4,
-                  4,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-11-01",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -14095,6 +13979,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Siyouni / 外祖父 War Front"
+          },
+          "live_win_prob": 0.0543,
+          "live_fair_odds": 18.42,
+          "live_ev": -0.6037,
+          "pre_race_win_prob": 0.1023,
+          "pre_race_fair_odds": 9.77,
+          "pre_race_ev": -0.2531,
+          "ortho_score": 1.127,
+          "ortho_rank": 3,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -14710,62 +14615,7 @@
             "slow_score": 82.0,
             "detail": "11-25 走位 8-8-7-2（第2名），直路追越 5 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；11-25 走位 8-8-7-2（第2名），直路追越 5 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-25",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 2,
-                "running_positions": [
-                  8,
-                  8,
-                  7,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-11-11",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 3,
-                "running_positions": [
-                  8,
-                  7,
-                  7,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-25",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 8,
-                "running_positions": [
-                  7,
-                  10,
-                  9,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -14792,6 +14642,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Proisir / 外祖父 Iffraaj（血統利增程）"
+          },
+          "live_win_prob": 0.1354,
+          "live_fair_odds": 7.38,
+          "live_ev": -0.6343,
+          "pre_race_win_prob": 0.1357,
+          "pre_race_fair_odds": 7.37,
+          "pre_race_ev": -0.6335,
+          "ortho_score": 0.57,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -15425,64 +15294,7 @@
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（A 欄利末段強衝）",
-            "recent_splits": [
-              {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 13,
-                "running_positions": [
-                  12,
-                  13,
-                  11,
-                  6,
-                  13
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-07",
-                "venue": "跑馬地",
-                "distance_m": 1800,
-                "rank": 10,
-                "running_positions": [
-                  11,
-                  11,
-                  11,
-                  12,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-06",
-                "venue": "沙田",
-                "distance_m": 1600,
-                "rank": 11,
-                "running_positions": [
-                  11,
-                  12,
-                  13,
-                  11
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -15501,6 +15313,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Wrote / 外祖父 Magic Albert"
+          },
+          "live_win_prob": 0.0118,
+          "live_fair_odds": 84.78,
+          "live_ev": -0.1507,
+          "pre_race_win_prob": 0.0225,
+          "pre_race_fair_odds": 44.37,
+          "pre_race_ev": 0.6226,
+          "ortho_score": -0.21,
+          "ortho_rank": 8,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 72.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -16125,44 +15963,6 @@
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝），近仗末400m均差 +0.32s；11-18 走位 9-9-10-10-8-3（第3名），直路追越 5 駒",
             "recent_splits": [
               {
-                "date": "2026-11-18",
-                "venue": "跑馬地",
-                "distance_m": 2200,
-                "rank": 3,
-                "running_positions": [
-                  9,
-                  9,
-                  10,
-                  10,
-                  8,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-28",
-                "venue": "沙田",
-                "distance_m": 1650,
-                "rank": 2,
-                "running_positions": [
-                  11,
-                  11,
-                  8,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
                 "date": "2026-10-14",
                 "venue": "跑馬地",
                 "distance_m": 1650,
@@ -16199,6 +15999,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Savabeel / 外祖父 High Chaparral"
+          },
+          "live_win_prob": 0.1483,
+          "live_fair_odds": 6.74,
+          "live_ev": 2.2618,
+          "pre_race_win_prob": 0.049,
+          "pre_race_fair_odds": 20.43,
+          "pre_race_ev": 0.077,
+          "ortho_score": -0.746,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 22.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -16834,24 +16660,6 @@
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝），近仗末400m均差 -0.71s；11-11 走位 10-10-8-4（第4名），直路追越 4 駒",
             "recent_splits": [
               {
-                "date": "2026-11-11",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 4,
-                "running_positions": [
-                  10,
-                  10,
-                  8,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
                 "date": "2026-10-14",
                 "venue": "跑馬地",
                 "distance_m": 1650,
@@ -16906,10 +16714,52 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Press Statement / 外祖父 Northern Meteor"
+          },
+          "live_win_prob": 0.1744,
+          "live_fair_odds": 5.74,
+          "live_ev": 0.6215,
+          "pre_race_win_prob": 0.1501,
+          "pre_race_fair_odds": 6.66,
+          "pre_race_ev": 0.3959,
+          "ortho_score": 1.255,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷高值博"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [
+          {
+            "code": "solo_lead",
+            "label": "單頭領放局",
+            "detail": "同場領放型馬僅 1 匹"
+          },
+          {
+            "code": "class5_qin",
+            "label": "五班連贏觀察",
+            "detail": "第五班僅適宜連贏結構觀察，不宜獨贏盲買"
+          }
+        ],
+        "minefields": [],
+        "is_priority_tab": true,
+        "has_win_soft_spot": false,
+        "leader_count": 1,
+        "debut_count": 0,
+        "field_size": 12
+      }
     },
     {
       "race_no": 3,
@@ -17707,6 +17557,27 @@
             "slow_score": 71.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 All Too Hard / 外祖父 Starcraft"
+          },
+          "live_win_prob": 0.3155,
+          "live_fair_odds": 3.17,
+          "live_ev": -0.2744,
+          "pre_race_win_prob": 0.2442,
+          "pre_race_fair_odds": 4.1,
+          "pre_race_ev": -0.4384,
+          "ortho_score": 0.657,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "首選<6x"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -18306,40 +18177,6 @@
                 "last_200m_rank": 1,
                 "diff_vs_std_sec": -0.38,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-06-27",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 12,
-                "running_positions": [
-                  14,
-                  13,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-04-22",
-                "venue": "跑馬地",
-                "distance_m": 1000,
-                "rank": 12,
-                "running_positions": [
-                  12,
-                  12,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -18360,6 +18197,32 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Cable Bay / 外祖父 Starspangledbanner"
+          },
+          "live_win_prob": 0.0588,
+          "live_fair_odds": 17.02,
+          "live_ev": 0.939,
+          "pre_race_win_prob": 0.0251,
+          "pre_race_fair_odds": 39.89,
+          "pre_race_ev": -0.1726,
+          "ortho_score": -2.032,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 33.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -19053,6 +18916,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Brave Smash / 外祖父 Real Saga"
+          },
+          "live_win_prob": 0.0663,
+          "live_fair_odds": 15.08,
+          "live_ev": 0.1933,
+          "pre_race_win_prob": 0.0558,
+          "pre_race_fair_odds": 17.93,
+          "pre_race_ev": 0.0037,
+          "ortho_score": 0.205,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 18.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -19686,23 +19575,6 @@
                 "pattern": "early_burnout"
               },
               {
-                "date": "2026-10-11",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 8,
-                "running_positions": [
-                  5,
-                  4,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-09-23",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -19738,6 +19610,27 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Zoustar / 外祖父 Lonhro"
+          },
+          "live_win_prob": 0.0312,
+          "live_fair_odds": 32.04,
+          "live_ev": -0.8096,
+          "pre_race_win_prob": 0.1205,
+          "pre_race_fair_odds": 8.3,
+          "pre_race_ev": -0.2652,
+          "ortho_score": 1.682,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -20415,6 +20308,35 @@
             "slow_score": 71.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Deep Field / 外祖父 Ferocity"
+          },
+          "live_win_prob": 0.2233,
+          "live_fair_odds": 4.48,
+          "live_ev": 0.1609,
+          "pre_race_win_prob": 0.1942,
+          "pre_race_fair_odds": 5.15,
+          "pre_race_ev": 0.0099,
+          "ortho_score": 1.008,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1200m 排 1 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -20844,6 +20766,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Needs Further / 外祖父 Good Journey"
+          },
+          "live_win_prob": 0.0177,
+          "live_fair_odds": 56.45,
+          "live_ev": -0.0258,
+          "pre_race_win_prob": 0.0263,
+          "pre_race_fair_odds": 38.03,
+          "pre_race_ev": 0.4462,
+          "ortho_score": -0.606,
+          "ortho_rank": 8,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 55.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -21198,6 +21146,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Ocean Park / 外祖父 Pins"
+          },
+          "live_win_prob": 0.0445,
+          "live_fair_odds": 22.46,
+          "live_ev": 0.6031,
+          "pre_race_win_prob": 0.0527,
+          "pre_race_fair_odds": 18.98,
+          "pre_race_ev": 0.8969,
+          "ortho_score": -0.95,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 36.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -21648,24 +21622,6 @@
                 "last_200m_rank": 1,
                 "diff_vs_std_sec": -0.31,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 4,
-                "running_positions": [
-                  3,
-                  4,
-                  3,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
               }
             ]
           },
@@ -21686,6 +21642,24 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Showtime / 外祖父 Verrazano"
+          },
+          "pre_race_win_prob": null,
+          "pre_race_fair_odds": null,
+          "pre_race_ev": null,
+          "live_win_prob": null,
+          "live_ev": null,
+          "ortho_score": null,
+          "ortho_rank": null,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -22178,6 +22152,32 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Admire Mars / 外祖父 Not A Single Doubt"
+          },
+          "live_win_prob": 0.0198,
+          "live_fair_odds": 50.47,
+          "live_ev": 0.6048,
+          "pre_race_win_prob": 0.0181,
+          "pre_race_fair_odds": 55.39,
+          "pre_race_ev": 0.4624,
+          "ortho_score": -0.885,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 81.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -22814,23 +22814,6 @@
                 "last_200m_rank": 8,
                 "diff_vs_std_sec": 0.1,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-07-04",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 5,
-                "running_positions": [
-                  3,
-                  2,
-                  5
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
               }
             ]
           },
@@ -22851,6 +22834,35 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Churchill / 外祖父 Dubawi"
+          },
+          "live_win_prob": 0.0496,
+          "live_fair_odds": 20.14,
+          "live_ev": -0.0567,
+          "pre_race_win_prob": 0.0971,
+          "pre_race_fair_odds": 10.3,
+          "pre_race_ev": 0.8451,
+          "ortho_score": 0.238,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 19.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷純位"
+            ],
+            "label": "純位置 $30P",
+            "win_stake": 0,
+            "place_stake": 30,
+            "total_stake": 30,
+            "note": "15x+ 禁買獨贏・純位置止血"
           }
         },
         {
@@ -23483,23 +23495,6 @@
                 "last_200m_rank": 9,
                 "diff_vs_std_sec": -0.54,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-13",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 2,
-                "running_positions": [
-                  13,
-                  13,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
               }
             ]
           },
@@ -23526,6 +23521,35 @@
             "slow_score": 71.0,
             "health_summary": "近180天曾有紀錄但已通過 2 次試閘：上仗賽後獸醫檢驗異常（出血／心律／不良於行）",
             "tooltip": "健康與血統：近180天曾有紀錄但已通過 2 次試閘：上仗賽後獸醫檢驗異常（出血／心律／不良於行）｜父系 Super Easy / 外祖父 Exceed And Excel"
+          },
+          "live_win_prob": 0.0592,
+          "live_fair_odds": 16.88,
+          "live_ev": -0.4965,
+          "pre_race_win_prob": 0.0845,
+          "pre_race_fair_odds": 11.84,
+          "pre_race_ev": -0.2818,
+          "ortho_score": 0.016,
+          "ortho_rank": 7,
+          "has_vet_red_90d": true,
+          "vet_red_90d_reasons": [
+            "上仗事件：氣管內有很多血",
+            "2026-10-19 不良於行"
+          ],
+          "risk_flags": [
+            {
+              "code": "vet_red_90d",
+              "label": "90日健康紅燈",
+              "severity": "danger",
+              "detail": "上仗事件：氣管內有很多血；2026-10-19 不良於行"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -24214,10 +24238,50 @@
             "slow_score": 71.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 I Am Invincible / 外祖父 Smart Missile"
+          },
+          "live_win_prob": 0.1141,
+          "live_fair_odds": 8.77,
+          "live_ev": 0.0495,
+          "pre_race_win_prob": 0.0817,
+          "pre_race_fair_odds": 12.24,
+          "pre_race_ev": -0.2485,
+          "ortho_score": 0.666,
+          "ortho_rank": 3,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [
+          {
+            "code": "solo_lead",
+            "label": "單頭領放局",
+            "detail": "同場領放型馬僅 1 匹"
+          }
+        ],
+        "minefields": [
+          {
+            "code": "hv_inner_trap",
+            "label": "谷草內檔過熱警號",
+            "detail": "谷草短途 1–5 檔前領熱門易被過熱壓低回報"
+          }
+        ],
+        "is_priority_tab": true,
+        "has_win_soft_spot": false,
+        "leader_count": 1,
+        "debut_count": 1,
+        "field_size": 11
+      }
     },
     {
       "race_no": 4,
@@ -24984,44 +25048,6 @@
                 "last_200m_rank": 10,
                 "diff_vs_std_sec": 0.93,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-06-27",
-                "venue": "沙田",
-                "distance_m": 2000,
-                "rank": 8,
-                "running_positions": [
-                  10,
-                  11,
-                  9,
-                  12,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-05-31",
-                "venue": "沙田",
-                "distance_m": 2000,
-                "rank": 1,
-                "running_positions": [
-                  6,
-                  5,
-                  5,
-                  4,
-                  1
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -25042,6 +25068,40 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Burgundy / 外祖父 O'Reilly"
+          },
+          "live_win_prob": 0.0611,
+          "live_fair_odds": 16.37,
+          "live_ev": 0.527,
+          "pre_race_win_prob": 0.0542,
+          "pre_race_fair_odds": 18.45,
+          "pre_race_ev": 0.3548,
+          "ortho_score": -0.449,
+          "ortho_rank": 7,
+          "has_vet_red_90d": true,
+          "vet_red_90d_reasons": [
+            "上仗事件：必須試閘及格"
+          ],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 25.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            },
+            {
+              "code": "vet_red_90d",
+              "label": "90日健康紅燈",
+              "severity": "danger",
+              "detail": "上仗事件：必須試閘及格"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -25677,24 +25737,6 @@
                 "pattern": "late_surge"
               },
               {
-                "date": "2026-10-28",
-                "venue": "沙田",
-                "distance_m": 1650,
-                "rank": 6,
-                "running_positions": [
-                  12,
-                  11,
-                  14,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-11",
                 "venue": "沙田",
                 "distance_m": 1400,
@@ -25731,6 +25773,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Cotai Glory / 外祖父 New Approach"
+          },
+          "live_win_prob": 0.047,
+          "live_fair_odds": 21.29,
+          "live_ev": -0.582,
+          "pre_race_win_prob": 0.056,
+          "pre_race_fair_odds": 17.85,
+          "pre_race_ev": -0.5013,
+          "ortho_score": -1.424,
+          "ortho_rank": 12,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -26436,6 +26497,28 @@
             "slow_score": 69.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Blue Point / 外祖父 Teofilo"
+          },
+          "live_win_prob": 0.1168,
+          "live_fair_odds": 8.56,
+          "live_ev": -0.1356,
+          "pre_race_win_prob": 0.1394,
+          "pre_race_fair_odds": 7.17,
+          "pre_race_ev": 0.0315,
+          "ortho_score": 1.168,
+          "ortho_rank": 3,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -27135,6 +27218,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 All Too Hard / 外祖父 Desert King"
+          },
+          "live_win_prob": 0.0584,
+          "live_fair_odds": 17.12,
+          "live_ev": -0.0654,
+          "pre_race_win_prob": 0.0436,
+          "pre_race_fair_odds": 22.92,
+          "pre_race_ev": -0.302,
+          "ortho_score": -0.714,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 16.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -27754,42 +27863,6 @@
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝），近仗末400m均差 -1.22s；10-01 走位 11-11-11-8（第8名），末400m 22.11s（全場第6快、快標準1.22s）",
             "recent_splits": [
               {
-                "date": "2026-10-28",
-                "venue": "沙田",
-                "distance_m": 1650,
-                "rank": 13,
-                "running_positions": [
-                  4,
-                  3,
-                  3,
-                  13
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 12,
-                "running_positions": [
-                  11,
-                  11,
-                  11,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-01",
                 "venue": "沙田",
                 "distance_m": 1400,
@@ -27834,6 +27907,32 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Fastnet Rock / 外祖父 Dubawi（血統利增程）"
+          },
+          "live_win_prob": 0.0346,
+          "live_fair_odds": 28.91,
+          "live_ev": 0.5912,
+          "pre_race_win_prob": 0.0273,
+          "pre_race_fair_odds": 36.68,
+          "pre_race_ev": 0.254,
+          "ortho_score": -0.494,
+          "ortho_rank": 8,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 46.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -28495,44 +28594,6 @@
                 "last_200m_rank": 10,
                 "diff_vs_std_sec": -0.07,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-16",
-                "venue": "跑馬地",
-                "distance_m": 1800,
-                "rank": 12,
-                "running_positions": [
-                  4,
-                  1,
-                  1,
-                  2,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-06-27",
-                "venue": "沙田",
-                "distance_m": 2000,
-                "rank": 7,
-                "running_positions": [
-                  2,
-                  3,
-                  5,
-                  3,
-                  7
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
               }
             ]
           },
@@ -28553,6 +28614,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Real Steel / 外祖父 Northern Meteor"
+          },
+          "live_win_prob": 0.0547,
+          "live_fair_odds": 18.27,
+          "live_ev": -0.4527,
+          "pre_race_win_prob": 0.049,
+          "pre_race_fair_odds": 20.4,
+          "pre_race_ev": -0.5098,
+          "ortho_score": 1.724,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -29223,25 +29303,6 @@
                 "last_200m_rank": 4,
                 "diff_vs_std_sec": -0.62,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-01",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 4,
-                "running_positions": [
-                  13,
-                  13,
-                  11,
-                  11,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
               }
             ]
           },
@@ -29262,6 +29323,35 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Pins / 外祖父 Zabeel"
+          },
+          "live_win_prob": 0.1468,
+          "live_fair_odds": 6.81,
+          "live_ev": 1.3495,
+          "pre_race_win_prob": 0.1111,
+          "pre_race_fair_odds": 9.0,
+          "pre_race_ev": 0.7784,
+          "ortho_score": -0.218,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 16.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷純位"
+            ],
+            "label": "純位置 $30P",
+            "win_stake": 0,
+            "place_stake": 30,
+            "total_stake": 30,
+            "note": "15x+ 禁買獨贏・純位置止血"
           }
         },
         {
@@ -29896,66 +29986,7 @@
             "slow_score": 76.0,
             "detail": "11-08 走位 10-10-12-11-2（第2名），直路追越 9 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；11-08 走位 10-10-12-11-2（第2名），直路追越 9 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-18",
-                "venue": "跑馬地",
-                "distance_m": 2200,
-                "rank": 1,
-                "running_positions": [
-                  8,
-                  7,
-                  6,
-                  6,
-                  5,
-                  1
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 2,
-                "running_positions": [
-                  10,
-                  10,
-                  12,
-                  11,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1800,
-                "rank": 5,
-                "running_positions": [
-                  8,
-                  8,
-                  7,
-                  7,
-                  5
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -29974,6 +30005,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Starspangledbanner / 外祖父 Dark Angel"
+          },
+          "live_win_prob": 0.2257,
+          "live_fair_odds": 4.43,
+          "live_ev": -0.4358,
+          "pre_race_win_prob": 0.2529,
+          "pre_race_fair_odds": 3.95,
+          "pre_race_ev": -0.3677,
+          "ortho_score": -0.719,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "首選<6x"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -30593,25 +30645,6 @@
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝），近仗末400m均差 -0.19s；11-01 走位 6-8-9-9（第9名），末400m 23.48s（全場第4快、快標準0.45s）",
             "recent_splits": [
               {
-                "date": "2026-11-25",
-                "venue": "跑馬地",
-                "distance_m": 1800,
-                "rank": 6,
-                "running_positions": [
-                  9,
-                  9,
-                  10,
-                  10,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-11-11",
                 "venue": "跑馬地",
                 "distance_m": 1650,
@@ -30674,6 +30707,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Sacred Falls / 外祖父 Savabeel（血統利增程）"
+          },
+          "live_win_prob": 0.0641,
+          "live_fair_odds": 15.59,
+          "live_ev": -0.3842,
+          "pre_race_win_prob": 0.0734,
+          "pre_race_fair_odds": 13.62,
+          "pre_race_ev": -0.2953,
+          "ortho_score": 0.232,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -31292,25 +31344,6 @@
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝），近仗末400m均差 +0.23s；11-14 走位 14-14-14-14-9（第9名），末400m 24.50s（全場第3快）",
             "recent_splits": [
               {
-                "date": "2026-11-25",
-                "venue": "跑馬地",
-                "distance_m": 1800,
-                "rank": 12,
-                "running_positions": [
-                  12,
-                  10,
-                  11,
-                  11,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-11-14",
                 "venue": "沙田",
                 "distance_m": 2000,
@@ -31367,6 +31400,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Fascinating Rock / 外祖父 Tertullian"
+          },
+          "live_win_prob": 0.0303,
+          "live_fair_odds": 32.97,
+          "live_ev": 0.2133,
+          "pre_race_win_prob": 0.0242,
+          "pre_race_fair_odds": 41.25,
+          "pre_race_ev": -0.0303,
+          "ortho_score": -0.692,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 40.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -32056,6 +32115,32 @@
             "slow_score": 69.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Ardad / 外祖父 Oasis Dream"
+          },
+          "live_win_prob": 0.0359,
+          "live_fair_odds": 27.86,
+          "live_ev": -0.0666,
+          "pre_race_win_prob": 0.0474,
+          "pre_race_fair_odds": 21.09,
+          "pre_race_ev": 0.2328,
+          "ortho_score": -0.285,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 26.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -32689,24 +32774,6 @@
             "tooltip": "走位結構：跟前守好位（A 欄利末段強衝），近仗末400m均差 +0.20s",
             "recent_splits": [
               {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1600,
-                "rank": 3,
-                "running_positions": [
-                  6,
-                  4,
-                  4,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-25",
                 "venue": "沙田",
                 "distance_m": 1600,
@@ -32761,10 +32828,46 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Tagaloa / 外祖父 Verrazano"
+          },
+          "live_win_prob": 0.1245,
+          "live_fair_odds": 8.03,
+          "live_ev": -0.0535,
+          "pre_race_win_prob": 0.1214,
+          "pre_race_fair_odds": 8.24,
+          "pre_race_ev": -0.0777,
+          "ortho_score": 1.87,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [
+          {
+            "code": "solo_lead",
+            "label": "單頭領放局",
+            "detail": "同場領放型馬僅 0 匹"
+          }
+        ],
+        "minefields": [],
+        "is_priority_tab": true,
+        "has_win_soft_spot": false,
+        "leader_count": 0,
+        "debut_count": 0,
+        "field_size": 12
+      }
     },
     {
       "race_no": 5,
@@ -33534,23 +33637,6 @@
                 "last_200m_rank": 7,
                 "diff_vs_std_sec": -0.34,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-06-10",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 5,
-                "running_positions": [
-                  6,
-                  5,
-                  5
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -33571,6 +33657,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 D'Argento / 外祖父 Fastnet Rock"
+          },
+          "live_win_prob": 0.1177,
+          "live_fair_odds": 8.5,
+          "live_ev": -0.0469,
+          "pre_race_win_prob": 0.0941,
+          "pre_race_fair_odds": 10.63,
+          "pre_race_ev": -0.2377,
+          "ortho_score": 0.38,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -34172,23 +34277,6 @@
             "tooltip": "走位結構：早段搶放透支（A 欄利末段強衝），近仗末400m均差 +0.22s",
             "recent_splits": [
               {
-                "date": "2026-11-04",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 5,
-                "running_positions": [
-                  6,
-                  6,
-                  5
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-21",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -34204,23 +34292,6 @@
                 "last_200m_rank": 8,
                 "diff_vs_std_sec": 0.22,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-23",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 10,
-                "running_positions": [
-                  3,
-                  4,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
               }
             ]
           },
@@ -34241,6 +34312,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Exceed And Excel / 外祖父 More Than Ready"
+          },
+          "live_win_prob": 0.0714,
+          "live_fair_odds": 14.0,
+          "live_ev": -0.0,
+          "pre_race_win_prob": 0.0502,
+          "pre_race_fair_odds": 19.91,
+          "pre_race_ev": -0.2969,
+          "ortho_score": -0.51,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -34896,24 +34986,6 @@
                 "last_200m_rank": 4,
                 "diff_vs_std_sec": -0.43,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-06-27",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 4,
-                "running_positions": [
-                  5,
-                  5,
-                  7,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -34934,6 +35006,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Ole Kirk / 外祖父 Snitzel"
+          },
+          "live_win_prob": 0.2321,
+          "live_fair_odds": 4.31,
+          "live_ev": -0.3732,
+          "pre_race_win_prob": 0.1977,
+          "pre_race_fair_odds": 5.06,
+          "pre_race_ev": -0.4663,
+          "ortho_score": 0.849,
+          "ortho_rank": 3,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "首選<6x"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -35288,6 +35381,35 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Tivaci / 外祖父 Encosta de Lago"
+          },
+          "live_win_prob": 0.0365,
+          "live_fair_odds": 27.4,
+          "live_ev": -0.1971,
+          "pre_race_win_prob": 0.0801,
+          "pre_race_fair_odds": 12.48,
+          "pre_race_ev": 0.7625,
+          "ortho_score": 0.283,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 22.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷純位"
+            ],
+            "label": "純位置 $30P",
+            "win_stake": 0,
+            "place_stake": 30,
+            "total_stake": 30,
+            "note": "15x+ 禁買獨贏・純位置止血"
           }
         },
         {
@@ -35723,6 +35845,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Zousain / 外祖父 Mossman"
+          },
+          "live_win_prob": 0.0123,
+          "live_fair_odds": 81.09,
+          "live_ev": 0.0976,
+          "pre_race_win_prob": 0.0147,
+          "pre_race_fair_odds": 68.11,
+          "pre_race_ev": 0.3068,
+          "ortho_score": -0.13,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 89.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -36199,6 +36347,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Derryn / 外祖父 Magic Ring"
+          },
+          "live_win_prob": 0.1509,
+          "live_fair_odds": 6.63,
+          "live_ev": 0.0412,
+          "pre_race_win_prob": 0.1242,
+          "pre_race_fair_odds": 8.05,
+          "pre_race_ev": -0.1427,
+          "ortho_score": -1.926,
+          "ortho_rank": 12,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -36876,6 +37043,34 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Zoustar / 外祖父 Domesday"
+          },
+          "live_win_prob": 0.0614,
+          "live_fair_odds": 16.3,
+          "live_ev": -0.6318,
+          "pre_race_win_prob": 0.1498,
+          "pre_race_fair_odds": 6.67,
+          "pre_race_ev": -0.101,
+          "ortho_score": 1.558,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1200m 排 2 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -37488,23 +37683,6 @@
                 "last_200m_rank": 10,
                 "diff_vs_std_sec": 0.55,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-13",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 7,
-                "running_positions": [
-                  7,
-                  7,
-                  7
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -37525,6 +37703,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Hellbent / 外祖父 Sebring"
+          },
+          "live_win_prob": 0.069,
+          "live_fair_odds": 14.49,
+          "live_ev": 0.4492,
+          "pre_race_win_prob": 0.0464,
+          "pre_race_fair_odds": 21.57,
+          "pre_race_ev": -0.0266,
+          "ortho_score": -0.177,
+          "ortho_rank": 7,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 21.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -38156,40 +38360,6 @@
                 "last_200m_rank": 2,
                 "diff_vs_std_sec": -0.15,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-07-15",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 3,
-                "running_positions": [
-                  9,
-                  8,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-06-21",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 13,
-                "running_positions": [
-                  11,
-                  12,
-                  13
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -38210,6 +38380,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Merchant Navy / 外祖父 Singspiel"
+          },
+          "live_win_prob": 0.0309,
+          "live_fair_odds": 32.32,
+          "live_ev": -0.1338,
+          "pre_race_win_prob": 0.0446,
+          "pre_race_fair_odds": 22.44,
+          "pre_race_ev": 0.248,
+          "ortho_score": -0.994,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 28.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -38790,23 +38986,6 @@
             "tooltip": "走位結構：中游均速推進（A 欄利末段強衝），近仗末400m均差 +0.70s",
             "recent_splits": [
               {
-                "date": "2026-11-14",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 7,
-                "running_positions": [
-                  5,
-                  6,
-                  7
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-19",
                 "venue": "沙田",
                 "distance_m": 1000,
@@ -38860,6 +39039,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Tassort / 外祖父 Dolphin Street"
+          },
+          "live_win_prob": 0.023,
+          "live_fair_odds": 43.44,
+          "live_ev": -0.7238,
+          "pre_race_win_prob": 0.0461,
+          "pre_race_fair_odds": 21.71,
+          "pre_race_ev": -0.4473,
+          "ortho_score": 1.728,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -39501,23 +39699,6 @@
                 "last_200m_rank": 6,
                 "diff_vs_std_sec": 0.27,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-06-27",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 4,
-                "running_positions": [
-                  9,
-                  8,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
               }
             ]
           },
@@ -39538,6 +39719,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Love Conquers All / 外祖父 Danzero"
+          },
+          "live_win_prob": 0.0721,
+          "live_fair_odds": 13.87,
+          "live_ev": 0.5867,
+          "pre_race_win_prob": 0.0584,
+          "pre_race_fair_odds": 17.11,
+          "pre_race_ev": 0.2857,
+          "ortho_score": -0.343,
+          "ortho_rank": 8,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 22.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -40219,10 +40426,53 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Medaglia d'Oro / 外祖父 Lonhro"
+          },
+          "live_win_prob": 0.1226,
+          "live_fair_odds": 8.16,
+          "live_ev": 0.5935,
+          "pre_race_win_prob": 0.0937,
+          "pre_race_fair_odds": 10.67,
+          "pre_race_ev": 0.2183,
+          "ortho_score": -0.719,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷高值博"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [
+          {
+            "code": "solo_lead",
+            "label": "單頭領放局",
+            "detail": "同場領放型馬僅 1 匹"
+          }
+        ],
+        "minefields": [
+          {
+            "code": "hv_inner_trap",
+            "label": "谷草內檔過熱警號",
+            "detail": "谷草短途 1–5 檔前領熱門易被過熱壓低回報"
+          }
+        ],
+        "is_priority_tab": true,
+        "has_win_soft_spot": false,
+        "leader_count": 1,
+        "debut_count": 1,
+        "field_size": 12
+      }
     },
     {
       "race_no": 6,
@@ -41008,23 +41258,6 @@
                 "last_200m_rank": 12,
                 "diff_vs_std_sec": 1.47,
                 "pattern": "early_burnout"
-              },
-              {
-                "date": "2026-06-10",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 1,
-                "running_positions": [
-                  1,
-                  1,
-                  1
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
               }
             ]
           },
@@ -41045,6 +41278,32 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Capitalist / 外祖父 Zoustar"
+          },
+          "live_win_prob": 0.0261,
+          "live_fair_odds": 38.27,
+          "live_ev": -0.5558,
+          "pre_race_win_prob": 0.0253,
+          "pre_race_fair_odds": 39.49,
+          "pre_race_ev": -0.5695,
+          "ortho_score": -1.742,
+          "ortho_rank": 12,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -41631,42 +41890,6 @@
                 "last_200m_rank": 12,
                 "diff_vs_std_sec": 1.19,
                 "pattern": "early_burnout"
-              },
-              {
-                "date": "2026-07-12",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 13,
-                "running_positions": [
-                  5,
-                  7,
-                  9,
-                  13
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-06-24",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 10,
-                "running_positions": [
-                  2,
-                  2,
-                  2,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
               }
             ]
           },
@@ -41687,6 +41910,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Churchill / 外祖父 Tamayuz"
+          },
+          "live_win_prob": 0.0096,
+          "live_fair_odds": 103.69,
+          "live_ev": -0.5178,
+          "pre_race_win_prob": 0.014,
+          "pre_race_fair_odds": 71.43,
+          "pre_race_ev": -0.3,
+          "ortho_score": -1.292,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 50.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -42013,6 +42262,32 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Starspangledbanner / 外祖父 Encosta de Lago"
+          },
+          "live_win_prob": 0.0437,
+          "live_fair_odds": 22.88,
+          "live_ev": 0.0924,
+          "pre_race_win_prob": 0.0594,
+          "pre_race_fair_odds": 16.82,
+          "pre_race_ev": 0.4862,
+          "ortho_score": 0.189,
+          "ortho_rank": 7,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 25.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -42682,6 +42957,27 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Time Test / 外祖父 Tavistock"
+          },
+          "live_win_prob": 0.1256,
+          "live_fair_odds": 7.96,
+          "live_ev": 0.3818,
+          "pre_race_win_prob": 0.0831,
+          "pre_race_fair_odds": 12.04,
+          "pre_race_ev": -0.0861,
+          "ortho_score": 0.945,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -43287,19 +43583,6 @@
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝），近仗末400m均差 +0.00s；09-16 走位 10-9-6（第6名），末400m 23.53s（全場第3快）",
             "recent_splits": [
               {
-                "date": "2026-10-14",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": null,
-                "running_positions": [],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-09-16",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -43315,23 +43598,6 @@
                 "last_200m_rank": 3,
                 "diff_vs_std_sec": 0.0,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-07-08",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 9,
-                "running_positions": [
-                  10,
-                  12,
-                  9
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -43364,6 +43630,41 @@
             "slow_score": 58.0,
             "health_summary": "近180天獸醫紀錄（試閘1次未滿2次）：上仗賽後獸醫檢驗異常（出血／心律／不良於行）",
             "tooltip": "健康與血統：近180天獸醫紀錄（試閘1次未滿2次）：上仗賽後獸醫檢驗異常（出血／心律／不良於行）｜父系 Estidhkaar / 外祖父 Nayef"
+          },
+          "live_win_prob": 0.0625,
+          "live_fair_odds": 16.01,
+          "live_ev": 0.562,
+          "pre_race_win_prob": 0.0516,
+          "pre_race_fair_odds": 19.38,
+          "pre_race_ev": 0.29,
+          "ortho_score": -0.046,
+          "ortho_rank": 8,
+          "has_vet_red_90d": true,
+          "vet_red_90d_reasons": [
+            "上仗事件：不良於行",
+            "2026-10-14 不良於行"
+          ],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 25.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            },
+            {
+              "code": "vet_red_90d",
+              "label": "90日健康紅燈",
+              "severity": "danger",
+              "detail": "上仗事件：不良於行；2026-10-14 不良於行"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -43980,23 +44281,6 @@
             "tooltip": "走位結構：早段搶放透支（A 欄利末段強衝），近仗末400m均差 -0.16s",
             "recent_splits": [
               {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 6,
-                "running_positions": [
-                  5,
-                  6,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-07",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -44012,23 +44296,6 @@
                 "last_200m_rank": 9,
                 "diff_vs_std_sec": -0.16,
                 "pattern": "early_burnout"
-              },
-              {
-                "date": "2026-07-12",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 11,
-                "running_positions": [
-                  5,
-                  9,
-                  11
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -44049,6 +44316,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Deep Field / 外祖父 Fastnet Rock"
+          },
+          "live_win_prob": 0.1014,
+          "live_fair_odds": 9.86,
+          "live_ev": 1.8387,
+          "pre_race_win_prob": 0.0521,
+          "pre_race_fair_odds": 19.2,
+          "pre_race_ev": 0.4582,
+          "ortho_score": -0.869,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 28.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -44699,24 +44992,6 @@
                 "last_200m_rank": 2,
                 "diff_vs_std_sec": -0.49,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 8,
-                "running_positions": [
-                  3,
-                  4,
-                  6,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
               }
             ]
           },
@@ -44737,6 +45012,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Doubtland / 外祖父 General Nediym"
+          },
+          "live_win_prob": 0.0989,
+          "live_fair_odds": 10.11,
+          "live_ev": -0.6934,
+          "pre_race_win_prob": 0.2681,
+          "pre_race_fair_odds": 3.73,
+          "pre_race_ev": -0.169,
+          "ortho_score": 0.409,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "首選<6x"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -45256,36 +45552,6 @@
                 "last_200m_rank": 3,
                 "diff_vs_std_sec": -0.4,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-05-13",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": null,
-                "running_positions": [],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-03-29",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 6,
-                "running_positions": [
-                  7,
-                  6,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -45306,6 +45572,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Russian Revolution / 外祖父 Sepoy"
+          },
+          "live_win_prob": 0.0869,
+          "live_fair_odds": 11.51,
+          "live_ev": -0.4354,
+          "pre_race_win_prob": 0.0847,
+          "pre_race_fair_odds": 11.8,
+          "pre_race_ev": -0.4492,
+          "ortho_score": 0.675,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -45983,6 +46268,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Pride Of Dubai / 外祖父 High Chaparral"
+          },
+          "live_win_prob": 0.0815,
+          "live_fair_odds": 12.27,
+          "live_ev": 0.3851,
+          "pre_race_win_prob": 0.0477,
+          "pre_race_fair_odds": 20.97,
+          "pre_race_ev": -0.1894,
+          "ortho_score": -1.267,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -46631,23 +46942,6 @@
                 "last_200m_rank": 9,
                 "diff_vs_std_sec": 0.34,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-25",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 10,
-                "running_positions": [
-                  7,
-                  7,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -46668,6 +46962,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Capitalist / 外祖父 Foxwedge"
+          },
+          "live_win_prob": 0.0739,
+          "live_fair_odds": 13.54,
+          "live_ev": -0.3721,
+          "pre_race_win_prob": 0.1054,
+          "pre_race_fair_odds": 9.49,
+          "pre_race_ev": -0.1042,
+          "ortho_score": 0.7,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -47345,6 +47658,35 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Divine Prophet / 外祖父 Elusive Quality"
+          },
+          "live_win_prob": 0.1846,
+          "live_fair_odds": 5.42,
+          "live_ev": 4.1689,
+          "pre_race_win_prob": 0.0821,
+          "pre_race_fair_odds": 12.18,
+          "pre_race_ev": 1.2992,
+          "ortho_score": 1.504,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 28.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷純位"
+            ],
+            "label": "純位置 $30P",
+            "win_stake": 0,
+            "place_stake": 30,
+            "total_stake": 30,
+            "note": "15x+ 禁買獨贏・純位置止血"
           }
         },
         {
@@ -48023,10 +48365,51 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Toronado / 外祖父 Selkirk"
+          },
+          "live_win_prob": 0.1053,
+          "live_fair_odds": 9.49,
+          "live_ev": -0.5787,
+          "pre_race_win_prob": 0.1265,
+          "pre_race_fair_odds": 7.91,
+          "pre_race_ev": -0.4941,
+          "ortho_score": 0.794,
+          "ortho_rank": 3,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1200m 排 1 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [],
+        "minefields": [
+          {
+            "code": "hv_inner_trap",
+            "label": "谷草內檔過熱警號",
+            "detail": "谷草短途 1–5 檔前領熱門易被過熱壓低回報"
+          }
+        ],
+        "is_priority_tab": true,
+        "has_win_soft_spot": false,
+        "leader_count": 4,
+        "debut_count": 1,
+        "field_size": 12
+      }
     },
     {
       "race_no": 7,
@@ -48779,40 +49162,6 @@
                 "last_200m_rank": 8,
                 "diff_vs_std_sec": -0.55,
                 "pattern": "stalk_hold"
-              },
-              {
-                "date": "2026-10-04",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 4,
-                "running_positions": [
-                  3,
-                  1,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
-              },
-              {
-                "date": "2026-09-16",
-                "venue": "跑馬地",
-                "distance_m": 1000,
-                "rank": 9,
-                "running_positions": [
-                  6,
-                  5,
-                  9
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -48833,6 +49182,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Oasis Dream / 外祖父 First Defence"
+          },
+          "live_win_prob": 0.1296,
+          "live_fair_odds": 7.71,
+          "live_ev": -0.5851,
+          "pre_race_win_prob": 0.1513,
+          "pre_race_fair_odds": 6.61,
+          "pre_race_ev": -0.5157,
+          "ortho_score": 0.751,
+          "ortho_rank": 3,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1000m 排 4 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -49225,25 +49600,7 @@
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（A 欄利末段強衝）",
-            "recent_splits": [
-              {
-                "date": "2026-11-14",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 7,
-                "running_positions": [
-                  8,
-                  11,
-                  7
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -49262,6 +49619,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Russian Revolution / 外祖父 Stratum"
+          },
+          "live_win_prob": 0.0538,
+          "live_fair_odds": 18.58,
+          "live_ev": 0.0763,
+          "pre_race_win_prob": 0.0495,
+          "pre_race_fair_odds": 20.21,
+          "pre_race_ev": -0.0103,
+          "ortho_score": -1.143,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 20.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -49868,59 +50251,7 @@
             "slow_score": 65.0,
             "detail": "跟前守好位",
             "tooltip": "走位結構：跟前守好位（A 欄利末段強衝）",
-            "recent_splits": [
-              {
-                "date": "2026-11-14",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 1,
-                "running_positions": [
-                  3,
-                  2,
-                  1
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
-              },
-              {
-                "date": "2026-10-04",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 12,
-                "running_positions": [
-                  10,
-                  13,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-13",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 6,
-                "running_positions": [
-                  8,
-                  6,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -49939,6 +50270,35 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Prince Of Brooklyn / 外祖父 Perfectly Ready"
+          },
+          "live_win_prob": 0.1238,
+          "live_fair_odds": 8.07,
+          "live_ev": -0.2693,
+          "pre_race_win_prob": 0.2001,
+          "pre_race_fair_odds": 5.0,
+          "pre_race_ev": 0.1805,
+          "ortho_score": 0.848,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1000m 排 3 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "首選<6x",
+              "正值博"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -50555,59 +50915,7 @@
             "slow_score": 76.0,
             "detail": "11-14 走位 9-10-4（第4名），直路追越 6 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；11-14 走位 9-10-4（第4名），直路追越 6 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-14",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 4,
-                "running_positions": [
-                  9,
-                  10,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-25",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 10,
-                "running_positions": [
-                  6,
-                  3,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-04",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 2,
-                "running_positions": [
-                  4,
-                  5,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -50626,6 +50934,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Mikki Isle / 外祖父 Starcraft"
+          },
+          "live_win_prob": 0.0565,
+          "live_fair_odds": 17.69,
+          "live_ev": -0.0958,
+          "pre_race_win_prob": 0.0701,
+          "pre_race_fair_odds": 14.27,
+          "pre_race_ev": 0.1215,
+          "ortho_score": 0.17,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 16.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -51069,23 +51403,6 @@
                 "last_200m_rank": 5,
                 "diff_vs_std_sec": -0.55,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-25",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 3,
-                "running_positions": [
-                  4,
-                  4,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
               }
             ]
           },
@@ -51106,6 +51423,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Exceed And Excel / 外祖父 Dubawi"
+          },
+          "live_win_prob": 0.2424,
+          "live_fair_odds": 4.13,
+          "live_ev": 0.8421,
+          "pre_race_win_prob": 0.1257,
+          "pre_race_fair_odds": 7.96,
+          "pre_race_ev": -0.0448,
+          "ortho_score": -0.299,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -51452,6 +51788,35 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Hello Youmzain / 外祖父 Invincible Spirit"
+          },
+          "live_win_prob": 0.0315,
+          "live_fair_odds": 31.79,
+          "live_ev": -0.3394,
+          "pre_race_win_prob": 0.0934,
+          "pre_race_fair_odds": 10.7,
+          "pre_race_ev": 0.9618,
+          "ortho_score": 0.603,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 21.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷純位"
+            ],
+            "label": "純位置 $30P",
+            "win_stake": 0,
+            "place_stake": 30,
+            "total_stake": 30,
+            "note": "15x+ 禁買獨贏・純位置止血"
           }
         },
         {
@@ -51798,6 +52163,32 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Alabama Express / 外祖父 So You Think"
+          },
+          "live_win_prob": 0.0292,
+          "live_fair_odds": 34.28,
+          "live_ev": -0.0956,
+          "pre_race_win_prob": 0.0418,
+          "pre_race_fair_odds": 23.95,
+          "pre_race_ev": 0.2944,
+          "ortho_score": -0.118,
+          "ortho_rank": 8,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 31.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -52253,23 +52644,6 @@
                 "last_200m_rank": 12,
                 "diff_vs_std_sec": 1.07,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-25",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 13,
-                "running_positions": [
-                  12,
-                  11,
-                  13
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -52290,6 +52664,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Farnan / 外祖父 Falkirk"
+          },
+          "live_win_prob": 0.0069,
+          "live_fair_odds": 144.11,
+          "live_ev": -0.3685,
+          "pre_race_win_prob": 0.0063,
+          "pre_race_fair_odds": 159.82,
+          "pre_race_ev": -0.4306,
+          "ortho_score": -2.335,
+          "ortho_rank": 12,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 91.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -52908,23 +53308,6 @@
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝），近仗末400m均差 -0.20s；09-23 走位 11-10-4（第4名），末400m 22.75s（全場第2快、快標準0.60s）",
             "recent_splits": [
               {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 7,
-                "running_positions": [
-                  5,
-                  5,
-                  7
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-21",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -52977,6 +53360,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Encryption / 外祖父 Anabaa"
+          },
+          "live_win_prob": 0.0953,
+          "live_fair_odds": 10.5,
+          "live_ev": -0.3426,
+          "pre_race_win_prob": 0.0751,
+          "pre_race_fair_odds": 13.32,
+          "pre_race_ev": -0.4819,
+          "ortho_score": 0.275,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -53600,40 +54002,6 @@
                 "last_200m_rank": 3,
                 "diff_vs_std_sec": -1.0,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-16",
-                "venue": "跑馬地",
-                "distance_m": 1000,
-                "rank": 2,
-                "running_positions": [
-                  4,
-                  6,
-                  2
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
-              },
-              {
-                "date": "2026-07-01",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 13,
-                "running_positions": [
-                  3,
-                  7,
-                  13
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
               }
             ]
           },
@@ -53654,6 +54022,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Toronado / 外祖父 Sir Percy"
+          },
+          "live_win_prob": 0.1335,
+          "live_fair_odds": 7.49,
+          "live_ev": -0.1453,
+          "pre_race_win_prob": 0.0593,
+          "pre_race_fair_odds": 16.87,
+          "pre_race_ev": -0.6206,
+          "ortho_score": -0.442,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -54146,6 +54533,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Sooboog / 外祖父 Duporth"
+          },
+          "live_win_prob": 0.0342,
+          "live_fair_odds": 29.23,
+          "live_ev": 0.745,
+          "pre_race_win_prob": 0.0267,
+          "pre_race_fair_odds": 37.43,
+          "pre_race_ev": 0.3624,
+          "ortho_score": -0.094,
+          "ortho_rank": 7,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 51.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -54744,59 +55157,7 @@
             "slow_score": 30.0,
             "detail": "早段搶放透支",
             "tooltip": "走位結構：早段搶放透支（A 欄利末段強衝）",
-            "recent_splits": [
-              {
-                "date": "2026-09-16",
-                "venue": "跑馬地",
-                "distance_m": 1000,
-                "rank": 6,
-                "running_positions": [
-                  2,
-                  4,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
-              },
-              {
-                "date": "2026-07-08",
-                "venue": "跑馬地",
-                "distance_m": 1000,
-                "rank": 4,
-                "running_positions": [
-                  1,
-                  1,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
-              },
-              {
-                "date": "2026-07-01",
-                "venue": "沙田",
-                "distance_m": 1000,
-                "rank": 6,
-                "running_positions": [
-                  2,
-                  1,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "early_burnout"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -54815,10 +55176,57 @@
             "slow_score": 68.0,
             "health_summary": "久休 77 日且試閘偏少",
             "tooltip": "健康與血統：久休 77 日且試閘偏少｜父系 Deep Field / 外祖父 Rock Of Gibraltar"
+          },
+          "live_win_prob": 0.0632,
+          "live_fair_odds": 15.83,
+          "live_ev": -0.305,
+          "pre_race_win_prob": 0.1008,
+          "pre_race_fair_odds": 9.92,
+          "pre_race_ev": 0.1087,
+          "ortho_score": 1.784,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [
+          {
+            "code": "solo_lead",
+            "label": "單頭領放局",
+            "detail": "同場領放型馬僅 0 匹"
+          }
+        ],
+        "minefields": [
+          {
+            "code": "hv_inner_trap",
+            "label": "谷草內檔過熱警號",
+            "detail": "谷草短途 1–5 檔前領熱門易被過熱壓低回報"
+          },
+          {
+            "code": "c34_chaos",
+            "label": "三四班大混戰",
+            "detail": "第三班兼含2匹初出馬，亂度偏高宜謹慎觀望"
+          }
+        ],
+        "is_priority_tab": false,
+        "has_win_soft_spot": false,
+        "leader_count": 0,
+        "debut_count": 2,
+        "field_size": 12
+      }
     },
     {
       "race_no": 8,
@@ -55507,59 +55915,7 @@
             "slow_score": 76.0,
             "detail": "10-19 走位 8-7-1（第1名），直路追越 6 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；10-19 走位 8-7-1（第1名），直路追越 6 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-08",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 10,
-                "running_positions": [
-                  10,
-                  11,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 1,
-                "running_positions": [
-                  8,
-                  7,
-                  1
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-04",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 8,
-                "running_positions": [
-                  7,
-                  8,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -55578,6 +55934,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Farnan / 外祖父 Pierro"
+          },
+          "live_win_prob": 0.0578,
+          "live_fair_odds": 17.29,
+          "live_ev": -0.6414,
+          "pre_race_win_prob": 0.1162,
+          "pre_race_fair_odds": 8.61,
+          "pre_race_ev": -0.2795,
+          "ortho_score": -0.769,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -56203,23 +56578,6 @@
                 "pattern": "stalk_hold"
               },
               {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 6,
-                "running_positions": [
-                  3,
-                  2,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-07",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -56255,6 +56613,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Fastnet Rock / 外祖父 Lawman"
+          },
+          "live_win_prob": 0.1276,
+          "live_fair_odds": 7.84,
+          "live_ev": 0.0588,
+          "pre_race_win_prob": 0.1355,
+          "pre_race_fair_odds": 7.38,
+          "pre_race_ev": 0.125,
+          "ortho_score": 0.307,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正值博"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -56895,23 +57274,6 @@
                 "last_200m_rank": 12,
                 "diff_vs_std_sec": 0.5,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-07-04",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 4,
-                "running_positions": [
-                  4,
-                  2,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "stalk_hold"
               }
             ]
           },
@@ -56932,6 +57294,34 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Zoustar / 外祖父 Pins"
+          },
+          "live_win_prob": 0.1072,
+          "live_fair_odds": 9.33,
+          "live_ev": -0.2603,
+          "pre_race_win_prob": 0.1131,
+          "pre_race_fair_odds": 8.84,
+          "pre_race_ev": -0.2197,
+          "ortho_score": 1.3,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "hv_inner_trap",
+              "label": "谷草內檔過熱警號",
+              "severity": "warn",
+              "detail": "跑馬地 1200m 排 2 檔前置且為前3熱門，三季實測過度擁擠（-23.2% ROI）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -57553,59 +57943,7 @@
             "slow_score": 76.0,
             "detail": "10-14 走位 8-9-4（第4名），直路追越 5 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；10-14 走位 8-9-4（第4名），直路追越 5 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-04",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 8,
-                "running_positions": [
-                  5,
-                  5,
-                  8
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-14",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 4,
-                "running_positions": [
-                  8,
-                  9,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-09-23",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 5,
-                "running_positions": [
-                  6,
-                  6,
-                  5
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -57624,6 +57962,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Kodiac / 外祖父 Shamardal"
+          },
+          "live_win_prob": 0.0977,
+          "live_fair_odds": 10.24,
+          "live_ev": -0.5605,
+          "pre_race_win_prob": 0.0856,
+          "pre_race_fair_odds": 11.68,
+          "pre_race_ev": -0.6146,
+          "ortho_score": 1.294,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正交共振"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -58264,23 +58623,6 @@
                 "last_200m_rank": 10,
                 "diff_vs_std_sec": 0.16,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-06",
-                "venue": "沙田",
-                "distance_m": 1200,
-                "rank": 10,
-                "running_positions": [
-                  4,
-                  3,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -58301,6 +58643,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Exceed And Excel / 外祖父 Canny Lad"
+          },
+          "live_win_prob": 0.0815,
+          "live_fair_odds": 12.26,
+          "live_ev": 0.5494,
+          "pre_race_win_prob": 0.0571,
+          "pre_race_fair_odds": 17.52,
+          "pre_race_ev": 0.0842,
+          "ortho_score": -0.064,
+          "ortho_rank": 8,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 19.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -58742,6 +59110,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Universal Ruler / 外祖父 Blackfriars"
+          },
+          "live_win_prob": 0.0096,
+          "live_fair_odds": 104.32,
+          "live_ev": -0.4536,
+          "pre_race_win_prob": 0.023,
+          "pre_race_fair_odds": 43.48,
+          "pre_race_ev": 0.311,
+          "ortho_score": 0.416,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 57.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -59374,23 +59768,6 @@
                 "pattern": "late_surge"
               },
               {
-                "date": "2026-11-04",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 9,
-                "running_positions": [
-                  11,
-                  11,
-                  9
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
                 "date": "2026-10-21",
                 "venue": "跑馬地",
                 "distance_m": 1200,
@@ -59426,6 +59803,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Capitalist / 外祖父 Shinzig"
+          },
+          "live_win_prob": 0.0792,
+          "live_fair_odds": 12.62,
+          "live_ev": -0.1287,
+          "pre_race_win_prob": 0.0472,
+          "pre_race_fair_odds": 21.18,
+          "pre_race_ev": -0.4807,
+          "ortho_score": -0.834,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -59780,6 +60176,32 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Extreme Choice / 外祖父 More Than Ready"
+          },
+          "live_win_prob": 0.0304,
+          "live_fair_odds": 32.85,
+          "live_ev": 0.7047,
+          "pre_race_win_prob": 0.0523,
+          "pre_race_fair_odds": 19.13,
+          "pre_race_ev": 1.9278,
+          "ortho_score": -0.561,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 56.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -60106,6 +60528,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 El Roca / 外祖父 High Chaparral"
+          },
+          "live_win_prob": 0.0338,
+          "live_fair_odds": 29.58,
+          "live_ev": -0.6889,
+          "pre_race_win_prob": 0.0507,
+          "pre_race_fair_odds": 19.73,
+          "pre_race_ev": -0.5338,
+          "ortho_score": 0.041,
+          "ortho_rank": 7,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -60535,6 +60976,25 @@
             "slow_score": 71.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Written Tycoon / 外祖父 Show A Heart"
+          },
+          "live_win_prob": 0.0574,
+          "live_fair_odds": 17.43,
+          "live_ev": -0.4377,
+          "pre_race_win_prob": 0.0483,
+          "pre_race_fair_odds": 20.69,
+          "pre_race_ev": -0.5263,
+          "ortho_score": -2.425,
+          "ortho_rank": 12,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -61142,59 +61602,7 @@
             "slow_score": 76.0,
             "detail": "11-04 走位 8-8-4（第4名），直路追越 4 駒",
             "tooltip": "走位結構：後列末段強衝（A 欄利末段強衝）；11-04 走位 8-8-4（第4名），直路追越 4 駒",
-            "recent_splits": [
-              {
-                "date": "2026-11-04",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 4,
-                "running_positions": [
-                  8,
-                  8,
-                  4
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
-              },
-              {
-                "date": "2026-10-14",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 10,
-                "running_positions": [
-                  9,
-                  8,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-09-23",
-                "venue": "跑馬地",
-                "distance_m": 1200,
-                "rank": 3,
-                "running_positions": [
-                  5,
-                  5,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -61213,6 +61621,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Too Darn Hot / 外祖父 Fastnet Rock"
+          },
+          "live_win_prob": 0.0729,
+          "live_fair_odds": 13.72,
+          "live_ev": -0.417,
+          "pre_race_win_prob": 0.12,
+          "pre_race_fair_odds": 8.33,
+          "pre_race_ev": -0.04,
+          "ortho_score": 0.497,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -61902,10 +62329,66 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Swiss Ace / 外祖父 Mossman"
+          },
+          "live_win_prob": 0.2449,
+          "live_fair_odds": 4.08,
+          "live_ev": 2.918,
+          "pre_race_win_prob": 0.1509,
+          "pre_race_fair_odds": 6.62,
+          "pre_race_ev": 1.4151,
+          "ortho_score": 0.798,
+          "ortho_rank": 3,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 16.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "高賠首選觀望",
+              "正值博",
+              "半冷純位"
+            ],
+            "label": "純位置 $30P",
+            "win_stake": 0,
+            "place_stake": 30,
+            "total_stake": 30,
+            "note": "15x+ 禁買獨贏・純位置止血"
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [
+          {
+            "code": "solo_lead",
+            "label": "單頭領放局",
+            "detail": "同場領放型馬僅 0 匹"
+          }
+        ],
+        "minefields": [
+          {
+            "code": "hv_inner_trap",
+            "label": "谷草內檔過熱警號",
+            "detail": "谷草短途 1–5 檔前領熱門易被過熱壓低回報"
+          },
+          {
+            "code": "c34_chaos",
+            "label": "三四班大混戰",
+            "detail": "第三班兼含2匹初出馬，亂度偏高宜謹慎觀望"
+          }
+        ],
+        "is_priority_tab": false,
+        "has_win_soft_spot": false,
+        "leader_count": 0,
+        "debut_count": 2,
+        "field_size": 12
+      }
     },
     {
       "race_no": 9,
@@ -62739,6 +63222,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Time Test / 外祖父 Nayef"
+          },
+          "live_win_prob": 0.1285,
+          "live_fair_odds": 7.78,
+          "live_ev": 0.0792,
+          "pre_race_win_prob": 0.137,
+          "pre_race_fair_odds": 7.3,
+          "pre_race_ev": 0.1511,
+          "ortho_score": 0.115,
+          "ortho_rank": 6,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -63435,6 +63937,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Super Seth / 外祖父 O'Reilly"
+          },
+          "live_win_prob": 0.1264,
+          "live_fair_odds": 7.91,
+          "live_ev": 0.5169,
+          "pre_race_win_prob": 0.0852,
+          "pre_race_fair_odds": 11.74,
+          "pre_race_ev": 0.0225,
+          "ortho_score": -0.025,
+          "ortho_rank": 7,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -64127,6 +64648,28 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Tivaci / 外祖父 Tiger Hill"
+          },
+          "live_win_prob": 0.1133,
+          "live_fair_odds": 8.82,
+          "live_ev": 0.5865,
+          "pre_race_win_prob": 0.1441,
+          "pre_race_fair_odds": 6.94,
+          "pre_race_ev": 1.0168,
+          "ortho_score": 1.296,
+          "ortho_rank": 2,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷高值博"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -64818,6 +65361,27 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Sacred Falls / 外祖父 Fastnet Rock"
+          },
+          "live_win_prob": 0.2176,
+          "live_fair_odds": 4.59,
+          "live_ev": -0.3688,
+          "pre_race_win_prob": 0.1962,
+          "pre_race_fair_odds": 5.1,
+          "pre_race_ev": -0.4311,
+          "ortho_score": -1.308,
+          "ortho_rank": 10,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [
+              "首選<6x"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -65524,6 +66088,24 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Galileo Gold / 外祖父 Acclamation"
+          },
+          "pre_race_win_prob": null,
+          "pre_race_fair_odds": null,
+          "pre_race_ev": null,
+          "live_win_prob": null,
+          "live_ev": null,
+          "ortho_score": null,
+          "ortho_rank": null,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -66216,25 +66798,6 @@
                 "last_200m_rank": 6,
                 "diff_vs_std_sec": -0.73,
                 "pattern": "late_surge"
-              },
-              {
-                "date": "2026-07-08",
-                "venue": "跑馬地",
-                "distance_m": 1800,
-                "rank": 3,
-                "running_positions": [
-                  10,
-                  11,
-                  11,
-                  11,
-                  3
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "late_surge"
               }
             ]
           },
@@ -66255,6 +66818,25 @@
             "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Too Darn Hot / 外祖父 Champs Elysees"
+          },
+          "live_win_prob": 0.0491,
+          "live_fair_odds": 20.39,
+          "live_ev": -0.3623,
+          "pre_race_win_prob": 0.0375,
+          "pre_race_fair_odds": 26.65,
+          "pre_race_ev": -0.5121,
+          "ortho_score": 0.359,
+          "ortho_rank": 5,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -66870,62 +67452,7 @@
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（A 欄利末段強衝）",
-            "recent_splits": [
-              {
-                "date": "2026-03-18",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 1,
-                "running_positions": [
-                  5,
-                  5,
-                  5,
-                  1
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-02-25",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 7,
-                "running_positions": [
-                  6,
-                  7,
-                  8,
-                  7
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-02-04",
-                "venue": "跑馬地",
-                "distance_m": 1650,
-                "rank": 6,
-                "running_positions": [
-                  10,
-                  10,
-                  9,
-                  6
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
-              }
-            ]
+            "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
@@ -66944,6 +67471,34 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Pierata / 外祖父 Redoute's Choice"
+          },
+          "live_win_prob": 0.0599,
+          "live_fair_odds": 16.7,
+          "live_ev": 0.0178,
+          "pre_race_win_prob": 0.0874,
+          "pre_race_fair_odds": 11.44,
+          "pre_race_ev": 0.4859,
+          "ortho_score": -0.851,
+          "ortho_rank": 8,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "半冷純位"
+            ],
+            "label": "純位置 $30P",
+            "win_stake": 0,
+            "place_stake": 30,
+            "total_stake": 30,
+            "note": "15x+ 禁買獨贏・純位置止血"
           }
         },
         {
@@ -67517,24 +68072,6 @@
                 "last_200m_rank": 4,
                 "diff_vs_std_sec": 0.09,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-01",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 10,
-                "running_positions": [
-                  9,
-                  9,
-                  9,
-                  10
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -67555,6 +68092,25 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Casino Prince / 外祖父 Camelot"
+          },
+          "live_win_prob": 0.1747,
+          "live_fair_odds": 5.72,
+          "live_ev": -0.3885,
+          "pre_race_win_prob": 0.0848,
+          "pre_race_fair_odds": 11.79,
+          "pre_race_ev": -0.7031,
+          "ortho_score": -1.129,
+          "ortho_rank": 9,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -68262,6 +68818,38 @@
             "slow_score": 58.0,
             "health_summary": "近180天獸醫紀錄（試閘0次未滿2次）：上仗賽後獸醫檢驗異常（出血／心律／不良於行）",
             "tooltip": "健康與血統：近180天獸醫紀錄（試閘0次未滿2次）：上仗賽後獸醫檢驗異常（出血／心律／不良於行）｜父系 Sweynesse / 外祖父 Magnus"
+          },
+          "live_win_prob": 0.074,
+          "live_fair_odds": 13.51,
+          "live_ev": -0.1858,
+          "pre_race_win_prob": 0.1396,
+          "pre_race_fair_odds": 7.16,
+          "pre_race_ev": 0.5356,
+          "ortho_score": 1.148,
+          "ortho_rank": 3,
+          "has_vet_red_90d": true,
+          "vet_red_90d_reasons": [
+            "上仗事件：不良於行",
+            "2026-11-11 不良於行"
+          ],
+          "risk_flags": [
+            {
+              "code": "vet_red_90d",
+              "label": "90日健康紅燈",
+              "severity": "danger",
+              "detail": "上仗事件：不良於行；2026-11-11 不良於行"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [
+              "正值博",
+              "半冷高值博"
+            ],
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "P1b 偏重位置配置"
           }
         },
         {
@@ -68958,6 +69546,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Zoustar / 外祖父 Not A Single Doubt"
+          },
+          "live_win_prob": 0.0286,
+          "live_fair_odds": 34.93,
+          "live_ev": -0.4847,
+          "pre_race_win_prob": 0.0378,
+          "pre_race_fair_odds": 26.49,
+          "pre_race_ev": -0.3204,
+          "ortho_score": -1.422,
+          "ortho_rank": 11,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 18.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -69534,24 +70148,6 @@
                 "last_200m_rank": 10,
                 "diff_vs_std_sec": 1.17,
                 "pattern": "steady_mid"
-              },
-              {
-                "date": "2026-10-01",
-                "venue": "沙田",
-                "distance_m": 1400,
-                "rank": 12,
-                "running_positions": [
-                  4,
-                  6,
-                  7,
-                  12
-                ],
-                "last_400m_sec": null,
-                "last_400m_rank": null,
-                "last_200m_sec": null,
-                "last_200m_rank": null,
-                "diff_vs_std_sec": null,
-                "pattern": "steady_mid"
               }
             ]
           },
@@ -69572,6 +70168,32 @@
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Snitzel / 外祖父 Zenno Rob Roy"
+          },
+          "live_win_prob": 0.0132,
+          "live_fair_odds": 75.52,
+          "live_ev": -0.1393,
+          "pre_race_win_prob": 0.0187,
+          "pre_race_fair_odds": 53.35,
+          "pre_race_ev": 0.2183,
+          "ortho_score": 0.42,
+          "ortho_rank": 4,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 65.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -70269,10 +70891,51 @@
             "slow_score": 94.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
             "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Dubawi / 外祖父 Galileo（血統利增程）"
+          },
+          "live_win_prob": 0.0146,
+          "live_fair_odds": 68.39,
+          "live_ev": -0.4152,
+          "pre_race_win_prob": 0.0316,
+          "pre_race_fair_odds": 31.6,
+          "pre_race_ev": 0.266,
+          "ortho_score": 1.397,
+          "ortho_rank": 1,
+          "has_vet_red_90d": false,
+          "vet_red_90d_reasons": [],
+          "risk_flags": [
+            {
+              "code": "longshot_no_win",
+              "label": "冷門獨贏禁區",
+              "severity": "rule",
+              "detail": "獨贏賠率 40.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+            }
+          ],
+          "p1b_staking": {
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         }
       ],
-      "post_time": ""
+      "post_time": "",
+      "race_tags": {
+        "soft_spots": [
+          {
+            "code": "solo_lead",
+            "label": "單頭領放局",
+            "detail": "同場領放型馬僅 1 匹"
+          }
+        ],
+        "minefields": [],
+        "is_priority_tab": true,
+        "has_win_soft_spot": false,
+        "leader_count": 1,
+        "debut_count": 0,
+        "field_size": 11
+      }
     }
   ]
 }

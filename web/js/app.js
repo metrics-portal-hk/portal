@@ -1,7 +1,7 @@
 /**
  * 香港賽馬賠率與值博率分析 WebApp 主控制器
  * 嚴格遵守前後端分離規範：僅透過 fetch 讀取 data/latest_raceday.json 與 data/index.json
- * P1–P3：無框頂部狀態列與時間旁 ↻ 重載、60 秒靜默輪詢、R0 全日焦點、單駒明細抽屜、開跑倒數與 T-5 呼吸燈
+ * P1–P3＋Linear_F：無框頂部狀態列與時間旁 ↻ 重載、60 秒靜默輪詢、純事前「全場焦點」、單駒明細抽屜、開跑倒數與 T-5 呼吸燈
  */
 
 import {
@@ -11,15 +11,15 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261211a";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211a";
-import { renderComparePanel } from "./compare_panel.js?v=20261211a";
-import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261211a";
-import { initManualFetchController } from "./manual_fetch.js?v=20261211a";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211b";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261211a";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211b";
-import { renderR0Overview } from "./overview_panel.js?v=20261211a";
+} from "./ev_engine.js?v=20261211c";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211c";
+import { renderComparePanel } from "./compare_panel.js?v=20261211c";
+import { computeRacedayReviewSummary, renderReviewPanel } from "./review_panel.js?v=20261211c";
+import { initManualFetchController } from "./manual_fetch.js?v=20261211c";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211c";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261211c";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211c";
+import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211c";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -55,7 +55,8 @@ const state = {
   indexData: null,
   dataset: null,
   currentFile: "../data/latest_raceday.json",
-  currentRaceNo: 1, // 0 = R0 全日焦點；1..N = 單場次
+  currentRaceNo: 1, // 0 = 全場焦點（純事前）；1..N = 單場次
+  focusFilter: "all",
   goingOverride: null,
   presetKey: loadInitialPresetKey(),
   useDynamicModule: Boolean(loadJsonStorage(STORAGE_KEYS.dynamicModule, false)),
@@ -447,31 +448,37 @@ function renderHeaderMeta() {
   }
 }
 
-function shortenRaceClass(raceClass) {
-  if (!raceClass) return "";
-  return String(raceClass)
-    .replace(/^第([一二三四五])班$/, "$1班")
-    .replace(/新馬賽/g, "新馬")
-    .replace(/國際一級賽/g, "G1")
-    .replace(/國際二級賽/g, "G2")
-    .replace(/國際三級賽/g, "G3");
+function shortenRaceClass(raceClass, ratingBand = "", raceName = "") {
+  const s = String(raceClass || "").trim();
+  if (s && s !== "讓賽") {
+    return s
+      .replace(/^第([一二三四五])班$/, "$1班")
+      .replace(/新馬賽/g, "新馬")
+      .replace(/國際一級賽/g, "G1")
+      .replace(/國際二級賽/g, "G2")
+      .replace(/國際三級賽/g, "G3")
+      .replace(/一級賽/g, "G1")
+      .replace(/二級賽/g, "G2")
+      .replace(/三級賽/g, "G3")
+      .replace(/四歲馬經典賽事/g, "經典")
+      .replace(/級際賽/g, "級際");
+  }
+  const b = String(ratingBand || "").trim();
+  if (b === "40-0") return "五班";
+  if (b === "60-40") return "四班";
+  if (b === "80-60") return "三班";
+  if (b === "100-80") return "二班";
+  if (b.includes("+")) return "一班";
+  if (/級賽|盃|錦標/.test(raceName) && !/讓賽/.test(raceName)) return "級際";
+  return b || "班際";
 }
 
 function detectRaceSignalDot(race) {
-  const weights = getActiveWeights();
-  const goingCat = race.going_category || "fast";
-  const evaluated = evaluateRace(race, weights, state.temperature, goingCat, state.useDynamicModule);
-  const active = evaluated.filter((x) => !x.horse.scratched);
-
-  const hasGold = active.some((x) => {
-    if (x.isLongshotValue || x.isStrongValue) return true;
-    const signals = x.horse.live_odds_module?.market_signals || [];
-    return signals.some((m) => m.kind === "smart_money" || m.kind === "steamer" || m.kind === "qin_stealth");
-  });
-  if (hasGold) return "gold";
-
-  const hasGreen = active.some((x) => x.isPositiveEv);
-  if (hasGreen) return "green";
+  const rTags = race?.race_tags;
+  if (rTags && typeof rTags.is_priority_tab === "boolean") {
+    if (!rTags.is_priority_tab) return null;
+    return rTags.has_win_soft_spot ? "gold" : "green";
+  }
   return null;
 }
 
@@ -496,16 +503,15 @@ function renderRaceTabs() {
   const races = state.dataset?.races || [];
   const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
 
-  const r0Active = state.currentRaceNo === 0 ? "active" : "";
-  const r0TabHtml = `
+  const focusActive = state.currentRaceNo === 0 ? "active" : "";
+  const focusTabHtml = `
     <button
       type="button"
-      class="race-tab race-tab-r0 ${r0Active}"
+      class="race-tab race-tab-focus ${focusActive}"
       data-race="0"
-      title="彙整可查看場次之模型首選、正值博及半冷焦點"
+      title="事前基本面參考｜採用清洗後 16 維 Linear_F 與 5 維正交共振（不計入臨場落飛）"
     >
-      <span class="race-tab-top">R0</span>
-      <span class="race-tab-sub">全日焦點</span>
+      <span class="race-tab-focus-label">全場焦點</span>
     </button>
   `;
 
@@ -531,16 +537,16 @@ function renderRaceTabs() {
       const sigTone = detectRaceSignalDot(r);
       const signalDotHtml =
         sigTone === "gold"
-          ? `<span class="tab-signal-dot sig-gold" title="本場具高值博／強烈落飛訊號"></span>`
+          ? `<span class="tab-signal-dot sig-gold" title="軟肋優先場次（結構優勢較高）"></span>`
           : sigTone === "green"
-            ? `<span class="tab-signal-dot sig-green" title="本場具正值博馬匹"></span>`
+            ? `<span class="tab-signal-dot sig-green" title="事前焦點（首選<6x 且無大混戰地雷）"></span>`
             : "";
 
       const statusDotHtml = r.is_finished
         ? `<span class="tab-status-dot fin" title="已完賽"></span>`
         : `<span class="tab-status-dot wait" title="待開跑"></span>`;
 
-      const shortCls = shortenRaceClass(r.race_class);
+      const shortCls = shortenRaceClass(r.race_class, r.rating_band, r.race_name);
       return `
         <button
           type="button"
@@ -556,7 +562,7 @@ function renderRaceTabs() {
     })
     .join("");
 
-  tabsEl.innerHTML = r0TabHtml + raceTabsHtml;
+  tabsEl.innerHTML = focusTabHtml + raceTabsHtml;
 
   tabsEl.querySelectorAll(".race-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -717,29 +723,16 @@ function renderAllForCurrentRace() {
   if (!state.dataset) return;
   const rd = state.dataset.raceday;
 
-  // R0 全日焦點總覽分支
+  // 全場焦點（純事前）總覽分支
   if (state.currentRaceNo === 0) {
     toggleR0LayoutVisibility(true);
     const r0El = document.getElementById("r0OverviewSection");
-    renderR0Overview(r0El, {
+    renderPreRaceFocusOverview(r0El, {
       dataset: state.dataset,
-      presetKey: state.presetKey,
-      useDynamicModule: state.useDynamicModule,
-      temperature: state.temperature,
+      focusFilter: state.focusFilter,
       caps: state.caps,
-      onSelectPreset: (nextKey) => {
-        if (nextKey === state.presetKey) return;
-        state.presetKey = nextKey;
-        saveJsonStorage(STORAGE_KEYS.preset, state.presetKey);
-        renderWeightsPanel();
-        renderRaceTabs();
-        renderAllForCurrentRace();
-      },
-      onToggleDynamic: (enabled) => {
-        state.useDynamicModule = Boolean(enabled);
-        saveJsonStorage(STORAGE_KEYS.dynamicModule, state.useDynamicModule);
-        renderWeightsPanel();
-        renderRaceTabs();
+      onChangeFocusFilter: (nextFilter) => {
+        state.focusFilter = nextFilter || "all";
         renderAllForCurrentRace();
       },
       onSelectHorse: (raceNo, saddleNo) => {

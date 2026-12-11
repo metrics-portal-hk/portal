@@ -6,6 +6,15 @@ import unittest
 from datetime import date, datetime
 from pathlib import Path
 
+from analyzer.data_sanitizer import (
+    extract_incident_signals,
+    infer_race_class,
+    is_valid_sectional,
+    rescue_dead_heat_rank,
+    sanitize_going_category,
+    sanitize_race_data,
+)
+from analyzer.linear_f_engine import apply_linear_f_and_tags_to_race, load_linear_f_model
 from scraper.analytics.connections_analyzer import (
     analyze_connections,
     analyze_rail_and_layoff,
@@ -669,6 +678,130 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertFalse(rl_ok["is_narrow_inner_draw"])
         self.assertFalse(rl_ok["is_long_layoff_warn"])
         self.assertIsNone(rl_ok["layoff_badge"])
+
+    def test_data_sanitizer_4_rules_and_class_inference(self) -> None:
+        # 1. 平頭馬名次補救
+        dh_horse = {"saddle_no": 2, "scratched": False, "rank": None, "rank_text": "2 平頭馬"}
+        self.assertTrue(rescue_dead_heat_rank(dh_horse))
+        self.assertEqual(dh_horse["rank"], 2)
+        self.assertTrue(dh_horse["is_dead_heat"])
+
+        # 2. 物理異常分段過濾
+        self.assertFalse(is_valid_sectional({"last_400m_sec": 20.80, "last_200m_sec": 14.09}))  # 中段 6.71s < 9.5
+        self.assertFalse(is_valid_sectional({"last_400m_sec": 23.10, "last_200m_sec": 11.40, "last_400m_rank": 2}, beaten_lengths=18.0))
+        self.assertTrue(is_valid_sectional({"last_400m_sec": 23.10, "last_200m_sec": 11.40, "last_400m_rank": 2}, beaten_lengths=1.5))
+
+        # 3. 全天候泥地封地 -> slow
+        self.assertEqual(sanitize_going_category("全天候", "濕慢地(封地)", "fast"), "slow")
+        self.assertEqual(sanitize_going_category("草地", "好地", "fast"), "fast")
+
+        # 4. incident_text 90日紅燈 & 真實班次推斷
+        self.assertEqual(infer_race_class("讓賽", "40-0", "禮頓讓賽"), "第五班")
+        self.assertEqual(infer_race_class("讓賽", "100-80", "黃泥涌讓賽"), "第二班")
+        sig = extract_incident_signals(
+            {
+                "last_run_incident": {"prev_run_date": "2026-11-20", "incident_text": "沒有遮擋下走外疊，賽後發現氣管內有很多血。"},
+                "recent_runs": [{"date": "2026-11-20", "beaten_lengths": 2.0, "incident_text": "沒有遮擋下走外疊，賽後發現氣管內有很多血。"}],
+                "running_sectional": {"recent_splits": [{"date": "2026-11-20", "last_400m_rank": 3}]},
+            },
+            race_date_iso="2026-12-09",
+        )
+        self.assertTrue(sig["is_unlucky_last"])
+        self.assertTrue(sig["has_vet_red_90d"])
+
+    def test_linear_f_standalone_pre_race_and_p1b_rules(self) -> None:
+        cfg = load_linear_f_model()
+        race = {
+            "race_no": 4,
+            "race_name": "測試第四班讓賽",
+            "race_class": "讓賽",
+            "rating_band": "60-40",
+            "distance_m": 1200,
+            "surface": "草地",
+            "rail_code": "B",
+            "going": "好地",
+            "going_category": "fast",
+            "horses": [
+                {
+                    "saddle_no": 1, "horse_name": "內檔大熱", "draw": 2, "weight_lb": 132, "jockey": "潘頓", "trainer": "蔡約翰",
+                    "scratched": False, "win_odds": 3.0, "running_style": {"code": "leader", "early_position_pct": 0.15},
+                    "recent_runs": [{"date": "2026-11-20", "rank": 2, "field_size": 12, "beaten_lengths": 0.5, "running_positions": [1, 1, 2], "surface": "草地", "distance_m": 1200, "going_category": "fast", "race_class": "第四班", "weight_lb": 130}],
+                    "model_features": {"rating_score": 72, "form_score": 74, "running_sectional_fast_score": 68, "vet_pedigree_fast_score": 76, "going_fast_score": 70, "pace_matrix_fast_going_score": 70, "trackwork_score": 65, "draw_distance_score": 70},
+                    "live_odds_module": {"module_score": 50.0},
+                },
+                {
+                    "saddle_no": 2, "horse_name": "半冷純位馬", "draw": 7, "weight_lb": 118, "jockey": "艾道拿", "trainer": "鄭俊偉",
+                    "scratched": False, "win_odds": 18.0, "running_style": {"code": "closer", "early_position_pct": 0.78},
+                    "recent_runs": [{"date": "2026-11-20", "rank": 4, "field_size": 12, "beaten_lengths": 1.8, "running_positions": [10, 9, 4], "surface": "草地", "distance_m": 1200, "going_category": "fast", "race_class": "第三班", "weight_lb": 125}],
+                    "last_run_incident": {"prev_run_date": "2026-11-20", "incident_text": "直路受困未能望空"},
+                    "model_features": {"rating_score": 65, "form_score": 66, "running_sectional_fast_score": 72, "vet_pedigree_fast_score": 76, "going_fast_score": 68, "pace_matrix_fast_going_score": 66, "trackwork_score": 60, "draw_distance_score": 62},
+                    "live_odds_module": {"module_score": 50.0},
+                },
+                {
+                    "saddle_no": 3, "horse_name": "副車一", "draw": 9, "weight_lb": 125, "jockey": "田泰安", "trainer": "呂健威",
+                    "scratched": False, "win_odds": 9.0, "running_style": {"code": "midfield", "early_position_pct": 0.55},
+                    "recent_runs": [{"date": "2026-11-18", "rank": 6, "field_size": 12, "beaten_lengths": 4.2, "running_positions": [7, 7, 6], "surface": "草地", "distance_m": 1200, "going_category": "fast", "race_class": "第四班", "weight_lb": 125}],
+                    "model_features": {"rating_score": 52, "form_score": 52, "running_sectional_fast_score": 52, "vet_pedigree_fast_score": 76, "going_fast_score": 52, "pace_matrix_fast_going_score": 52, "trackwork_score": 52, "draw_distance_score": 52},
+                    "live_odds_module": {"module_score": 88.0},
+                },
+                {
+                    "saddle_no": 4, "horse_name": "副車二", "draw": 10, "weight_lb": 122, "jockey": "希威森", "trainer": "伍鵬志",
+                    "scratched": False, "win_odds": 25.0, "running_style": {"code": "midfield", "early_position_pct": 0.60},
+                    "recent_runs": [{"date": "2026-11-18", "rank": 8, "field_size": 12, "beaten_lengths": 6.0, "running_positions": [8, 8, 8], "surface": "草地", "distance_m": 1200, "going_category": "fast", "race_class": "第四班", "weight_lb": 122}],
+                    "model_features": {"rating_score": 48, "form_score": 48, "running_sectional_fast_score": 48, "vet_pedigree_fast_score": 76, "going_fast_score": 48, "pace_matrix_fast_going_score": 48, "trackwork_score": 48, "draw_distance_score": 48},
+                    "live_odds_module": {"module_score": 50.0},
+                },
+                {
+                    "saddle_no": 5, "horse_name": "副車三", "draw": 11, "weight_lb": 121, "jockey": "周俊樂", "trainer": "沈集成",
+                    "scratched": False, "win_odds": 38.0, "running_style": {"code": "closer", "early_position_pct": 0.85},
+                    "recent_runs": [{"date": "2026-11-18", "rank": 10, "field_size": 12, "beaten_lengths": 8.0, "running_positions": [11, 11, 10], "surface": "草地", "distance_m": 1200, "going_category": "fast", "race_class": "第四班", "weight_lb": 121}],
+                    "model_features": {"rating_score": 45, "form_score": 45, "running_sectional_fast_score": 45, "vet_pedigree_fast_score": 76, "going_fast_score": 45, "pace_matrix_fast_going_score": 45, "trackwork_score": 45, "draw_distance_score": 45},
+                    "live_odds_module": {"module_score": 50.0},
+                },
+                {
+                    "saddle_no": 6, "horse_name": "副車四", "draw": 12, "weight_lb": 120, "jockey": "楊明綸", "trainer": "丁冠豪",
+                    "scratched": False, "win_odds": 42.0, "running_style": {"code": "closer", "early_position_pct": 0.88},
+                    "recent_runs": [{"date": "2026-11-18", "rank": 11, "field_size": 12, "beaten_lengths": 9.0, "running_positions": [12, 12, 11], "surface": "草地", "distance_m": 1200, "going_category": "fast", "race_class": "第四班", "weight_lb": 120}],
+                    "model_features": {"rating_score": 44, "form_score": 44, "running_sectional_fast_score": 44, "vet_pedigree_fast_score": 76, "going_fast_score": 44, "pace_matrix_fast_going_score": 44, "trackwork_score": 44, "draw_distance_score": 44},
+                    "live_odds_module": {"module_score": 50.0},
+                },
+                {
+                    "saddle_no": 7, "horse_name": "副車五", "draw": 6, "weight_lb": 123, "jockey": "賀銘年", "trainer": "徐雨石",
+                    "scratched": False, "win_odds": 32.0, "running_style": {"code": "midfield", "early_position_pct": 0.55},
+                    "recent_runs": [{"date": "2026-11-18", "rank": 9, "field_size": 12, "beaten_lengths": 7.0, "running_positions": [9, 9, 9], "surface": "草地", "distance_m": 1200, "going_category": "fast", "race_class": "第四班", "weight_lb": 123}],
+                    "model_features": {"rating_score": 46, "form_score": 46, "running_sectional_fast_score": 46, "vet_pedigree_fast_score": 76, "going_fast_score": 46, "pace_matrix_fast_going_score": 46, "trackwork_score": 46, "draw_distance_score": 46},
+                    "live_odds_module": {"module_score": 50.0},
+                },
+            ],
+        }
+        sanitize_race_data(race, "2026-12-09")
+        apply_linear_f_and_tags_to_race(race, rd_date="2026-12-09", venue_code="HV", model_cfg=cfg)
+        self.assertEqual(race["race_class"], "第四班")
+        total_pre = sum(h["pre_race_win_prob"] for h in race["horses"])
+        self.assertAlmostEqual(total_pre, 1.0, places=3)
+
+        # 驗證 7 匹場 18x 馬匹強制純位置 $30P（win_stake == 0）、谷草短途內檔前置大熱觸發過熱警號
+        h1_flags = [f["code"] for f in race["horses"][0]["risk_flags"]]
+        self.assertIn("hv_inner_trap", h1_flags)
+        p1b_h2 = race["horses"][1]["p1b_staking"]
+        self.assertEqual(p1b_h2["win_stake"], 0)
+        self.assertEqual(p1b_h2["place_stake"], 30)
+        self.assertEqual(p1b_h2["label"], "純位置 $30P")
+
+        # 驗證 <=6 匹少馬場自動將位置轉純獨贏
+        small_race = dict(race, horses=[dict(h) for h in race["horses"][:5]])
+        apply_linear_f_and_tags_to_race(small_race, rd_date="2026-12-09", venue_code="HV", model_cfg=cfg)
+        self.assertTrue(any(m["code"] == "small_place_2" for m in small_race["race_tags"]["minefields"]))
+        self.assertEqual(small_race["horses"][1]["p1b_staking"]["place_stake"], 0)
+        self.assertGreater(small_race["horses"][1]["p1b_staking"]["win_stake"], 0)
+
+        # 驗證修改 live_odds_module 分數絕不改變 pre_race_win_prob，但會改變 live_win_prob
+        pre_before = [h["pre_race_win_prob"] for h in race["horses"]]
+        live_before = [h["live_win_prob"] for h in race["horses"]]
+        race["horses"][2]["live_odds_module"]["module_score"] = 20.0
+        apply_linear_f_and_tags_to_race(race, rd_date="2026-12-09", venue_code="HV", model_cfg=cfg)
+        self.assertEqual([h["pre_race_win_prob"] for h in race["horses"]], pre_before)
+        self.assertNotEqual([h["live_win_prob"] for h in race["horses"]], live_before)
 
 
 if __name__ == "__main__":

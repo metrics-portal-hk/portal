@@ -8,6 +8,7 @@ from typing import Any, Optional
 
 from bs4 import BeautifulSoup
 
+from analyzer.data_sanitizer import RE_DEAD_HEAT_RANK
 from scraper.config import LOCAL_RESULTS_URL
 from scraper.http_client import HKJCClient
 from scraper.parsers.horse_parser import parse_beaten_lengths
@@ -99,7 +100,9 @@ def parse_local_results_html(
         if len(cells) < 8:
             continue
         rank_raw = get_col(cells, "名次")
-        rank = _parse_int(rank_raw) if re.match(r"^\d+(\s*平頭)?$", rank_raw.strip()) else None
+        m_dh = RE_DEAD_HEAT_RANK.match(rank_raw.strip())
+        rank = int(m_dh.group(1)) if m_dh else None
+        is_dead_heat = bool(m_dh and "平頭" in rank_raw)
         saddle_no = _parse_int(get_col(cells, "馬號"))
         if saddle_no is None:
             continue
@@ -115,6 +118,7 @@ def parse_local_results_html(
         entry = {
             "rank": rank,
             "rank_text": rank_raw,
+            "is_dead_heat": is_dead_heat,
             "saddle_no": saddle_no,
             "horse_name": horse_name,
             "jockey": jockey,

@@ -63,7 +63,8 @@ td.col-odds,
 td.col-ev,
 .kpi-value,
 .race-table,
-.r0-table,
+.focus-table,
+.focus-summary-strip,
 .review-section,
 .compare-section,
 .bet-tracker-section,
@@ -408,10 +409,25 @@ td.col-ev,
   gap: 1px;
 }
 
-.race-tab-r0 {
-  min-width: 76px;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  margin-right: 2px;
+.race-tab-focus {
+  min-width: 82px;
+  justify-content: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  margin-right: 4px;
+  padding: 6px 14px;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+}
+
+.race-tab-focus-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.race-tab-focus.active {
+  border-bottom-color: var(--gold);
+  background: rgba(212, 175, 55, 0.16);
 }
 
 .race-tab:hover {
@@ -1930,74 +1946,164 @@ td.col-ev,
   animation: rowJumpFlash 1.5s ease-out;
 }
 
-/* R0 全日焦點總覽區塊 */
+/* 全場焦點（純事前基本面參考）區塊 */
 .r0-section {
   overflow: hidden;
 }
 
-.r0-header {
+.focus-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: #F0F6FC;
+  border-bottom: 1px solid #D6E4F0;
+  color: var(--navy);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.focus-banner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-dark);
+  flex-shrink: 0;
+}
+
+.focus-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+  background: #FFFFFF;
+}
+
+.focus-stat-cell {
+  padding: 10px 16px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.focus-stat-cell:last-child {
+  border-right: none;
+}
+
+.focus-stat-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.focus-stat-val {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.focus-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 12px 16px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
 
-.r0-title-wrap h2 {
-  margin: 0;
-  font-size: 16.5px;
-  color: var(--navy);
-}
-
-.r0-meta {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.r0-controls {
+.focus-title-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.r0-table {
-  min-width: 720px;
-}
-
-.r0-row {
-  cursor: pointer;
-}
-
-.r0-race-pill {
+.focus-title-meta h2 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
   color: var(--navy);
-  font-size: 13px;
 }
 
-.r0-dist-sub {
-  display: block;
-  font-size: 11px;
+.focus-meta-sub {
+  font-size: 12px;
   color: var(--text-muted);
 }
 
-.r0-horse-cell {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.focus-table {
+  min-width: 820px;
 }
 
-.r0-strat-wrap {
+.focus-row {
+  cursor: pointer;
+}
+
+.focus-race-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.focus-race-pill {
+  color: var(--navy);
+  font-size: 12.5px;
+}
+
+.focus-race-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.focus-horse-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.focus-horse-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.focus-tags-stack {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
 }
 
-.r0-strat-chip {
+.env-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.env-soft {
+  background: #EFF6FF;
+  color: #1E40AF;
+  border: 1px solid #BFDBFE;
+}
+
+.env-mine {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.qb-env-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.focus-role-chip {
   font-size: 11px;
   font-weight: 700;
   padding: 1px 6px;
@@ -2005,11 +2111,66 @@ td.col-ev,
   white-space: nowrap;
 }
 
-.r0-strat-pos { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
-.r0-strat-ls { background: var(--gold-bg); color: var(--gold-text); border: 1px solid var(--gold); }
-.r0-strat-model { background: var(--accent-bg); color: var(--navy); border: 1px solid #BFDBFE; }
+.focus-role-top1 { background: #E6F0FA; color: var(--navy); border: 1px solid #93C5FD; }
+.focus-role-ortho { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.focus-role-ls { background: var(--gold-bg); color: var(--gold-text); border: 1px solid var(--gold); }
+.focus-role-ev { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.focus-role-watch { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
 
-.r0-lock-notice {
+.focus-ev-sub {
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+.p1b-stake-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.p1b-stake-badge.stake-core {
+  background: #EFF6FF;
+  color: var(--navy);
+  border: 1px solid #BFDBFE;
+}
+
+.p1b-stake-badge.stake-place-only {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+}
+
+.p1b-stake-badge.stake-watch {
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px solid #CBD5E1;
+}
+
+.focus-sub-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.sig-danger {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+  font-weight: 700;
+}
+
+.sig-warn {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  font-weight: 600;
+}
+
+.focus-lock-notice {
   padding: 10px 16px;
   background: #F8FAFC;
   border-top: 1px solid var(--border);
@@ -2826,71 +2987,97 @@ td.col-ev,
     flex-shrink: 0;
   }
 
-  .race-table:not(.r0-table) {
+  .race-table:not(.focus-table) {
     min-width: 0 !important;
     width: 100%;
   }
 
-  .race-table:not(.r0-table) th,
-  .race-table:not(.r0-table) td {
+  .race-table:not(.focus-table) th,
+  .race-table:not(.focus-table) td {
     padding: 6px 4px;
     font-size: 11.5px;
   }
 
-  .race-table:not(.r0-table) th.sticky-col-horse,
-  .race-table:not(.r0-table) td.sticky-col-horse {
+  .focus-summary-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .focus-stat-cell {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .focus-table {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  .focus-table th,
+  .focus-table td {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+
+  .focus-horse-cell .saddle-badge {
+    width: 21px;
+    height: 21px;
+    font-size: 10.5px;
+  }
+
+  .race-table:not(.focus-table) th.sticky-col-horse,
+  .race-table:not(.focus-table) td.sticky-col-horse {
     left: 0 !important;
     min-width: 96px;
     max-width: 118px;
   }
 
-  .race-table:not(.r0-table) .cell-horse .signal-tags-row {
+  .race-table:not(.focus-table) .cell-horse .signal-tags-row {
     display: none;
   }
 
-  .race-table:not(.r0-table) .horse-name-line {
+  .race-table:not(.focus-table) .horse-name-line {
     font-size: 12px;
     gap: 3px;
   }
 
-  .race-table:not(.r0-table) .horse-sub-line {
+  .race-table:not(.focus-table) .horse-sub-line {
     font-size: 10.5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .race-table:not(.r0-table) .col-odds {
+  .race-table:not(.focus-table) .col-odds {
     width: auto;
   }
 
-  .race-table:not(.r0-table) .odds-sparkline {
+  .race-table:not(.focus-table) .odds-sparkline {
     width: 30px;
     height: 13px;
   }
 
-  .race-table:not(.r0-table) .odds-win-val {
+  .race-table:not(.focus-table) .odds-win-val {
     font-size: 13px;
   }
 
-  .race-table:not(.r0-table) .col-ev {
+  .race-table:not(.focus-table) .col-ev {
     width: auto;
   }
 
-  .race-table:not(.r0-table) .ev-value {
+  .race-table:not(.focus-table) .ev-value {
     font-size: 12px;
   }
 
-  .race-table:not(.r0-table) .ev-delta-line {
+  .race-table:not(.focus-table) .ev-delta-line {
     font-size: 9.5px;
     white-space: normal;
   }
 
-  .race-table:not(.r0-table) .ev-sub {
+  .race-table:not(.focus-table) .ev-sub {
     display: none;
   }
 
-  .race-table:not(.r0-table) .prob-bar-bg {
+  .race-table:not(.focus-table) .prob-bar-bg {
     width: 38px;
   }
 
@@ -2901,7 +3088,7 @@ td.col-ev,
     max-width: 78px;
   }
 
-  .race-table:not(.r0-table) .horse-detail-row > td {
+  .race-table:not(.focus-table) .horse-detail-row > td {
     padding: 8px 6px;
   }
 
