@@ -9,7 +9,7 @@ import {
   DEFAULT_WEIGHTS,
   WEIGHT_DEFINITIONS,
   extractActiveFeatureScores,
-} from "./ev_engine.js?v=20261211d";
+} from "./ev_engine.js?v=20261211e";
 
 export function escapeHtml(str) {
   return String(str ?? "")

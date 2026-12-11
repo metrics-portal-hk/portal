@@ -7,7 +7,7 @@
  * - 少馬只派2位（出賽馬匹 <= 6 匹）：所有位置注碼自動轉為純獨贏
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261211d";
+import { evaluateRace } from "./ev_engine.js?v=20261211e";
 
 const UNIT_STAKE = 10; // 香港賽馬會每注 $10 基本單位
 const LONGSHOT_BUDGET_CAP = 120;

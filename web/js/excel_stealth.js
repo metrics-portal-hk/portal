@@ -7,7 +7,7 @@
  * - 頂部工具列內嵌「↻」重載圖示（所有角色皆可使用）
  */
 
-import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211d";
+import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211e";
 
 const STEALTH_STORAGE_KEY = "hkjc_excel_stealth_v1";
 const NORMAL_PAGE_TITLE = "香港賽馬賠率與值博率分析儀表板 | HKJC Analytics";

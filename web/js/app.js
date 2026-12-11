@@ -11,19 +11,19 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261211d";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211d";
-import { renderComparePanel } from "./compare_panel.js?v=20261211d";
+} from "./ev_engine.js?v=20261211e";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211e";
+import { renderComparePanel } from "./compare_panel.js?v=20261211e";
 import {
   computeRacedayReviewSummary,
   evaluateModelTopPickBet,
   renderReviewPanel,
-} from "./review_panel.js?v=20261211d";
-import { initManualFetchController } from "./manual_fetch.js?v=20261211d";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211d";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261211d";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211d";
-import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211d";
+} from "./review_panel.js?v=20261211e";
+import { initManualFetchController } from "./manual_fetch.js?v=20261211e";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211e";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261211e";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211e";
+import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211e";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",

@@ -893,6 +893,16 @@ body.excel-stealth .focus-stat-cell {
   border-color: #D4D4D4 !important;
 }
 
+body.excel-stealth .focus-stat-label,
+body.excel-stealth .focus-filter-pill {
+  white-space: nowrap;
+}
+
+body.excel-stealth #focusTable th.col-focus-env {
+  min-width: 132px;
+  white-space: nowrap;
+}
+
 body.excel-stealth .focus-stat-val,
 body.excel-stealth .focus-title-meta h2 {
   color: #217346 !important;

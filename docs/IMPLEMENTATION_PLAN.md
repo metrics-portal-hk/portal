@@ -33,7 +33,7 @@ flowchart TD
 - **前後端職責邊界**：
   - `analyzer/`（共用資料清洗與 16 維 `Linear_F` 事前引擎）：
     - [analyzer/data_sanitizer.py](../analyzer/data_sanitizer.py)：由 `scraper/` 與 `analyzer/` 共用之 Data Sanitizer，執行平頭馬名次補救、物理異常分段剔除、全天候泥地「封／濕／慢／軟」校正、`incident_text` 90 日紅燈／上仗受阻擷取及真實班次推斷（消除籠統「讓賽」誤標）。
-    - [analyzer/linear_f_engine.py](../analyzer/linear_f_engine.py) ＋ 靜態設定檔 [analyzer/linear_f_model.json](../analyzer/linear_f_model.json)：經三季清洗快取離線擬合後固化係數與先驗表，線上推論零外部大型快取依賴，直接輸出嚴格分離的 `pre_race_win_prob` / `pre_race_ev`（純事前）、`live_win_prob` / `live_ev`（30% 臨場追蹤）、5 維正交共振 `ortho_score`、場次軟肋／地雷標記 `race_tags` 及 `P1b` 止血注碼建議。
+    - [analyzer/linear_f_engine.py](../analyzer/linear_f_engine.py) ＋ 靜態設定檔 [analyzer/linear_f_model.json](../analyzer/linear_f_model.json)：經三季清洗快取離線擬合後固化係數與先驗表，線上推論零外部大型快取依賴，直接輸出嚴格分離的 `pre_race_win_prob` / `pre_race_ev`（純事前）、`live_win_prob` / `live_ev`（30% 臨場追蹤）、5 維正交共振 `ortho_score`、高勝算環境／地雷標記 `race_tags` 及 `P1b` 止血注碼建議。
   - `scraper/`（爬蟲與特徵工程）：負責任務偵測、排位表、馬匹過往賽績、試閘快跳、傷患獸醫、分段時間、競賽事件及官方 `WIN`／`PLA`／`QIN`／`QPL` 彩池賠率與賽果派彩抓取，呼叫 `analyzer/` 清洗並計算兩組機率、場次標籤與止血注碼，最終寫出 `data/history/YYYY-MM-DD.json`、`data/index.json` 與 `data/latest_raceday.json`。
   - `web/`（前端分析介面）：不執行任何爬蟲網路抓取，僅載入上述 JSON，提供純事前「**全場焦點**」（完全鎖定 `pre_race_*`，不受單場臨場落飛開關影響）以及單場（`R1–RN`）即時切換 3 組恆常權重模式、場地模擬與 30% 臨場落飛追蹤，並支援 60 秒背景靜默更新、時間旁 `↻` 重載及 `P1b` 賽後覆盤結算。
   - [server.py](../server.py)（本地伺服器）：繼承 `SimpleHTTPRequestHandler`（對 `/data/` 與 `/api/` 回傳 `Cache-Control: no-store`），並透過 `FetchJobManager` 提供背景單任務執行 `POST /api/fetch`（支援 `odds-only`、`results-only`、`full`）與 `GET /api/fetch/status`。
@@ -345,11 +345,11 @@ flowchart TD
   - `live_win_prob` / `live_fair_odds` / `live_ev`：8 維實戰優選融合 30% 臨場落飛模組（$\tau = 6.5$），供單場 `R1–RN` 切換臨場追蹤使用。
 - **5 維市場低估正交共振分（`ortho_score`）**：依實證固定比例合成 `f_pace_style_fit` (`35%`)、`f_rail_draw_bias` (`25%`)、`f_weight_relief` (`15%`)、`f_unlucky_last` (`15%`)、`f_class_drop` (`10%`) 並作同場標準化（排除含 `has_vet_red_90d` 紅燈馬匹）。
 
-### 4.3 場次軟肋／地雷標記與 `P1b` 止血注碼規格
+### 4.3 高勝算環境／地雷標記與 `P1b` 止血注碼規格
 
-- **場次環境軟肋（`race_tags.soft_spots`，事前可知）**：`一二班高班局`（一／二班／級際賽）、`少馬清晰局`（`7–10` 匹）、`泥地結構局`（全天候）、`單頭領放局`（領放馬 $\le 2$ 匹）、`五班連贏觀察`（第五班僅觀察連贏結構）。
+- **高勝算環境（`race_tags.soft_spots`，事前可知）**：`一二班高班局`（一／二班／級際賽）、`少馬清晰局`（`7–10` 匹）、`泥地結構局`（全天候）、`單頭領放局`（領放馬 $\le 2$ 匹）、`五班連贏觀察`（第五班僅觀察連贏結構）。
 - **場次與單駒地雷（`race_tags.minefields` & `risk_flags`）**：`谷草內檔過熱警號`（跑馬地 `1000–1200m` 排 `1–5` 檔前置前 3 熱門）、`冷門獨贏禁區`（`>= 15.0x` 禁用獨贏）、`三四班大混戰`（第三／四班且 `>= 13` 匹或初出馬 `>= 2` 匹）、`少馬只派2位`（`<= 6` 匹時位置轉純獨贏）、`90日健康紅燈`。
-- **場次分頁訊號燈降噪**：分頁右上角提示點只於「非大混戰地雷」且具備高結構軟肋（高班／少馬／泥地）或「事前首選 `<6.0x` 無地雷旗標」之精選回合亮起，徹底解決過去 9/9 全亮雜訊。
+- **場次分頁訊號燈（單一綠點）**：僅於該場當前「模型首選」符合 `P1b` 實際投注門檻（`odds < 6.0` 且總建議注碼 `> 0`）時於分頁右上角亮單一綠點，並隨權重預設、30% 臨場落飛開關與場地模擬即時同步；`preview` 訪客第 3 場起維持 🔒 且零標記。
 
 依據 [web/js/ev_engine.js](../web/js/ev_engine.js)、[analyzer/linear_f_engine.py](../analyzer/linear_f_engine.py) 及 [web/js/review_panel.js](../web/js/review_panel.js)，所有值博率（EV）策略皆須通過基礎雜訊過濾門檻：
 - **基礎有效門檻**：`win_prob >= 8.0%`（`EV_MIN_WIN_PROB = 0.08`）且 `win_odds <= 35.0`（`EV_MAX_ODDS = 35.0`）。
@@ -471,7 +471,7 @@ flowchart TD
 - **體積控管**：採緊湊 JSON ＋ `gzip`（`compresslevel=6`）壓縮，單個已對賬賽馬日僅約 **30–250 KB**，不影響網站載入亦不膨脹倉庫體積。
 
 ### 8.2 核心腳本與 4 種執行模式（[scripts/live_data_archiver.py](../scripts/live_data_archiver.py)）
-1. `--mode pre_race`：鎖定賽前排位完整狀態（包含精準評分、負磅、減磅、排位體重與變化、配備歷史、透過 `btresult` 補齊之近 90 日試閘真實名次與總匹數、近期獸醫與喘鳴紀錄、預期跑法、以及封存無未來函數之事前 `Linear_F` 勝率、`ortho_score` 與軟肋／地雷標籤），並寫入首筆開盤全盤口快照。
+1. `--mode pre_race`：鎖定賽前排位完整狀態（包含精準評分、負磅、減磅、排位體重與變化、配備歷史、透過 `btresult` 補齊之近 90 日試閘真實名次與總匹數、近期獸醫與喘鳴紀錄、預期跑法、以及封存無未來函數之事前 `Linear_F` 勝率、`ortho_score` 與高勝算環境／地雷標籤），並寫入首筆開盤全盤口快照。
 2. `--mode live_window --max-minutes 13`（防 Cron 延遲滑動輪詢器）：
    - 嚴格僅於香港本地賽馬日執行；透過 `decide_live_window_cadence` 依各場距離預計開跑分鐘數動態調整頻率：
      * `-2.0 <= mins_to_post <= +6.0`（T-5 黃金急跌區）：每 **30 秒** 錄製一筆全盤口快照（`WIN`／`PLA` 全場每駒位置賠率／`QIN`／`QPL` 兩兩矩陣 ＋ 四池投注總額 ＋ 場地掛牌與退出馬號）。

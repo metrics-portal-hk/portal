@@ -1,4 +1,4 @@
-"""16 維 Z-Score Linear_F 事前量化評分引擎、5 維正交共振（ortho_score）、P1b 止血注碼與場次軟肋／地雷標記。
+"""16 維 Z-Score Linear_F 事前量化評分引擎、5 維正交共振（ortho_score）、P1b 止血注碼與場次高勝算環境／地雷標記。
 
 設計原則：
 1. 線上推論 100% 獨立讀取靜態設定檔 `analyzer/linear_f_model.json`，完全不依賴 `data/backtest_3seasons_cache/` 或 `scripts/`。
@@ -244,7 +244,7 @@ def apply_linear_f_and_tags_to_race(
     venue_code: str = "ST",
     model_cfg: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
-    """對單場賽事執行 16 維 Linear_F 事前推論、ortho_score、場次軟肋／地雷標記與 P1b 注碼建議。"""
+    """對單場賽事執行 16 維 Linear_F 事前推論、ortho_score、場次高勝算環境／地雷標記與 P1b 注碼建議。"""
     cfg = model_cfg or load_linear_f_model()
     priors = cfg.get("priors") or {}
     theta_map = cfg.get("theta_map") or {}
@@ -547,7 +547,7 @@ def apply_linear_f_and_tags_to_race(
 
         h["risk_flags"] = risk_flags
 
-    # 場次環境軟肋標籤與地雷標籤（100% 事前可知）
+    # 場次高勝算環境標籤與地雷標籤（100% 事前可知）
     soft_spots: list[dict[str, str]] = []
     if race_cls in HIGH_CLASS_SET:
         soft_spots.append({"code": "high_class", "label": "一二班高班局", "detail": f"{race_cls}賽事結構清晰度較高"})
@@ -696,7 +696,7 @@ def apply_linear_f_and_tags_to_race(
             h["p1b_staking"] = {"roles": [], "label": "--", "win_stake": 0, "place_stake": 0, "total_stake": 0, "note": ""}
 
     # 場次分頁訊號燈精選判斷（修正 9/9 全亮問題）：
-    # 必須非「三四班大混戰」地雷，且滿足高強度結構軟肋（高班 / 少馬 / 泥地）或「極佳軟肋＋乾淨首選<6x」
+    # 必須非「三四班大混戰」地雷，且滿足高強度結構高勝算環境（高班 / 少馬 / 泥地）或「高勝算環境＋乾淨首選<6x」
     strong_structural_spots = [s for s in soft_spots if s["code"] in ("high_class", "small_field", "awt_dirt")]
     top1_h = active[top1_idx]
     top1_odds = top1_h.get("win_odds")
@@ -726,7 +726,7 @@ def apply_linear_f_and_tags_to_raceday(
     dataset: dict[str, Any],
     model_cfg: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
-    """對整份賽馬日 JSON 套用資料清洗 + Linear_F 事前推論 + 軟肋地雷標記。"""
+    """對整份賽馬日 JSON 套用資料清洗 + Linear_F 事前推論 + 高勝算環境／地雷標記。"""
     sanitize_raceday_payload(dataset)
     rd = dataset.get("raceday") or {}
     rd_date = str(rd.get("date") or "")

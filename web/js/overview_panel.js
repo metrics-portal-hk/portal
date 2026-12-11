@@ -9,7 +9,7 @@
 import {
   escapeHtml,
   collectPrioritizedBadges,
-} from "./table_view.js?v=20261211d";
+} from "./table_view.js?v=20261211e";
 
 function fmtPct(prob) {
   if (prob === null || prob === undefined) return "--";
@@ -177,7 +177,7 @@ export function renderPreRaceFocusOverview(
 
   const filterPills = [
     { key: "all", label: `全部焦點 (${data.rows.length})` },
-    { key: "soft_spot", label: "僅看軟肋優先場" },
+    { key: "soft_spot", label: "僅看高勝算環境" },
     { key: "top1_sub6", label: "僅看首選 <6x" },
     { key: "hide_minefield", label: "隱藏地雷馬" },
   ];
@@ -206,7 +206,7 @@ export function renderPreRaceFocusOverview(
             const postStr = race.post_time || race.start_time || "--";
             const oddsStr = odds !== null ? Number(odds).toFixed(odds < 20 ? 1 : 0) : "--";
 
-            // 環境軟肋／地雷微標籤（事前可知，最多各顯示重點）
+            // 高勝算環境／地雷微標籤（事前可知，最多各顯示重點）
             const envTags = [
               ...softSpots.slice(0, 2).map((s) => `<span class="env-chip env-soft" title="${escapeHtml(s.detail || "")}">${escapeHtml(s.label)}</span>`),
               ...minefields.slice(0, 2).map((m) => `<span class="env-chip env-mine" title="${escapeHtml(m.detail || "")}">${escapeHtml(m.label)}</span>`),
@@ -311,7 +311,7 @@ export function renderPreRaceFocusOverview(
         <strong class="focus-stat-val">${data.allowedCount} 場${isPreview ? " (頭2場)" : ""}</strong>
       </div>
       <div class="focus-stat-cell">
-        <span class="focus-stat-label">軟肋優先場數</span>
+        <span class="focus-stat-label">高勝算環境場數</span>
         <strong class="focus-stat-val">${data.softPriorityRaceCount} 場</strong>
       </div>
       <div class="focus-stat-cell">
@@ -351,7 +351,7 @@ export function renderPreRaceFocusOverview(
           <tr>
             <th class="excel-row-num-th" aria-hidden="true">1</th>
             <th>場次與班次</th>
-            <th class="col-mobile-hide">環境軟肋／地雷</th>
+            <th class="col-mobile-hide col-focus-env">高勝算環境／地雷</th>
             <th>事前策略定位</th>
             <th>馬號與馬名</th>
             <th class="col-num">參考賠率</th>
