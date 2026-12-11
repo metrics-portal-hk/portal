@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#003366" />
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='bold' fill='%23E2E8F0' font-family='sans-serif'%3EWP%3C/text%3E%3C/svg%3E" />
   <title>Workspace Portal - Sign In</title>
-  <link rel="stylesheet" href="./css/auth.css?v=20261211h" />
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261211h" />
-  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261211h" />
+  <link rel="stylesheet" href="./css/auth.css?v=20261211i" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261211i" />
+  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261211i" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     try {
@@ -300,13 +300,25 @@
       </div>
     </section>
 
-    <!-- 本場關鍵指標 KPI -->
-    <section class="kpi-grid" id="kpiGrid"></section>
+    <!-- 本場關鍵指標 KPI（預設收摺，可一鍵展開 4 張卡片） -->
+    <section class="kpi-collapse-wrap" id="kpiCollapseWrap" aria-label="本場摘要指標">
+      <button
+        type="button"
+        class="kpi-toggle-bar"
+        id="kpiToggleBtn"
+        aria-expanded="false"
+        aria-controls="kpiGrid"
+      >
+        <span class="kpi-toggle-left">
+          <span class="kpi-toggle-caret" id="kpiToggleCaret" aria-hidden="true">▸</span>
+          <span class="kpi-toggle-label" id="kpiToggleLabel">展開本場摘要指標</span>
+        </span>
+        <span class="kpi-inline-summary num" id="kpiInlineSummary">載入中...</span>
+      </button>
+      <div class="kpi-grid hidden" id="kpiGrid"></div>
+    </section>
 
-    <!-- 全場次「前 2 單注連贏參考」三級分層橫幅 -->
-    <section id="quinellaRefBar" class="card qin-ref-bar hidden" aria-label="前 2 單注連贏參考"></section>
-
-    <!-- 已完賽場次覆盤（賽後回顧）面板 -->
+    <!-- 單場策略與投注參考／賽後覆盤面板（含連贏與位置Q投注參考） -->
     <section id="reviewSection" class="card review-section hidden"></section>
 
     <!-- 每場頂部「本場速覽」摘要列 -->
@@ -521,6 +533,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261211h"></script>
+  <script type="module" src="./js/app.js?v=20261211i"></script>
 </body>
 </html>

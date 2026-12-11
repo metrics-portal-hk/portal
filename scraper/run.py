@@ -569,7 +569,7 @@ def run_live_scrape(
                         "is_finished": False,
                         "top3": [],
                         "runners": {},
-                        "dividends": {"win": [], "place": [], "quinella": []},
+                        "dividends": {"win": [], "place": [], "quinella": [], "quinella_place": {}},
                     }
 
             # 計算獨立「臨場落飛與多彩池（WIN/PLA + QIN/QPL）」模組（30% 動態權重）
@@ -644,7 +644,7 @@ def run_live_scrape(
                 "is_finished": is_finished,
                 "actual_result": {
                     "top3": race_result.get("top3") or [],
-                    "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": []},
+                    "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": [], "quinella_place": {}},
                 }
                 if is_finished
                 else None,
@@ -838,7 +838,7 @@ def run_odds_only_update(
                         race["is_finished"] = True
                         race["actual_result"] = {
                             "top3": race_result.get("top3") or [],
-                            "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": []},
+                            "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": [], "quinella_place": {}},
                         }
                         logger.info("第 %d 場已更新為完賽並寫入賽果派彩。", rno)
 

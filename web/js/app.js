@@ -11,21 +11,20 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261211h";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211h";
-import { renderComparePanel } from "./compare_panel.js?v=20261211h";
+} from "./ev_engine.js?v=20261211i";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211i";
+import { renderComparePanel } from "./compare_panel.js?v=20261211i";
 import {
   computeRacedayReviewSummary,
   evaluateModelTopPickBet,
-  isValidRaceResult,
   renderReviewPanel,
-} from "./review_panel.js?v=20261211h";
-import { initManualFetchController } from "./manual_fetch.js?v=20261211h";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211h";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261211h";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211h";
-import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211h";
-import { renderQuinellaRefBar } from "./quinella_ref.js?v=20261211h";
+} from "./review_panel.js?v=20261211i";
+import { initManualFetchController } from "./manual_fetch.js?v=20261211i";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211i";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261211i";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211i";
+import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211i";
+import { isValidRaceResult } from "./quinella_ref.js?v=20261211i";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -72,6 +71,7 @@ const state = {
   sortMode: "saddle_no",
   selectedSaddles: new Set(),
   expandedSaddles: new Set(),
+  kpiExpanded: false,
   matrixMetric: "avg_rank",
   autoRefreshTimer: null,
   countdownTimer: null,
@@ -347,6 +347,7 @@ async function loadIndexAndDataset(targetFile = null, { preserveState = false } 
     } else {
       state.selectedSaddles.clear();
       state.expandedSaddles.clear();
+      state.kpiExpanded = false;
       state.goingOverride = null;
       const firstAllowed = races.find((r) => Number(r.race_no) <= maxAllowed) || races[0];
       state.currentRaceNo = firstAllowed?.race_no || 1;
@@ -638,6 +639,7 @@ function renderRaceTabs() {
       state.goingOverride = null;
       state.selectedSaddles.clear();
       state.expandedSaddles.clear();
+      state.kpiExpanded = false;
       showBanner("");
       renderRaceTabs();
       renderAllForCurrentRace();
@@ -761,14 +763,28 @@ function renderCompareDock(evaluatedList) {
   }
 }
 
+function syncKpiCollapseUi() {
+  const wrapEl = document.getElementById("kpiCollapseWrap");
+  const gridEl = document.getElementById("kpiGrid");
+  const btnEl = document.getElementById("kpiToggleBtn");
+  const caretEl = document.getElementById("kpiToggleCaret");
+  const labelEl = document.getElementById("kpiToggleLabel");
+  const expanded = Boolean(state.kpiExpanded);
+
+  if (wrapEl) wrapEl.classList.toggle("is-expanded", expanded);
+  if (gridEl) gridEl.classList.toggle("hidden", !expanded);
+  if (btnEl) btnEl.setAttribute("aria-expanded", String(expanded));
+  if (caretEl) caretEl.textContent = expanded ? "▾" : "▸";
+  if (labelEl) labelEl.textContent = expanded ? "收摺本場摘要指標" : "展開本場摘要指標";
+}
+
 function toggleR0LayoutVisibility(isR0) {
   const r0El = document.getElementById("r0OverviewSection");
   if (r0El) r0El.classList.toggle("hidden", !isR0);
 
   const singleRaceIds = [
     "raceHeaderCard",
-    "kpiGrid",
-    "quinellaRefBar",
+    "kpiCollapseWrap",
     "reviewSection",
     "raceQuickBrief",
     "raceTableCard",
@@ -808,6 +824,7 @@ function renderAllForCurrentRace() {
         state.goingOverride = null;
         state.selectedSaddles.clear();
         state.expandedSaddles = new Set([saddleNo]);
+        state.kpiExpanded = false;
         showBanner("");
         renderRaceTabs();
         renderAllForCurrentRace();
@@ -963,8 +980,12 @@ function renderAllForCurrentRace() {
     state.useDynamicModule
   );
 
-  renderKpis(document.getElementById("kpiGrid"), evaluated);
-  renderQuinellaRefBar(document.getElementById("quinellaRefBar"), race);
+  renderKpis(
+    document.getElementById("kpiGrid"),
+    evaluated,
+    document.getElementById("kpiInlineSummary")
+  );
+  syncKpiCollapseUi();
   renderQuickBrief(document.getElementById("raceQuickBrief"), {
     race,
     raceday: rd,
@@ -1079,6 +1100,14 @@ function bindGlobalEvents() {
   const inlineReloadBtn = document.getElementById("inlineReloadBtn");
   if (inlineReloadBtn) {
     inlineReloadBtn.addEventListener("click", handleInlineReload);
+  }
+
+  const kpiToggleBtn = document.getElementById("kpiToggleBtn");
+  if (kpiToggleBtn) {
+    kpiToggleBtn.addEventListener("click", () => {
+      state.kpiExpanded = !state.kpiExpanded;
+      syncKpiCollapseUi();
+    });
   }
 
   const tabsEl = document.getElementById("raceTabs");
@@ -1197,6 +1226,7 @@ excelStealth = initExcelStealthController({
     state.goingOverride = null;
     state.selectedSaddles.clear();
     state.expandedSaddles.clear();
+    state.kpiExpanded = false;
     showBanner("");
     renderRaceTabs();
     renderAllForCurrentRace();
@@ -1279,12 +1309,15 @@ initAuthController({
     state.lastDataStamp = "";
     state.selectedSaddles.clear();
     state.expandedSaddles.clear();
+    state.kpiExpanded = false;
+    syncKpiCollapseUi();
     toggleR0LayoutVisibility(false);
     for (const id of [
       "raceTableBody",
       "raceTabs",
       "racedaySelect",
       "kpiGrid",
+      "kpiInlineSummary",
       "raceQuickBrief",
       "reviewSection",
       "compareSection",

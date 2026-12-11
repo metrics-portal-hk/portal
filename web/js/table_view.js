@@ -9,7 +9,7 @@ import {
   DEFAULT_WEIGHTS,
   WEIGHT_DEFINITIONS,
   extractActiveFeatureScores,
-} from "./ev_engine.js?v=20261211h";
+} from "./ev_engine.js?v=20261211i";
 
 function stripInternalCopy(str) {
   return String(str ?? "").replace(/P1b\s*/gi, "").trim();
@@ -604,9 +604,9 @@ function renderHorseDetailDrawer({
 }
 
 /**
- * 渲染本場 4 張摘要 KPI 卡片
+ * 渲染本場 4 張摘要 KPI 卡片，並同步更新收摺切換列右側精簡摘要文字
  */
-export function renderKpis(container, evaluatedList) {
+export function renderKpis(container, evaluatedList, summaryEl = null) {
   const active = evaluatedList.filter((x) => !x.horse.scratched);
   const posList = active.filter((x) => x.isPositiveEv);
   const strongList = active.filter((x) => x.isStrongValue);
@@ -614,6 +614,12 @@ export function renderKpis(container, evaluatedList) {
 
   const topModel = [...active].sort((a, b) => (b.winProb ?? -1) - (a.winProb ?? -1))[0];
   const topEv = [...posList].sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))[0];
+
+  if (summaryEl) {
+    const modelStr = topModel ? `${topModel.horse.saddle_no}號 ${topModel.horse.horse_name}` : "--";
+    const evStr = topEv ? `${topEv.horse.saddle_no}號 ${topEv.horse.horse_name}` : "暫無";
+    summaryEl.textContent = `${active.length}匹｜首選：${modelStr}｜最高EV：${evStr}`;
+  }
 
   container.innerHTML = `
     <div class="kpi-card">

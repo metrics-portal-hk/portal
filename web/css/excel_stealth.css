@@ -15,8 +15,7 @@
 
 /* 防止啟用扮工模式重新整理時短暫閃現藍色頂欄 */
 html.excel-stealth-preload body > .topbar,
-html.excel-stealth-preload body > .container > .race-header-card,
-html.excel-stealth-preload body > .container > .kpi-grid {
+html.excel-stealth-preload body > .container > .race-header-card {
   visibility: hidden;
 }
 
@@ -38,14 +37,27 @@ body.excel-stealth {
   padding-bottom: 42px;
 }
 
-/* 隱藏正常模式之馬會藍頂部導覽、賽事條件卡、KPI 與底欄 */
+/* 隱藏正常模式之馬會藍頂部導覽、賽事條件卡與底欄 */
 body.excel-stealth .topbar,
 body.excel-stealth .race-header-card,
-body.excel-stealth .kpi-grid,
 body.excel-stealth .table-toolbar,
 body.excel-stealth .table-hint,
 body.excel-stealth .footer {
   display: none !important;
+}
+
+body.excel-stealth .kpi-toggle-bar,
+body.excel-stealth .kpi-card {
+  background: #FFFFFF !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  color: #212121 !important;
+}
+
+body.excel-stealth .kpi-toggle-caret,
+body.excel-stealth .kpi-value {
+  color: #217346 !important;
 }
 
 /* 顯示 Excel 頂部標題列、功能區、公式列與底部工作表列 */
@@ -780,7 +792,7 @@ body.excel-stealth .pace-fit-badge {
   border: 1px solid #D4D4D4 !important;
 }
 
-body.excel-stealth .review-card,
+body.excel-stealth .strategy-card,
 body.excel-stealth .podium-item,
 body.excel-stealth .compare-horse-card,
 body.excel-stealth .detail-col,
@@ -790,6 +802,17 @@ body.excel-stealth .chart-box {
   border-radius: 0 !important;
   box-shadow: none !important;
   border-top-width: 2px !important;
+}
+
+body.excel-stealth .pair-pill,
+body.excel-stealth .pair-env-badge,
+body.excel-stealth .pair-sub-chip,
+body.excel-stealth .pick-chip,
+body.excel-stealth .day-summary-bar {
+  background: #F3F2F1 !important;
+  color: #212121 !important;
+  border: 1px solid #D4D4D4 !important;
+  border-radius: 2px !important;
 }
 
 body.excel-stealth .compare-dock {

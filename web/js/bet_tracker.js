@@ -3,7 +3,7 @@
  * 與模型理論 ROI 完全分開計算，自動對照馬會官方賽果與派彩結算個人實際淨盈虧與 ROI%。
  */
 
-import { isValidRaceResult } from "./review_panel.js?v=20261211h";
+import { isValidRaceResult } from "./quinella_ref.js?v=20261211i";
 
 const BET_STORAGE_KEY = "hkjc_personal_bets_v1";
 

@@ -337,7 +337,7 @@ def validate_and_heal_raceday(
             healed_races.append({"race_no": rno, "reasons": anomaly_reasons, "cleared_odds": cleared_odds_cnt})
             continue
 
-        # 異常 C：已通過上述檢查之完賽場次，核對獨贏派彩馬號與頭馬一致
+        # 異常 C：已通過上述檢查之完賽場次，核對獨贏派彩馬號與頭馬一致，並校驗位置Q（quinella_place）無跨池污染
         if race.get("is_finished") and race.get("actual_result"):
             ar = race["actual_result"]
             top3 = ar.get("top3") or []
@@ -357,6 +357,51 @@ def validate_and_heal_raceday(
                     msg = f"異常C(R{rno} 獨贏派彩馬號與頭馬 {sorted(winner_snos)} 矛盾，已清除錯配派彩)"
                     warnings.append(msg)
                     divs["win"] = valid_win_divs
+
+            qpl_divs = divs.get("quinella_place")
+            if isinstance(qpl_divs, dict) and qpl_divs:
+                allowed_snos = {
+                    int(x["saddle_no"])
+                    for x in top3
+                    if x.get("saddle_no") is not None
+                }
+                for pd in divs.get("place") or []:
+                    if pd.get("saddle_no") is not None:
+                        allowed_snos.add(int(pd["saddle_no"]))
+                for wd in divs.get("win") or []:
+                    if wd.get("saddle_no") is not None:
+                        allowed_snos.add(int(wd["saddle_no"]))
+
+                qin_map: dict[str, float] = {}
+                for qd in divs.get("quinella") or []:
+                    nums = sorted(int(x) for x in re.findall(r"\d+", str(qd.get("combination") or "")))
+                    if len(nums) == 2 and qd.get("payout_per_10") is not None:
+                        qin_map[f"{nums[0]}-{nums[1]}"] = float(qd["payout_per_10"])
+
+                is_dh = len(winner_snos) > 1 or len(top3) > 3 or any(x.get("is_dead_heat") for x in top3)
+                bad_qpl_keys: list[str] = []
+                for pair_key, pay_val in qpl_divs.items():
+                    nums = [int(x) for x in re.findall(r"\d+", str(pair_key))]
+                    try:
+                        pay_num = float(pay_val)
+                    except (TypeError, ValueError):
+                        bad_qpl_keys.append(pair_key)
+                        continue
+                    if len(nums) != 2 or nums[0] == nums[1] or pay_num <= 0:
+                        bad_qpl_keys.append(pair_key)
+                        continue
+                    norm_key = f"{min(nums)}-{max(nums)}"
+                    if allowed_snos and (nums[0] not in allowed_snos or nums[1] not in allowed_snos):
+                        bad_qpl_keys.append(pair_key)
+                        continue
+                    if norm_key in qin_map and not is_dh and pay_num >= qin_map[norm_key]:
+                        bad_qpl_keys.append(pair_key)
+
+                if bad_qpl_keys:
+                    for bk in bad_qpl_keys:
+                        qpl_divs.pop(bk, None)
+                    msg = f"異常C(R{rno} 位置Q 派彩異常 {bad_qpl_keys}，已自動移除)"
+                    warnings.append(msg)
 
     new_finished = sum(1 for r in races if r.get("is_finished"))
     if old_finished != new_finished:

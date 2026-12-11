@@ -1093,6 +1093,76 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
                 self.assertEqual(rep_hist["healed_races"], [], f"{hist_file} should have 0 healed races")
                 self.assertEqual(rep_hist["new_finished"], exp_fin)
 
+    def test_qpl_dividend_parser_and_validator_guard(self) -> None:
+        from scraper.parsers.results_parser import parse_local_results_html
+
+        synthetic_html = """
+        <html><body>
+          <div>賽事日期: 09/12/2026 跑馬地</div>
+          <div>第 1 場 (241)</div>
+          <table>
+            <tr><th>名次</th><th>馬號</th><th>馬名</th><th>騎師</th><th>練馬師</th><th>頭馬距離</th><th>完成時間</th><th>獨贏賠率</th></tr>
+            <tr><td>1</td><td>1</td><td>領航多福</td><td>潘頓</td><td>黎昭昇</td><td>-</td><td>1:09.12</td><td>3.3</td></tr>
+            <tr><td>2</td><td>11</td><td>果然僥倖</td><td>田泰安</td><td>韋達</td><td>短馬頭</td><td>1:09.14</td><td>4.5</td></tr>
+            <tr><td>3</td><td>7</td><td>海鑽石</td><td>班德禮</td><td>方嘉柏</td><td>1-1/4</td><td>1:09.35</td><td>14.0</td></tr>
+          </table>
+          <table>
+            <tr><th>派彩</th><th></th><th></th></tr>
+            <tr><td>彩池</td><td>勝出組合</td><td>派彩 (HK$)</td></tr>
+            <tr><td>獨贏</td><td>1</td><td>33.00</td></tr>
+            <tr><td rowspan="3">位置</td><td>1</td><td>15.50</td></tr>
+            <tr><td>11</td><td>18.00</td></tr>
+            <tr><td>7</td><td>36.50</td></tr>
+            <tr><td>連贏</td><td>1,11</td><td>69.00</td></tr>
+            <tr><td rowspan="3">位置Q</td><td>1,11</td><td>31.00</td></tr>
+            <tr><td>1,7</td><td>83.00</td></tr>
+            <tr><td>7,11</td><td>98.50</td></tr>
+            <tr><td>二重彩</td><td>1,11</td><td>128.00</td></tr>
+            <tr><td>單T</td><td>1,7,11</td><td>355.00</td></tr>
+          </table>
+        </body></html>
+        """
+        parsed = parse_local_results_html(
+            synthetic_html,
+            expected_date="2026-12-09",
+            expected_race_no=1,
+            expected_venue="HV",
+        )
+        self.assertTrue(parsed["is_finished"])
+        qpl = parsed["dividends"]["quinella_place"]
+        self.assertEqual(qpl, {"1-11": 31.0, "1-7": 83.0, "7-11": 98.5})
+
+        # 驗證 data_validator 會移除大於等於同場連贏或包含非前三名之錯配 QPL
+        bad_ds = {
+            "raceday": {"date": "2026-12-09", "venue_code": "HV", "finished_races": 1},
+            "races": [
+                {
+                    "race_no": 1,
+                    "post_time": "19:15",
+                    "is_finished": True,
+                    "actual_result": {
+                        "top3": parsed["top3"],
+                        "dividends": {
+                            "win": [{"saddle_no": 1, "payout_per_10": 33.0}],
+                            "place": [{"saddle_no": 1, "payout_per_10": 15.5}, {"saddle_no": 11, "payout_per_10": 18.0}, {"saddle_no": 7, "payout_per_10": 36.5}],
+                            "quinella": [{"combination": "1,11", "payout_per_10": 69.0}],
+                            "quinella_place": {"1-11": 128.0, "1-7": 83.0, "2-9": 45.0},
+                        },
+                    },
+                    "horses": [
+                        {"saddle_no": 1, "horse_name": "領航多福", "actual_result": {"rank": 1, "win_odds": 3.3}},
+                        {"saddle_no": 11, "horse_name": "果然僥倖", "actual_result": {"rank": 2, "win_odds": 4.5}},
+                        {"saddle_no": 7, "horse_name": "海鑽石", "actual_result": {"rank": 3, "win_odds": 14.0}},
+                    ],
+                }
+            ],
+        }
+        now_after = datetime(2026, 12, 11, 14, 30, tzinfo=timezone(timedelta(hours=8)))
+        rep = validate_and_heal_raceday(bad_ds, now_hkt=now_after, verbose=False)
+        self.assertTrue(len(rep["warnings"]) >= 1)
+        cleaned_qpl = bad_ds["races"][0]["actual_result"]["dividends"]["quinella_place"]
+        self.assertEqual(cleaned_qpl, {"1-7": 83.0})
+
 
 if __name__ == "__main__":
     unittest.main()

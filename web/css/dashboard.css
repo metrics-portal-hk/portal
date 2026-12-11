@@ -1411,7 +1411,66 @@ td.col-ev,
   color: var(--accent);
 }
 
-/* KPI 列 */
+/* KPI 收摺條與 4 張摘要卡片 */
+.kpi-collapse-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kpi-collapse-wrap.r0-mode-hidden {
+  display: none !important;
+}
+
+.kpi-toggle-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.kpi-toggle-bar:hover {
+  border-color: var(--accent);
+  background: #F8FAFC;
+}
+
+.kpi-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kpi-toggle-caret {
+  display: inline-block;
+  width: 12px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.kpi-inline-summary {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2998,6 +3057,111 @@ td.col-ev,
   gap: 10px;
 }
 
+.review-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.strategy-pair-card.strategy-tier-priority {
+  border-left: 3px solid #047857;
+}
+
+.strategy-pair-card.strategy-tier-qpl-hedge {
+  border-left: 3px solid var(--accent);
+}
+
+.strategy-pair-card.strategy-tier-chaos {
+  border-left: 3px solid #D97706;
+}
+
+.strategy-pair-card.strategy-tier-disabled {
+  background: #F8FAFC;
+}
+
+.pair-combo-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pair-combo-row.pair-combo-muted {
+  opacity: 0.72;
+}
+
+.pair-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  font-size: 12.5px;
+  color: #0F172A;
+  white-space: nowrap;
+}
+
+.pair-pill-odds {
+  font-size: 11px;
+  color: #64748B;
+}
+
+.pair-cross {
+  font-weight: 700;
+  color: #64748B;
+}
+
+.pair-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pair-env-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+
+.pair-env-badge.pair-tier-priority {
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #6EE7B7;
+}
+
+.pair-env-badge.pair-tier-qpl-hedge {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #93C5FD;
+}
+
+.pair-env-badge.pair-tier-chaos {
+  background: #FFFBEB;
+  color: #92400E;
+  border-color: #FDE68A;
+}
+
+.pair-sub-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+  white-space: nowrap;
+}
+
 .strategy-card {
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -3059,7 +3223,10 @@ td.col-ev,
 }
 
 .review-badge.hit { background: #dcfce7; color: #166534; }
+.review-badge.priority { background: #ECFDF5; color: #065F46; border: 1px solid #6EE7B7; }
+.review-badge.qpl-hedge { background: #EFF6FF; color: #1D4ED8; border: 1px solid #93C5FD; }
 .review-badge.place { background: #fef3c7; color: #92400e; }
+.review-badge.chaos { background: #FFFBEB; color: #92400E; border: 1px solid #F59E0B; }
 .review-badge.miss { background: #fee2e2; color: #991b1b; }
 .review-badge.neutral { background: #f1f5f9; color: #475569; }
 
@@ -3077,13 +3244,13 @@ td.col-ev,
 
 .day-summary-bar {
   margin-top: 12px;
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: 6px;
   background: #f8fafc;
   border: 1px solid var(--border-strong);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
+  flex-direction: column;
+  gap: 6px;
   font-size: 12.5px;
   color: var(--text-secondary);
 }
@@ -3183,6 +3350,21 @@ td.col-ev,
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
+  }
+
+  .kpi-toggle-bar {
+    padding: 8px 10px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .kpi-inline-summary {
+    width: 100%;
+    font-size: 11px;
+  }
+
+  .review-pair-grid {
+    grid-template-columns: 1fr;
   }
 
   .kpi-card {

@@ -9,9 +9,8 @@
 import {
   escapeHtml,
   collectPrioritizedBadges,
-} from "./table_view.js?v=20261211h";
-import { computeRaceQuinellaRef } from "./quinella_ref.js?v=20261211h";
-import { isValidRaceResult } from "./review_panel.js?v=20261211h";
+} from "./table_view.js?v=20261211i";
+import { computeRaceQuinellaRef, isValidRaceResult } from "./quinella_ref.js?v=20261211i";
 
 function stripInternalTag(str) {
   return String(str ?? "").replace(/P1b\s*/gi, "").trim();
@@ -219,12 +218,16 @@ export function renderPreRaceFocusOverview(
               seenQinRaces.add(race.race_no);
               const qRef = computeRaceQuinellaRef(race);
               if (qRef && qRef.ready) {
-                if (qRef.tier === "priority") {
-                  focusQinHtml = `<span class="focus-qin-chip qin-priority" title="前 2 單注連贏參考（高勝算環境）">連贏參考：${escapeHtml(qRef.pairShort)}</span>`;
-                } else if (qRef.tier === "standard") {
-                  focusQinHtml = `<span class="focus-qin-chip qin-standard" title="前 2 單注連贏參考（一般場次）">連贏參考：${escapeHtml(qRef.pairShort)}</span>`;
-                } else if (qRef.tier === "chaos") {
-                  focusQinHtml = `<span class="focus-qin-chip qin-chaos" title="大熱 >4.5x 混戰局，連贏建議觀望">連贏：混戰觀望</span>`;
+                if (qRef.quinella.tier === "priority") {
+                  const qplTag = qRef.qpl.isSmallFieldLe6 ? "連贏參考" : "連贏 / 位置Q 參考";
+                  focusQinHtml = `<span class="focus-qin-chip qin-priority" title="前 2 單注連贏／位置Q參考（高勝算環境）">${qplTag}：${escapeHtml(qRef.pairShort)}</span>`;
+                } else if (qRef.quinella.tier === "standard") {
+                  const qplTag = qRef.qpl.isSmallFieldLe6 ? "連贏參考" : "連贏 / 位置Q 參考";
+                  focusQinHtml = `<span class="focus-qin-chip qin-standard" title="前 2 單注連贏／位置Q參考（一般場次）">${qplTag}：${escapeHtml(qRef.pairShort)}</span>`;
+                } else if (qRef.quinella.tier === "chaos") {
+                  focusQinHtml = qRef.qpl.bettable
+                    ? `<span class="focus-qin-chip qin-chaos" title="大熱 >4.5x 混戰局：連贏觀望 $0，位置Q仍可小注護盤">連贏觀望｜位置Q：${escapeHtml(qRef.pairShort)}</span>`
+                    : `<span class="focus-qin-chip qin-chaos" title="大熱 >4.5x 混戰且少馬場，連贏／位置Q建議觀望">連贏 / 位置Q：觀望</span>`;
                 }
               }
             }

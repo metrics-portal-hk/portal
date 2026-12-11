@@ -1,22 +1,46 @@
 /**
- * 全場次「前 2 單注連贏參考」計算與三級視覺分層渲染模組
- * - 涵蓋所有有效未退出馬匹 >= 2 匹之場次（含高勝算環境與一般／混戰場次）
- * - 計算公式：s_i = 1.075 * ln(q_i) + 0.03 * ortho_score_i，嚴格僅取前 2 名（單注 $10）
- * - 三級分層：
- *   * 層級 A（priority）：soft_spots 非空 且 min_win_odds <= 4.5
- *   * 層級 B（standard）：無 soft_spots 且 min_win_odds <= 4.5
- *   * 層級 C（chaos）：min_win_odds > 4.5（大熱 >4.5x 混戰局）
+ * 「連贏投注參考」與「位置Q投注參考」計算模組（Single Source of Truth）
+ * - 涵蓋所有有效未退出馬匹 >= 2 匹之場次（含高勝算環境、一般場次及混戰場次）
+ * - 共同算式：s_i = 1.075 * ln(q_i) + 0.03 * ortho_score_i，嚴格僅取前 2 名單注（#A × #B，$10/注）
+ * - 連贏（Quinella）門檻：min_win_odds <= 4.5 才投入 $10；>4.5x 列為「混戰觀望（大熱 >4.5x・投入 $0）」
+ * - 位置Q（Quinella Place）門檻：出賽馬匹 >= 7 匹投入 $10（含 >4.5x 混戰止血場）；<=6 匹列為「少馬場（<=6匹）不設位置Q（投入 $0）」
  */
 
-import { isValidRaceResult } from "./review_panel.js?v=20261211h";
-
-function esc(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+export function normalizeHorseName(name) {
+  return String(name ?? "")
+    .replace(/\s*\([A-Z0-9]+\)\s*$/i, "")
+    .replace(/[\s・·\-_.'’"()（）]+/g, "")
+    .trim()
+    .toUpperCase();
 }
+
+/**
+ * 前端最後防線：核對賽果頭三名馬號與馬名是否確實存在於本場排位表 horses，防止跨日錯配顯示錯誤覆盤／派彩
+ */
+export function isValidRaceResult(race) {
+  if (!race || race.is_finished !== true || !race.actual_result) return false;
+  const top3 = race.actual_result.top3;
+  if (!Array.isArray(top3) || top3.length === 0) return false;
+  const horses = race.horses || [];
+  if (horses.length === 0) return false;
+
+  const bySaddle = new Map();
+  for (const h of horses) {
+    if (h?.saddle_no != null) bySaddle.set(Number(h.saddle_no), h);
+  }
+
+  for (const entry of top3) {
+    if (!entry || entry.saddle_no == null) return false;
+    const cardHorse = bySaddle.get(Number(entry.saddle_no));
+    if (!cardHorse) return false;
+    const resName = normalizeHorseName(entry.horse_name);
+    const cardName = normalizeHorseName(cardHorse.horse_name);
+    if (!resName || !cardName || resName !== cardName) return false;
+  }
+  return true;
+}
+
+const PAIR_STAKE = 10;
 
 function parseComboNums(comboText) {
   const nums = String(comboText || "")
@@ -33,14 +57,8 @@ function fmtMoney(val) {
   return `$${num.toFixed(1).replace(/\.0$/, "")}`;
 }
 
-function fmtOdds(odds) {
-  const n = Number(odds);
-  if (!Number.isFinite(n) || n <= 0) return "--";
-  return n < 20 ? n.toFixed(1) : n.toFixed(0);
-}
-
 /**
- * 計算單場賽事之「前 2 單注連贏參考」與三級層級狀態
+ * 計算單場賽事之「連贏投注參考」與「位置Q投注參考」（共用前 2 名單注配搭 #A × #B）
  * @param {object} race
  * @returns {object|null} 若有效未退出馬匹 < 2 匹回傳 null
  */
@@ -49,8 +67,11 @@ export function computeRaceQuinellaRef(race) {
   const active = race.horses.filter((h) => !h?.scratched);
   if (active.length < 2) return null;
 
+  const fieldSize = active.length;
   const softSpots = Array.isArray(race.race_tags?.soft_spots) ? race.race_tags.soft_spots : [];
   const raceClass = String(race.race_class || "");
+  const surface = String(race.surface || "");
+  const isFinished = isValidRaceResult(race);
 
   const valid = [];
   for (const h of active) {
@@ -65,16 +86,45 @@ export function computeRaceQuinellaRef(race) {
     return {
       visible: true,
       ready: false,
-      tier: "pending",
-      tierBadge: "待開售賠率後生成",
+      fieldSize,
       softSpots,
-      subTag: "",
-      excelTag: "[待開售]",
-      rightHint: "待馬會開售獨贏賠率後自動生成前 2 單注組合",
+      raceClass,
+      surface,
+      isFinished,
+      minWinOdds: null,
+      pairSaddles: [],
+      pairKey: "",
+      pairKeyHyphen: "",
       pairShort: "",
       pairExcel: "",
       top2: [],
-      settled: null,
+      quinella: {
+        ready: false,
+        bettable: false,
+        isChaosSkip: false,
+        stake: 0,
+        tier: "pending",
+        badge: "待開售賠率後生成",
+        excelTag: "[待開售]",
+        subTags: [],
+        note: "待馬會開售獨贏賠率後自動生成前 2 單注組合",
+        settled: null,
+      },
+      qpl: {
+        ready: false,
+        bettable: false,
+        isSmallFieldLe6: fieldSize <= 6,
+        stake: 0,
+        tier: fieldSize <= 6 ? "disabled" : "pending",
+        badge: fieldSize <= 6 ? "少馬場（<=6匹）不設位置Q（投入 $0）" : "待開售賠率後生成",
+        excelTag: fieldSize <= 6 ? "[<=6匹無QPL]" : "[待開售]",
+        subTags: [],
+        note:
+          fieldSize <= 6
+            ? "出賽馬匹 <= 6 匹，不設位置Q彩池（投入 $0）"
+            : "待馬會開售獨贏賠率後自動生成位置Q前 2 單注組合",
+        settled: null,
+      },
     };
   }
 
@@ -98,34 +148,44 @@ export function computeRaceQuinellaRef(race) {
   const top2 = scored.slice(0, 2);
   const pairSaddles = [Number(top2[0].horse.saddle_no), Number(top2[1].horse.saddle_no)].sort((a, b) => a - b);
   const pairKey = `${pairSaddles[0]},${pairSaddles[1]}`;
+  const pairKeyHyphen = `${pairSaddles[0]}-${pairSaddles[1]}`;
   const pairShort = `#${pairSaddles[0]} × #${pairSaddles[1]}`;
   const pairExcel = `#${pairSaddles[0]}×#${pairSaddles[1]}`;
   const minWinOdds = Math.min(...valid.map((v) => v.odds));
 
-  let tier = "standard";
-  let tierBadge = "一般場次參考";
-  let subTag = "";
-  let excelTag = "[一般參考]";
-  let rightHint = "參考組合・單注 $10（宜配合臨場判斷）";
+  // 1. 連贏投注參考規則（大熱 <= 4.5x 投入 $10；> 4.5x 混戰觀望 $0）
+  const qinChaosSkip = minWinOdds > 4.5;
+  const qinBettable = !qinChaosSkip;
+  const qinStake = qinBettable ? PAIR_STAKE : 0;
 
-  if (minWinOdds > 4.5) {
-    tier = "chaos";
-    tierBadge = "大熱 >4.5x 混戰局";
-    excelTag = "[>4.5x觀望]";
-    rightHint = "建議觀望・混戰場連贏命中率偏低";
+  let qinTier = "standard";
+  let qinBadge = "一般場次參考";
+  let qinExcelTag = "[一般參考]";
+  let qinSubTags = [];
+  let qinNote = "單注 $10（一般場次參考，宜配合臨場判斷）";
+
+  if (qinChaosSkip) {
+    qinTier = "chaos";
+    qinBadge = "混戰觀望（大熱 >4.5x・投入 $0）";
+    qinExcelTag = "[>4.5x觀望]";
+    qinNote = "混戰觀望（大熱 >4.5x・投入 $0）";
   } else if (softSpots.length > 0) {
-    tier = "priority";
-    tierBadge = "高勝算環境";
-    excelTag = "[高勝算]";
-    rightHint = "優先參考・單注 $10（僅取前 2 名）";
-  } else {
-    if (raceClass === "第三班" || raceClass === "第四班") {
-      subTag = "三四班常規局";
-    }
+    qinTier = "priority";
+    qinBadge = "高勝算環境";
+    qinExcelTag = "[高勝算]";
+    qinSubTags = [
+      ...(raceClass === "第五班" ? [{ label: "五班雙強觀察", detail: "五班高勝算環境雙強配搭" }] : []),
+      ...softSpots.slice(0, 2),
+    ];
+    qinNote = "高勝算優先・單注 $10（僅取前 2 名）";
+  } else if (raceClass === "第三班" || raceClass === "第四班") {
+    qinSubTags = [{ label: "三四班常規局", detail: "第三／四班常規讓賽格局" }];
+  } else if (raceClass === "第五班") {
+    qinSubTags = [{ label: "五班雙強觀察", detail: "五班雙強配搭參考" }];
   }
 
-  let settled = null;
-  if (isValidRaceResult(race)) {
+  let qinSettled = null;
+  if (isFinished) {
     const qDivs = race.actual_result.dividends?.quinella || [];
     let matchedDiv = null;
     const actualList = [];
@@ -144,126 +204,188 @@ export function computeRaceQuinellaRef(race) {
       }
     }
 
-    if (matchedDiv) {
-      const payout = Number(matchedDiv.payout_per_10 || 0);
-      settled = {
-        isFinished: true,
-        hit: true,
-        payout,
-        net: payout - 10,
-        actualText: actualList.map((a) => `${a.comboText} ${a.payout != null ? fmtMoney(a.payout) : ""}`.trim()).join(" / "),
-      };
-    } else {
-      settled = {
-        isFinished: true,
-        hit: false,
-        payout: 0,
-        net: -10,
-        actualText: actualList.length > 0
-          ? actualList.map((a) => `${a.comboText} ${a.payout != null ? fmtMoney(a.payout) : ""}`.trim()).join(" / ")
-          : "派彩待補",
-      };
+    const comboHit = Boolean(matchedDiv);
+    const actualMatchedPayout = matchedDiv ? Number(matchedDiv.payout_per_10 || 0) : 0;
+    const settledHit = qinBettable && comboHit;
+    const settledPayout = settledHit ? actualMatchedPayout : 0;
+    const actualText =
+      actualList.length > 0
+        ? actualList.map((a) => `${a.comboText} ${a.payout != null ? fmtMoney(a.payout) : ""}`.trim()).join(" / ")
+        : "派彩待補";
+
+    qinSettled = {
+      isFinished: true,
+      hit: settledHit,
+      comboHit,
+      stake: qinStake,
+      payout: settledPayout,
+      actualMatchedPayout,
+      profit: Number((settledPayout - qinStake).toFixed(1)),
+      actualText,
+    };
+  }
+
+  // 2. 位置Q投注參考規則（>=7 匹投入 $10，含 >4.5x 混戰止血場；<=6 匹不設位置Q $0）
+  const isSmallFieldLe6 = fieldSize <= 6;
+  const qplBettable = !isSmallFieldLe6;
+  const qplStake = qplBettable ? PAIR_STAKE : 0;
+
+  let qplTier = "standard";
+  let qplBadge = "一般場次參考";
+  let qplExcelTag = "[一般QPL]";
+  let qplNote = "單注 $10（雙雙跑入前三名即獲派彩）";
+
+  if (isSmallFieldLe6) {
+    qplTier = "disabled";
+    qplBadge = "少馬場（<=6匹）不設位置Q（投入 $0）";
+    qplExcelTag = "[<=6匹無QPL]";
+    qplNote = "少馬場（<=6匹）不設位置Q（投入 $0）";
+  } else if (minWinOdds > 4.5) {
+    qplTier = "qpl-hedge";
+    qplBadge = "混戰位置Q止血參考";
+    qplExcelTag = "[混戰QPL]";
+    qplNote = "大熱 >4.5x 混戰局・連贏觀望但位置Q小注 $10 止血護盤";
+  } else if (surface.includes("全天候")) {
+    qplTier = "priority";
+    qplBadge = "泥地位置Q較抗跌";
+    qplExcelTag = "[泥地QPL]";
+    qplNote = "沙田全天候泥地實證抗跌・單注 $10";
+  } else if (raceClass === "第五班") {
+    qplTier = "priority";
+    qplBadge = "五班雙強觀察";
+    qplExcelTag = "[五班QPL]";
+    qplNote = "五班雙強配搭・位置Q單注 $10";
+  } else if (raceClass === "第三班") {
+    qplTier = "priority";
+    qplBadge = "三班位置Q較抗跌";
+    qplExcelTag = "[三班QPL]";
+    qplNote = "三班實證位置Q較抗跌・單注 $10";
+  } else if (softSpots.length > 0) {
+    qplTier = "priority";
+    qplBadge = "高勝算穩健參考";
+    qplExcelTag = "[高勝算QPL]";
+    qplNote = "高勝算環境位置Q穩健參考・單注 $10";
+  }
+
+  let qplSettled = null;
+  if (isFinished) {
+    const rawQpl = race.actual_result.dividends?.quinella_place;
+    const qplMap = rawQpl && typeof rawQpl === "object" && !Array.isArray(rawQpl) ? rawQpl : {};
+    const actualList = [];
+    for (const [rawKey, rawPay] of Object.entries(qplMap)) {
+      const nums = parseComboNums(rawKey);
+      const p = Number(rawPay);
+      if (nums.length === 2 && Number.isFinite(p) && p > 0) {
+        const norm = `${nums[0]}-${nums[1]}`;
+        actualList.push({
+          key: norm,
+          comboText: `#${nums[0]}×#${nums[1]}`,
+          payout: p,
+        });
+      }
     }
+    actualList.sort((a, b) => a.payout - b.payout);
+
+    const hasQplData = actualList.length > 0;
+    const matchedEntry = actualList.find((x) => x.key === pairKeyHyphen) || null;
+    const comboHit = Boolean(matchedEntry);
+    const actualMatchedPayout = matchedEntry ? matchedEntry.payout : 0;
+    const settledHit = qplBettable && hasQplData && comboHit;
+    const settledPayout = settledHit ? actualMatchedPayout : 0;
+    const effectiveStake = qplBettable && hasQplData ? qplStake : 0;
+    const actualText = hasQplData
+      ? actualList.map((a) => `${a.comboText} ${fmtMoney(a.payout)}`).join(" / ")
+      : isSmallFieldLe6
+        ? "少馬場不設位置Q"
+        : "派彩待補";
+
+    qplSettled = {
+      isFinished: true,
+      hasQplData,
+      hit: settledHit,
+      comboHit,
+      stake: effectiveStake,
+      payout: settledPayout,
+      actualMatchedPayout,
+      profit: Number((settledPayout - effectiveStake).toFixed(1)),
+      actualText,
+    };
   }
 
   return {
     visible: true,
     ready: true,
-    tier,
-    tierBadge,
+    fieldSize,
     softSpots,
-    subTag,
-    excelTag,
-    rightHint,
+    raceClass,
+    surface,
+    isFinished,
     minWinOdds,
     pairSaddles,
     pairKey,
+    pairKeyHyphen,
     pairShort,
     pairExcel,
     top2,
-    settled,
+    quinella: {
+      ready: true,
+      bettable: qinBettable,
+      isChaosSkip: qinChaosSkip,
+      stake: qinStake,
+      tier: qinTier,
+      badge: qinBadge,
+      excelTag: qinExcelTag,
+      subTags: qinSubTags,
+      note: qinNote,
+      settled: qinSettled,
+    },
+    qpl: {
+      ready: true,
+      bettable: qplBettable,
+      isSmallFieldLe6,
+      stake: qplStake,
+      tier: qplTier,
+      badge: qplBadge,
+      excelTag: qplExcelTag,
+      subTags: [],
+      note: qplNote,
+      settled: qplSettled,
+    },
   };
 }
 
 /**
- * 產出 Excel 扮工模式頂部摘要列精簡連贏參考文字
+ * 產出 Excel 扮工模式頂部摘要列精簡「連贏投注參考」＋「位置Q投注參考」文字
  */
 export function formatExcelQuinellaStrip(ref) {
   if (!ref || !ref.visible) return "";
-  if (!ref.ready) return "前2單注連贏參考：待開售";
-
-  let settleSuffix = "";
-  if (ref.settled?.isFinished) {
-    settleSuffix = ref.settled.hit
-      ? `（中${fmtMoney(ref.settled.payout)}）`
-      : `（未中・賽果${ref.settled.actualText}）`;
-  }
-  return `前2單注連贏參考：${ref.pairExcel} ${ref.excelTag}${settleSuffix}`;
-}
-
-/**
- * 渲染單場 KPI 下方的「前 2 單注連贏參考」三級分層橫幅
- */
-export function renderQuinellaRefBar(containerEl, race) {
-  if (!containerEl) return;
-  const ref = computeRaceQuinellaRef(race);
-  if (!ref || !ref.visible) {
-    containerEl.className = "card qin-ref-bar hidden";
-    containerEl.innerHTML = "";
-    return;
-  }
-
-  containerEl.className = `card qin-ref-bar qin-tier-${ref.tier}`;
-
   if (!ref.ready) {
-    containerEl.innerHTML = `
-      <div class="qin-ref-left">
-        <span class="qin-title">前 2 單注連贏參考</span>
-        <span class="qin-tier-badge">${esc(ref.tierBadge)}</span>
-      </div>
-      <div class="qin-ref-right">${esc(ref.rightHint)}</div>
-    `;
-    return;
+    return "連贏投注參考：待開售｜位置Q投注參考：待開售";
   }
 
-  const tagChipsHtml =
-    ref.tier === "priority"
-      ? ref.softSpots
-          .slice(0, 3)
-          .map((s) => `<span class="qin-sub-chip" title="${esc(s.detail || "")}">${esc(s.label)}</span>`)
-          .join("")
-      : ref.subTag
-        ? `<span class="qin-sub-chip qin-sub-muted">${esc(ref.subTag)}</span>`
-        : "";
-
-  const pairItemsHtml = ref.top2
-    .map(
-      (item) =>
-        `<span class="qin-horse-pill num"><strong>${item.horse.saddle_no}號</strong> ${esc(item.horse.horse_name)} <span class="qin-odds">(${fmtOdds(item.odds)}x)</span></span>`
-    )
-    .join(`<span class="qin-cross" aria-hidden="true">×</span>`);
-
-  let settleHtml = "";
-  if (ref.settled?.isFinished) {
-    if (ref.settled.hit) {
-      settleHtml = `<span class="qin-settle-badge hit num">命中・派 ${fmtMoney(ref.settled.payout)}</span>`;
+  let qinSuffix = "";
+  if (ref.quinella?.settled?.isFinished) {
+    if (!ref.quinella.bettable) {
+      qinSuffix = "（觀望$0）";
     } else {
-      settleHtml = `<span class="qin-settle-badge miss num">未中・賽果 ${esc(ref.settled.actualText)}</span>`;
+      qinSuffix = ref.quinella.settled.hit
+        ? `（中${fmtMoney(ref.quinella.settled.payout)}）`
+        : "（未中）";
     }
   }
 
-  containerEl.innerHTML = `
-    <div class="qin-ref-left">
-      <span class="qin-title">前 2 單注連贏參考</span>
-      <span class="qin-tier-badge">${esc(ref.tierBadge)}</span>
-      ${tagChipsHtml ? `<span class="qin-sub-tags">${tagChipsHtml}</span>` : ""}
-    </div>
-    <div class="qin-ref-pair ${ref.tier === "chaos" ? "qin-pair-muted" : ""}">
-      ${pairItemsHtml}
-    </div>
-    <div class="qin-ref-right">
-      <span class="qin-hint-text">${esc(ref.rightHint)}</span>
-      ${settleHtml}
-    </div>
-  `;
+  let qplSuffix = "";
+  if (ref.qpl?.settled?.isFinished) {
+    if (!ref.qpl.bettable) {
+      qplSuffix = "（不設）";
+    } else if (!ref.qpl.settled.hasQplData) {
+      qplSuffix = "（待補）";
+    } else {
+      qplSuffix = ref.qpl.settled.hit
+        ? `（中${fmtMoney(ref.qpl.settled.payout)}）`
+        : "（未中）";
+    }
+  }
+
+  return `連贏投注參考：${ref.pairExcel} ${ref.quinella.excelTag}${qinSuffix}｜位置Q投注參考：${ref.pairExcel} ${ref.qpl.excelTag}${qplSuffix}`;
 }

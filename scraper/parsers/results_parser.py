@@ -31,6 +31,13 @@ def _parse_float(raw: str) -> Optional[float]:
     return float(m.group(0)) if m else None
 
 
+def _norm_pair_key(combo: str) -> Optional[str]:
+    nums = sorted(int(x) for x in re.findall(r"\d+", str(combo or "")))
+    if len(nums) != 2:
+        return None
+    return f"{nums[0]}-{nums[1]}"
+
+
 def _clean_horse_name(raw: str) -> str:
     """移除馬名尾端烙號，如 '領航多福 (L201)' -> '領航多福'。"""
     return re.sub(r"\s*\([A-Z0-9]+\)\s*$", "", (raw or "").strip())
@@ -51,6 +58,7 @@ def parse_local_results_html(
             "win": [],
             "place": [],
             "quinella": [],
+            "quinella_place": {},
         },
     }
     if not html or "沒有相關資料" in html:
@@ -158,40 +166,98 @@ def parse_local_results_html(
 
     top3.sort(key=lambda x: (x["rank"], x["saddle_no"]))
 
-    # 2. 解析派彩表（正確處理 rowspan：位置／平頭獨贏可能跨多列）
+    # 2. 解析派彩表（嚴格依彩池名稱與 rowspan 邊界解析 獨贏 / 位置 / 連贏 / 位置Q，絕不跨入二重彩等後續彩池）
     win_divs: list[dict[str, Any]] = []
     place_divs: list[dict[str, Any]] = []
     quinella_divs: list[dict[str, Any]] = []
+    qpl_divs: dict[str, float] = {}
+
+    _STOP_POOLS = {
+        "二重彩",
+        "二重彩及單T",
+        "二重",
+        "單T",
+        "三重彩",
+        "四連環",
+        "四重彩",
+        "孖寶",
+        "三寶",
+        "孖T",
+        "三T",
+        "六環彩",
+        "過關",
+        "騎師王",
+        "練馬師王",
+        "FORECAST",
+        "TIERCE",
+        "TRIO",
+        "QUARTET",
+        "FIRST4",
+        "DOUBLE",
+        "TREBLE",
+    }
 
     if dividend_table is not None:
-        current_pool = ""
+        active_pool: Optional[str] = None
+        remaining_rows = 0
         for tr in dividend_table.find_all("tr"):
-            cells = [c.get_text(" ", strip=True) for c in tr.find_all("td")]
-            if len(cells) < 2:
+            cell_tags = tr.find_all(["td", "th"])
+            if len(cell_tags) < 2:
                 continue
-            if cells[0] in ("彩池", "派彩"):
+            c0_clean = re.sub(r"\s+", "", cell_tags[0].get_text(" ", strip=True)).replace("Ｑ", "Q")
+            if c0_clean in ("彩池", "派彩"):
                 continue
 
-            if len(cells) >= 3:
-                current_pool = cells[0].strip()
-                combo = cells[1].strip()
-                payout = _parse_float(cells[2])
+            if len(cell_tags) >= 3:
+                pool_upper = c0_clean.upper()
+                if c0_clean == "獨贏" or pool_upper == "WIN":
+                    active_pool = "win"
+                elif c0_clean == "位置" or pool_upper == "PLACE":
+                    active_pool = "place"
+                elif c0_clean == "連贏" or pool_upper == "QUINELLA":
+                    active_pool = "quinella"
+                elif c0_clean == "位置Q" or pool_upper in ("QUINELLAPLACE", "QPL"):
+                    active_pool = "quinella_place"
+                else:
+                    active_pool = None
+                    remaining_rows = 0
+                    continue
+                try:
+                    remaining_rows = max(1, int(cell_tags[0].get("rowspan") or 1))
+                except Exception:
+                    remaining_rows = 1
+                combo = cell_tags[1].get_text(" ", strip=True)
+                payout = _parse_float(cell_tags[2].get_text(" ", strip=True))
             else:
                 # rowspan 延續列：[勝出組合, 派彩]
-                combo = cells[0].strip()
-                payout = _parse_float(cells[1])
+                if active_pool is None or remaining_rows <= 0:
+                    continue
+                if c0_clean.upper() in _STOP_POOLS or any(
+                    sp in c0_clean.upper() for sp in ("二重彩", "三重彩", "單T", "四連環", "四重彩", "孖寶", "三寶", "FORECAST", "TIERCE", "TRIO")
+                ):
+                    active_pool = None
+                    remaining_rows = 0
+                    continue
+                combo = cell_tags[0].get_text(" ", strip=True)
+                payout = _parse_float(cell_tags[1].get_text(" ", strip=True))
 
-            if payout is None:
-                continue
+            remaining_rows -= 1
+            if payout is not None:
+                if active_pool == "win":
+                    sno = _parse_int(combo)
+                    win_divs.append({"saddle_no": sno, "combination": combo, "payout_per_10": payout})
+                elif active_pool == "place":
+                    sno = _parse_int(combo)
+                    place_divs.append({"saddle_no": sno, "combination": combo, "payout_per_10": payout})
+                elif active_pool == "quinella":
+                    quinella_divs.append({"combination": combo, "payout_per_10": payout})
+                elif active_pool == "quinella_place":
+                    pair_key = _norm_pair_key(combo)
+                    if pair_key is not None and pair_key not in qpl_divs:
+                        qpl_divs[pair_key] = payout
 
-            if current_pool == "獨贏":
-                sno = _parse_int(combo)
-                win_divs.append({"saddle_no": sno, "combination": combo, "payout_per_10": payout})
-            elif current_pool == "位置":
-                sno = _parse_int(combo)
-                place_divs.append({"saddle_no": sno, "combination": combo, "payout_per_10": payout})
-            elif current_pool == "連贏":
-                quinella_divs.append({"combination": combo, "payout_per_10": payout})
+            if remaining_rows <= 0:
+                active_pool = None
 
     return {
         "is_finished": True,
@@ -201,6 +267,7 @@ def parse_local_results_html(
             "win": win_divs,
             "place": place_divs,
             "quinella": quinella_divs,
+            "quinella_place": qpl_divs,
         },
     }
 
@@ -219,7 +286,7 @@ def fetch_race_result(
         "is_finished": False,
         "top3": [],
         "runners": {},
-        "dividends": {"win": [], "place": [], "quinella": []},
+        "dividends": {"win": [], "place": [], "quinella": [], "quinella_place": {}},
     }
 
     # 層級 1：時間閘門（未來日期或未過開跑後 3 分鐘直接跳過）
