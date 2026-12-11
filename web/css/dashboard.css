@@ -1013,14 +1013,17 @@ td.col-ev,
   border: 1px solid #CBD5E1;
 }
 
-/* 本場速覽摘要列 */
+/* 本場速覽摘要列（已併入本場摘要指標收摺區） */
 .quick-brief-bar {
   display: grid;
   grid-template-columns: 1.15fr 1.45fr 1.2fr;
   gap: 10px;
   padding: 10px 14px;
+  border: 1px solid var(--border);
   border-left: 4px solid var(--navy);
+  border-radius: var(--radius);
   background: #FFFFFF;
+  margin: 0;
 }
 
 .quick-brief-item {
@@ -1104,6 +1107,20 @@ td.col-ev,
 /* 個人注單與實際盈虧記錄器 */
 .bet-tracker-section {
   padding: 14px 16px;
+}
+
+.card.collapsible-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.collapsible-card-body,
+.review-collapse-body {
+  padding: 14px 16px;
+}
+
+.collapsible-section-body.hidden {
+  display: none !important;
 }
 
 .bet-tracker-head {
@@ -1411,7 +1428,7 @@ td.col-ev,
   color: var(--accent);
 }
 
-/* KPI 收摺條與 4 張摘要卡片 */
+/* 統一區塊收摺列（本場摘要指標／覆盤策略／排位表／個人注單） */
 .kpi-collapse-wrap {
   display: flex;
   flex-direction: column;
@@ -1422,30 +1439,51 @@ td.col-ev,
   display: none !important;
 }
 
+#kpiCollapseBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-toggle-bar,
 .kpi-toggle-bar {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
-  padding: 8px 14px;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 9px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
   color: var(--navy);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   cursor: pointer;
   text-align: left;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
+.section-toggle-bar:hover,
 .kpi-toggle-bar:hover {
   border-color: var(--accent);
   background: #F8FAFC;
 }
 
+.section-toggle-bar-flush {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.collapsible-card.is-expanded > .section-toggle-bar-flush {
+  border-bottom: 1px solid var(--border);
+}
+
+.section-toggle-left,
 .kpi-toggle-left {
   display: inline-flex;
   align-items: center;
@@ -1455,6 +1493,7 @@ td.col-ev,
   flex-shrink: 0;
 }
 
+.section-toggle-caret,
 .kpi-toggle-caret {
   display: inline-block;
   width: 12px;
@@ -1462,7 +1501,11 @@ td.col-ev,
   color: var(--accent);
 }
 
+.section-inline-summary,
 .kpi-inline-summary {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
   font-size: 12px;
   color: var(--text-secondary);
   font-weight: 600;
@@ -3076,6 +3119,11 @@ td.col-ev,
   border-left: 3px solid #D97706;
 }
 
+.strategy-pair-card.strategy-tier-observe {
+  border-left: 3px solid #94A3B8;
+  background: #F8FAFC;
+}
+
 .strategy-pair-card.strategy-tier-disabled {
   background: #F8FAFC;
 }
@@ -3149,6 +3197,12 @@ td.col-ev,
   background: #FFFBEB;
   color: #92400E;
   border-color: #FDE68A;
+}
+
+.pair-env-badge.pair-tier-observe {
+  background: #F1F5F9;
+  color: #475569;
+  border-color: #CBD5E1;
 }
 
 .pair-sub-chip {
@@ -3228,6 +3282,7 @@ td.col-ev,
 .review-badge.place { background: #fef3c7; color: #92400e; }
 .review-badge.chaos { background: #FFFBEB; color: #92400E; border: 1px solid #F59E0B; }
 .review-badge.miss { background: #fee2e2; color: #991b1b; }
+.review-badge.observe { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
 .review-badge.neutral { background: #f1f5f9; color: #475569; }
 
 .strategy-metrics {
@@ -3342,9 +3397,18 @@ td.col-ev,
   }
 
   .race-header-card,
-  .review-section,
+  .review-section:not(.collapsible-card),
   .compare-section {
     padding: 12px;
+  }
+
+  .card.collapsible-card {
+    padding: 0;
+  }
+
+  .collapsible-card-body,
+  .review-collapse-body {
+    padding: 10px 12px;
   }
 
   .kpi-grid {
@@ -3352,14 +3416,18 @@ td.col-ev,
     gap: 8px;
   }
 
+  .section-toggle-bar,
   .kpi-toggle-bar {
     padding: 8px 10px;
-    flex-wrap: wrap;
-    gap: 4px 10px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    font-size: 12px;
   }
 
+  .section-inline-summary,
   .kpi-inline-summary {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     font-size: 11px;
   }
 

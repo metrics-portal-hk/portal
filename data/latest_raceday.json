@@ -689,7 +689,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0929,
           "live_fair_odds": 10.76,
@@ -1111,7 +1112,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.2487,
           "live_fair_odds": 4.02,
@@ -1774,7 +1776,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1199,
           "live_fair_odds": 8.34,
@@ -2415,7 +2418,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0666,
           "live_fair_odds": 15.01,
@@ -2780,7 +2784,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0319,
           "live_fair_odds": 31.36,
@@ -3188,7 +3193,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0313,
           "live_fair_odds": 31.96,
@@ -3553,7 +3559,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0336,
           "live_fair_odds": 29.8,
@@ -3918,7 +3925,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0332,
           "live_fair_odds": 30.12,
@@ -4564,7 +4572,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.159,
           "live_fair_odds": 6.29,
@@ -5201,7 +5210,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0407,
           "live_fair_odds": 24.59,
@@ -5566,7 +5576,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0344,
           "live_fair_odds": 29.09,
@@ -6159,7 +6170,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0324,
           "live_fair_odds": 30.88,
@@ -6824,7 +6836,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0276,
           "live_fair_odds": 36.23,
@@ -7463,7 +7476,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0479,
           "live_fair_odds": 20.88,
@@ -7487,13 +7501,7 @@
         }
       ],
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [
           {
             "code": "c34_chaos",
@@ -8173,7 +8181,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1488,
           "live_fair_odds": 6.72,
@@ -8816,7 +8825,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0739,
           "live_fair_odds": 13.54,
@@ -9459,7 +9469,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0314,
           "live_fair_odds": 31.88,
@@ -10017,7 +10028,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0727,
           "live_fair_odds": 13.75,
@@ -10660,7 +10672,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1626,
           "live_fair_odds": 6.15,
@@ -11218,7 +11231,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0103,
           "live_fair_odds": 96.65,
@@ -11860,7 +11874,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0544,
           "live_fair_odds": 18.38,
@@ -12272,7 +12287,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.2138,
           "live_fair_odds": 4.68,
@@ -12701,7 +12717,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0701,
           "live_fair_odds": 14.26,
@@ -13315,7 +13332,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0354,
           "live_fair_odds": 28.27,
@@ -13971,7 +13989,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0155,
           "live_fair_odds": 64.33,
@@ -14491,7 +14510,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0449,
           "live_fair_odds": 22.27,
@@ -15140,7 +15160,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0564,
           "live_fair_odds": 17.74,
@@ -15778,7 +15799,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0098,
           "live_fair_odds": 102.1,
@@ -15802,13 +15824,7 @@
         }
       ],
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 2 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [
           {
             "code": "c34_chaos",
@@ -16532,7 +16548,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0626,
           "live_fair_odds": 15.98,
@@ -17184,7 +17201,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0536,
           "live_fair_odds": 18.64,
@@ -17841,7 +17859,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1389,
           "live_fair_odds": 7.2,
@@ -18487,7 +18506,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0738,
           "live_fair_odds": 13.54,
@@ -18924,7 +18944,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0184,
           "live_fair_odds": 54.43,
@@ -19567,7 +19588,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1883,
           "live_fair_odds": 5.31,
@@ -19981,7 +20003,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0747,
           "live_fair_odds": 13.39,
@@ -20633,7 +20656,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0286,
           "live_fair_odds": 34.96,
@@ -21292,7 +21316,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.015,
           "live_fair_odds": 66.57,
@@ -21935,7 +21960,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0779,
           "live_fair_odds": 12.84,
@@ -22421,7 +22447,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0209,
           "live_fair_odds": 47.8,
@@ -23025,7 +23052,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1299,
           "live_fair_odds": 7.7,
@@ -23649,7 +23677,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0068,
           "live_fair_odds": 146.03,
@@ -24303,7 +24332,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1105,
           "live_fair_odds": 9.05,
@@ -24327,13 +24357,7 @@
         }
       ],
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [
           {
             "code": "c34_chaos",
@@ -24810,7 +24834,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.3887,
           "live_fair_odds": 2.57,
@@ -25466,7 +25491,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.2221,
           "live_fair_odds": 4.5,
@@ -25784,7 +25810,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0284,
           "live_fair_odds": 35.23,
@@ -26086,7 +26113,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0267,
           "live_fair_odds": 37.48,
@@ -26739,7 +26767,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1551,
           "live_fair_odds": 6.45,
@@ -27016,7 +27045,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0256,
           "live_fair_odds": 39.03,
@@ -27318,7 +27348,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0274,
           "live_fair_odds": 36.48,
@@ -27992,7 +28023,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0126,
           "live_fair_odds": 79.4,
@@ -28646,7 +28678,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0539,
           "live_fair_odds": 18.54,
@@ -28956,7 +28989,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0299,
           "live_fair_odds": 33.47,
@@ -29258,7 +29292,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0296,
           "live_fair_odds": 33.84,
@@ -29284,14 +29319,9 @@
       "race_tags": {
         "soft_spots": [
           {
-            "code": "high_class",
-            "label": "一二班高班局",
-            "detail": "一級賽賽事結構清晰度較高"
-          },
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
+            "code": "novice_group",
+            "label": "新馬/分級賽",
+            "detail": "一級賽級別分層清晰"
           }
         ],
         "minefields": [],
@@ -29943,7 +29973,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.6821,
           "live_fair_odds": 1.47,
@@ -30561,7 +30592,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0614,
           "live_fair_odds": 16.28,
@@ -31196,7 +31228,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0628,
           "live_fair_odds": 15.92,
@@ -31482,7 +31515,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0183,
           "live_fair_odds": 54.63,
@@ -31784,7 +31818,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0191,
           "live_fair_odds": 52.47,
@@ -32419,7 +32454,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0983,
           "live_fair_odds": 10.17,
@@ -32713,7 +32749,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0186,
           "live_fair_odds": 53.9,
@@ -32999,7 +33036,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0189,
           "live_fair_odds": 53.03,
@@ -33293,7 +33331,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0206,
           "live_fair_odds": 48.53,
@@ -33319,19 +33358,14 @@
       "race_tags": {
         "soft_spots": [
           {
-            "code": "high_class",
-            "label": "一二班高班局",
-            "detail": "一級賽賽事結構清晰度較高"
+            "code": "novice_group",
+            "label": "新馬/分級賽",
+            "detail": "一級賽級別分層清晰"
           },
           {
             "code": "small_field",
             "label": "少馬清晰局",
             "detail": "僅 9 匹出賽，前段擁擠較低"
-          },
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
           }
         ],
         "minefields": [],
@@ -34019,7 +34053,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0429,
           "live_fair_odds": 23.34,
@@ -34662,7 +34697,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0623,
           "live_fair_odds": 16.05,
@@ -35313,7 +35349,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0676,
           "live_fair_odds": 14.8,
@@ -35668,7 +35705,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0305,
           "live_fair_odds": 32.74,
@@ -36309,7 +36347,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1305,
           "live_fair_odds": 7.66,
@@ -36721,7 +36760,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.2171,
           "live_fair_odds": 4.61,
@@ -37331,7 +37371,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0562,
           "live_fair_odds": 17.79,
@@ -37982,7 +38023,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0226,
           "live_fair_odds": 44.24,
@@ -38622,7 +38664,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1804,
           "live_fair_odds": 5.54,
@@ -39276,7 +39319,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0417,
           "live_fair_odds": 23.96,
@@ -39918,7 +39962,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.057,
           "live_fair_odds": 17.54,
@@ -40330,7 +40375,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0208,
           "live_fair_odds": 48.04,
@@ -40990,7 +41036,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0205,
           "live_fair_odds": 48.69,
@@ -41631,7 +41678,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0499,
           "live_fair_odds": 20.05,
@@ -41655,13 +41703,7 @@
         }
       ],
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [
           {
             "code": "c34_chaos",
@@ -42346,7 +42388,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.4131,
           "live_fair_odds": 2.42,
@@ -42634,7 +42677,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0145,
           "live_fair_odds": 68.95,
@@ -42928,7 +42972,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0142,
           "live_fair_odds": 70.64,
@@ -43569,7 +43614,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0478,
           "live_fair_odds": 20.93,
@@ -44212,7 +44258,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1777,
           "live_fair_odds": 5.63,
@@ -44522,7 +44569,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0159,
           "live_fair_odds": 62.92,
@@ -45167,7 +45215,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0997,
           "live_fair_odds": 10.03,
@@ -45812,7 +45861,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0776,
           "live_fair_odds": 12.88,
@@ -46098,7 +46148,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0148,
           "live_fair_odds": 67.48,
@@ -46738,7 +46789,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0487,
           "live_fair_odds": 20.55,
@@ -47384,7 +47436,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0279,
           "live_fair_odds": 35.78,
@@ -47678,7 +47731,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0162,
           "live_fair_odds": 61.91,
@@ -47980,7 +48034,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0158,
           "live_fair_odds": 63.43,
@@ -48282,7 +48337,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0162,
           "live_fair_odds": 61.58,
@@ -48308,14 +48364,9 @@
       "race_tags": {
         "soft_spots": [
           {
-            "code": "high_class",
-            "label": "一二班高班局",
-            "detail": "一級賽賽事結構清晰度較高"
-          },
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
+            "code": "novice_group",
+            "label": "新馬/分級賽",
+            "detail": "一級賽級別分層清晰"
           }
         ],
         "minefields": [],
@@ -48649,7 +48700,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0319,
           "live_fair_odds": 31.31,
@@ -48959,7 +49011,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0328,
           "live_fair_odds": 30.48,
@@ -49605,7 +49658,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.3853,
           "live_fair_odds": 2.6,
@@ -49915,7 +49969,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0344,
           "live_fair_odds": 29.04,
@@ -50225,7 +50280,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0328,
           "live_fair_odds": 30.48,
@@ -50519,7 +50575,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0333,
           "live_fair_odds": 30.07,
@@ -50866,7 +50923,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0868,
           "live_fair_odds": 11.53,
@@ -51394,7 +51452,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0958,
           "live_fair_odds": 10.43,
@@ -52039,7 +52098,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0445,
           "live_fair_odds": 22.47,
@@ -52689,7 +52749,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0759,
           "live_fair_odds": 13.17,
@@ -53341,7 +53402,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0769,
           "live_fair_odds": 13.0,
@@ -53635,7 +53697,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0345,
           "live_fair_odds": 28.96,
@@ -53961,7 +54024,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.035,
           "live_fair_odds": 28.58,
@@ -53987,14 +54051,9 @@
       "race_tags": {
         "soft_spots": [
           {
-            "code": "high_class",
-            "label": "一二班高班局",
-            "detail": "一級賽賽事結構清晰度較高"
-          },
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
+            "code": "novice_group",
+            "label": "新馬/分級賽",
+            "detail": "一級賽級別分層清晰"
           }
         ],
         "minefields": [],
@@ -54675,7 +54734,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0988,
           "live_fair_odds": 10.12,
@@ -55317,7 +55377,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0355,
           "live_fair_odds": 28.21,
@@ -55951,7 +56012,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.06,
           "live_fair_odds": 16.68,
@@ -56314,7 +56376,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0211,
           "live_fair_odds": 47.48,
@@ -56952,7 +57015,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0583,
           "live_fair_odds": 17.14,
@@ -57472,7 +57536,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.2276,
           "live_fair_odds": 4.39,
@@ -57926,7 +57991,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.068,
           "live_fair_odds": 14.71,
@@ -58560,7 +58626,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0636,
           "live_fair_odds": 15.73,
@@ -59194,7 +59261,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0126,
           "live_fair_odds": 79.65,
@@ -59702,7 +59770,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0801,
           "live_fair_odds": 12.49,
@@ -60321,7 +60390,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0598,
           "live_fair_odds": 16.72,
@@ -60684,7 +60754,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.018,
           "live_fair_odds": 55.5,
@@ -61280,7 +61351,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0457,
           "live_fair_odds": 21.86,
@@ -61746,7 +61818,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.151,
           "live_fair_odds": 6.62,
@@ -62484,7 +62557,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1572,
           "live_fair_odds": 6.36,
@@ -63134,7 +63208,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0255,
           "live_fair_odds": 39.29,
@@ -63786,7 +63861,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0469,
           "live_fair_odds": 21.32,
@@ -64428,7 +64504,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0604,
           "live_fair_odds": 16.55,
@@ -65066,7 +65143,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1942,
           "live_fair_odds": 5.15,
@@ -65708,7 +65786,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0443,
           "live_fair_odds": 22.58,
@@ -66063,7 +66142,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0147,
           "live_fair_odds": 68.09,
@@ -66682,7 +66762,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0954,
           "live_fair_odds": 10.48,
@@ -67333,7 +67414,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0576,
           "live_fair_odds": 17.36,
@@ -67979,7 +68061,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0135,
           "live_fair_odds": 74.29,
@@ -68622,7 +68705,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.1468,
           "live_fair_odds": 6.81,
@@ -69259,7 +69343,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0273,
           "live_fair_odds": 36.67,
@@ -69893,7 +69978,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0292,
           "live_fair_odds": 34.29,
@@ -70451,7 +70537,8 @@
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_win_prob": 0.0872,
           "live_fair_odds": 11.47,
@@ -70479,7 +70566,7 @@
           {
             "code": "high_class",
             "label": "一二班高班局",
-            "detail": "第二班賽事結構清晰度較高"
+            "detail": "第二班高班結構清晰度較高"
           }
         ],
         "minefields": [],

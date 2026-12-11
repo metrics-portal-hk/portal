@@ -3,7 +3,7 @@
  * 與模型理論 ROI 完全分開計算，自動對照馬會官方賽果與派彩結算個人實際淨盈虧與 ROI%。
  */
 
-import { isValidRaceResult } from "./quinella_ref.js?v=20261211i";
+import { isValidRaceResult } from "./quinella_ref.js?v=20261211j";
 
 const BET_STORAGE_KEY = "hkjc_personal_bets_v1";
 
@@ -91,6 +91,8 @@ function settleBetAgainstDataset(bet, dataset) {
 export function initBetTrackerController({
   sectionEl,
   getContext,
+  isExpanded = () => false,
+  onToggleExpand = null,
 }) {
   let bets = loadPersonalBets();
   let scope = "raceday"; // 'race' | 'raceday' | 'all'
@@ -123,6 +125,9 @@ export function initBetTrackerController({
 
     bets.unshift(record);
     savePersonalBets(bets);
+    if (typeof onToggleExpand === "function" && !isExpanded()) {
+      onToggleExpand(true);
+    }
     render();
   }
 
@@ -227,76 +232,110 @@ export function initBetTrackerController({
             .join("")
         : `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:14px;">尚未加入個人注單；可於上方直接新增，或點擊排位表各駒「+記注」快速記錄。</td></tr>`;
 
+    const expanded = Boolean(isExpanded());
+    const dayBetsCount = bets.filter((b) => b.raceday_date === curDate).length;
+    const toggleSummaryText =
+      bets.length > 0
+        ? `已記錄 ${bets.length} 筆（本日 ${dayBetsCount} 筆）${settledStake > 0 ? `｜${fmtSigned(netPL)}` : ""}`
+        : "尚無記錄";
+
+    sectionEl.classList.toggle("is-expanded", expanded);
     sectionEl.innerHTML = `
-      <div class="bet-tracker-head">
-        <div>
-          <h3>個人注單與實際盈虧記錄器（本機 localStorage）</h3>
-          <p class="bet-tracker-sub">獨立於模型理論 ROI，自動對照馬會官方賽果派彩結算個人模擬／實戰淨盈虧</p>
-        </div>
-        <div class="bet-scope-bar">
-          <div class="segmented segmented-sm" role="group" aria-label="注單範圍">
-            <button type="button" class="seg-btn ${scope === "race" ? "active" : ""}" data-bet-scope="race">本場 (R${curRaceNo})</button>
-            <button type="button" class="seg-btn ${scope === "raceday" ? "active" : ""}" data-bet-scope="raceday">本日 (${curDate.slice(5)})</button>
-            <button type="button" class="seg-btn ${scope === "all" ? "active" : ""}" data-bet-scope="all">全部 (${bets.length})</button>
+      <button
+        type="button"
+        class="section-toggle-bar section-toggle-bar-flush"
+        id="betTrackerToggleBtn"
+        aria-expanded="${expanded ? "true" : "false"}"
+        aria-controls="betTrackerBody"
+      >
+        <span class="section-toggle-left">
+          <span class="section-toggle-caret" aria-hidden="true">${expanded ? "▾" : "▸"}</span>
+          <span class="section-toggle-label">${expanded ? "收摺個人注單與實際盈虧記錄器" : "展開個人注單與實際盈虧記錄器"}</span>
+        </span>
+        <span class="section-inline-summary num">${esc(toggleSummaryText)}</span>
+      </button>
+
+      <div id="betTrackerBody" class="collapsible-section-body collapsible-card-body ${expanded ? "" : "hidden"}">
+        <div class="bet-tracker-head">
+          <div>
+            <h3>個人注單與實際盈虧記錄器（本機 localStorage）</h3>
+            <p class="bet-tracker-sub">獨立於模型理論 ROI，自動對照馬會官方賽果派彩結算個人模擬／實戰淨盈虧</p>
           </div>
-          ${scopedBets.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" id="betClearScopedBtn">清空此範圍</button>` : ""}
+          <div class="bet-scope-bar">
+            <div class="segmented segmented-sm" role="group" aria-label="注單範圍">
+              <button type="button" class="seg-btn ${scope === "race" ? "active" : ""}" data-bet-scope="race">本場 (R${curRaceNo})</button>
+              <button type="button" class="seg-btn ${scope === "raceday" ? "active" : ""}" data-bet-scope="raceday">本日 (${curDate.slice(5)})</button>
+              <button type="button" class="seg-btn ${scope === "all" ? "active" : ""}" data-bet-scope="all">全部 (${bets.length})</button>
+            </div>
+            ${scopedBets.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" id="betClearScopedBtn">清空此範圍</button>` : ""}
+          </div>
         </div>
-      </div>
 
-      <div class="bet-summary-grid">
-        <div class="bet-stat-box">
-          <span>個人總注數 / 已結算</span>
-          <strong class="num">${scopedBets.length} 注 / ${settledCount} 注（中 ${wonCount}）</strong>
+        <div class="bet-summary-grid">
+          <div class="bet-stat-box">
+            <span>個人總注數 / 已結算</span>
+            <strong class="num">${scopedBets.length} 注 / ${settledCount} 注（中 ${wonCount}）</strong>
+          </div>
+          <div class="bet-stat-box">
+            <span>總投入 / 已結算投入</span>
+            <strong class="num">${fmtMoney(totalStakeAll)} / ${fmtMoney(settledStake)}</strong>
+          </div>
+          <div class="bet-stat-box">
+            <span>官方派彩總額</span>
+            <strong class="num">${fmtMoney(settledPayout)}</strong>
+          </div>
+          <div class="bet-stat-box">
+            <span>個人實際淨盈虧 / ROI</span>
+            <strong class="num ${plCls}">${settledStake > 0 ? `${fmtSigned(netPL)} (${roiText})` : "--"}</strong>
+          </div>
         </div>
-        <div class="bet-stat-box">
-          <span>總投入 / 已結算投入</span>
-          <strong class="num">${fmtMoney(totalStakeAll)} / ${fmtMoney(settledStake)}</strong>
-        </div>
-        <div class="bet-stat-box">
-          <span>官方派彩總額</span>
-          <strong class="num">${fmtMoney(settledPayout)}</strong>
-        </div>
-        <div class="bet-stat-box">
-          <span>個人實際淨盈虧 / ROI</span>
-          <strong class="num ${plCls}">${settledStake > 0 ? `${fmtSigned(netPL)} (${roiText})` : "--"}</strong>
-        </div>
-      </div>
 
-      <form id="betAddForm" class="bet-add-form">
-        <select id="betHorseSelect" class="select-input select-sm" aria-label="選擇馬匹">${horseOptionsHtml}</select>
-        <select id="betTypeSelect" class="select-input select-sm" aria-label="彩池">
-          <option value="WIN">獨贏 (WIN)</option>
-          <option value="PLA">位置 (PLA)</option>
-        </select>
-        <select id="betTagSelect" class="select-input select-sm" aria-label="性質">
-          <option value="模擬">模擬</option>
-          <option value="實戰">實戰</option>
-        </select>
-        <label class="bet-stake-wrap">
-          <span>注額 HK$</span>
-          <input id="betStakeInput" type="number" min="10" step="10" value="${defaultStake}" class="bet-stake-input num" />
-        </label>
-        <button type="submit" class="btn btn-primary btn-sm">+ 加入個人注單</button>
-      </form>
+        <form id="betAddForm" class="bet-add-form">
+          <select id="betHorseSelect" class="select-input select-sm" aria-label="選擇馬匹">${horseOptionsHtml}</select>
+          <select id="betTypeSelect" class="select-input select-sm" aria-label="彩池">
+            <option value="WIN">獨贏 (WIN)</option>
+            <option value="PLA">位置 (PLA)</option>
+          </select>
+          <select id="betTagSelect" class="select-input select-sm" aria-label="性質">
+            <option value="模擬">模擬</option>
+            <option value="實戰">實戰</option>
+          </select>
+          <label class="bet-stake-wrap">
+            <span>注額 HK$</span>
+            <input id="betStakeInput" type="number" min="10" step="10" value="${defaultStake}" class="bet-stake-input num" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-sm">+ 加入個人注單</button>
+        </form>
 
-      <div class="table-scroll">
-        <table class="mini-runs-table bet-list-table">
-          <thead>
-            <tr>
-              <th>場次</th>
-              <th>馬匹／性質</th>
-              <th>彩池</th>
-              <th>賠率</th>
-              <th>投入</th>
-              <th>結算狀態</th>
-              <th>淨盈虧</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="mini-runs-table bet-list-table">
+            <thead>
+              <tr>
+                <th>場次</th>
+                <th>馬匹／性質</th>
+                <th>彩池</th>
+                <th>賠率</th>
+                <th>投入</th>
+                <th>結算狀態</th>
+                <th>淨盈虧</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
       </div>
     `;
+
+    const toggleBtn = sectionEl.querySelector("#betTrackerToggleBtn");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        if (typeof onToggleExpand === "function") {
+          onToggleExpand(!isExpanded());
+        }
+        render();
+      });
+    }
 
     sectionEl.querySelectorAll("button[data-bet-scope]").forEach((btn) => {
       btn.addEventListener("click", () => {

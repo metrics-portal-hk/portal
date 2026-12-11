@@ -33,7 +33,14 @@ from scraper.analytics.feature_scorer import (
     DEFAULT_SOFTMAX_TEMP,
     DEFAULT_WEIGHTS,
     EV_MAX_ODDS,
+    EV_MAX_THRESHOLD,
+    EV_MIN_THRESHOLD,
     EV_MIN_WIN_PROB,
+    LONGSHOT_MAX_EV,
+    LONGSHOT_MAX_ODDS,
+    LONGSHOT_MIN_EV,
+    LONGSHOT_MIN_ODDS,
+    LONGSHOT_MIN_WIN_PROB,
     recalculate_race_ev,
 )
 from scraper.config import DATA_DIR, HISTORY_DIR, INDEX_PATH, LATEST_RACEDAY_PATH
@@ -83,15 +90,21 @@ CLASS_MAP = {
     "四歲馬經典賽事": 1.0,
 }
 
-HIGH_CLASS_SET = {
+CLASS_12_SET = {
     "第一班",
     "第二班",
+}
+
+NOVICE_GROUP_SET = {
+    "新馬賽",
     "一級賽",
     "二級賽",
     "三級賽",
     "國際一級賽",
     "國際二級賽",
     "國際三級賽",
+    "四歲馬經典賽事",
+    "條件限制賽",
     "級際賽",
 }
 
@@ -531,7 +544,7 @@ def apply_linear_f_and_tags_to_race(
                     "code": "longshot_no_win",
                     "label": "冷門獨贏禁區",
                     "severity": "rule",
-                    "detail": f"獨贏賠率 {odds_f:.1f} 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）",
+                    "detail": f"獨贏賠率 {odds_f:.1f} 倍 >= 15x，強制純位置（禁買獨贏）",
                 }
             )
 
@@ -548,18 +561,18 @@ def apply_linear_f_and_tags_to_race(
 
         h["risk_flags"] = risk_flags
 
-    # 場次高勝算環境標籤與地雷標籤（100% 事前可知）
+    # 場次核心高勝算環境標籤與地雷標籤（100% 事前可知；已移除單頭領放稀釋，降格為步速預測次級提示）
     soft_spots: list[dict[str, str]] = []
-    if race_cls in HIGH_CLASS_SET:
-        soft_spots.append({"code": "high_class", "label": "一二班高班局", "detail": f"{race_cls}賽事結構清晰度較高"})
+    if race_cls in CLASS_12_SET:
+        soft_spots.append({"code": "high_class", "label": "一二班高班局", "detail": f"{race_cls}高班結構清晰度較高"})
+    elif race_cls in NOVICE_GROUP_SET:
+        soft_spots.append({"code": "novice_group", "label": "新馬/分級賽", "detail": f"{race_cls}級別分層清晰"})
     if 7 <= n <= 10:
         soft_spots.append({"code": "small_field", "label": "少馬清晰局", "detail": f"僅 {n} 匹出賽，前段擁擠較低"})
     if "全天候" in surf:
-        soft_spots.append({"code": "awt_dirt", "label": "泥地結構局", "detail": "沙田全天候泥地血統與跑法結構明確"})
-    if leader_count <= 2:
-        soft_spots.append({"code": "solo_lead", "label": "單頭領放局", "detail": f"同場領放型馬僅 {leader_count} 匹"})
+        soft_spots.append({"code": "awt_dirt", "label": "沙田泥地局", "detail": "沙田全天候泥地血統與跑法結構明確"})
     if race_cls == "第五班":
-        soft_spots.append({"code": "class5_qin", "label": "五班連贏觀察", "detail": "第五班僅適宜連贏結構觀察，不宜獨贏盲買"})
+        soft_spots.append({"code": "class5_qin", "label": "第五班觀察", "detail": "第五班雙強結構觀察（連贏／位置Q核心區間）"})
 
     minefields: list[dict[str, str]] = []
     if has_hv_trap_in_race:
@@ -569,46 +582,55 @@ def apply_linear_f_and_tags_to_race(
         why = f"{n}匹滿閘" if n >= 13 else f"含{debut_count}匹初出馬"
         minefields.append({"code": "c34_chaos", "label": "三四班大混戰", "detail": f"{race_cls}兼{why}，亂度偏高宜謹慎觀望"})
     if n <= 6:
-        minefields.append({"code": "small_place_2", "label": "少馬只派2位", "detail": f"出賽僅 {n} 匹位置僅派前2名，P1b 位置注碼改為純獨贏"})
+        minefields.append({"code": "small_place_2", "label": "少馬只派2位", "detail": f"出賽僅 {n} 匹位置僅派前2名，位置注碼改為純獨贏"})
 
-    # P1b 止血注碼分配（事前 Linear_F 與 5 維正交共振候選）
+    # 核心止血注碼分配（事前 Linear_F 與精選 Top-1 純位置門檻）
     top1_idx = max(range(n), key=lambda idx: pre_probs[idx])
     eligible_pos_indices = sorted(
         [
             i for i, h in enumerate(active)
             if h.get("pre_race_ev") is not None
-            and h["pre_race_ev"] > 0.0
+            and EV_MIN_THRESHOLD <= h["pre_race_ev"] <= EV_MAX_THRESHOLD
             and h["pre_race_win_prob"] >= EV_MIN_WIN_PROB
             and isinstance(h.get("win_odds"), (int, float))
-            and h["win_odds"] <= EV_MAX_ODDS
+            and float(h["win_odds"]) <= EV_MAX_ODDS
         ],
         key=lambda idx: active[idx]["pre_race_ev"],
         reverse=True,
     )
-    pos_ev_top2 = eligible_pos_indices[:2]
-    longshot_top3 = [
-        i for i in eligible_pos_indices
-        if active[i]["pre_race_ev"] >= 0.15 and float(active[i]["win_odds"]) >= 6.0
-    ][:3]
+    pos_ev_top1 = eligible_pos_indices[:1]
+
+    eligible_ls_indices = sorted(
+        [
+            i for i, h in enumerate(active)
+            if h.get("pre_race_ev") is not None
+            and LONGSHOT_MIN_EV <= h["pre_race_ev"] <= LONGSHOT_MAX_EV
+            and h["pre_race_win_prob"] >= LONGSHOT_MIN_WIN_PROB
+            and isinstance(h.get("win_odds"), (int, float))
+            and LONGSHOT_MIN_ODDS <= float(h["win_odds"]) <= LONGSHOT_MAX_ODDS
+        ],
+        key=lambda idx: active[idx]["pre_race_ev"],
+        reverse=True,
+    )
+    longshot_top1 = eligible_ls_indices[:1]
+
     ortho_picks = [
         i for i in ortho_order
         if active[i]["ortho_score"] >= 0.85
         and not active[i]["has_vet_red_90d"]
-        and active[i]["pre_race_win_prob"] >= EV_MIN_WIN_PROB
+        and active[i]["pre_race_win_prob"] >= LONGSHOT_MIN_WIN_PROB
         and isinstance(active[i].get("win_odds"), (int, float))
-        and active[i]["win_odds"] <= EV_MAX_ODDS
+        and float(active[i]["win_odds"]) <= LONGSHOT_MAX_ODDS
     ][:2]
 
     is_place_to_win_race = n <= 6
-    longshot_budget_used = 0
-    longshot_budget_cap = 120
 
     for i, h in enumerate(active):
         w_odd = h.get("win_odds")
         odds_f = float(w_odd) if isinstance(w_odd, (int, float)) and w_odd > 1.0 else None
         is_top1 = i == top1_idx
-        is_pos = i in pos_ev_top2
-        is_ls = i in longshot_top3
+        is_pos = i in pos_ev_top1
+        is_ls = i in longshot_top1
         is_ortho = i in ortho_picks
 
         roles: list[str] = []
@@ -625,39 +647,28 @@ def apply_linear_f_and_tags_to_race(
         place_stake = 0
         note = ""
 
-        # 先決定是否有資格成為本場出手對象
-        qualifies_core = (is_top1 and odds_f is not None and odds_f < 6.0) or is_pos or is_ls or is_ortho
-        if qualifies_core and odds_f is not None:
-            if odds_f >= 15.0:
-                # 冷門獨贏禁區：嚴格純位置 $0W + $30P（少馬 <=6 轉純獨贏 $30W）
-                if is_place_to_win_race:
-                    win_stake, place_stake = 30, 0
-                    note = "少馬只派2位・轉純獨贏"
-                else:
-                    win_stake, place_stake = 0, 30
-                    note = "15x+ 禁買獨贏・純位置止血"
+        is_top1_sub6 = is_top1 and odds_f is not None and odds_f < 6.0
+        if is_top1_sub6:
+            if is_place_to_win_race:
+                win_stake, place_stake = 40, 0
+                note = "少馬只派2位・轉純獨贏"
             else:
-                # < 15.0x：偏重位置 $10W + $30P（少馬 <=6 轉純獨贏 $40W）
-                if is_place_to_win_race:
-                    win_stake, place_stake = 40, 0
-                    note = "少馬只派2位・轉純獨贏"
-                else:
-                    win_stake, place_stake = 10, 30
-                    note = "P1b 偏重位置配置"
-
-            # 若屬於半冷邊緣候選（非 Top-1 <6x 且 odds >= 6.0），納入單場 $120 總預算封頂控管
-            is_core_fav = is_top1 and odds_f < 6.0
-            if not is_core_fav and (is_ls or odds_f >= 6.0):
-                planned = win_stake + place_stake
-                if longshot_budget_used + planned > longshot_budget_cap:
-                    rem = longshot_budget_cap - longshot_budget_used
-                    if rem >= 30 and not is_place_to_win_race:
-                        win_stake, place_stake = 0, 30
-                        note = "達單場$120上限・壓縮為純位"
-                    else:
-                        win_stake, place_stake = 0, 0
-                        note = "達單場半冷$120預算上限・列觀望"
-                longshot_budget_used += win_stake + place_stake
+                win_stake, place_stake = 10, 30
+                note = "首選<6x 偏重位置配置"
+        elif is_pos and odds_f is not None:
+            if is_place_to_win_race:
+                win_stake, place_stake = 40, 0
+                note = "少馬只派2位・轉純獨贏"
+            else:
+                win_stake, place_stake = 0, 40
+                note = "精選正值博 Top-1・純位置 $40P"
+        elif (is_ls or is_ortho) and odds_f is not None:
+            if is_place_to_win_race:
+                win_stake, place_stake = 30, 0
+                note = "少馬只派2位・轉純獨贏"
+            else:
+                win_stake, place_stake = 0, 30
+                note = "精選半冷 Top-1・純位置 $30P" if is_ls else "正交共振・純位置 $30P"
         elif is_top1 and (odds_f is None or odds_f >= 6.0):
             note = "高賠首選・建議觀望"
 
@@ -696,9 +707,11 @@ def apply_linear_f_and_tags_to_race(
             h["risk_flags"] = []
             h["p1b_staking"] = {"roles": [], "label": "--", "win_stake": 0, "place_stake": 0, "total_stake": 0, "note": ""}
 
-    # 場次分頁訊號燈精選判斷（修正 9/9 全亮問題）：
-    # 必須非「三四班大混戰」地雷，且滿足高強度結構高勝算環境（高班 / 少馬 / 泥地）或「高勝算環境＋乾淨首選<6x」
-    strong_structural_spots = [s for s in soft_spots if s["code"] in ("high_class", "small_field", "awt_dirt")]
+    # 場次核心高勝算與分頁訊號判斷（僅計算真正核心結構，不受單頭領放稀釋）
+    strong_structural_spots = [
+        s for s in soft_spots
+        if s["code"] in ("high_class", "small_field", "awt_dirt", "novice_group", "class5_qin")
+    ]
     top1_h = active[top1_idx]
     top1_odds = top1_h.get("win_odds")
     top1_clean_sub6 = (

@@ -9,8 +9,8 @@
 import {
   escapeHtml,
   collectPrioritizedBadges,
-} from "./table_view.js?v=20261211i";
-import { computeRaceQuinellaRef, isValidRaceResult } from "./quinella_ref.js?v=20261211i";
+} from "./table_view.js?v=20261211j";
+import { computeRaceQuinellaRef, isValidRaceResult } from "./quinella_ref.js?v=20261211j";
 
 function stripInternalTag(str) {
   return String(str ?? "").replace(/P1b\s*/gi, "").trim();
@@ -82,7 +82,9 @@ export function buildPreRaceFocusData(dataset, { maxAllowedRaceNo = Infinity } =
     const hasWinSoftSpot =
       typeof tags.has_win_soft_spot === "boolean"
         ? tags.has_win_soft_spot
-        : softSpots.some((s) => ["high_class", "small_field", "awt_dirt", "solo_lead"].includes(s.code));
+        : softSpots.some((s) =>
+            ["high_class", "small_field", "awt_dirt", "novice_group", "class5_qin"].includes(s.code)
+          );
 
     if (hasWinSoftSpot) softPriorityRaceCount += 1;
     minefieldAlertCount += minefields.length;
@@ -218,16 +220,16 @@ export function renderPreRaceFocusOverview(
               seenQinRaces.add(race.race_no);
               const qRef = computeRaceQuinellaRef(race);
               if (qRef && qRef.ready) {
-                if (qRef.quinella.tier === "priority") {
-                  const qplTag = qRef.qpl.isSmallFieldLe6 ? "連贏參考" : "連贏 / 位置Q 參考";
-                  focusQinHtml = `<span class="focus-qin-chip qin-priority" title="前 2 單注連贏／位置Q參考（高勝算環境）">${qplTag}：${escapeHtml(qRef.pairShort)}</span>`;
-                } else if (qRef.quinella.tier === "standard") {
-                  const qplTag = qRef.qpl.isSmallFieldLe6 ? "連贏參考" : "連贏 / 位置Q 參考";
-                  focusQinHtml = `<span class="focus-qin-chip qin-standard" title="前 2 單注連贏／位置Q參考（一般場次）">${qplTag}：${escapeHtml(qRef.pairShort)}</span>`;
-                } else if (qRef.quinella.tier === "chaos") {
-                  focusQinHtml = qRef.qpl.bettable
-                    ? `<span class="focus-qin-chip qin-chaos" title="大熱 >4.5x 混戰局：連贏觀望 $0，位置Q仍可小注護盤">連贏觀望｜位置Q：${escapeHtml(qRef.pairShort)}</span>`
-                    : `<span class="focus-qin-chip qin-chaos" title="大熱 >4.5x 混戰且少馬場，連贏／位置Q建議觀望">連贏 / 位置Q：觀望</span>`;
+                const qinGo = qRef.quinella.bettable;
+                const qplGo = qRef.qpl.bettable;
+                if (qinGo && qplGo) {
+                  focusQinHtml = `<span class="focus-qin-chip qin-priority" title="連贏方案 6 與位置Q方案 4 雙雙精選出手（各 $10）">連贏 / 位置Q 精選：${escapeHtml(qRef.pairShort)}</span>`;
+                } else if (qinGo) {
+                  focusQinHtml = `<span class="focus-qin-chip qin-priority" title="連贏方案 6 精選出手（$10）">連贏精選：${escapeHtml(qRef.pairShort)}</span>`;
+                } else if (qplGo) {
+                  focusQinHtml = `<span class="focus-qin-chip qin-standard" title="位置Q方案 4 精選出手（$10）；連贏僅供觀察">位置Q精選：${escapeHtml(qRef.pairShort)}</span>`;
+                } else {
+                  focusQinHtml = `<span class="focus-qin-chip qin-chaos" title="非精選班次／混戰局，僅供對照觀察（投入 $0）">連贏 / 位置Q：觀察 ($0)</span>`;
                 }
               }
             }

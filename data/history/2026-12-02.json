@@ -669,7 +669,8 @@
             "expected_value": -0.0623,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -1329,7 +1330,8 @@
             "expected_value": -0.3978,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -1500,7 +1502,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 76.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 76.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -2016,7 +2018,8 @@
             "expected_value": 0.4656,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -2208,15 +2211,12 @@
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷高值博"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -2723,7 +2723,8 @@
             "expected_value": -0.4977,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -3412,7 +3413,8 @@
             "expected_value": -0.2953,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -4109,7 +4111,8 @@
             "expected_value": -0.808,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -4782,7 +4785,8 @@
             "expected_value": -0.7474,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -4974,7 +4978,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 19.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 19.0 倍 >= 15x，強制純位置（禁買獨贏）"
             },
             {
               "code": "vet_red_90d",
@@ -5494,9 +5498,10 @@
             "model_win_prob": 0.2157,
             "fair_odds": 4.64,
             "expected_value": 3.0974,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": true
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -5683,19 +5688,16 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 19.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 19.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -6202,7 +6204,8 @@
             "expected_value": -0.8158,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -6400,7 +6403,7 @@
             "win_stake": 10,
             "place_stake": 30,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -6906,9 +6909,10 @@
             "model_win_prob": 0.214,
             "fair_odds": 4.67,
             "expected_value": 0.6906,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": true
+            "is_strong_value": false,
+            "is_longshot_value": true
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -7613,7 +7617,8 @@
             "expected_value": 0.0337,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -7763,14 +7768,12 @@
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "半冷高值博"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -8269,7 +8272,8 @@
             "expected_value": -0.4836,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -8439,7 +8443,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 17.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -8457,8 +8461,8 @@
         "soft_spots": [
           {
             "code": "class5_qin",
-            "label": "五班連贏觀察",
-            "detail": "第五班僅適宜連贏結構觀察，不宜獨贏盲買"
+            "label": "第五班觀察",
+            "detail": "第五班雙強結構觀察（連贏／位置Q核心區間）"
           }
         ],
         "minefields": [
@@ -8468,8 +8472,8 @@
             "detail": "谷草短途 1–5 檔前領熱門易被過熱壓低回報"
           }
         ],
-        "is_priority_tab": false,
-        "has_win_soft_spot": false,
+        "is_priority_tab": true,
+        "has_win_soft_spot": true,
         "leader_count": 3,
         "debut_count": 0,
         "field_size": 12
@@ -9106,7 +9110,8 @@
             "expected_value": 0.0604,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -9254,7 +9259,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 49.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 49.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -9782,7 +9787,8 @@
             "expected_value": -0.2264,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -9924,7 +9930,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 29.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 29.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -10452,7 +10458,8 @@
             "expected_value": 0.851,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -10613,7 +10620,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 36.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 36.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -11138,7 +11145,8 @@
             "expected_value": 0.3001,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": true
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -11814,7 +11822,8 @@
             "expected_value": 0.4819,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -11962,7 +11971,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 18.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 18.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -12486,7 +12495,8 @@
             "expected_value": -0.6091,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -12629,7 +12639,7 @@
             "win_stake": 10,
             "place_stake": 30,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -13147,7 +13157,8 @@
             "expected_value": -0.802,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -13315,7 +13326,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 97.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 97.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -13840,7 +13851,8 @@
             "expected_value": -0.7086,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -14002,14 +14014,12 @@
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正交共振"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -14512,7 +14522,8 @@
             "expected_value": -0.6021,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -15189,7 +15200,8 @@
             "expected_value": -0.6753,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -15339,7 +15351,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 72.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 72.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -15856,9 +15868,10 @@
             "model_win_prob": 0.1677,
             "fair_odds": 5.96,
             "expected_value": 2.6897,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": true
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -16025,7 +16038,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 22.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 22.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -16553,9 +16566,10 @@
             "model_win_prob": 0.2114,
             "fair_odds": 4.73,
             "expected_value": 0.9661,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": true
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -16741,11 +16755,11 @@
               "正值博",
               "半冷高值博"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
+            "label": "純位置 $40P",
+            "win_stake": 0,
+            "place_stake": 40,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "精選正值博 Top-1・純位置 $40P"
           }
         }
       ],
@@ -16753,19 +16767,14 @@
       "race_tags": {
         "soft_spots": [
           {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
-          },
-          {
             "code": "class5_qin",
-            "label": "五班連贏觀察",
-            "detail": "第五班僅適宜連贏結構觀察，不宜獨贏盲買"
+            "label": "第五班觀察",
+            "detail": "第五班雙強結構觀察（連贏／位置Q核心區間）"
           }
         ],
         "minefields": [],
         "is_priority_tab": true,
-        "has_win_soft_spot": false,
+        "has_win_soft_spot": true,
         "leader_count": 1,
         "debut_count": 0,
         "field_size": 12
@@ -17399,9 +17408,10 @@
             "model_win_prob": 0.4363,
             "fair_odds": 2.29,
             "expected_value": 0.0035,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": true
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -17592,7 +17602,7 @@
             "win_stake": 10,
             "place_stake": 30,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -18061,7 +18071,8 @@
             "expected_value": -0.3681,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 61.0,
@@ -18228,7 +18239,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 33.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 33.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -18744,7 +18755,8 @@
             "expected_value": -0.1542,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -18947,7 +18959,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 18.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 18.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -19463,7 +19475,8 @@
             "expected_value": -0.9023,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -19641,11 +19654,11 @@
             "roles": [
               "正交共振"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
+            "label": "純位置 $30P",
+            "win_stake": 0,
             "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "total_stake": 30,
+            "note": "正交共振・純位置 $30P"
           }
         },
         {
@@ -20152,7 +20165,8 @@
             "expected_value": 0.3846,
             "is_positive_ev": true,
             "is_top_positive_ev": true,
-            "is_strong_value": true
+            "is_strong_value": true,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -20344,14 +20358,13 @@
           ],
           "p1b_staking": {
             "roles": [
-              "正值博",
               "正交共振"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
+            "label": "純位置 $30P",
+            "win_stake": 0,
             "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "total_stake": 30,
+            "note": "正交共振・純位置 $30P"
           }
         },
         {
@@ -20676,7 +20689,8 @@
             "expected_value": -0.6078,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -20797,7 +20811,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 55.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 55.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -21091,7 +21105,8 @@
             "expected_value": -0.0419,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -21177,7 +21192,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 36.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 36.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -22029,7 +22044,8 @@
             "expected_value": -0.3221,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -22183,7 +22199,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 81.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 81.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -22693,7 +22709,8 @@
             "expected_value": -0.4093,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -22865,19 +22882,16 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 19.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 19.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -23376,7 +23390,8 @@
             "expected_value": -0.6599,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -24071,7 +24086,8 @@
             "expected_value": -0.0613,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -24277,13 +24293,7 @@
       ],
       "post_time": "",
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [
           {
             "code": "hv_inner_trap",
@@ -24943,7 +24953,8 @@
             "expected_value": 0.1852,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -25106,7 +25117,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 25.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 25.0 倍 >= 15x，強制純位置（禁買獨贏）"
             },
             {
               "code": "vet_red_90d",
@@ -25622,7 +25633,8 @@
             "expected_value": -0.7101,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -26326,7 +26338,8 @@
             "expected_value": -0.1142,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -26531,14 +26544,13 @@
           "risk_flags": [],
           "p1b_staking": {
             "roles": [
-              "正值博",
               "正交共振"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
+            "label": "純位置 $30P",
+            "win_stake": 0,
             "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "total_stake": 30,
+            "note": "正交共振・純位置 $30P"
           }
         },
         {
@@ -27057,7 +27069,8 @@
             "expected_value": -0.2884,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -27254,7 +27267,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 16.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 16.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -27778,7 +27791,8 @@
             "expected_value": -0.0321,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -27943,7 +27957,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 46.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 46.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -28479,7 +28493,8 @@
             "expected_value": -0.5948,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -29168,9 +29183,10 @@
             "model_win_prob": 0.166,
             "fair_odds": 6.02,
             "expected_value": 1.6557,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": true
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -29359,19 +29375,16 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 16.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 16.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -29891,7 +29904,8 @@
             "expected_value": -0.2334,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -30045,7 +30059,7 @@
             "win_stake": 10,
             "place_stake": 30,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -30559,7 +30573,8 @@
             "expected_value": -0.5119,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -31256,7 +31271,8 @@
             "expected_value": -0.3024,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -31436,7 +31452,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 40.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 40.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -31958,7 +31974,8 @@
             "expected_value": -0.4231,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -32151,7 +32168,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 26.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 26.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -32673,7 +32690,8 @@
             "expected_value": -0.0031,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -32864,23 +32882,17 @@
             "roles": [
               "正交共振"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
+            "label": "純位置 $30P",
+            "win_stake": 0,
             "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "total_stake": 30,
+            "note": "正交共振・純位置 $30P"
           }
         }
       ],
       "post_time": "",
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 0 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [],
         "is_priority_tab": true,
         "has_win_soft_spot": false,
@@ -33513,7 +33525,8 @@
             "expected_value": -0.0412,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -34200,7 +34213,8 @@
             "expected_value": -0.1878,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -34866,7 +34880,8 @@
             "expected_value": -0.1563,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -35051,7 +35066,7 @@
             "win_stake": 10,
             "place_stake": 30,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -35336,7 +35351,8 @@
             "expected_value": -0.5109,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -35422,19 +35438,16 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 22.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 22.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -35751,7 +35764,8 @@
             "expected_value": -0.5801,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -35886,7 +35900,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 89.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 89.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -36225,8 +36239,9 @@
             "fair_odds": 5.92,
             "expected_value": 0.1652,
             "is_positive_ev": true,
-            "is_top_positive_ev": false,
-            "is_strong_value": true
+            "is_top_positive_ev": true,
+            "is_strong_value": true,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -36897,7 +36912,8 @@
             "expected_value": -0.7198,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -37091,11 +37107,11 @@
             "roles": [
               "正交共振"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
+            "label": "純位置 $30P",
+            "win_stake": 0,
             "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "total_stake": 30,
+            "note": "正交共振・純位置 $30P"
           }
         },
         {
@@ -37564,7 +37580,8 @@
             "expected_value": 0.1598,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -37744,7 +37761,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 21.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 21.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -38260,7 +38277,8 @@
             "expected_value": -0.5085,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -38421,7 +38439,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 28.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 28.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -38900,7 +38918,8 @@
             "expected_value": -0.8619,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -39590,7 +39609,8 @@
             "expected_value": 0.2941,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -39760,7 +39780,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 22.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 22.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -40276,9 +40296,10 @@
             "model_win_prob": 0.1255,
             "fair_odds": 7.97,
             "expected_value": 0.6314,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": false
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false,
+            "is_longshot_value": true
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -40464,27 +40485,18 @@
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷高值博"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         }
       ],
       "post_time": "",
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [
           {
             "code": "hv_inner_trap",
@@ -41144,7 +41156,8 @@
             "expected_value": -0.7521,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -41324,7 +41337,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 17.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -41799,7 +41812,8 @@
             "expected_value": -0.8244,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -41956,7 +41970,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 50.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 50.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -42222,7 +42236,8 @@
             "expected_value": -0.2399,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -42308,7 +42323,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 25.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 25.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -42816,7 +42831,8 @@
             "expected_value": 0.5116,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": true
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -43000,14 +43016,12 @@
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正交共振"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -43527,7 +43541,8 @@
             "expected_value": 0.2668,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -43679,7 +43694,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 25.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 25.0 倍 >= 15x，強制純位置（禁買獨贏）"
             },
             {
               "code": "vet_red_90d",
@@ -44199,9 +44214,10 @@
             "model_win_prob": 0.1012,
             "fair_odds": 9.88,
             "expected_value": 1.833,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -44362,7 +44378,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 28.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 28.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -44879,7 +44895,8 @@
             "expected_value": -0.6973,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -45062,7 +45079,7 @@
             "win_stake": 10,
             "place_stake": 30,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -45481,7 +45498,8 @@
             "expected_value": -0.4726,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -46127,7 +46145,8 @@
             "expected_value": 0.2586,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -46314,7 +46333,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 17.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -46830,7 +46849,8 @@
             "expected_value": -0.4529,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -47515,9 +47535,10 @@
             "model_win_prob": 0.2382,
             "fair_odds": 4.2,
             "expected_value": 5.6691,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": true
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -47704,19 +47725,16 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 28.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 28.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -48224,7 +48242,8 @@
             "expected_value": -0.5726,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -49080,7 +49099,8 @@
             "expected_value": -0.5694,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -49567,7 +49587,8 @@
             "expected_value": -0.2337,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -49670,7 +49691,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 20.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 20.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -50186,7 +50207,8 @@
             "expected_value": -0.2564,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -50333,7 +50355,7 @@
             "win_stake": 10,
             "place_stake": 30,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -50840,7 +50862,8 @@
             "expected_value": -0.3425,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -50985,7 +51008,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 16.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 16.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -51335,9 +51358,10 @@
             "model_win_prob": 0.3289,
             "fair_odds": 3.04,
             "expected_value": 1.4997,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": true
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -51753,7 +51777,8 @@
             "expected_value": -0.6263,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -51839,19 +51864,16 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 21.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 21.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
-            "roles": [
-              "正值博",
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -52128,7 +52150,8 @@
             "expected_value": -0.5047,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -52214,7 +52237,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 31.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 31.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -52578,7 +52601,8 @@
             "expected_value": -0.8131,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -52715,7 +52739,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 91.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 91.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -53231,7 +53255,8 @@
             "expected_value": -0.4021,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -53920,7 +53945,8 @@
             "expected_value": -0.1017,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -54430,7 +54456,8 @@
             "expected_value": 0.0232,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -54584,7 +54611,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 51.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 51.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -55092,7 +55119,8 @@
             "expected_value": -0.47,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -55224,26 +55252,18 @@
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正交共振"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         }
       ],
       "post_time": "",
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 0 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [
           {
             "code": "hv_inner_trap",
@@ -55846,7 +55866,8 @@
             "expected_value": -0.7305,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -56497,9 +56518,10 @@
             "model_win_prob": 0.1346,
             "fair_odds": 7.43,
             "expected_value": 0.117,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -56666,14 +56688,12 @@
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正值博"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -57180,7 +57200,8 @@
             "expected_value": -0.2757,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -57354,14 +57375,12 @@
             }
           ],
           "p1b_staking": {
-            "roles": [
-              "正交共振"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -57883,7 +57902,8 @@
             "expected_value": -0.5865,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -58015,14 +58035,12 @@
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "正交共振"
-            ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
-            "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "roles": [],
+            "label": "--",
+            "win_stake": 0,
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -58521,7 +58539,8 @@
             "expected_value": 0.3493,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -58699,7 +58718,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 19.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 19.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -59026,7 +59045,8 @@
             "expected_value": -0.8099,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -59166,7 +59186,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 57.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 57.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -59689,7 +59709,8 @@
             "expected_value": -0.2506,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -60146,7 +60167,8 @@
             "expected_value": -0.0268,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -60232,7 +60254,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 56.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 56.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -60498,7 +60520,8 @@
             "expected_value": -0.8142,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -60911,7 +60934,8 @@
             "expected_value": -0.5789,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -61542,7 +61566,8 @@
             "expected_value": -0.5163,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -62180,9 +62205,10 @@
             "model_win_prob": 0.3416,
             "fair_odds": 2.93,
             "expected_value": 4.4657,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": true
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -62385,32 +62411,24 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 16.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 16.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
             "roles": [
-              "高賠首選觀望",
-              "正值博",
-              "半冷純位"
+              "高賠首選觀望"
             ],
-            "label": "純位置 $30P",
+            "label": "建議觀望",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": "高賠首選・建議觀望"
           }
         }
       ],
       "post_time": "",
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 0 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [
           {
             "code": "hv_inner_trap",
@@ -63074,7 +63092,8 @@
             "expected_value": 0.0863,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -63787,9 +63806,10 @@
             "model_win_prob": 0.1264,
             "fair_odds": 7.91,
             "expected_value": 0.5165,
-            "is_positive_ev": true,
-            "is_top_positive_ev": true,
-            "is_strong_value": false
+            "is_positive_ev": false,
+            "is_top_positive_ev": false,
+            "is_strong_value": false,
+            "is_longshot_value": true
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -64512,9 +64532,10 @@
             "model_win_prob": 0.1081,
             "fair_odds": 9.25,
             "expected_value": 0.5134,
-            "is_positive_ev": true,
+            "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -64707,14 +64728,13 @@
           "risk_flags": [],
           "p1b_staking": {
             "roles": [
-              "正值博",
-              "半冷高值博"
+              "正交共振"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
+            "label": "純位置 $30P",
+            "win_stake": 0,
             "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "total_stake": 30,
+            "note": "正交共振・純位置 $30P"
           }
         },
         {
@@ -65221,7 +65241,8 @@
             "expected_value": -0.2036,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -65426,7 +65447,7 @@
             "win_stake": 10,
             "place_stake": 30,
             "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -66689,7 +66710,8 @@
             "expected_value": -0.5751,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -67394,7 +67416,8 @@
             "expected_value": -0.2614,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -67532,18 +67555,16 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 17.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 17.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
-            "roles": [
-              "半冷純位"
-            ],
-            "label": "純位置 $30P",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
-            "place_stake": 30,
-            "total_stake": 30,
-            "note": "15x+ 禁買獨贏・純位置止血"
+            "place_stake": 0,
+            "total_stake": 0,
+            "note": ""
           }
         },
         {
@@ -67978,7 +67999,8 @@
             "expected_value": -0.2977,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -68670,7 +68692,8 @@
             "expected_value": -0.3529,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -68887,14 +68910,13 @@
           ],
           "p1b_staking": {
             "roles": [
-              "正值博",
               "半冷高值博"
             ],
-            "label": "$10W + $30P",
-            "win_stake": 10,
+            "label": "純位置 $30P",
+            "win_stake": 0,
             "place_stake": 30,
-            "total_stake": 40,
-            "note": "P1b 偏重位置配置"
+            "total_stake": 30,
+            "note": "精選半冷 Top-1・純位置 $30P"
           }
         },
         {
@@ -69406,7 +69428,8 @@
             "expected_value": -0.7274,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -69607,7 +69630,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 18.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 18.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -70052,7 +70075,8 @@
             "expected_value": -0.6728,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -70229,7 +70253,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 65.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 65.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -70751,7 +70775,8 @@
             "expected_value": -0.768,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
-            "is_strong_value": false
+            "is_strong_value": false,
+            "is_longshot_value": false
           },
           "live_odds_module": {
             "module_score": 50.0,
@@ -70952,7 +70977,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 40.0 倍 >= 15x，P1b 規則強制純位置 $30P（禁買獨贏）"
+              "detail": "獨贏賠率 40.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -70967,13 +70992,7 @@
       ],
       "post_time": "",
       "race_tags": {
-        "soft_spots": [
-          {
-            "code": "solo_lead",
-            "label": "單頭領放局",
-            "detail": "同場領放型馬僅 1 匹"
-          }
-        ],
+        "soft_spots": [],
         "minefields": [],
         "is_priority_tab": true,
         "has_win_soft_spot": false,

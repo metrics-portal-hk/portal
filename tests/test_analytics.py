@@ -338,21 +338,23 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         self.assertAlmostEqual(p1 + p2, 1.0, places=3)
         self.assertGreater(race["horses"][1]["ev_snapshot"]["expected_value"], 0.0)
 
-        # 驗證正值博率只保留 EV 最高前 2 匹（第 3 匹即使 EV > 0 亦設為 False）
+        # 驗證精選正值博率（勝率>=15%, 賠率<=10x, EV 5%-60%）及精選半冷（6-15x, 勝率>=12%, EV 15%-80%）均嚴格只保留 Top-1
         race_cap = {
             "going_category": "fast",
             "horses": [
-                {"saddle_no": 1, "scratched": False, "win_odds": 2.0, "model_features": {"rating_score": 70, "form_score": 70, "running_sectional_fast_score": 68, "vet_pedigree_fast_score": 76, "going_fast_score": 68, "pace_matrix_fast_going_score": 68, "trackwork_score": 68, "draw_distance_score": 68}},
-                {"saddle_no": 2, "scratched": False, "win_odds": 12.0, "model_features": {"rating_score": 60, "form_score": 60, "running_sectional_fast_score": 60, "vet_pedigree_fast_score": 76, "going_fast_score": 60, "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60}},
-                {"saddle_no": 3, "scratched": False, "win_odds": 15.0, "model_features": {"rating_score": 60, "form_score": 60, "running_sectional_fast_score": 60, "vet_pedigree_fast_score": 76, "going_fast_score": 60, "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60}},
+                {"saddle_no": 1, "scratched": False, "win_odds": 2.0, "model_features": {"rating_score": 68, "form_score": 68, "running_sectional_fast_score": 68, "vet_pedigree_fast_score": 76, "going_fast_score": 68, "pace_matrix_fast_going_score": 68, "trackwork_score": 68, "draw_distance_score": 68}},
+                {"saddle_no": 2, "scratched": False, "win_odds": 7.5, "model_features": {"rating_score": 60, "form_score": 60, "running_sectional_fast_score": 60, "vet_pedigree_fast_score": 76, "going_fast_score": 60, "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60}},
+                {"saddle_no": 3, "scratched": False, "win_odds": 8.5, "model_features": {"rating_score": 60, "form_score": 60, "running_sectional_fast_score": 60, "vet_pedigree_fast_score": 76, "going_fast_score": 60, "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60}},
                 {"saddle_no": 4, "scratched": False, "win_odds": 18.0, "model_features": {"rating_score": 60, "form_score": 60, "running_sectional_fast_score": 60, "vet_pedigree_fast_score": 76, "going_fast_score": 60, "pace_matrix_fast_going_score": 60, "trackwork_score": 60, "draw_distance_score": 60}},
             ],
         }
         recalculate_race_ev(race_cap)
         pos_saddles = [h["saddle_no"] for h in race_cap["horses"] if h["ev_snapshot"]["is_positive_ev"]]
         top1_saddles = [h["saddle_no"] for h in race_cap["horses"] if h["ev_snapshot"]["is_top_positive_ev"]]
-        self.assertEqual(pos_saddles, [3, 4])
-        self.assertEqual(top1_saddles, [4])
+        ls_saddles = [h["saddle_no"] for h in race_cap["horses"] if h["ev_snapshot"]["is_longshot_value"]]
+        self.assertEqual(pos_saddles, [3])
+        self.assertEqual(top1_saddles, [3])
+        self.assertEqual(ls_saddles, [3])
 
     def test_weight_presets_and_practical_opt_default(self) -> None:
         self.assertEqual(DEFAULT_SOFTMAX_TEMP, 6.5)
@@ -748,7 +750,7 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
                 },
                 {
                     "saddle_no": 2, "horse_name": "半冷純位馬", "draw": 7, "weight_lb": 118, "jockey": "艾道拿", "trainer": "鄭俊偉",
-                    "scratched": False, "win_odds": 18.0, "running_style": {"code": "closer", "early_position_pct": 0.78},
+                    "scratched": False, "win_odds": 9.5, "running_style": {"code": "closer", "early_position_pct": 0.78},
                     "recent_runs": [{"date": "2026-11-20", "rank": 4, "field_size": 12, "beaten_lengths": 1.8, "running_positions": [10, 9, 4], "surface": "草地", "distance_m": 1200, "going_category": "fast", "race_class": "第三班", "weight_lb": 125}],
                     "last_run_incident": {"prev_run_date": "2026-11-20", "incident_text": "直路受困未能望空"},
                     "model_features": {"rating_score": 65, "form_score": 66, "running_sectional_fast_score": 72, "vet_pedigree_fast_score": 76, "going_fast_score": 68, "pace_matrix_fast_going_score": 66, "trackwork_score": 60, "draw_distance_score": 62},
@@ -797,13 +799,16 @@ class TestHKJCComplianceAndAnalytics(unittest.TestCase):
         total_pre = sum(h["pre_race_win_prob"] for h in race["horses"])
         self.assertAlmostEqual(total_pre, 1.0, places=3)
 
-        # 驗證 7 匹場 18x 馬匹強制純位置 $30P（win_stake == 0）、谷草短途內檔前置大熱觸發過熱警號
+        # 驗證單頭領放已移出核心高勝算環境 soft_spots（只保留 pace_forecast），且 7 匹場 9.5x 精選半冷／正交候選嚴格採純位置止血
+        spot_codes = [s["code"] for s in race["race_tags"]["soft_spots"]]
+        self.assertNotIn("solo_lead", spot_codes)
         h1_flags = [f["code"] for f in race["horses"][0]["risk_flags"]]
         self.assertIn("hv_inner_trap", h1_flags)
         p1b_h2 = race["horses"][1]["p1b_staking"]
         self.assertEqual(p1b_h2["win_stake"], 0)
-        self.assertEqual(p1b_h2["place_stake"], 30)
-        self.assertEqual(p1b_h2["label"], "純位置 $30P")
+        self.assertIn(p1b_h2["place_stake"], (30, 40))
+        # 25.0x / 38.0x 等高賠冷門已被收緊淘汰，不應再配發注碼
+        self.assertEqual(race["horses"][3]["p1b_staking"]["total_stake"], 0)
 
         # 驗證 <=6 匹少馬場自動將位置轉純獨贏
         small_race = dict(race, horses=[dict(h) for h in race["horses"][:5]])

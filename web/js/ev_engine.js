@@ -69,14 +69,19 @@ export const WEIGHT_DEFINITIONS = [
 
 export const DEFAULT_TEMPERATURE = 6.5;
 
-// 正值博雙重過濾門檻（剔除 50-99 倍無勝望大冷雜訊）
-export const EV_MIN_WIN_PROB = 0.08;       // 模型估算勝率 >= 8%
-export const EV_MAX_ODDS = 35.0;           // 獨贏賠率 <= 35.0
-export const STRONG_VALUE_MIN_PROB = 0.15; // 實力值博：EV > 0% 且 勝率 >= 15%
+// 精選正值博門檻（勝率 >= 15%、賠率 <= 10x、EV +5% ~ +60%，單場僅取 Top-1 純位置 $40P）
+export const EV_MIN_WIN_PROB = 0.15;
+export const EV_MAX_ODDS = 10.0;
+export const EV_MIN_THRESHOLD = 0.05;
+export const EV_MAX_THRESHOLD = 0.60;
+export const STRONG_VALUE_MIN_WIN_PROB = 0.15;
 
-// 冷門／半冷高值博判定門檻
-export const LONGSHOT_EV_THRESHOLD = 0.15; // +15%
+// 精選半冷高值博門檻（6.0x - 15.0x、勝率 >= 12%、EV +15% ~ +80%，單場僅取 Top-1 純位置 $30P）
+export const LONGSHOT_MIN_WIN_PROB = 0.12;
+export const LONGSHOT_EV_THRESHOLD = 0.15;
+export const LONGSHOT_MAX_EV = 0.80;
 export const LONGSHOT_MIN_ODDS = 6.0;
+export const LONGSHOT_MAX_ODDS = 15.0;
 
 /**
  * 將用戶權重正規化為總和 1.0
@@ -215,39 +220,49 @@ export function evaluateRace(race, weights, temperature, goingCategory, useDynam
         item.evDelta = useDynamicModule ? ev - baseEv : 0;
         item.overlayRatio = item.fairOdds ? item.effectiveOdds / item.fairOdds : null;
 
-        const passesProb = prob >= EV_MIN_WIN_PROB;
-        const passesMaxOdds = item.effectiveOdds <= EV_MAX_ODDS;
-        if (ev > 0 && passesProb && passesMaxOdds) {
+        const odd = item.effectiveOdds;
+        const passesPosProb = prob >= EV_MIN_WIN_PROB;
+        const passesPosMaxOdds = odd <= EV_MAX_ODDS;
+        const passesPosEvBand = ev >= EV_MIN_THRESHOLD && ev <= EV_MAX_THRESHOLD;
+
+        if (passesPosProb && passesPosMaxOdds && passesPosEvBand) {
           eligiblePositive.push(item);
-          if (ev >= LONGSHOT_EV_THRESHOLD && item.effectiveOdds >= LONGSHOT_MIN_ODDS) {
-            eligibleLongshot.push(item);
-          }
         } else if (ev > 0) {
-          if (!passesMaxOdds) item.evFilterNote = "賠率>35略過";
-          else if (!passesProb) item.evFilterNote = "勝率<8%略過";
+          if (!passesPosMaxOdds) item.evFilterNote = "賠率>10略過";
+          else if (!passesPosProb) item.evFilterNote = "勝率<15%略過";
+          else if (ev > EV_MAX_THRESHOLD) item.evFilterNote = "EV>60%略過";
+          else if (ev < EV_MIN_THRESHOLD) item.evFilterNote = "EV<5%略過";
+        }
+
+        const passesLsProb = prob >= LONGSHOT_MIN_WIN_PROB;
+        const passesLsOdds = odd >= LONGSHOT_MIN_ODDS && odd <= LONGSHOT_MAX_ODDS;
+        const passesLsEv = ev >= LONGSHOT_EV_THRESHOLD && ev <= LONGSHOT_MAX_EV;
+        if (passesLsProb && passesLsOdds && passesLsEv) {
+          eligibleLongshot.push(item);
         }
       }
     });
 
-    // 正值博策略：按 EV 由高至低只保留前 2 匹（其中第 1 名為覆盤唯一獨贏+位置投注對象）
+    // 正值博率：按 EV 由高至低僅取 Top-1（純位置 $40P）
     eligiblePositive.sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999));
     eligiblePositive.forEach((item, rankIdx) => {
-      if (rankIdx < 2) {
+      if (rankIdx === 0) {
         item.isPositiveEv = true;
-        item.positiveEvRank = rankIdx + 1;
-        item.isTopPositiveEv = rankIdx === 0;
-        item.isStrongValue = item.winProb >= STRONG_VALUE_MIN_PROB;
-      } else {
-        item.evFilterNote = "僅取前2高EV";
+        item.positiveEvRank = 1;
+        item.isTopPositiveEv = true;
+        item.isStrongValue = item.winProb >= STRONG_VALUE_MIN_WIN_PROB;
+      } else if (!item.evFilterNote) {
+        item.evFilterNote = "僅取Top-1";
       }
     });
 
-    // 半冷高值博策略：按 EV 由高至低保留前 3 匹
+    // 半冷高值博：收窄 6-15x、按 EV 由高至低僅取 Top-1（純位置 $30P）
     eligibleLongshot.sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999));
     eligibleLongshot.forEach((item, rankIdx) => {
-      if (rankIdx < 3) {
+      if (rankIdx === 0) {
         item.isLongshotValue = true;
-        item.longshotRank = rankIdx + 1;
+        item.longshotRank = 1;
+        item.evFilterNote = "";
       }
     });
   }

@@ -752,13 +752,48 @@ body.excel-stealth .btn-quick-bet {
   border-radius: 2px;
 }
 
-body.excel-stealth .review-section,
+body.excel-stealth .review-section:not(.collapsible-card),
 body.excel-stealth .compare-section,
-body.excel-stealth .bet-tracker-section {
+body.excel-stealth .bet-tracker-section:not(.collapsible-card) {
   border-top: 2px solid #D4D4D4 !important;
   padding: 10px 14px !important;
   background: #FFFFFF !important;
   color: #212121 !important;
+}
+
+body.excel-stealth .card.collapsible-card {
+  padding: 0 !important;
+  background: #FFFFFF !important;
+  border-top: 2px solid #D4D4D4 !important;
+}
+
+body.excel-stealth .collapsible-card-body,
+body.excel-stealth .review-collapse-body {
+  padding: 8px 12px !important;
+  background: #FFFFFF !important;
+  color: #212121 !important;
+}
+
+body.excel-stealth .section-toggle-bar,
+body.excel-stealth .kpi-toggle-bar {
+  background: #F3F2F1 !important;
+  color: #217346 !important;
+  border-color: #D4D4D4 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+}
+
+body.excel-stealth .section-toggle-caret,
+body.excel-stealth .kpi-toggle-caret {
+  color: #217346 !important;
+}
+
+body.excel-stealth .section-inline-summary,
+body.excel-stealth .kpi-inline-summary {
+  color: #605E5C !important;
+  font-size: 11px !important;
 }
 
 body.excel-stealth .bet-tracker-head h3,

@@ -50,9 +50,20 @@ WEIGHT_PRESETS = {
 DEFAULT_PRESET_KEY = "practical_opt"
 DEFAULT_WEIGHTS = dict(WEIGHT_PRESETS[DEFAULT_PRESET_KEY]["weights"])
 DEFAULT_SOFTMAX_TEMP = 6.5
-EV_MIN_WIN_PROB = 0.08
-EV_MAX_ODDS = 35.0
+
+# 精選正值博率門檻（Top-1 純位置 $40P）
+EV_MIN_WIN_PROB = 0.15
+EV_MAX_ODDS = 10.0
+EV_MIN_THRESHOLD = 0.05
+EV_MAX_THRESHOLD = 0.60
 STRONG_VALUE_MIN_WIN_PROB = 0.15
+
+# 精選半冷高值博門檻（6-15x・Top-1 純位置 $30P）
+LONGSHOT_MIN_WIN_PROB = 0.12
+LONGSHOT_MIN_ODDS = 6.0
+LONGSHOT_MAX_ODDS = 15.0
+LONGSHOT_MIN_EV = 0.15
+LONGSHOT_MAX_EV = 0.80
 
 
 def _clamp(val: float, lo: float = 5.0, hi: float = 98.0) -> float:
@@ -416,6 +427,7 @@ def recalculate_race_ev(
 
     ev_items: list[tuple[dict[str, Any], float, float, Optional[float], Optional[float]]] = []
     eligible_pos: list[tuple[int, float]] = []
+    eligible_ls: list[tuple[int, float]] = []
 
     for idx, (h, comp, e_val) in enumerate(zip(active, composites, exps)):
         prob = e_val / sum_exp
@@ -423,22 +435,29 @@ def recalculate_race_ev(
         win_odds = h.get("win_odds")
         ev = round(prob * float(win_odds) - 1.0, 4) if isinstance(win_odds, (int, float)) and win_odds > 1.0 else None
         ev_items.append((h, comp, prob, fair_odds, ev))
-        if ev is not None and ev > 0.0 and prob >= EV_MIN_WIN_PROB and float(win_odds) <= EV_MAX_ODDS:
-            eligible_pos.append((idx, ev))
+        if ev is not None and isinstance(win_odds, (int, float)) and win_odds > 1.0:
+            odd_f = float(win_odds)
+            if (EV_MIN_THRESHOLD <= ev <= EV_MAX_THRESHOLD) and prob >= EV_MIN_WIN_PROB and odd_f <= EV_MAX_ODDS:
+                eligible_pos.append((idx, ev))
+            if (LONGSHOT_MIN_EV <= ev <= LONGSHOT_MAX_EV) and prob >= LONGSHOT_MIN_WIN_PROB and (LONGSHOT_MIN_ODDS <= odd_f <= LONGSHOT_MAX_ODDS):
+                eligible_ls.append((idx, ev))
 
     eligible_pos.sort(key=lambda pair: pair[1], reverse=True)
-    top2_pos_indices = {idx for idx, _ in eligible_pos[:2]}
+    eligible_ls.sort(key=lambda pair: pair[1], reverse=True)
     top1_pos_index = eligible_pos[0][0] if eligible_pos else None
+    top1_ls_index = eligible_ls[0][0] if eligible_ls else None
 
     for idx, (h, comp, prob, fair_odds, ev) in enumerate(ev_items):
-        is_pos_ev = idx in top2_pos_indices
+        is_pos_ev = idx == top1_pos_index
         is_strong_val = bool(is_pos_ev and prob >= STRONG_VALUE_MIN_WIN_PROB)
+        is_ls_val = idx == top1_ls_index
         h["ev_snapshot"] = {
             "composite_score": round(comp, 2),
             "model_win_prob": round(prob, 4),
             "fair_odds": fair_odds,
             "expected_value": ev,
             "is_positive_ev": is_pos_ev,
-            "is_top_positive_ev": idx == top1_pos_index,
+            "is_top_positive_ev": is_pos_ev,
             "is_strong_value": is_strong_val,
+            "is_longshot_value": is_ls_val,
         }

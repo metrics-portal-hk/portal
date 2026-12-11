@@ -1,17 +1,21 @@
 /**
- * 單場策略參考與賽後覆盤（賽後回顧）計算與渲染模組
- * - 上列 3 張核心策略卡：模型首選、正值博率（最多 2 匹／投最高 EV 1 匹）、半冷高值博（最多 3 匹／上限 $120）
- * - 下列 2 張配搭投注參考卡：連贏投注參考、位置Q投注參考（均與每日累計覆盤共用單一計算核心）
- * - 少馬只派 2 位（出賽馬匹 <= 6 匹）：位置注碼自動轉獨贏，位置Q 不設彩池（投入 $0）
+ * 單場策略參考與賽後覆盤（可收摺・預設展開）計算與渲染模組
+ * - 上列 3 張核心策略卡：
+ *   1. 模型首選（< 6.0x 投 $10W + $30P，否則觀望 $0）
+ *   2. 正值博率（勝率 >= 15%、賠率 <= 10x、EV +5% ~ +60%，單場 Top-1 純位置 $40P）
+ *   3. 半冷高值博（6.0x–15.0x、勝率 >= 12%、EV +15% ~ +80%，單場 Top-1 純位置 $30P）
+ * - 下列 2 張配搭投注參考卡：
+ *   4. 連贏投注參考（方案 6：一二班 / 五班 / 7-10匹少馬 / 新馬分級 且大熱 <= 4.5x）
+ *   5. 位置Q投注參考（方案 4：>=7 匹、非第四班、排除三班 13-14 匹草地 且大熱 <= 4.5x）
+ * - 少馬只派 2 位（出賽馬匹 <= 6 匹）：位置注碼自動轉純獨贏；位置Q 不設彩池（投入 $0）
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261211i";
-import { computeRaceQuinellaRef, isValidRaceResult } from "./quinella_ref.js?v=20261211i";
+import { evaluateRace } from "./ev_engine.js?v=20261211j";
+import { computeRaceQuinellaRef, isValidRaceResult } from "./quinella_ref.js?v=20261211j";
 
 export { isValidRaceResult };
 
 const UNIT_STAKE = 10; // 香港賽馬會每注 $10 基本單位
-const LONGSHOT_BUDGET_CAP = 120;
 
 function esc(str) {
   return String(str ?? "")
@@ -75,38 +79,36 @@ export function evaluateModelTopPickBet(evaluatedList) {
   };
 }
 
-function computePlannedStakeSplit(entries, { fieldSize = 12, budgetCap = Infinity } = {}) {
+/**
+ * 計算單組注碼配置：
+ * - mode = "top_pick"：10W + 30P（<=6 匹轉 40W）
+ * - mode = "pure_place_40"：純位置 $40P（<=6 匹轉 40W）
+ * - mode = "pure_place_30"：純位置 $30P（<=6 匹轉 30W）
+ */
+function computePlannedBasket(entries, { fieldSize = 12, mode = "pure_place_40" } = {}) {
   const placeToWin = fieldSize <= 6;
   let winStake = 0;
   let placeStake = 0;
-  let usedBudget = 0;
   const planned = [];
 
   for (const item of entries) {
-    const odds = Number(item.effectiveOdds || 0);
     let wUnits = 0;
     let pUnits = 0;
-    if (odds >= 15.0) {
-      if (placeToWin) wUnits = 3;
-      else pUnits = 3;
-    } else {
+    if (mode === "top_pick") {
       if (placeToWin) wUnits = 4;
       else {
         wUnits = 1;
         pUnits = 3;
       }
+    } else if (mode === "pure_place_40") {
+      if (placeToWin) wUnits = 4;
+      else pUnits = 4;
+    } else {
+      // pure_place_30
+      if (placeToWin) wUnits = 3;
+      else pUnits = 3;
     }
-    const need = (wUnits + pUnits) * UNIT_STAKE;
-    if (usedBudget + need > budgetCap) {
-      const rem = budgetCap - usedBudget;
-      if (rem >= 30 && !placeToWin) {
-        wUnits = 0;
-        pUnits = 3;
-      } else {
-        continue;
-      }
-    }
-    usedBudget += (wUnits + pUnits) * UNIT_STAKE;
+
     winStake += wUnits * UNIT_STAKE;
     placeStake += pUnits * UNIT_STAKE;
     const stakeTag =
@@ -114,26 +116,24 @@ function computePlannedStakeSplit(entries, { fieldSize = 12, budgetCap = Infinit
         ? `$${wUnits * 10}W+$${pUnits * 10}P`
         : wUnits > 0
           ? `純獨贏 $${wUnits * 10}W`
-          : `純位 $${pUnits * 10}P`;
+          : `純位置 $${pUnits * 10}P`;
     planned.push({ item, wUnits, pUnits, stakeTag });
   }
+
   return { planned, winStake, placeStake, stake: winStake + placeStake };
 }
 
-/**
- * 依據止血注碼規則計算單一組合之動態 W/P 投入與官方派彩（支援 15x+ 純位置、<=6 匹轉獨贏及單場預算封頂）
- */
 function evaluateBasketSettlement(
   entries,
   winnerSaddles,
   top3Saddles,
   winPayoutMap,
   placePayoutMap,
-  { fieldSize = 12, budgetCap = Infinity } = {}
+  { fieldSize = 12, mode = "pure_place_40" } = {}
 ) {
-  const { planned, winStake, placeStake, stake } = computePlannedStakeSplit(entries, {
+  const { planned, winStake, placeStake, stake } = computePlannedBasket(entries, {
     fieldSize,
-    budgetCap,
+    mode,
   });
   let winPayout = 0;
   let placePayout = 0;
@@ -185,7 +185,7 @@ function evaluateBasketSettlement(
 }
 
 /**
- * 計算單場已完賽賽事的 5 大策略覆盤指標（含連贏與位置Q）
+ * 計算單場已完賽賽事的 5 大策略覆盤指標（含方案 6 連贏與方案 4 位置Q）
  */
 export function computeRaceReview(race, evaluatedList) {
   if (!isValidRaceResult(race)) return null;
@@ -220,14 +220,15 @@ export function computeRaceReview(race, evaluatedList) {
   const topPick = topPickDecision.item;
   const topPickQualified = topPickDecision.qualified;
 
-  const positiveEvList = active
+  const positiveTop1List = active
     .filter((x) => x.isPositiveEv)
     .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))
-    .slice(0, 2);
-  const longshotList = active
+    .slice(0, 1);
+
+  const longshotTop1List = active
     .filter((x) => x.isLongshotValue)
     .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))
-    .slice(0, 3);
+    .slice(0, 1);
 
   const topPickBasket = evaluateBasketSettlement(
     topPickDecision.isBettable ? [topPick] : [],
@@ -235,7 +236,7 @@ export function computeRaceReview(race, evaluatedList) {
     top3Saddles,
     winPayoutMap,
     placePayoutMap,
-    { fieldSize }
+    { fieldSize, mode: "top_pick" }
   );
   const topPickRank = topPick?.horse?.actual_result?.rank ?? null;
   const topPickStats = {
@@ -248,28 +249,27 @@ export function computeRaceReview(race, evaluatedList) {
     actualRank: topPickRank,
   };
 
-  const topEvPick = positiveEvList.length > 0 ? [positiveEvList[0]] : [];
   const evBasket = evaluateBasketSettlement(
-    topEvPick,
+    positiveTop1List,
     winnerSaddles,
     top3Saddles,
     winPayoutMap,
     placePayoutMap,
-    { fieldSize }
+    { fieldSize, mode: "pure_place_40" }
   );
   const evStats = {
     ...evBasket,
-    displayItems: positiveEvList,
-    betItem: topEvPick[0] || null,
+    displayItems: positiveTop1List,
+    betItem: positiveTop1List[0] || null,
   };
 
   const longshotStats = evaluateBasketSettlement(
-    longshotList,
+    longshotTop1List,
     winnerSaddles,
     top3Saddles,
     winPayoutMap,
     placePayoutMap,
-    { fieldSize, budgetCap: LONGSHOT_BUDGET_CAP }
+    { fieldSize, mode: "pure_place_30" }
   );
 
   const quinellaRef = computeRaceQuinellaRef(race);
@@ -445,12 +445,12 @@ function buildPairCardsHtml(qRef, isFinished) {
   if (!qRef || !qRef.visible) {
     return `
       <div class="review-pair-grid">
-        <div class="strategy-card strategy-pair-card">
-          <div class="strategy-head"><span>連贏投注參考</span><span class="review-badge neutral">出賽不足 2 匹</span></div>
+        <div class="strategy-card strategy-pair-card strategy-tier-observe">
+          <div class="strategy-head"><span>連贏投注參考</span><span class="review-badge observe">出賽不足 2 匹</span></div>
           <div class="strategy-main horse-sub-line">本場有效出賽馬匹不足 2 匹，無連贏參考。</div>
         </div>
-        <div class="strategy-card strategy-pair-card">
-          <div class="strategy-head"><span>位置Q投注參考</span><span class="review-badge neutral">不設位置Q</span></div>
+        <div class="strategy-card strategy-pair-card strategy-tier-observe">
+          <div class="strategy-head"><span>位置Q投注參考</span><span class="review-badge observe">不設位置Q</span></div>
           <div class="strategy-main horse-sub-line">本場有效出賽馬匹不足 7 匹，不設位置Q彩池。</div>
         </div>
       </div>
@@ -461,7 +461,7 @@ function buildPairCardsHtml(qRef, isFinished) {
   const qin = qRef.quinella;
   const qpl = qRef.qpl;
 
-  // 連贏投注參考卡
+  // 連贏投注參考卡（方案 6）
   let qinHeadBadge = "";
   let qinMainHtml = "";
   let qinMetricsHtml = "";
@@ -479,14 +479,15 @@ function buildPairCardsHtml(qRef, isFinished) {
       const qs = qin.settled;
       const qProfitCls = qs.profit > 0 ? "ev-high" : qs.profit < 0 ? "ev-neg" : "ev-neutral";
       if (!qin.bettable) {
-        qinHeadBadge = `<span class="review-badge chaos">混戰觀望・$0</span>`;
+        const obsTxt = qin.isChaosSkip ? "混戰觀望・$0" : "僅供觀察・$0";
+        qinHeadBadge = `<span class="review-badge ${qin.isChaosSkip ? "chaos" : "observe"}">${obsTxt}</span>`;
       } else if (qs.hit) {
         qinHeadBadge = `<span class="review-badge hit">命中・派 ${fmtMoney(qs.payout)}</span>`;
       } else {
         qinHeadBadge = `<span class="review-badge miss">未中</span>`;
       }
       qinMainHtml = `
-        <div class="pair-combo-row ${qin.isChaosSkip ? "pair-combo-muted" : ""}">${pairHtml}</div>
+        <div class="pair-combo-row ${!qin.bettable ? "pair-combo-muted" : ""}">${pairHtml}</div>
         <div class="pair-tag-row">
           <span class="pair-env-badge pair-tier-${qin.tier}">${esc(qin.badge)}</span>
           ${subChips}
@@ -502,7 +503,7 @@ function buildPairCardsHtml(qRef, isFinished) {
         `
         : `
           <div class="strategy-metrics num">
-            <span>投入 $0（混戰觀望・實際組合${qs.comboHit ? `中 ${fmtMoney(qs.actualMatchedPayout)}` : "未中"}・賽果 ${esc(qs.actualText)}）</span>
+            <span>投入 $0（對照組合${qs.comboHit ? `中 ${fmtMoney(qs.actualMatchedPayout)}` : "未中"}・賽果 ${esc(qs.actualText)}）</span>
             <strong class="ev-neutral">淨盈虧 $0（不計入累計 ROI）</strong>
           </div>
         `;
@@ -512,22 +513,22 @@ function buildPairCardsHtml(qRef, isFinished) {
           ? "priority"
           : qin.tier === "chaos"
             ? "chaos"
-            : "neutral";
+            : "observe";
       qinHeadBadge = `<span class="review-badge ${headCls}">${esc(qin.badge)}</span>`;
       qinMainHtml = `
-        <div class="pair-combo-row ${qin.isChaosSkip ? "pair-combo-muted" : ""}">${pairHtml}</div>
+        <div class="pair-combo-row ${!qin.bettable ? "pair-combo-muted" : ""}">${pairHtml}</div>
         ${subChips ? `<div class="pair-tag-row">${subChips}</div>` : ""}
       `;
       qinMetricsHtml = `
         <div class="strategy-metrics num">
           <span>${esc(qin.note)}</span>
-          <strong>${qin.bettable ? "建議注碼：單注 $10" : "建議注碼：$0（混戰觀望）"}</strong>
+          <strong>${qin.bettable ? "建議注碼：單注 $10" : "建議注碼：$0（觀察）"}</strong>
         </div>
       `;
     }
   }
 
-  // 位置Q投注參考卡
+  // 位置Q投注參考卡（方案 4）
   let qplHeadBadge = "";
   let qplMainHtml = "";
   let qplMetricsHtml = "";
@@ -537,18 +538,15 @@ function buildPairCardsHtml(qRef, isFinished) {
     qplMainHtml = `<div class="strategy-main horse-sub-line">${esc(qpl.note)}</div>`;
     qplMetricsHtml = `<div class="strategy-metrics num"><span>${qpl.isSmallFieldLe6 ? "少馬場（<=6匹）不設位置Q（投入 $0）" : "建議注碼：待開售"}</span></div>`;
   } else {
-    const qplTagBadgeCls =
-      qpl.tier === "priority"
-        ? "priority"
-        : qpl.tier === "qpl-hedge"
-          ? "qpl-hedge"
-          : "neutral";
+    const qplTagBadgeCls = qpl.tier === "priority" ? "priority" : "observe";
 
     if (isFinished && qpl.settled) {
       const ps = qpl.settled;
       const pProfitCls = ps.profit > 0 ? "ev-high" : ps.profit < 0 ? "ev-neg" : "ev-neutral";
       if (qpl.isSmallFieldLe6) {
-        qplHeadBadge = `<span class="review-badge neutral">不設位置Q・$0</span>`;
+        qplHeadBadge = `<span class="review-badge observe">不設位置Q・$0</span>`;
+      } else if (!qpl.bettable) {
+        qplHeadBadge = `<span class="review-badge observe">觀察觀望・$0</span>`;
       } else if (!ps.hasQplData) {
         qplHeadBadge = `<span class="review-badge neutral">派彩待補</span>`;
       } else if (ps.hit) {
@@ -557,7 +555,7 @@ function buildPairCardsHtml(qRef, isFinished) {
         qplHeadBadge = `<span class="review-badge miss">未中</span>`;
       }
       qplMainHtml = `
-        <div class="pair-combo-row ${qpl.isSmallFieldLe6 ? "pair-combo-muted" : ""}">${pairHtml}</div>
+        <div class="pair-combo-row ${!qpl.bettable ? "pair-combo-muted" : ""}">${pairHtml}</div>
         <div class="pair-tag-row">
           <span class="pair-env-badge pair-tier-${qpl.tier}">${esc(qpl.badge)}</span>
         </div>
@@ -565,8 +563,15 @@ function buildPairCardsHtml(qRef, isFinished) {
       if (qpl.isSmallFieldLe6) {
         qplMetricsHtml = `
           <div class="strategy-metrics num">
-            <span>少馬場（<=6匹）不設位置Q</span>
+            <span>少馬不設位置Q</span>
             <strong class="ev-neutral">投入 $0</strong>
+          </div>
+        `;
+      } else if (!qpl.bettable) {
+        qplMetricsHtml = `
+          <div class="strategy-metrics num">
+            <span>投入 $0（對照組合${ps.hasQplData ? (ps.comboHit ? `中 ${fmtMoney(ps.actualMatchedPayout)}` : "未中") : "待補"}・賽果 ${esc(ps.actualText)}）</span>
+            <strong class="ev-neutral">淨盈虧 $0（不計入累計 ROI）</strong>
           </div>
         `;
       } else if (!ps.hasQplData) {
@@ -588,12 +593,12 @@ function buildPairCardsHtml(qRef, isFinished) {
     } else {
       qplHeadBadge = `<span class="review-badge ${qplTagBadgeCls}">${esc(qpl.badge)}</span>`;
       qplMainHtml = `
-        <div class="pair-combo-row ${qpl.isSmallFieldLe6 ? "pair-combo-muted" : ""}">${pairHtml}</div>
+        <div class="pair-combo-row ${!qpl.bettable ? "pair-combo-muted" : ""}">${pairHtml}</div>
       `;
       qplMetricsHtml = `
         <div class="strategy-metrics num">
           <span>${esc(qpl.note)}</span>
-          <strong>${qpl.bettable ? "建議注碼：單注 $10" : "少馬場（<=6匹）不設位置Q（投入 $0）"}</strong>
+          <strong>${qpl.bettable ? "建議注碼：單注 $10" : qpl.isSmallFieldLe6 ? "少馬不設位置Q（$0）" : "建議注碼：$0（觀察）"}</strong>
         </div>
       `;
     }
@@ -603,7 +608,7 @@ function buildPairCardsHtml(qRef, isFinished) {
     <div class="review-pair-grid">
       <div class="strategy-card strategy-pair-card strategy-tier-${qin.tier}">
         <div class="strategy-head">
-          <span>連贏投注參考（僅取前 2 單注）</span>
+          <span>連贏投注參考（彩池分流精選）</span>
           ${qinHeadBadge}
         </div>
         ${qinMainHtml}
@@ -612,7 +617,7 @@ function buildPairCardsHtml(qRef, isFinished) {
 
       <div class="strategy-card strategy-pair-card strategy-tier-${qpl.tier}">
         <div class="strategy-head">
-          <span>位置Q投注參考（僅取前 2 單注）</span>
+          <span>位置Q投注參考（方案4精選）</span>
           ${qplHeadBadge}
         </div>
         ${qplMainHtml}
@@ -625,6 +630,7 @@ function buildPairCardsHtml(qRef, isFinished) {
 function buildDailySummaryBarHtml(daySummary) {
   if (!daySummary || daySummary.finishedCount <= 0) return "";
 
+  const totalFin = daySummary.finishedCount;
   const dayTpProfit = daySummary.topPickPayout - daySummary.topPickStake;
   const dayEvProfit = daySummary.evPayout - daySummary.evStake;
   const dayLsProfit = daySummary.lsPayout - daySummary.lsStake;
@@ -632,82 +638,123 @@ function buildDailySummaryBarHtml(daySummary) {
   const dayQplProfit = daySummary.qplPayout - daySummary.qplStake;
 
   const scopeLabel = daySummary.isPreviewScoped
-    ? `本日頭兩場累計覆盤（${daySummary.finishedCount} / ${daySummary.totalRaces} 場）`
-    : `本日已完賽累計覆盤（${daySummary.finishedCount} / ${daySummary.totalRaces} 場）`;
+    ? `本日頭兩場累計覆盤（已完賽 ${totalFin} / ${daySummary.totalRaces} 場）`
+    : `本日已完賽累計覆盤（已完賽 ${totalFin} / ${daySummary.totalRaces} 場）`;
 
   return `
     <div class="day-summary-bar num">
       <span class="day-summary-label">${scopeLabel}：</span>
-      <span>模型首選（&lt;6x）<strong>${daySummary.topPickBets}注 ${daySummary.topPickWinHits}W/${daySummary.topPickPlaceHits}P</strong>｜投入 ${fmtMoney(daySummary.topPickStake)}・派彩 ${fmtMoney(daySummary.topPickPayout)}｜<strong class="${dayTpProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayTpProfit)} (${fmtRoi(daySummary.topPickStake, daySummary.topPickPayout)})</strong></span>
-      <span>正值博率（${daySummary.evBets}注 ${daySummary.evWinHits}W/${daySummary.evPlaceHits}P）｜投入 ${fmtMoney(daySummary.evStake)}・派彩 ${fmtMoney(daySummary.evPayout)}｜<strong class="${dayEvProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayEvProfit)} (${fmtRoi(daySummary.evStake, daySummary.evPayout)})</strong></span>
-      <span>半冷高值博（${daySummary.lsBets}注 ${daySummary.lsWinHits}W/${daySummary.lsPlaceHits}P）｜投入 ${fmtMoney(daySummary.lsStake)}・派彩 ${fmtMoney(daySummary.lsPayout)}｜<strong class="${dayLsProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayLsProfit)} (${fmtRoi(daySummary.lsStake, daySummary.lsPayout)})</strong></span>
-      <span>連贏投注參考｜出手 <strong>${daySummary.qinBets} 場</strong>（命中 ${daySummary.qinHits} 場，命中率 ${fmtHitRate(daySummary.qinBets, daySummary.qinHits)}）｜總投入 ${fmtMoney(daySummary.qinStake)}｜總派彩 ${fmtMoney(daySummary.qinPayout)}｜<strong class="${dayQinProfit >= 0 ? "ev-high" : "ev-neg"}">淨盈虧 ${fmtSignedMoney(dayQinProfit)}（ROI ${fmtRoi(daySummary.qinStake, daySummary.qinPayout)}）</strong></span>
-      <span>位置Q投注參考｜出手 <strong>${daySummary.qplBets} 場</strong>（命中 ${daySummary.qplHits} 場，命中率 ${fmtHitRate(daySummary.qplBets, daySummary.qplHits)}）｜總投入 ${fmtMoney(daySummary.qplStake)}｜總派彩 ${fmtMoney(daySummary.qplPayout)}｜<strong class="${dayQplProfit >= 0 ? "ev-high" : "ev-neg"}">淨盈虧 ${fmtSignedMoney(dayQplProfit)}（ROI ${fmtRoi(daySummary.qplStake, daySummary.qplPayout)}）</strong></span>
+      <span>模型首選（&lt;6x）｜出手 <strong>${daySummary.topPickBets} / ${totalFin} 場</strong>（${daySummary.topPickWinHits}W/${daySummary.topPickPlaceHits}P）｜投入 ${fmtMoney(daySummary.topPickStake)}・派彩 ${fmtMoney(daySummary.topPickPayout)}｜<strong class="${dayTpProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayTpProfit)} (${fmtRoi(daySummary.topPickStake, daySummary.topPickPayout)})</strong></span>
+      <span>正值博率（Top-1 純位$40）｜出手 <strong>${daySummary.evBets} / ${totalFin} 場</strong>（中 ${daySummary.evPlaceHits} 位置）｜投入 ${fmtMoney(daySummary.evStake)}・派彩 ${fmtMoney(daySummary.evPayout)}｜<strong class="${dayEvProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayEvProfit)} (${fmtRoi(daySummary.evStake, daySummary.evPayout)})</strong></span>
+      <span>半冷高值博（6–15x 純位$30）｜出手 <strong>${daySummary.lsBets} / ${totalFin} 場</strong>（中 ${daySummary.lsPlaceHits} 位置）｜投入 ${fmtMoney(daySummary.lsStake)}・派彩 ${fmtMoney(daySummary.lsPayout)}｜<strong class="${dayLsProfit >= 0 ? "ev-high" : "ev-neg"}">${fmtSignedMoney(dayLsProfit)} (${fmtRoi(daySummary.lsStake, daySummary.lsPayout)})</strong></span>
+      <span>連贏投注參考（彩池分流精選）｜出手 <strong>${daySummary.qinBets} / ${totalFin} 場</strong>（命中 ${daySummary.qinHits} 場，命中率 ${fmtHitRate(daySummary.qinBets, daySummary.qinHits)}）｜總投入 ${fmtMoney(daySummary.qinStake)}｜總派彩 ${fmtMoney(daySummary.qinPayout)}｜<strong class="${dayQinProfit >= 0 ? "ev-high" : "ev-neg"}">淨盈虧 ${fmtSignedMoney(dayQinProfit)}（ROI ${fmtRoi(daySummary.qinStake, daySummary.qinPayout)}）</strong></span>
+      <span>位置Q投注參考（方案4精選）｜出手 <strong>${daySummary.qplBets} / ${totalFin} 場</strong>（命中 ${daySummary.qplHits} 場，命中率 ${fmtHitRate(daySummary.qplBets, daySummary.qplHits)}）｜總投入 ${fmtMoney(daySummary.qplStake)}｜總派彩 ${fmtMoney(daySummary.qplPayout)}｜<strong class="${dayQplProfit >= 0 ? "ev-high" : "ev-neg"}">淨盈虧 ${fmtSignedMoney(dayQplProfit)}（ROI ${fmtRoi(daySummary.qplStake, daySummary.qplPayout)}）</strong></span>
     </div>
   `;
 }
 
-function renderPreRaceReferencePanel(sectionEl, race, evaluatedList, daySummary, presetLabel) {
+function wrapCollapsibleReviewHtml({
+  expanded,
+  sectionTitle,
+  inlineSummary,
+  innerHtml,
+}) {
+  const caret = expanded ? "▾" : "▸";
+  const prefix = expanded ? "收摺" : "展開";
+  return `
+    <button
+      type="button"
+      class="section-toggle-bar section-toggle-bar-flush"
+      id="reviewToggleBtn"
+      aria-expanded="${expanded ? "true" : "false"}"
+      aria-controls="reviewBody"
+    >
+      <span class="section-toggle-left">
+        <span class="section-toggle-caret" id="reviewToggleCaret" aria-hidden="true">${caret}</span>
+        <span class="section-toggle-label">${prefix}${esc(sectionTitle)}</span>
+      </span>
+      <span class="section-inline-summary num" id="reviewInlineSummary">${esc(inlineSummary)}</span>
+    </button>
+    <div id="reviewBody" class="collapsible-section-body review-collapse-body ${expanded ? "" : "hidden"}">
+      ${innerHtml}
+    </div>
+  `;
+}
+
+function renderPreRaceReferencePanel(
+  sectionEl,
+  race,
+  evaluatedList,
+  daySummary,
+  presetLabel,
+  { expanded = true, onToggle }
+) {
   const active = (evaluatedList || []).filter((x) => !x.horse.scratched);
   const topPickDecision = evaluateModelTopPickBet(evaluatedList);
   const fieldSize = topPickDecision.fieldSize;
   const topPick = topPickDecision.item;
   const hasAnyOdds = active.some((x) => typeof x.effectiveOdds === "number" && x.effectiveOdds > 0);
 
-  const positiveEvList = active
+  const positiveTop1List = active
     .filter((x) => x.isPositiveEv)
     .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))
-    .slice(0, 2);
-  const longshotList = active
+    .slice(0, 1);
+  const longshotTop1List = active
     .filter((x) => x.isLongshotValue)
     .sort((a, b) => (b.ev ?? -999) - (a.ev ?? -999))
-    .slice(0, 3);
+    .slice(0, 1);
 
-  const topEvPick = positiveEvList.length > 0 ? [positiveEvList[0]] : [];
-  const evSplit = computePlannedStakeSplit(topEvPick, { fieldSize });
-  const lsSplit = computePlannedStakeSplit(longshotList, { fieldSize, budgetCap: LONGSHOT_BUDGET_CAP });
+  const evSplit = computePlannedBasket(positiveTop1List, { fieldSize, mode: "pure_place_40" });
+  const lsSplit = computePlannedBasket(longshotTop1List, { fieldSize, mode: "pure_place_30" });
+  const qRef = computeRaceQuinellaRef(race);
 
   const tpBadge = !hasAnyOdds
     ? `<span class="review-badge neutral">待開售賠率後生成</span>`
     : topPickDecision.qualified
       ? `<span class="review-badge priority">建議出手</span>`
-      : `<span class="review-badge chaos">高賠觀望（${topPick?.effectiveOdds != null ? fmtOdds(topPick.effectiveOdds) : "--"}倍）</span>`;
+      : `<span class="review-badge observe">高賠觀望（${topPick?.effectiveOdds != null ? fmtOdds(topPick.effectiveOdds) : "--"}倍）</span>`;
 
   const evTagMap = new Map(evSplit.planned.map((p) => [p.item.horse.saddle_no, p.stakeTag]));
   const evPicksHtml = !hasAnyOdds
-    ? `<span class="horse-sub-line">待開售賠率後生成正值博候選</span>`
-    : positiveEvList.length > 0
-      ? positiveEvList
-          .map((x, idx) => {
-            const tag = idx === 0 ? `★${evTagMap.get(x.horse.saddle_no) || "主選"}` : "次選觀察";
-            return `<span class="pick-chip">${tag} ${x.horse.saddle_no}號 ${esc(x.horse.horse_name)} (${fmtOdds(x.effectiveOdds)}x, EV +${(x.ev * 100).toFixed(1)}%)</span>`;
+    ? `<span class="horse-sub-line">待開售賠率後生成精選正值博候選</span>`
+    : positiveTop1List.length > 0
+      ? positiveTop1List
+          .map((x) => {
+            const tag = evTagMap.get(x.horse.saddle_no) || "純位置 $40P";
+            return `<span class="pick-chip">${esc(tag)}・${x.horse.saddle_no}號 ${esc(x.horse.horse_name)} (${fmtOdds(x.effectiveOdds)}x, 勝率 ${(x.winProb * 100).toFixed(1)}%, EV +${(x.ev * 100).toFixed(1)}%)</span>`;
           })
           .join("")
-      : `<span class="horse-sub-line">本場暫無符合門檻之正值博率馬匹</span>`;
+      : `<span class="horse-sub-line">無高把握精選・本場觀望（$0）</span>`;
 
   const lsPicksHtml = !hasAnyOdds
-    ? `<span class="horse-sub-line">待開售賠率後生成半冷高值博候選</span>`
+    ? `<span class="horse-sub-line">待開售賠率後生成精選半冷候選</span>`
     : lsSplit.planned.length > 0
       ? lsSplit.planned
           .map(
             ({ item: x, stakeTag }) =>
-              `<span class="pick-chip">${esc(stakeTag)}・${x.horse.saddle_no}號 ${esc(x.horse.horse_name)} (${fmtOdds(x.effectiveOdds)}x)</span>`
+              `<span class="pick-chip">${esc(stakeTag)}・${x.horse.saddle_no}號 ${esc(x.horse.horse_name)} (${fmtOdds(x.effectiveOdds)}x, EV +${(x.ev * 100).toFixed(1)}%)</span>`
           )
           .join("")
-      : `<span class="horse-sub-line">本場暫無符合門檻之半冷高值博馬匹（EV ≥ 15% 且賠率 6–35）</span>`;
+      : `<span class="horse-sub-line">無精選半冷・本場觀望（$0）</span>`;
 
-  const qRef = computeRaceQuinellaRef(race);
+  const activeStratCount = [
+    topPickDecision.qualified,
+    positiveTop1List.length > 0,
+    longshotTop1List.length > 0,
+    Boolean(qRef?.quinella?.bettable),
+    Boolean(qRef?.qpl?.bettable),
+  ].filter(Boolean).length;
+
   const pairCardsHtml = buildPairCardsHtml(qRef, false);
   const daySummaryHtml = buildDailySummaryBarHtml(daySummary);
 
-  sectionEl.classList.remove("hidden");
-  sectionEl.innerHTML = `
+  const innerHtml = `
     <div class="review-header">
       <div class="review-title-wrap">
         <span class="badge-upcoming">待開跑</span>
         <h3>本場策略與投注參考（第 ${race.race_no} 場・${esc(presetLabel)}）</h3>
       </div>
-      <span class="review-note">實戰止血規則（首選&lt;6x 才出手 / 15x+ 嚴格純位 / 半冷封頂 $120${fieldSize <= 6 ? " / ≤6匹轉獨贏" : ""}）</span>
+      <span class="review-note">精選低頻紀律（首選&lt;6x／正值博Top-1純位$40／半冷6–15x Top-1純位$30${fieldSize <= 6 ? "／≤6匹轉獨贏" : ""}）</span>
     </div>
 
     <div class="review-strategies-grid">
@@ -726,23 +773,23 @@ function renderPreRaceReferencePanel(sectionEl, race, evaluatedList, daySummary,
 
       <div class="strategy-card">
         <div class="strategy-head">
-          <span>正值博率（投最高 EV・15x+ 純位置）</span>
-          <span class="review-badge ${evSplit.planned.length > 0 ? "priority" : "neutral"}">${evSplit.planned.length > 0 ? `擬投 ${evSplit.planned.length} 匹` : "觀望"}</span>
+          <span>正值博率（勝≥15%・≤10x・EV 5–60%・Top-1 純位$40）</span>
+          <span class="review-badge ${evSplit.planned.length > 0 ? "priority" : "observe"}">${evSplit.planned.length > 0 ? "精選出手 $40" : "觀望 $0"}</span>
         </div>
         <div class="strategy-picks">${evPicksHtml}</div>
         <div class="strategy-metrics num">
-          <span>建議注碼：${fmtMoney(evSplit.stake)}（獨贏 ${fmtMoney(evSplit.winStake)} / 位置 ${fmtMoney(evSplit.placeStake)}）</span>
+          <span>${evSplit.planned.length > 0 ? `建議注碼：${fmtMoney(evSplit.stake)}（獨贏 ${fmtMoney(evSplit.winStake)} / 位置 ${fmtMoney(evSplit.placeStake)}）` : "無高把握精選・本場觀望（$0）"}</span>
         </div>
       </div>
 
       <div class="strategy-card">
         <div class="strategy-head">
-          <span>半冷高值博（15x+ 純位・上限 $120）</span>
-          <span class="review-badge ${lsSplit.planned.length > 0 ? "priority" : "neutral"}">${lsSplit.planned.length > 0 ? `擬投 ${lsSplit.planned.length} 匹` : "觀望"}</span>
+          <span>半冷高值博（6–15x・勝≥12%・EV 15–80%・Top-1 純位$30）</span>
+          <span class="review-badge ${lsSplit.planned.length > 0 ? "priority" : "observe"}">${lsSplit.planned.length > 0 ? "精選出手 $30" : "觀望 $0"}</span>
         </div>
         <div class="strategy-picks">${lsPicksHtml}</div>
         <div class="strategy-metrics num">
-          <span>建議注碼：${fmtMoney(lsSplit.stake)}（獨贏 ${fmtMoney(lsSplit.winStake)} / 位置 ${fmtMoney(lsSplit.placeStake)}）</span>
+          <span>${lsSplit.planned.length > 0 ? `建議注碼：${fmtMoney(lsSplit.stake)}（獨贏 ${fmtMoney(lsSplit.winStake)} / 位置 ${fmtMoney(lsSplit.placeStake)}）` : "無精選半冷・本場觀望（$0）"}</span>
         </div>
       </div>
     </div>
@@ -750,12 +797,32 @@ function renderPreRaceReferencePanel(sectionEl, race, evaluatedList, daySummary,
     ${pairCardsHtml}
     ${daySummaryHtml}
   `;
+
+  sectionEl.classList.remove("hidden");
+  sectionEl.innerHTML = wrapCollapsibleReviewHtml({
+    expanded,
+    sectionTitle: "本場策略與投注參考",
+    inlineSummary: `待開跑｜第 ${race.race_no} 場・本場擬投 ${activeStratCount} / 5 項策略`,
+    innerHtml,
+  });
+
+  const btn = sectionEl.querySelector("#reviewToggleBtn");
+  if (btn && typeof onToggle === "function") {
+    btn.addEventListener("click", onToggle);
+  }
 }
 
 /**
- * 渲染單場策略參考與賽後覆盤面板（未開跑顯示事前 5 卡；已完賽顯示頭三名 + 5 大策略結算 + 5 列累計覆盤）
+ * 渲染單場策略參考與賽後覆盤面板（預設展開、可收摺）
  */
-export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, presetLabel = "實戰優選") {
+export function renderReviewPanel(
+  sectionEl,
+  race,
+  evaluatedList,
+  daySummary,
+  presetLabel = "實戰優選",
+  { expanded = true, onToggle } = {}
+) {
   if (!sectionEl || !race) {
     if (sectionEl) {
       sectionEl.classList.add("hidden");
@@ -765,7 +832,10 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
   }
 
   if (!isValidRaceResult(race)) {
-    renderPreRaceReferencePanel(sectionEl, race, evaluatedList, daySummary, presetLabel);
+    renderPreRaceReferencePanel(sectionEl, race, evaluatedList, daySummary, presetLabel, {
+      expanded,
+      onToggle,
+    });
     return;
   }
 
@@ -802,35 +872,40 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
     })
     .join("");
 
-  // 策略 1：模型首選（<6.0x 出手 $10W+$30P；>=6.0x 觀望）
+  // 策略 1：模型首選
   const tp = rev.topPickStats;
   const tpCls = tp.profit > 0 ? "ev-high" : tp.profit < 0 ? "ev-neg" : "ev-neutral";
   const tpBadge = !tp.qualified
-    ? `<span class="review-badge neutral">高賠觀望（${tp.item?.effectiveOdds ?? "--"}倍）</span>`
+    ? `<span class="review-badge observe">高賠觀望（${tp.item?.effectiveOdds ?? "--"}倍）</span>`
     : tp.hitWin
       ? `<span class="review-badge hit">命中頭馬＋位置</span>`
       : tp.hitPlace
         ? `<span class="review-badge place">命中位置（第${tp.actualRank}名）</span>`
         : `<span class="review-badge miss">未入三甲（第${tp.actualRank ?? "-"}名）</span>`;
 
-  // 策略 2：正值博率
+  // 策略 2：正值博率（Top-1 純位置 $40P）
   const ev = rev.evStats;
   const evCls = ev.profit > 0 ? "ev-high" : ev.profit < 0 ? "ev-neg" : "ev-neutral";
-  const evStakeTagMap = new Map(ev.settledItems.map((x) => [x.item.horse.saddle_no, x.stakeTag]));
   const evPicksHtml =
-    ev.displayItems.length > 0
-      ? ev.displayItems
-          .map((x, idx) => {
+    ev.settledItems.length > 0
+      ? ev.settledItems
+          .map(({ item: x, stakeTag }) => {
             const rk = x.horse.actual_result?.rank;
             const rkTag = rk === 1 ? "🏆第1名" : rk ? `第${rk}名` : "-";
             const winCls = rk === 1 ? "pick-chip win" : rk && rk <= 3 ? "pick-chip place" : "pick-chip";
-            const betTag = idx === 0 ? `★${evStakeTagMap.get(x.horse.saddle_no) || "唯一投注"}` : "次選觀察";
-            return `<span class="${winCls}">${betTag} ${x.horse.saddle_no}號 ${esc(x.horse.horse_name)} (${x.effectiveOdds}x, ${rkTag})</span>`;
+            return `<span class="${winCls}">${esc(stakeTag)}・${x.horse.saddle_no}號 ${esc(x.horse.horse_name)} (${fmtOdds(x.effectiveOdds)}x, ${rkTag})</span>`;
           })
           .join("")
-      : `<span class="horse-sub-line">本場無符合門檻之正值博率馬匹</span>`;
+      : `<span class="horse-sub-line">無高把握精選・本場觀望（$0）</span>`;
 
-  // 策略 3：半冷高值博（15x+ 純位置，單場上限 $120）
+  const evBadge =
+    ev.stake <= 0
+      ? `<span class="review-badge observe">觀望 $0</span>`
+      : ev.payout > 0
+        ? `<span class="review-badge hit">命中位置（派 ${fmtMoney(ev.payout)}）</span>`
+        : `<span class="review-badge miss">未入三甲</span>`;
+
+  // 策略 3：半冷高值博（6–15x Top-1 純位置 $30P）
   const ls = rev.longshotStats;
   const lsCls = ls.profit > 0 ? "ev-high" : ls.profit < 0 ? "ev-neg" : "ev-neutral";
   const lsPicksHtml =
@@ -840,22 +915,36 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
             const rk = x.horse.actual_result?.rank;
             const rkTag = rk === 1 ? "🏆第1名" : rk ? `第${rk}名` : "-";
             const winCls = rk === 1 ? "pick-chip win" : rk && rk <= 3 ? "pick-chip place" : "pick-chip";
-            return `<span class="${winCls}">${esc(stakeTag)}・${x.horse.saddle_no}號 ${esc(x.horse.horse_name)} (${x.effectiveOdds}x, ${rkTag})</span>`;
+            return `<span class="${winCls}">${esc(stakeTag)}・${x.horse.saddle_no}號 ${esc(x.horse.horse_name)} (${fmtOdds(x.effectiveOdds)}x, ${rkTag})</span>`;
           })
           .join("")
-      : `<span class="horse-sub-line">本場無符合門檻之半冷高值博馬匹（EV ≥ 15% 且賠率 6–35）</span>`;
+      : `<span class="horse-sub-line">無精選半冷・本場觀望（$0）</span>`;
 
-  // 策略 4 & 5：連贏投注參考 & 位置Q投注參考
+  const lsBadge =
+    ls.stake <= 0
+      ? `<span class="review-badge observe">觀望 $0</span>`
+      : ls.payout > 0
+        ? `<span class="review-badge hit">命中位置（派 ${fmtMoney(ls.payout)}）</span>`
+        : `<span class="review-badge miss">未入三甲</span>`;
+
+  const activeStratCount = [
+    tp.qualified,
+    ev.stake > 0,
+    ls.stake > 0,
+    Boolean(rev.quinellaRef?.quinella?.bettable),
+    Boolean(rev.quinellaRef?.qpl?.bettable),
+  ].filter(Boolean).length;
+
   const pairCardsHtml = buildPairCardsHtml(rev.quinellaRef, true);
   const daySummaryHtml = buildDailySummaryBarHtml(daySummary);
 
-  sectionEl.innerHTML = `
+  const innerHtml = `
     <div class="review-header">
       <div class="review-title-wrap">
         <span class="badge-finished">已完賽</span>
         <h3>賽後覆盤與策略回顧（第 ${race.race_no} 場・${esc(presetLabel)}）</h3>
       </div>
-      <span class="review-note">止血注碼規則（首選&lt;6x 才出手 / 15x+ 嚴格純位 / 半冷封頂 $120${rev.fieldSize <= 6 ? " / ≤6匹轉獨贏" : ""}）</span>
+      <span class="review-note">精選低頻紀律（首選&lt;6x／正值博Top-1純位$40／半冷6–15x Top-1純位$30${rev.fieldSize <= 6 ? "／≤6匹轉獨贏" : ""}）</span>
     </div>
 
     <div class="podium-grid">${podiumHtml}</div>
@@ -878,8 +967,8 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
 
       <div class="strategy-card">
         <div class="strategy-head">
-          <span>正值博率（投最高 EV・15x+ 純位置）</span>
-          <span class="review-badge ${ev.winHits > 0 ? "hit" : ev.placeHits > 0 ? "place" : "neutral"}">中 ${ev.winHits} 頭馬 / ${ev.placeHits} 位置</span>
+          <span>正值博率（勝≥15%・≤10x・EV 5–60%・Top-1 純位$40）</span>
+          ${evBadge}
         </div>
         <div class="strategy-picks">${evPicksHtml}</div>
         <div class="strategy-metrics num">
@@ -891,12 +980,12 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
 
       <div class="strategy-card">
         <div class="strategy-head">
-          <span>半冷高值博（15x+ 純位・上限 $120）</span>
-          <span class="review-badge ${ls.winHits > 0 ? "hit" : ls.placeHits > 0 ? "place" : "neutral"}">中 ${ls.winHits} 頭馬 / ${ls.placeHits} 位置</span>
+          <span>半冷高值博（6–15x・勝≥12%・EV 15–80%・Top-1 純位$30）</span>
+          ${lsBadge}
         </div>
         <div class="strategy-picks">${lsPicksHtml}</div>
         <div class="strategy-metrics num">
-          <span>投入 ${fmtMoney(ls.stake)}（${ls.count} 匹：獨贏 ${fmtMoney(ls.winStake)} / 位置 ${fmtMoney(ls.placeStake)}）</span>
+          <span>投入 ${fmtMoney(ls.stake)}（獨贏 ${fmtMoney(ls.winStake)} / 位置 ${fmtMoney(ls.placeStake)}）</span>
           <span>總派彩 ${fmtMoney(ls.payout)}（獨贏 ${fmtMoney(ls.winPayout)} / 位置 ${fmtMoney(ls.placePayout)}）</span>
           <strong class="${lsCls}">淨盈虧 ${fmtSignedMoney(ls.profit)}（ROI ${fmtRoi(ls.stake, ls.payout)}）</strong>
         </div>
@@ -906,4 +995,16 @@ export function renderReviewPanel(sectionEl, race, evaluatedList, daySummary, pr
     ${pairCardsHtml}
     ${daySummaryHtml}
   `;
+
+  sectionEl.innerHTML = wrapCollapsibleReviewHtml({
+    expanded,
+    sectionTitle: "賽後覆盤與策略回顧",
+    inlineSummary: `已完賽｜第 ${race.race_no} 場・本場出手 ${activeStratCount} / 5 項策略`,
+    innerHtml,
+  });
+
+  const btn = sectionEl.querySelector("#reviewToggleBtn");
+  if (btn && typeof onToggle === "function") {
+    btn.addEventListener("click", onToggle);
+  }
 }

@@ -9,7 +9,7 @@ import {
   DEFAULT_WEIGHTS,
   WEIGHT_DEFINITIONS,
   extractActiveFeatureScores,
-} from "./ev_engine.js?v=20261211i";
+} from "./ev_engine.js?v=20261211j";
 
 function stripInternalCopy(str) {
   return String(str ?? "").replace(/P1b\s*/gi, "").trim();
@@ -625,17 +625,17 @@ export function renderKpis(container, evaluatedList, summaryEl = null) {
     <div class="kpi-card">
       <div class="kpi-label">參賽馬匹／精選正值博</div>
       <div class="kpi-value num">${active.length} 匹 / ${posList.length} 匹</div>
-      <div class="kpi-sub">EV &gt; 0%・勝率 ≥ 8%・賠率 ≤ 35（僅取前 2 高 EV）</div>
+      <div class="kpi-sub">勝率 ≥ 15%・賠率 ≤ 10・EV 5%–60%（Top-1 純位$40）</div>
     </div>
     <div class="kpi-card highlight">
-      <div class="kpi-label">實力值博／半冷高值博</div>
-      <div class="kpi-value num">${strongList.length} 匹 / ${longshots.length} 匹</div>
+      <div class="kpi-label">精選半冷／高把握純位</div>
+      <div class="kpi-value num">${longshots.length} 匹 / ${strongList.length} 匹</div>
       <div class="kpi-sub">${
-        strongList.length > 0
-          ? `實力值博：${strongList.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")}`
-          : longshots.length > 0
-            ? `半冷值博：${longshots.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")}`
-            : "暫無達門檻馬匹（勝率 ≥ 15% 或 EV ≥ 15%）"
+        longshots.length > 0
+          ? `精選半冷：${longshots.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")}`
+          : strongList.length > 0
+            ? `高把握正值博：${strongList.map((x) => `${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}`).join("、")}`
+            : "本場無精選半冷（6–15x・勝率 ≥ 12%・EV 15%–80%）"
       }</div>
     </div>
     <div class="kpi-card">
@@ -650,14 +650,14 @@ export function renderKpis(container, evaluatedList, summaryEl = null) {
       }</div>
     </div>
     <div class="kpi-card highlight">
-      <div class="kpi-label">本場最高有效值博率</div>
+      <div class="kpi-label">精選正值博首選</div>
       <div class="kpi-value">${
         topEv ? `${topEv.horse.saddle_no}號 ${escapeHtml(topEv.horse.horse_name)}` : "--"
       }</div>
       <div class="kpi-sub num">${
         topEv
           ? `值博率 ${formatEv(topEv.ev)}・勝率 ${formatPct(topEv.winProb)}・賠率 ${topEv.effectiveOdds?.toFixed(1)}`
-          : "本場無符合過濾門檻之正值博馬"
+          : "無高把握精選・本場觀望（$0）"
       }</div>
     </div>
   `;
@@ -689,7 +689,7 @@ export function renderQuickBrief(container, { race, raceday, evaluatedList }) {
               `<strong>${x.horse.saddle_no}號 ${escapeHtml(x.horse.horse_name)}</strong>（賠率 ${x.effectiveOdds?.toFixed(1) ?? "--"}・勝率 ${formatPct(x.winProb)}・<span class="ev-pos">EV ${formatEv(x.ev)}</span>）`
           )
           .join("；")
-      : `<span style="color:#64748b;">本場暫無符合門檻（勝率 ≥ 8% 且賠率 ≤ 35）之正值博馬，宜謹慎觀望</span>`;
+      : `<span style="color:#64748b;">本場暫無符合精選門檻（勝率 ≥ 15%、賠率 ≤ 10、EV 5%–60%）之正值博馬，宜謹慎觀望</span>`;
 
   const risks = [];
   const fav =

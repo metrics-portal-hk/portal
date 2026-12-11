@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#003366" />
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='bold' fill='%23E2E8F0' font-family='sans-serif'%3EWP%3C/text%3E%3C/svg%3E" />
   <title>Workspace Portal - Sign In</title>
-  <link rel="stylesheet" href="./css/auth.css?v=20261211i" />
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261211i" />
-  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261211i" />
+  <link rel="stylesheet" href="./css/auth.css?v=20261211j" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261211j" />
+  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261211j" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     try {
@@ -300,101 +300,117 @@
       </div>
     </section>
 
-    <!-- 本場關鍵指標 KPI（預設收摺，可一鍵展開 4 張卡片） -->
+    <!-- 本場摘要指標（合併 4 張 KPI 卡片＋本場速覽，預設收摺） -->
     <section class="kpi-collapse-wrap" id="kpiCollapseWrap" aria-label="本場摘要指標">
       <button
         type="button"
-        class="kpi-toggle-bar"
+        class="section-toggle-bar kpi-toggle-bar"
         id="kpiToggleBtn"
         aria-expanded="false"
-        aria-controls="kpiGrid"
+        aria-controls="kpiCollapseBody"
       >
-        <span class="kpi-toggle-left">
-          <span class="kpi-toggle-caret" id="kpiToggleCaret" aria-hidden="true">▸</span>
-          <span class="kpi-toggle-label" id="kpiToggleLabel">展開本場摘要指標</span>
+        <span class="section-toggle-left">
+          <span class="section-toggle-caret" id="kpiToggleCaret" aria-hidden="true">▸</span>
+          <span class="section-toggle-label" id="kpiToggleLabel">展開本場摘要指標</span>
         </span>
-        <span class="kpi-inline-summary num" id="kpiInlineSummary">載入中...</span>
+        <span class="section-inline-summary num" id="kpiInlineSummary">載入中...</span>
       </button>
-      <div class="kpi-grid hidden" id="kpiGrid"></div>
+      <div id="kpiCollapseBody" class="collapsible-section-body hidden">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div id="raceQuickBrief" class="quick-brief-bar" aria-label="本場速覽摘要"></div>
+      </div>
     </section>
 
-    <!-- 單場策略與投注參考／賽後覆盤面板（含連贏與位置Q投注參考） -->
-    <section id="reviewSection" class="card review-section hidden"></section>
+    <!-- 單場策略與投注參考／賽後覆盤面板（含連贏與位置Q投注參考・預設展開） -->
+    <section id="reviewSection" class="card review-section collapsible-card hidden"></section>
 
-    <!-- 每場頂部「本場速覽」摘要列 -->
-    <section id="raceQuickBrief" class="card quick-brief-bar" aria-label="本場速覽摘要"></section>
+    <!-- 主排位表與值博率總覽（預設收摺） -->
+    <section id="raceTableCard" class="card table-card collapsible-card">
+      <button
+        type="button"
+        class="section-toggle-bar section-toggle-bar-flush"
+        id="racecardToggleBtn"
+        aria-expanded="false"
+        aria-controls="racecardBody"
+      >
+        <span class="section-toggle-left">
+          <span class="section-toggle-caret" id="racecardToggleCaret" aria-hidden="true">▸</span>
+          <span class="section-toggle-label" id="racecardToggleLabel">展開排位表與值博率總覽</span>
+        </span>
+        <span class="section-inline-summary num" id="racecardInlineSummary">共 -- 匹參賽馬・點擊檢視完整排位與評分</span>
+      </button>
 
-    <!-- 主排位表與值博率總表 -->
-    <section id="raceTableCard" class="card table-card">
-      <div class="table-toolbar">
-        <div class="toolbar-left">
-          <h3>排位表與值博率總覽</h3>
-          <div class="filter-pills" id="filterPills">
-            <button type="button" class="pill active" data-filter="all">全部馬匹</button>
-            <button type="button" class="pill" data-filter="positive">正值博 (EV &gt; 0%・最高前 2 匹)</button>
-            <button type="button" class="pill" data-filter="longshot">半冷高值博 (EV ≥ 15%・最高前 3 匹)</button>
-            <button type="button" class="pill" data-filter="signals" id="signalsFilterPill">有異動訊號馬匹</button>
+      <div id="racecardBody" class="collapsible-section-body collapsible-card-body hidden">
+        <div class="table-toolbar">
+          <div class="toolbar-left">
+            <h3>排位表與值博率總覽</h3>
+            <div class="filter-pills" id="filterPills">
+              <button type="button" class="pill active" data-filter="all">全部馬匹</button>
+              <button type="button" class="pill" data-filter="positive">精選正值博 (Top-1・$40P)</button>
+              <button type="button" class="pill" data-filter="longshot">精選半冷 (6–15x・Top-1・$30P)</button>
+              <button type="button" class="pill" data-filter="signals" id="signalsFilterPill">有異動訊號馬匹</button>
+            </div>
+            <button type="button" id="hideLowProbBtn" class="pill pill-toggle" aria-pressed="false" title="一鍵收合模型估算勝率低於 5% 的馬匹">
+              隱藏低勝算 (&lt;5%)
+            </button>
           </div>
-          <button type="button" id="hideLowProbBtn" class="pill pill-toggle" aria-pressed="false" title="一鍵收合模型估算勝率低於 5% 的馬匹">
-            隱藏低勝算 (&lt;5%)
-          </button>
+
+          <div class="toolbar-right">
+            <label class="inline-select" for="sortSelect">
+              <span>排序：</span>
+              <select id="sortSelect" class="select-input select-sm">
+                <option value="saddle_no">馬號（小至大）</option>
+                <option value="ev_desc">值博率（高至低）</option>
+                <option value="win_prob_desc">模型勝率（高至低）</option>
+                <option value="odds_asc">獨贏賠率（熱門優先）</option>
+                <option value="rating_desc">現時評分（高至低）</option>
+              </select>
+            </label>
+          </div>
         </div>
 
-        <div class="toolbar-right">
-          <label class="inline-select" for="sortSelect">
-            <span>排序：</span>
-            <select id="sortSelect" class="select-input select-sm">
-              <option value="saddle_no">馬號（小至大）</option>
-              <option value="ev_desc">值博率（高至低）</option>
-              <option value="win_prob_desc">模型勝率（高至低）</option>
-              <option value="odds_asc">獨贏賠率（熱門優先）</option>
-              <option value="rating_desc">現時評分（高至低）</option>
-            </select>
-          </label>
+        <div class="table-hint">
+          提示：點擊任一馬匹列即可展開單駒 8 維分項、賠率軌跡與完整訊號抽屜；勾選左側核取方塊可展開 <strong>2 至 4 匹馬</strong> 並排深度對比；所有賠率皆為香港賽馬會官方唯讀數據。
         </div>
-      </div>
 
-      <div class="table-hint">
-        提示：點擊任一馬匹列即可展開單駒 8 維分項、賠率軌跡與完整訊號抽屜；勾選左側核取方塊可展開 <strong>2 至 4 匹馬</strong> 並排深度對比；所有賠率皆為香港賽馬會官方唯讀數據。
-      </div>
-
-      <div class="table-scroll">
-        <table class="race-table" id="raceTable">
-          <thead>
-            <tr class="excel-col-letters" aria-hidden="true">
-              <th class="excel-corner-cell">◢</th>
-              <th>A</th>
-              <th>B</th>
-              <th>C</th>
-              <th>D</th>
-              <th>E</th>
-              <th>F</th>
-              <th>G</th>
-              <th>H</th>
-              <th>I</th>
-              <th>J</th>
-              <th>K</th>
-              <th>L</th>
-            </tr>
-            <tr>
-              <th class="excel-row-num-th" aria-hidden="true">1</th>
-              <th class="col-check sticky-col-check col-mobile-hide">對比</th>
-              <th class="col-num col-saddle sticky-col-saddle col-mobile-hide">馬號</th>
-              <th class="col-horse sticky-col-horse">馬名／騎練</th>
-              <th class="col-num col-mobile-hide">檔／磅</th>
-              <th class="col-rating col-mobile-hide">評分（對比上次贏馬）</th>
-              <th class="col-form col-mobile-hide">近 6 仗賽績</th>
-              <th class="col-style col-mobile-hide">跑法風格</th>
-              <th class="col-going col-mobile-hide">擅長場地</th>
-              <th class="col-odds">賠率＋走勢</th>
-              <th class="col-num">模型勝率</th>
-              <th class="col-num col-mobile-hide">合理賠率</th>
-              <th class="col-ev">值博率 (EV)</th>
-              <th class="col-mobile-only col-mobile-tags">核心標籤</th>
-            </tr>
-          </thead>
-          <tbody id="raceTableBody"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="race-table" id="raceTable">
+            <thead>
+              <tr class="excel-col-letters" aria-hidden="true">
+                <th class="excel-corner-cell">◢</th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+                <th>E</th>
+                <th>F</th>
+                <th>G</th>
+                <th>H</th>
+                <th>I</th>
+                <th>J</th>
+                <th>K</th>
+                <th>L</th>
+              </tr>
+              <tr>
+                <th class="excel-row-num-th" aria-hidden="true">1</th>
+                <th class="col-check sticky-col-check col-mobile-hide">對比</th>
+                <th class="col-num col-saddle sticky-col-saddle col-mobile-hide">馬號</th>
+                <th class="col-horse sticky-col-horse">馬名／騎練</th>
+                <th class="col-num col-mobile-hide">檔／磅</th>
+                <th class="col-rating col-mobile-hide">評分（對比上次贏馬）</th>
+                <th class="col-form col-mobile-hide">近 6 仗賽績</th>
+                <th class="col-style col-mobile-hide">跑法風格</th>
+                <th class="col-going col-mobile-hide">擅長場地</th>
+                <th class="col-odds">賠率＋走勢</th>
+                <th class="col-num">模型勝率</th>
+                <th class="col-num col-mobile-hide">合理賠率</th>
+                <th class="col-ev">值博率 (EV)</th>
+                <th class="col-mobile-only col-mobile-tags">核心標籤</th>
+              </tr>
+            </thead>
+            <tbody id="raceTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -472,8 +488,8 @@
       </div>
     </section>
 
-    <!-- 本地個人注單與實際盈虧記錄器（localStorage） -->
-    <section id="betTrackerSection" class="card bet-tracker-section hidden"></section>
+    <!-- 本地個人注單與實際盈虧記錄器（localStorage・預設收摺） -->
+    <section id="betTrackerSection" class="card bet-tracker-section collapsible-card hidden"></section>
   </main>
 
   <!-- 底部輕量對比選擇浮動條 -->
@@ -533,6 +549,6 @@
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261211i"></script>
+  <script type="module" src="./js/app.js?v=20261211j"></script>
 </body>
 </html>
