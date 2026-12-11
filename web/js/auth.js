@@ -1,8 +1,8 @@
 /**
  * 三級權限前端登入鎖（SHA-256 + 隨機鹽值雜湊驗證，嚴禁明文帳密）
  * - admin：開放全部功能、近 16 天全部賽馬日、8 維權重百分比、手動提取數據與重設 Token
- * - standard：隱藏所有權重百分比、僅顯示最新 1 個賽馬日、隱藏管理按鈕
- * - preview（免登入訪客預覽）：繼承 standard 限制，且僅開放最近 1 個賽馬日第 1 與第 2 場數據
+ * - standard：開放近 2 個賽馬日查看；隱藏所有權重百分比、管理按鈕
+ * - preview（免登入訪客預覽）：僅開放最新 1 個賽馬日第 1 與第 2 場數據，隱藏權重與管理按鈕
  */
 
 import {
@@ -10,7 +10,7 @@ import {
   logSessionResumeOnce,
   prefetchClientIp,
   resetSessionResumeFlag,
-} from "./access_logger.js?v=20261211g";
+} from "./access_logger.js?v=20261211h";
 
 export const AUTH_SIGNIN_TITLE = "Workspace Portal - Sign In";
 const AUTH_STORAGE_KEY = "hkjc_portal_auth_v1";
@@ -38,6 +38,7 @@ export function getRoleCapabilities(role) {
       label: "完整管理",
       canViewWeights: true,
       canViewAllRacedays: true,
+      maxAllowedRacedays: Infinity,
       canManageData: true,
       maxAllowedRaceNo: Infinity,
     };
@@ -48,6 +49,7 @@ export function getRoleCapabilities(role) {
       label: "訪客預覽",
       canViewWeights: false,
       canViewAllRacedays: false,
+      maxAllowedRacedays: 1,
       canManageData: false,
       maxAllowedRaceNo: 2,
     };
@@ -57,6 +59,7 @@ export function getRoleCapabilities(role) {
     label: "一般會員",
     canViewWeights: false,
     canViewAllRacedays: false,
+    maxAllowedRacedays: 2,
     canManageData: false,
     maxAllowedRaceNo: Infinity,
   };

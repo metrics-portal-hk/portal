@@ -9,9 +9,9 @@
 import {
   escapeHtml,
   collectPrioritizedBadges,
-} from "./table_view.js?v=20261211g";
-import { computeRaceQuinellaRef } from "./quinella_ref.js?v=20261211g";
-import { isValidRaceResult } from "./review_panel.js?v=20261211g";
+} from "./table_view.js?v=20261211h";
+import { computeRaceQuinellaRef } from "./quinella_ref.js?v=20261211h";
+import { isValidRaceResult } from "./review_panel.js?v=20261211h";
 
 function stripInternalTag(str) {
   return String(str ?? "").replace(/P1b\s*/gi, "").trim();

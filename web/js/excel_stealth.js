@@ -7,9 +7,9 @@
  * - 頂部工具列內嵌「↻」重載圖示（所有角色皆可使用）
  */
 
-import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211g";
-import { computeRaceQuinellaRef, formatExcelQuinellaStrip } from "./quinella_ref.js?v=20261211g";
-import { isValidRaceResult } from "./review_panel.js?v=20261211g";
+import { AUTH_SIGNIN_TITLE } from "./auth.js?v=20261211h";
+import { computeRaceQuinellaRef, formatExcelQuinellaStrip } from "./quinella_ref.js?v=20261211h";
+import { isValidRaceResult } from "./review_panel.js?v=20261211h";
 
 const STEALTH_STORAGE_KEY = "hkjc_excel_stealth_v1";
 const NORMAL_PAGE_TITLE = "香港賽馬賠率與值博率分析儀表板 | HKJC Analytics";
@@ -367,13 +367,19 @@ export function initExcelStealthController({
     bettableRaceNos = null,
   }) {
     const canViewAllRacedays = caps ? Boolean(caps.canViewAllRacedays) : true;
+    const maxAllowedRacedays =
+      typeof caps?.maxAllowedRacedays === "number"
+        ? caps.maxAllowedRacedays
+        : canViewAllRacedays
+          ? Infinity
+          : 1;
     latestCanViewWeights = caps ? Boolean(caps.canViewWeights) : true;
     const maxAllowedRaceNo = caps?.maxAllowedRaceNo ?? Infinity;
 
     if (racedaySelect && typeof racedaysHtml === "string") {
       racedaySelect.innerHTML = racedaysHtml;
       if (currentFile) racedaySelect.value = currentFile;
-      racedaySelect.disabled = !canViewAllRacedays;
+      racedaySelect.disabled = maxAllowedRacedays <= 1 || racedaySelect.options.length <= 1;
     }
     if (dynamicCheck) {
       const dynSpan = dynamicCheck.closest(".excel-check-label")?.querySelector("span");

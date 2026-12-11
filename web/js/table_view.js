@@ -9,7 +9,7 @@ import {
   DEFAULT_WEIGHTS,
   WEIGHT_DEFINITIONS,
   extractActiveFeatureScores,
-} from "./ev_engine.js?v=20261211g";
+} from "./ev_engine.js?v=20261211h";
 
 function stripInternalCopy(str) {
   return String(str ?? "").replace(/P1b\s*/gi, "").trim();

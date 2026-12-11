@@ -7,7 +7,7 @@
  * - 少馬只派2位（出賽馬匹 <= 6 匹）：所有位置注碼自動轉為純獨贏
  */
 
-import { evaluateRace } from "./ev_engine.js?v=20261211g";
+import { evaluateRace } from "./ev_engine.js?v=20261211h";
 
 function normalizeHorseName(name) {
   return String(name ?? "")

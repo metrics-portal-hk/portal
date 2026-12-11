@@ -2,7 +2,7 @@
  * 2 至 4 匹馬並排深度對比面板（雷達圖、場地 × 步速 2×2 交叉表現圖表、試閘、快跳與近 6 仗）
  */
 
-import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261211g";
+import { WEIGHT_DEFINITIONS } from "./ev_engine.js?v=20261211h";
 
 const HORSE_COLORS = [
   { border: "#003366", bg: "rgba(0, 51, 102, 0.16)" },

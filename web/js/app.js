@@ -11,21 +11,21 @@ import {
   WEIGHT_PRESETS,
   evaluateRace,
   getPresetByKey,
-} from "./ev_engine.js?v=20261211g";
-import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211g";
-import { renderComparePanel } from "./compare_panel.js?v=20261211g";
+} from "./ev_engine.js?v=20261211h";
+import { renderKpis, renderQuickBrief, renderRaceTable } from "./table_view.js?v=20261211h";
+import { renderComparePanel } from "./compare_panel.js?v=20261211h";
 import {
   computeRacedayReviewSummary,
   evaluateModelTopPickBet,
   isValidRaceResult,
   renderReviewPanel,
-} from "./review_panel.js?v=20261211g";
-import { initManualFetchController } from "./manual_fetch.js?v=20261211g";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211g";
-import { initBetTrackerController } from "./bet_tracker.js?v=20261211g";
-import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211g";
-import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211g";
-import { renderQuinellaRefBar } from "./quinella_ref.js?v=20261211g";
+} from "./review_panel.js?v=20261211h";
+import { initManualFetchController } from "./manual_fetch.js?v=20261211h";
+import { initExcelStealthController } from "./excel_stealth.js?v=20261211h";
+import { initBetTrackerController } from "./bet_tracker.js?v=20261211h";
+import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211h";
+import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211h";
+import { renderQuinellaRefBar } from "./quinella_ref.js?v=20261211h";
 
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
@@ -271,23 +271,56 @@ function syncAutoRefreshTimer() {
   state.autoRefreshTimer = setInterval(silentAutoRefreshTick, AUTO_REFRESH_INTERVAL_MS);
 }
 
+function getMaxAllowedRacedays() {
+  if (typeof state.caps?.maxAllowedRacedays === "number") {
+    return state.caps.maxAllowedRacedays;
+  }
+  return state.caps?.canViewAllRacedays ? Infinity : 1;
+}
+
+function getSortedLiveRacedays(indexData = state.indexData) {
+  return (indexData?.racedays || [])
+    .filter((item) => item.data_mode === "live" && item.total_races > 0)
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+}
+
+function resolveRequestedFileFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const qFile = (params.get("file") || "").trim();
+    if (qFile) {
+      if (qFile.startsWith("../data/")) return qFile;
+      return `../data/${qFile.replace(/^\/?(?:data\/)?/, "")}`;
+    }
+    const qDate = (params.get("date") || "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(qDate)) {
+      return `../data/history/${qDate}.json`;
+    }
+  } catch {
+    // 略過 URL 解析錯誤
+  }
+  return null;
+}
+
 async function loadIndexAndDataset(targetFile = null, { preserveState = false } = {}) {
   if (!preserveState) {
     showBanner("正在載入香港賽馬會真實賽事數據...", false);
   }
   try {
     state.indexData = await fetchJsonNoCache("../data/index.json");
-    let liveRacedays = (state.indexData?.racedays || []).filter(
-      (item) => item.data_mode === "live" && item.total_races > 0
-    );
+    let liveRacedays = getSortedLiveRacedays(state.indexData);
 
-    if (!state.caps.canViewAllRacedays && liveRacedays.length > 1) {
-      liveRacedays = liveRacedays.slice(0, 1);
+    const maxDays = getMaxAllowedRacedays();
+    if (Number.isFinite(maxDays) && liveRacedays.length > maxDays) {
+      liveRacedays = liveRacedays.slice(0, maxDays);
     }
 
-    let fileToLoad = targetFile;
+    const allowedFiles = new Set(liveRacedays.map((item) => `../data/${item.file}`));
     const latestFile = liveRacedays.length > 0 ? `../data/${liveRacedays[0].file}` : "../data/latest_raceday.json";
-    if (!state.caps.canViewAllRacedays || !fileToLoad) {
+    let fileToLoad = targetFile || resolveRequestedFileFromUrl() || latestFile;
+
+    // 權限防護：任何未列入該角色允許清單之歷史檔案（包含網址參數指定第 3 個更早賽日）強制回退至最新賽馬日
+    if (allowedFiles.size > 0 && !allowedFiles.has(fileToLoad)) {
       fileToLoad = latestFile;
     }
 
@@ -367,15 +400,12 @@ async function handleInlineReload() {
 
 function renderRacedaySelect(liveRacedays = null) {
   const select = document.getElementById("racedaySelect");
-  let list =
-    liveRacedays ||
-    (state.indexData?.racedays || []).filter(
-      (item) => item.data_mode === "live" && item.total_races > 0
-    );
-  if (!state.caps.canViewAllRacedays && list.length > 1) {
-    list = list.slice(0, 1);
+  let list = liveRacedays || getSortedLiveRacedays(state.indexData);
+  const maxDays = getMaxAllowedRacedays();
+  if (Number.isFinite(maxDays) && list.length > maxDays) {
+    list = list.slice(0, maxDays);
   }
-  select.disabled = !state.caps.canViewAllRacedays;
+  select.disabled = maxDays <= 1 || list.length <= 1;
 
   if (list.length === 0) {
     const rd = state.dataset?.raceday;
@@ -430,13 +460,20 @@ function renderOddsTimestamp(race) {
 
 function renderHeaderMeta() {
   const badge = document.getElementById("dataModeBadge");
-  const count = (state.indexData?.racedays || []).length;
+  const liveCount = getSortedLiveRacedays(state.indexData).length;
+  const count = liveCount || (state.indexData?.racedays || []).length;
   const retentionDays = state.indexData?.retention_days || 16;
+  const maxDays = getMaxAllowedRacedays();
   if (badge) {
     badge.className = "meta-text mode-live";
-    badge.textContent = state.caps.canViewAllRacedays
-      ? `HKJC 真實數據 · 近 ${retentionDays} 天共 ${Math.max(count, 1)} 個賽馬日`
-      : "HKJC 最新賽馬日數據";
+    if (state.caps.canViewAllRacedays) {
+      badge.textContent = `HKJC 真實數據 · 近 ${retentionDays} 天共 ${Math.max(count, 1)} 個賽馬日`;
+    } else if (maxDays >= 2) {
+      const visibleDays = Math.min(maxDays, Math.max(count, 1));
+      badge.textContent = visibleDays >= 2 ? `HKJC 近 ${visibleDays} 個賽馬日數據` : "HKJC 最新賽馬日數據";
+    } else {
+      badge.textContent = "HKJC 最新賽馬日數據";
+    }
   }
 
   renderOddsTimestamp(getCurrentRace());
@@ -1144,7 +1181,7 @@ const betTracker = initBetTrackerController({
 
 excelStealth = initExcelStealthController({
   onSelectRaceday: (file) => {
-    if (!state.caps.canViewAllRacedays) return;
+    if (getMaxAllowedRacedays() <= 1) return;
     const sel = document.getElementById("racedaySelect");
     if (sel) sel.value = file;
     loadIndexAndDataset(file);

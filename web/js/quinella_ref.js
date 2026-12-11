@@ -8,7 +8,7 @@
  *   * 層級 C（chaos）：min_win_odds > 4.5（大熱 >4.5x 混戰局）
  */
 
-import { isValidRaceResult } from "./review_panel.js?v=20261211g";
+import { isValidRaceResult } from "./review_panel.js?v=20261211h";
 
 function esc(str) {
   return String(str ?? "")
