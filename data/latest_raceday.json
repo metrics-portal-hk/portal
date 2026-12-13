@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-13T10:19:46.893602+00:00",
+  "generated_at": "2026-12-13T10:50:46.099375+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-13",
@@ -11,8 +11,8 @@
     "going_forecast": "好至黏地",
     "going_category": "slow",
     "total_races": 10,
-    "finished_races": 9,
-    "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+    "finished_races": 10,
+    "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
     "total_investment": 1607527919
   },
   "races": [
@@ -69852,12 +69852,88 @@
           }
         ]
       },
-      "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+      "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
       "odds_source": "graphql",
       "win_pool_investment": 45921686,
       "place_pool_investment": 42325606,
-      "is_finished": false,
-      "actual_result": null,
+      "is_finished": true,
+      "actual_result": {
+        "top3": [
+          {
+            "rank": 1,
+            "rank_text": "1",
+            "is_dead_heat": false,
+            "saddle_no": 14,
+            "horse_name": "實力股",
+            "jockey": "巴度",
+            "trainer": "羅富全",
+            "beaten_lengths": 0.0,
+            "finish_time": "1:20.91",
+            "win_odds": 5.2
+          },
+          {
+            "rank": 2,
+            "rank_text": "2",
+            "is_dead_heat": false,
+            "saddle_no": 2,
+            "horse_name": "好友心得",
+            "jockey": "麥文堅",
+            "trainer": "大衛希斯",
+            "beaten_lengths": 0.2,
+            "finish_time": "1:20.94",
+            "win_odds": 76.0
+          },
+          {
+            "rank": 3,
+            "rank_text": "3",
+            "is_dead_heat": false,
+            "saddle_no": 9,
+            "horse_name": "友瑩仁",
+            "jockey": "奧璇璧",
+            "trainer": "伍鵬志",
+            "beaten_lengths": 0.5,
+            "finish_time": "1:21.01",
+            "win_odds": 16.0
+          }
+        ],
+        "dividends": {
+          "win": [
+            {
+              "saddle_no": 14,
+              "combination": "14",
+              "payout_per_10": 52.5
+            }
+          ],
+          "place": [
+            {
+              "saddle_no": 14,
+              "combination": "14",
+              "payout_per_10": 20.5
+            },
+            {
+              "saddle_no": 2,
+              "combination": "2",
+              "payout_per_10": 173.5
+            },
+            {
+              "saddle_no": 9,
+              "combination": "9",
+              "payout_per_10": 35.0
+            }
+          ],
+          "quinella": [
+            {
+              "combination": "2,14",
+              "payout_per_10": 4057.5
+            }
+          ],
+          "quinella_place": {
+            "2-14": 900.0,
+            "9-14": 126.5,
+            "2-9": 1180.0
+          }
+        }
+      },
       "horses": [
         {
           "saddle_no": 1,
@@ -70140,7 +70216,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 41.6,
             "odds_drop_score": 36.0,
@@ -70170,7 +70246,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 14,
+            "rank_text": "14",
+            "beaten_lengths": 14.0,
+            "finish_time": "1:23.17",
+            "win_odds": 24.0
+          },
           "rating": {
             "current": 99,
             "season_start": 90,
@@ -70871,7 +70953,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 44.3,
             "odds_drop_score": 36.0,
@@ -70901,7 +70983,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 2,
+            "rank_text": "2",
+            "beaten_lengths": 0.2,
+            "finish_time": "1:20.94",
+            "win_odds": 76.0
+          },
           "rating": {
             "current": 96,
             "season_start": 103,
@@ -71602,7 +71690,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 57.7,
             "odds_drop_score": 47.0,
@@ -71642,7 +71730,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 9,
+            "rank_text": "9",
+            "beaten_lengths": 5.0,
+            "finish_time": "1:21.70",
+            "win_odds": 47.0
+          },
           "rating": {
             "current": 93,
             "season_start": 96,
@@ -72339,7 +72433,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 52.8,
             "odds_drop_score": 38.3,
@@ -72369,7 +72463,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 4,
+            "rank_text": "4",
+            "beaten_lengths": 1.25,
+            "finish_time": "1:21.10",
+            "win_odds": 7.5
+          },
           "rating": {
             "current": 92,
             "season_start": 85,
@@ -73048,7 +73148,7 @@
             }
           ],
           "hot_favourite": true,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 60.4,
             "odds_drop_score": 50.0,
@@ -73078,7 +73178,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 6,
+            "rank_text": "6",
+            "beaten_lengths": 2.25,
+            "finish_time": "1:21.28",
+            "win_odds": 3.3
+          },
           "rating": {
             "current": 92,
             "season_start": 89,
@@ -73764,7 +73870,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 57.2,
             "odds_drop_score": 39.3,
@@ -73799,7 +73905,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 8,
+            "rank_text": "8",
+            "beaten_lengths": 4.0,
+            "finish_time": "1:21.56",
+            "win_odds": 19.0
+          },
           "rating": {
             "current": 91,
             "season_start": 91,
@@ -74398,7 +74510,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 42.0,
             "odds_drop_score": 36.0,
@@ -74428,7 +74540,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 12,
+            "rank_text": "12",
+            "beaten_lengths": 7.5,
+            "finish_time": "1:22.13",
+            "win_odds": 72.0
+          },
           "rating": {
             "current": 85,
             "season_start": 85,
@@ -74905,7 +75023,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 83.4,
             "odds_drop_score": 84.0,
@@ -74940,7 +75058,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 7,
+            "rank_text": "7",
+            "beaten_lengths": 2.75,
+            "finish_time": "1:21.33",
+            "win_odds": 7.5
+          },
           "rating": {
             "current": 84,
             "season_start": 85,
@@ -75631,7 +75755,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 63.1,
             "odds_drop_score": 47.0,
@@ -75671,7 +75795,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 3,
+            "rank_text": "3",
+            "beaten_lengths": 0.5,
+            "finish_time": "1:21.01",
+            "win_odds": 16.0
+          },
           "rating": {
             "current": 83,
             "season_start": 75,
@@ -76375,7 +76505,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 61.8,
             "odds_drop_score": 47.0,
@@ -76415,7 +76545,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 10,
+            "rank_text": "10",
+            "beaten_lengths": 5.5,
+            "finish_time": "1:21.78",
+            "win_odds": 103.0
+          },
           "rating": {
             "current": 83,
             "season_start": 86,
@@ -77113,7 +77249,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 85.4,
             "odds_drop_score": 84.0,
@@ -77148,7 +77284,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 5,
+            "rank_text": "5",
+            "beaten_lengths": 1.75,
+            "finish_time": "1:21.19",
+            "win_odds": 5.1
+          },
           "rating": {
             "current": 83,
             "season_start": 73,
@@ -77831,7 +77973,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 49.3,
             "odds_drop_score": 47.0,
@@ -77866,7 +78008,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 13,
+            "rank_text": "13",
+            "beaten_lengths": 14.0,
+            "finish_time": "1:23.15",
+            "win_odds": 82.0
+          },
           "rating": {
             "current": 82,
             "season_start": 84,
@@ -78558,7 +78706,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 40.9,
             "odds_drop_score": 36.0,
@@ -78588,7 +78736,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 11,
+            "rank_text": "11",
+            "beaten_lengths": 7.5,
+            "finish_time": "1:22.11",
+            "win_odds": 26.0
+          },
           "rating": {
             "current": 81,
             "season_start": 70,
@@ -79253,7 +79407,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T18:19:21.823+08:00",
+          "odds_updated_at": "2026-12-13T18:19:22.630+08:00",
           "live_odds_module": {
             "module_score": 84.4,
             "odds_drop_score": 84.0,
@@ -79288,7 +79442,13 @@
               }
             ]
           },
-          "actual_result": null,
+          "actual_result": {
+            "rank": 1,
+            "rank_text": "1",
+            "beaten_lengths": 0.0,
+            "finish_time": "1:20.91",
+            "win_odds": 5.2
+          },
           "rating": {
             "current": 81,
             "season_start": 78,
