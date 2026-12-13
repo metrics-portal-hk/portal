@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-13T07:16:03.139652+00:00",
+  "generated_at": "2026-12-13T07:29:27.448181+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-13",
@@ -12,8 +12,8 @@
     "going_category": "slow",
     "total_races": 10,
     "finished_races": 5,
-    "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
-    "total_investment": 813478331
+    "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
+    "total_investment": 934349895
   },
   "races": [
     {
@@ -36793,10 +36793,10 @@
           }
         ]
       },
-      "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+      "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
       "odds_source": "graphql",
-      "win_pool_investment": 10250372,
-      "place_pool_investment": 9770125,
+      "win_pool_investment": 35016137,
+      "place_pool_investment": 31017302,
       "is_finished": false,
       "actual_result": null,
       "horses": [
@@ -37034,8 +37034,8 @@
             "reason": "預計正常步速均勢，此駒屬「跟前」，容易佔據有利位置。"
           },
           "scratched": false,
-          "win_odds": 31.0,
-          "place_odds": 7.3,
+          "win_odds": 57.0,
+          "place_odds": 11.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -37076,36 +37076,51 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 31.0,
               "place_odds": 7.3
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 57.0,
+              "place_odds": 11.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 45.7,
-            "odds_drop_score": 40.4,
-            "multipool_score": 53.6,
+            "module_score": 60.0,
+            "odds_drop_score": 47.0,
+            "multipool_score": 79.5,
             "has_multipool": true,
             "opening_win_odds": 25.0,
             "mid_win_odds": 30.0,
-            "prev_win_odds": 30.0,
-            "latest_win_odds": 31.0,
-            "odds_drop_pct": 3.1,
-            "rebound_pct": 24.0,
+            "prev_win_odds": 31.0,
+            "latest_win_odds": 57.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 128.0,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.235,
-            "has_place_money": false,
-            "qin_implied_prob": 0.0269,
-            "qpl_implied_prob": 0.0302,
+            "place_win_ratio": 0.193,
+            "has_place_money": true,
+            "qin_implied_prob": 0.0176,
+            "qpl_implied_prob": 0.022,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.08,
+            "qin_heat_ratio": 1.39,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+24%)",
+                "label": "尾盤回飛 (+128%)",
                 "kind": "drift"
+              },
+              {
+                "code": "place_money",
+                "label": "位置有飛",
+                "kind": "place"
+              },
+              {
+                "code": "qin_stealth",
+                "label": "連贏暗飛",
+                "kind": "qin_stealth"
               }
             ]
           },
@@ -37463,18 +37478,18 @@
             "composite_score": 52.32,
             "model_win_prob": 0.0224,
             "fair_odds": 44.55,
-            "expected_value": -0.3041,
+            "expected_value": 0.2795,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0103,
-          "live_fair_odds": 97.33,
-          "live_ev": -0.6815,
+          "live_win_prob": 0.0193,
+          "live_fair_odds": 51.83,
+          "live_ev": 0.0997,
           "pre_race_win_prob": 0.0453,
           "pre_race_fair_odds": 22.09,
-          "pre_race_ev": 0.4032,
+          "pre_race_ev": 1.5801,
           "ortho_score": 0.663,
           "ortho_rank": 4,
           "has_vet_red_90d": false,
@@ -37484,7 +37499,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 31.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 57.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -37730,8 +37745,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 31.0,
-          "place_odds": 8.8,
+          "win_odds": 54.0,
+          "place_odds": 11.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -37772,36 +37787,51 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 31.0,
               "place_odds": 8.8
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 54.0,
+              "place_odds": 11.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 60.5,
-            "odds_drop_score": 63.3,
-            "multipool_score": 56.3,
+            "module_score": 60.9,
+            "odds_drop_score": 47.0,
+            "multipool_score": 81.8,
             "has_multipool": true,
             "opening_win_odds": 29.0,
             "mid_win_odds": 35.0,
-            "prev_win_odds": 36.0,
-            "latest_win_odds": 31.0,
-            "odds_drop_pct": 13.9,
-            "rebound_pct": 6.9,
-            "drop_rate_per_min": 0.02,
+            "prev_win_odds": 31.0,
+            "latest_win_odds": 54.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 86.2,
+            "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.284,
-            "has_place_money": false,
-            "qin_implied_prob": 0.029,
-            "qpl_implied_prob": 0.0313,
+            "place_win_ratio": 0.204,
+            "has_place_money": true,
+            "qin_implied_prob": 0.0191,
+            "qpl_implied_prob": 0.0241,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.14,
+            "qin_heat_ratio": 1.44,
             "fake_drop_guard": false,
             "market_signals": [
               {
-                "code": "steamer_mild",
-                "label": "有飛到 (-14%)",
-                "kind": "mild_steamer"
+                "code": "late_drift",
+                "label": "尾盤回飛 (+86%)",
+                "kind": "drift"
+              },
+              {
+                "code": "place_money",
+                "label": "位置有飛",
+                "kind": "place"
+              },
+              {
+                "code": "qin_stealth",
+                "label": "連贏暗飛",
+                "kind": "qin_stealth"
               }
             ]
           },
@@ -38161,18 +38191,18 @@
             "composite_score": 53.17,
             "model_win_prob": 0.0256,
             "fair_odds": 39.06,
-            "expected_value": -0.2063,
+            "expected_value": 0.3825,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0223,
-          "live_fair_odds": 44.83,
-          "live_ev": -0.3086,
+          "live_win_prob": 0.0221,
+          "live_fair_odds": 45.35,
+          "live_ev": 0.1908,
           "pre_race_win_prob": 0.0307,
           "pre_race_fair_odds": 32.6,
-          "pre_race_ev": -0.049,
+          "pre_race_ev": 0.6566,
           "ortho_score": -1.131,
           "ortho_rank": 14,
           "has_vet_red_90d": false,
@@ -38182,7 +38212,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 31.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 54.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -38436,8 +38466,8 @@
             "reason": "預計正常步速均勢，此駒屬「跟前」，容易佔據有利位置。"
           },
           "scratched": false,
-          "win_odds": 12.0,
-          "place_odds": 2.4,
+          "win_odds": 11.0,
+          "place_odds": 3.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -38463,30 +38493,35 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 12.0,
               "place_odds": 2.4
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 11.0,
+              "place_odds": 3.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 81.4,
-            "odds_drop_score": 84.2,
-            "multipool_score": 77.2,
+            "module_score": 81.7,
+            "odds_drop_score": 77.3,
+            "multipool_score": 88.2,
             "has_multipool": true,
             "opening_win_odds": 16.0,
             "mid_win_odds": 14.0,
-            "prev_win_odds": 14.0,
-            "latest_win_odds": 12.0,
-            "odds_drop_pct": 25.0,
+            "prev_win_odds": 12.0,
+            "latest_win_odds": 11.0,
+            "odds_drop_pct": 31.2,
             "rebound_pct": 0.0,
             "drop_rate_per_min": 0.03,
-            "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.2,
-            "has_place_money": true,
-            "qin_implied_prob": 0.0745,
-            "qpl_implied_prob": 0.0839,
-            "qin_top10_count": 1,
-            "qpl_top10_count": 1,
-            "qin_heat_ratio": 1.16,
+            "hkjc_odds_drop_value": 8.33,
+            "place_win_ratio": 0.273,
+            "has_place_money": false,
+            "qin_implied_prob": 0.09,
+            "qpl_implied_prob": 0.0966,
+            "qin_top10_count": 2,
+            "qpl_top10_count": 2,
+            "qin_heat_ratio": 1.27,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -38496,13 +38531,8 @@
               },
               {
                 "code": "steamer_strong",
-                "label": "急跌落飛 (-25%)",
+                "label": "急跌落飛 (-31%)",
                 "kind": "steamer"
-              },
-              {
-                "code": "place_money",
-                "label": "位置有飛",
-                "kind": "place"
               }
             ]
           },
@@ -38862,18 +38892,18 @@
             "composite_score": 58.31,
             "model_win_prob": 0.0564,
             "fair_odds": 17.73,
-            "expected_value": -0.323,
+            "expected_value": -0.3795,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1017,
-          "live_fair_odds": 9.83,
-          "live_ev": 0.2209,
+          "live_win_prob": 0.1001,
+          "live_fair_odds": 9.99,
+          "live_ev": 0.1013,
           "pre_race_win_prob": 0.0931,
           "pre_race_fair_odds": 10.75,
-          "pre_race_ev": 0.1167,
+          "pre_race_ev": 0.0236,
           "ortho_score": 2.459,
           "ortho_rank": 1,
           "has_vet_red_90d": false,
@@ -39027,8 +39057,8 @@
             "reason": "預計正常步速均勢，此駒屬「資料不足」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 9.7,
-          "place_odds": 3.7,
+          "win_odds": 10.0,
+          "place_odds": 3.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -39064,35 +39094,40 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 9.7,
               "place_odds": 3.7
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 10.0,
+              "place_odds": 3.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 44.2,
-            "odds_drop_score": 40.2,
-            "multipool_score": 50.1,
+            "module_score": 50.7,
+            "odds_drop_score": 38.7,
+            "multipool_score": 68.8,
             "has_multipool": true,
             "opening_win_odds": 8.6,
-            "mid_win_odds": 8.0,
-            "prev_win_odds": 8.4,
-            "latest_win_odds": 9.7,
+            "mid_win_odds": 8.3,
+            "prev_win_odds": 9.7,
+            "latest_win_odds": 10.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 24.4,
+            "rebound_pct": 28.2,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.381,
+            "place_win_ratio": 0.3,
             "has_place_money": false,
-            "qin_implied_prob": 0.0767,
-            "qpl_implied_prob": 0.0708,
-            "qin_top10_count": 1,
-            "qpl_top10_count": 1,
-            "qin_heat_ratio": 0.87,
+            "qin_implied_prob": 0.0927,
+            "qpl_implied_prob": 0.0932,
+            "qin_top10_count": 2,
+            "qpl_top10_count": 2,
+            "qin_heat_ratio": 1.15,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+24%)",
+                "label": "尾盤回飛 (+28%)",
                 "kind": "drift"
               }
             ]
@@ -39260,18 +39295,18 @@
             "composite_score": 50.83,
             "model_win_prob": 0.0178,
             "fair_odds": 56.07,
-            "expected_value": -0.827,
+            "expected_value": -0.8217,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0082,
-          "live_fair_odds": 122.53,
-          "live_ev": -0.9208,
+          "live_win_prob": 0.0107,
+          "live_fair_odds": 93.52,
+          "live_ev": -0.8931,
           "pre_race_win_prob": 0.0391,
           "pre_race_fair_odds": 25.58,
-          "pre_race_ev": -0.6208,
+          "pre_race_ev": -0.609,
           "ortho_score": -1.097,
           "ortho_rank": 13,
           "has_vet_red_90d": false,
@@ -39520,8 +39555,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 7.2,
-          "place_odds": 3.1,
+          "win_odds": 13.0,
+          "place_odds": 3.4,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -39547,41 +39582,46 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 7.2,
               "place_odds": 3.1
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 13.0,
+              "place_odds": 3.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 75.9,
-            "odds_drop_score": 74.2,
-            "multipool_score": 78.4,
+            "module_score": 57.7,
+            "odds_drop_score": 36.0,
+            "multipool_score": 90.2,
             "has_multipool": true,
             "opening_win_odds": 9.0,
-            "mid_win_odds": 9.6,
-            "prev_win_odds": 9.8,
-            "latest_win_odds": 7.2,
-            "odds_drop_pct": 26.5,
-            "rebound_pct": 0.0,
-            "drop_rate_per_min": 0.03,
+            "mid_win_odds": 9.8,
+            "prev_win_odds": 7.2,
+            "latest_win_odds": 13.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 80.6,
+            "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.431,
+            "place_win_ratio": 0.262,
             "has_place_money": false,
-            "qin_implied_prob": 0.1114,
-            "qpl_implied_prob": 0.0977,
-            "qin_top10_count": 4,
+            "qin_implied_prob": 0.0828,
+            "qpl_implied_prob": 0.0866,
+            "qin_top10_count": 2,
             "qpl_top10_count": 2,
-            "qin_heat_ratio": 0.92,
+            "qin_heat_ratio": 1.36,
             "fake_drop_guard": false,
             "market_signals": [
               {
-                "code": "smart_money_sync",
-                "label": "大戶全面落飛",
-                "kind": "smart_money"
+                "code": "late_drift",
+                "label": "尾盤回飛 (+81%)",
+                "kind": "drift"
               },
               {
-                "code": "steamer_strong",
-                "label": "急跌落飛 (-26%)",
-                "kind": "steamer"
+                "code": "qin_stealth",
+                "label": "連贏暗飛",
+                "kind": "qin_stealth"
               }
             ]
           },
@@ -39939,18 +39979,18 @@
             "composite_score": 60.41,
             "model_win_prob": 0.0779,
             "fair_odds": 12.83,
-            "expected_value": -0.4389,
+            "expected_value": 0.0131,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.099,
-          "live_fair_odds": 10.11,
-          "live_ev": -0.2875,
+          "live_win_prob": 0.0415,
+          "live_fair_odds": 24.12,
+          "live_ev": -0.461,
           "pre_race_win_prob": 0.0796,
           "pre_race_fair_odds": 12.57,
-          "pre_race_ev": -0.427,
+          "pre_race_ev": 0.0345,
           "ortho_score": -0.78,
           "ortho_rank": 11,
           "has_vet_red_90d": false,
@@ -40137,8 +40177,8 @@
             "reason": "預計正常步速均勢，此駒屬「前領」，容易佔據有利位置。"
           },
           "scratched": false,
-          "win_odds": 4.0,
-          "place_odds": 1.9,
+          "win_odds": 2.4,
+          "place_odds": 1.3,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -40169,36 +40209,46 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 4.0,
               "place_odds": 1.9
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 2.4,
+              "place_odds": 1.3
             }
           ],
           "hot_favourite": true,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 62.6,
-            "odds_drop_score": 50.0,
-            "multipool_score": 81.5,
+            "module_score": 79.7,
+            "odds_drop_score": 84.0,
+            "multipool_score": 73.2,
             "has_multipool": true,
             "opening_win_odds": 4.1,
             "mid_win_odds": 4.0,
-            "prev_win_odds": 3.9,
-            "latest_win_odds": 4.0,
-            "odds_drop_pct": 7.0,
-            "rebound_pct": 2.6,
-            "drop_rate_per_min": 0.01,
-            "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.475,
+            "prev_win_odds": 4.0,
+            "latest_win_odds": 2.4,
+            "odds_drop_pct": 44.2,
+            "rebound_pct": 0.0,
+            "drop_rate_per_min": 0.05,
+            "hkjc_odds_drop_value": 40.0,
+            "place_win_ratio": null,
             "has_place_money": false,
-            "qin_implied_prob": 0.2,
-            "qpl_implied_prob": 0.1676,
+            "qin_implied_prob": 0.2485,
+            "qpl_implied_prob": 0.2034,
             "qin_top10_count": 6,
             "qpl_top10_count": 6,
-            "qin_heat_ratio": 0.9,
+            "qin_heat_ratio": 0.67,
             "fake_drop_guard": false,
             "market_signals": [
               {
-                "code": "qin_stealth",
-                "label": "連贏暗飛",
-                "kind": "qin_stealth"
+                "code": "smart_money_sync",
+                "label": "大戶全面落飛",
+                "kind": "smart_money"
+              },
+              {
+                "code": "steamer_strong",
+                "label": "急跌落飛 (-44%)",
+                "kind": "steamer"
               }
             ]
           },
@@ -40397,18 +40447,18 @@
             "composite_score": 66.47,
             "model_win_prob": 0.1981,
             "fair_odds": 5.05,
-            "expected_value": -0.2075,
+            "expected_value": -0.5245,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1029,
-          "live_fair_odds": 9.72,
-          "live_ev": -0.5883,
+          "live_win_prob": 0.2199,
+          "live_fair_odds": 4.55,
+          "live_ev": -0.4721,
           "pre_race_win_prob": 0.1602,
           "pre_race_fair_odds": 6.24,
-          "pre_race_ev": -0.3594,
+          "pre_race_ev": -0.6156,
           "ortho_score": 1.029,
           "ortho_rank": 2,
           "has_vet_red_90d": false,
@@ -40660,8 +40710,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 6.7,
-          "place_odds": 3.2,
+          "win_odds": 9.3,
+          "place_odds": 2.4,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -40697,35 +40747,40 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 6.7,
               "place_odds": 3.2
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 9.3,
+              "place_odds": 2.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 46.9,
-            "odds_drop_score": 40.4,
-            "multipool_score": 56.6,
+            "module_score": 49.6,
+            "odds_drop_score": 36.0,
+            "multipool_score": 70.1,
             "has_multipool": true,
             "opening_win_odds": 5.9,
-            "mid_win_odds": 5.7,
-            "prev_win_odds": 5.4,
-            "latest_win_odds": 6.7,
+            "mid_win_odds": 5.4,
+            "prev_win_odds": 6.7,
+            "latest_win_odds": 9.3,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 24.1,
+            "rebound_pct": 72.2,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.478,
+            "place_win_ratio": 0.258,
             "has_place_money": false,
-            "qin_implied_prob": 0.1098,
-            "qpl_implied_prob": 0.1053,
+            "qin_implied_prob": 0.1026,
+            "qpl_implied_prob": 0.1022,
             "qin_top10_count": 2,
             "qpl_top10_count": 2,
-            "qin_heat_ratio": 0.88,
+            "qin_heat_ratio": 1.18,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+24%)",
+                "label": "尾盤回飛 (+72%)",
                 "kind": "drift"
               }
             ]
@@ -41052,18 +41107,18 @@
             "composite_score": 57.97,
             "model_win_prob": 0.0535,
             "fair_odds": 18.68,
-            "expected_value": -0.6413,
+            "expected_value": -0.5021,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.02,
-          "live_fair_odds": 50.11,
-          "live_ev": -0.8663,
+          "live_win_prob": 0.0219,
+          "live_fair_odds": 45.58,
+          "live_ev": -0.796,
           "pre_race_win_prob": 0.0653,
           "pre_race_fair_odds": 15.31,
-          "pre_race_ev": -0.5624,
+          "pre_race_ev": -0.3925,
           "ortho_score": -0.6,
           "ortho_rank": 8,
           "has_vet_red_90d": false,
@@ -41320,8 +41375,8 @@
             "reason": "預計正常步速均勢，此駒屬「跟前」，容易佔據有利位置。"
           },
           "scratched": false,
-          "win_odds": 40.0,
-          "place_odds": 10.0,
+          "win_odds": 71.0,
+          "place_odds": 15.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -41362,36 +41417,46 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 40.0,
               "place_odds": 10.0
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 71.0,
+              "place_odds": 15.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 56.8,
-            "odds_drop_score": 36.7,
-            "multipool_score": 87.0,
+            "module_score": 61.8,
+            "odds_drop_score": 47.0,
+            "multipool_score": 84.0,
             "has_multipool": true,
             "opening_win_odds": 30.0,
             "mid_win_odds": 35.0,
-            "prev_win_odds": 36.0,
-            "latest_win_odds": 40.0,
+            "prev_win_odds": 40.0,
+            "latest_win_odds": 71.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 33.3,
+            "rebound_pct": 136.7,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.25,
-            "has_place_money": false,
-            "qin_implied_prob": 0.0242,
-            "qpl_implied_prob": 0.0453,
+            "place_win_ratio": 0.211,
+            "has_place_money": true,
+            "qin_implied_prob": 0.0143,
+            "qpl_implied_prob": 0.0252,
             "qin_top10_count": 0,
-            "qpl_top10_count": 1,
-            "qin_heat_ratio": 1.7,
+            "qpl_top10_count": 0,
+            "qin_heat_ratio": 1.73,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+33%)",
+                "label": "尾盤回飛 (+137%)",
                 "kind": "drift"
+              },
+              {
+                "code": "place_money",
+                "label": "位置有飛",
+                "kind": "place"
               },
               {
                 "code": "qin_stealth",
@@ -41756,18 +41821,18 @@
             "composite_score": 48.8,
             "model_win_prob": 0.0131,
             "fair_odds": 76.56,
-            "expected_value": -0.4776,
+            "expected_value": -0.0727,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0117,
-          "live_fair_odds": 85.19,
-          "live_ev": -0.5305,
+          "live_win_prob": 0.0144,
+          "live_fair_odds": 69.68,
+          "live_ev": 0.0189,
           "pre_race_win_prob": 0.059,
           "pre_race_fair_odds": 16.95,
-          "pre_race_ev": 1.3601,
+          "pre_race_ev": 3.1892,
           "ortho_score": 0.739,
           "ortho_rank": 3,
           "has_vet_red_90d": false,
@@ -41777,7 +41842,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 40.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 71.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -42023,8 +42088,8 @@
             "reason": "預計正常步速均勢，此駒屬「跟前」，容易佔據有利位置。"
           },
           "scratched": false,
-          "win_odds": 7.7,
-          "place_odds": 1.5,
+          "win_odds": 4.9,
+          "place_odds": 1.8,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -42055,30 +42120,35 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 7.7,
               "place_odds": 1.5
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 4.9,
+              "place_odds": 1.8
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 87.8,
-            "odds_drop_score": 81.9,
-            "multipool_score": 96.7,
+            "module_score": 84.9,
+            "odds_drop_score": 84.0,
+            "multipool_score": 86.2,
             "has_multipool": true,
             "opening_win_odds": 9.4,
             "mid_win_odds": 8.3,
-            "prev_win_odds": 8.2,
-            "latest_win_odds": 7.7,
-            "odds_drop_pct": 21.4,
+            "prev_win_odds": 7.7,
+            "latest_win_odds": 4.9,
+            "odds_drop_pct": 50.0,
             "rebound_pct": 0.0,
-            "drop_rate_per_min": 0.02,
-            "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.195,
-            "has_place_money": true,
-            "qin_implied_prob": 0.1347,
-            "qpl_implied_prob": 0.1342,
-            "qin_top10_count": 3,
-            "qpl_top10_count": 4,
-            "qin_heat_ratio": 1.26,
+            "drop_rate_per_min": 0.06,
+            "hkjc_odds_drop_value": 37.17,
+            "place_win_ratio": 0.367,
+            "has_place_money": false,
+            "qin_implied_prob": 0.1654,
+            "qpl_implied_prob": 0.1535,
+            "qin_top10_count": 5,
+            "qpl_top10_count": 5,
+            "qin_heat_ratio": 0.96,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -42088,13 +42158,8 @@
               },
               {
                 "code": "steamer_strong",
-                "label": "急跌落飛 (-21%)",
+                "label": "急跌落飛 (-50%)",
                 "kind": "steamer"
-              },
-              {
-                "code": "place_money",
-                "label": "位置有飛",
-                "kind": "place"
               }
             ]
           },
@@ -42451,18 +42516,18 @@
             "composite_score": 70.47,
             "model_win_prob": 0.366,
             "fair_odds": 2.73,
-            "expected_value": 1.8184,
+            "expected_value": 0.7935,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.5061,
-          "live_fair_odds": 1.98,
-          "live_ev": 2.8972,
+          "live_win_prob": 0.4297,
+          "live_fair_odds": 2.33,
+          "live_ev": 1.1055,
           "pre_race_win_prob": 0.2482,
           "pre_race_fair_odds": 4.03,
-          "pre_race_ev": 0.9111,
+          "pre_race_ev": 0.2161,
           "ortho_score": 0.607,
           "ortho_rank": 5,
           "has_vet_red_90d": false,
@@ -42470,13 +42535,14 @@
           "risk_flags": [],
           "p1b_staking": {
             "roles": [
-              "高賠首選觀望"
+              "首選<6x",
+              "正值博"
             ],
-            "label": "建議觀望",
-            "win_stake": 0,
-            "place_stake": 0,
-            "total_stake": 0,
-            "note": "高賠首選・建議觀望"
+            "label": "$10W + $30P",
+            "win_stake": 10,
+            "place_stake": 30,
+            "total_stake": 40,
+            "note": "首選<6x 偏重位置配置"
           }
         },
         {
@@ -42724,8 +42790,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 36.0,
-          "place_odds": 10.0,
+          "win_odds": 71.0,
+          "place_odds": 15.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -42761,36 +42827,51 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 36.0,
               "place_odds": 10.0
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 71.0,
+              "place_odds": 15.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 40.2,
-            "odds_drop_score": 36.0,
-            "multipool_score": 46.4,
+            "module_score": 57.7,
+            "odds_drop_score": 47.0,
+            "multipool_score": 73.7,
             "has_multipool": true,
             "opening_win_odds": 17.0,
-            "mid_win_odds": 26.0,
-            "prev_win_odds": 30.0,
-            "latest_win_odds": 36.0,
+            "mid_win_odds": 29.0,
+            "prev_win_odds": 36.0,
+            "latest_win_odds": 71.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 111.8,
+            "rebound_pct": 317.6,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.278,
-            "has_place_money": false,
-            "qin_implied_prob": 0.0196,
-            "qpl_implied_prob": 0.0224,
+            "place_win_ratio": 0.211,
+            "has_place_money": true,
+            "qin_implied_prob": 0.0125,
+            "qpl_implied_prob": 0.0163,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.92,
+            "qin_heat_ratio": 1.26,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+112%)",
+                "label": "尾盤回飛 (+318%)",
                 "kind": "drift"
+              },
+              {
+                "code": "place_money",
+                "label": "位置有飛",
+                "kind": "place"
+              },
+              {
+                "code": "qin_stealth",
+                "label": "連贏暗飛",
+                "kind": "qin_stealth"
               }
             ]
           },
@@ -43156,18 +43237,18 @@
             "composite_score": 53.63,
             "model_win_prob": 0.0274,
             "fair_odds": 36.45,
-            "expected_value": -0.0122,
+            "expected_value": 0.9481,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0092,
-          "live_fair_odds": 109.01,
-          "live_ev": -0.6698,
+          "live_win_prob": 0.02,
+          "live_fair_odds": 50.08,
+          "live_ev": 0.4178,
           "pre_race_win_prob": 0.0282,
           "pre_race_fair_odds": 35.5,
-          "pre_race_ev": 0.0141,
+          "pre_race_ev": 0.9999,
           "ortho_score": 0.372,
           "ortho_rank": 6,
           "has_vet_red_90d": false,
@@ -43177,7 +43258,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 36.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 71.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -43423,8 +43504,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 6.3,
-          "place_odds": 2.7,
+          "win_odds": 10.0,
+          "place_odds": 3.3,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -43455,41 +43536,41 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 6.3,
               "place_odds": 2.7
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 10.0,
+              "place_odds": 3.3
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 66.9,
-            "odds_drop_score": 64.2,
-            "multipool_score": 70.9,
+            "module_score": 44.2,
+            "odds_drop_score": 36.0,
+            "multipool_score": 56.5,
             "has_multipool": true,
             "opening_win_odds": 7.4,
             "mid_win_odds": 6.6,
-            "prev_win_odds": 6.4,
-            "latest_win_odds": 6.3,
-            "odds_drop_pct": 14.9,
-            "rebound_pct": 0.0,
-            "drop_rate_per_min": 0.02,
+            "prev_win_odds": 6.3,
+            "latest_win_odds": 10.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 58.7,
+            "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.429,
+            "place_win_ratio": 0.33,
             "has_place_money": false,
-            "qin_implied_prob": 0.1104,
-            "qpl_implied_prob": 0.1033,
-            "qin_top10_count": 3,
-            "qpl_top10_count": 2,
-            "qin_heat_ratio": 0.82,
+            "qin_implied_prob": 0.0805,
+            "qpl_implied_prob": 0.0833,
+            "qin_top10_count": 1,
+            "qpl_top10_count": 1,
+            "qin_heat_ratio": 1.01,
             "fake_drop_guard": false,
             "market_signals": [
               {
-                "code": "smart_money_sync",
-                "label": "大戶全面落飛",
-                "kind": "smart_money"
-              },
-              {
-                "code": "steamer_mild",
-                "label": "有飛到 (-15%)",
-                "kind": "mild_steamer"
+                "code": "late_drift",
+                "label": "尾盤回飛 (+59%)",
+                "kind": "drift"
               }
             ]
           },
@@ -43848,18 +43929,18 @@
             "composite_score": 60.08,
             "model_win_prob": 0.0741,
             "fair_odds": 13.5,
-            "expected_value": -0.5334,
+            "expected_value": -0.2593,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.063,
-          "live_fair_odds": 15.86,
-          "live_ev": -0.6028,
+          "live_win_prob": 0.0215,
+          "live_fair_odds": 46.6,
+          "live_ev": -0.7854,
           "pre_race_win_prob": 0.0688,
           "pre_race_fair_odds": 14.54,
-          "pre_race_ev": -0.5666,
+          "pre_race_ev": -0.312,
           "ortho_score": -1.025,
           "ortho_rank": 12,
           "has_vet_red_90d": false,
@@ -44038,8 +44119,8 @@
             "reason": "預計正常步速均勢，此駒屬「後追」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 36.0,
-          "place_odds": 9.4,
+          "win_odds": 24.0,
+          "place_odds": 5.3,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -44075,36 +44156,46 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 36.0,
               "place_odds": 9.4
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 24.0,
+              "place_odds": 5.3
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 63.6,
-            "odds_drop_score": 50.0,
-            "multipool_score": 84.0,
+            "module_score": 80.2,
+            "odds_drop_score": 79.8,
+            "multipool_score": 80.7,
             "has_multipool": true,
             "opening_win_odds": 36.0,
-            "mid_win_odds": 35.0,
-            "prev_win_odds": 37.0,
-            "latest_win_odds": 36.0,
-            "odds_drop_pct": 2.7,
-            "rebound_pct": 9.1,
-            "drop_rate_per_min": 0.0,
-            "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.261,
+            "mid_win_odds": 37.0,
+            "prev_win_odds": 36.0,
+            "latest_win_odds": 24.0,
+            "odds_drop_pct": 35.1,
+            "rebound_pct": 0.0,
+            "drop_rate_per_min": 0.04,
+            "hkjc_odds_drop_value": 31.42,
+            "place_win_ratio": 0.221,
             "has_place_money": false,
-            "qin_implied_prob": 0.0325,
-            "qpl_implied_prob": 0.0356,
+            "qin_implied_prob": 0.0426,
+            "qpl_implied_prob": 0.05,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.5,
+            "qin_heat_ratio": 1.37,
             "fake_drop_guard": false,
             "market_signals": [
               {
-                "code": "qin_stealth",
-                "label": "連贏暗飛",
-                "kind": "qin_stealth"
+                "code": "smart_money_sync",
+                "label": "大戶全面落飛",
+                "kind": "smart_money"
+              },
+              {
+                "code": "steamer_strong",
+                "label": "急跌落飛 (-35%)",
+                "kind": "steamer"
               }
             ]
           },
@@ -44303,18 +44394,18 @@
             "composite_score": 49.07,
             "model_win_prob": 0.0136,
             "fair_odds": 73.39,
-            "expected_value": -0.5095,
+            "expected_value": -0.673,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0165,
-          "live_fair_odds": 60.43,
-          "live_ev": -0.4042,
+          "live_win_prob": 0.0346,
+          "live_fair_odds": 28.94,
+          "live_ev": -0.1706,
           "pre_race_win_prob": 0.031,
           "pre_race_fair_odds": 32.27,
-          "pre_race_ev": 0.1157,
+          "pre_race_ev": -0.2562,
           "ortho_score": -0.603,
           "ortho_rank": 9,
           "has_vet_red_90d": false,
@@ -44324,7 +44415,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 36.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 24.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -44585,8 +44676,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 59.0,
-          "place_odds": 15.0,
+          "win_odds": 134.0,
+          "place_odds": 28.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -44627,36 +44718,51 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 59.0,
               "place_odds": 15.0
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 134.0,
+              "place_odds": 28.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 45.0,
-            "odds_drop_score": 36.0,
-            "multipool_score": 58.4,
+            "module_score": 61.8,
+            "odds_drop_score": 47.0,
+            "multipool_score": 84.0,
             "has_multipool": true,
             "opening_win_odds": 39.0,
             "mid_win_odds": 58.0,
-            "prev_win_odds": 60.0,
-            "latest_win_odds": 59.0,
-            "odds_drop_pct": 1.7,
-            "rebound_pct": 51.3,
+            "prev_win_odds": 59.0,
+            "latest_win_odds": 134.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 243.6,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.254,
-            "has_place_money": false,
-            "qin_implied_prob": 0.008,
-            "qpl_implied_prob": 0.0232,
+            "place_win_ratio": 0.209,
+            "has_place_money": true,
+            "qin_implied_prob": 0.0062,
+            "qpl_implied_prob": 0.0119,
             "qin_top10_count": 0,
-            "qpl_top10_count": 1,
-            "qin_heat_ratio": 1.12,
+            "qpl_top10_count": 0,
+            "qin_heat_ratio": 1.5,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+51%)",
+                "label": "尾盤回飛 (+244%)",
                 "kind": "drift"
+              },
+              {
+                "code": "place_money",
+                "label": "位置有飛",
+                "kind": "place"
+              },
+              {
+                "code": "qin_stealth",
+                "label": "連贏暗飛",
+                "kind": "qin_stealth"
               }
             ]
           },
@@ -45018,18 +45124,18 @@
             "composite_score": 50.99,
             "model_win_prob": 0.0183,
             "fair_odds": 54.66,
-            "expected_value": 0.0793,
+            "expected_value": 1.4513,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0086,
-          "live_fair_odds": 116.01,
-          "live_ev": -0.4914,
+          "live_win_prob": 0.0182,
+          "live_fair_odds": 55.04,
+          "live_ev": 1.4344,
           "pre_race_win_prob": 0.013,
           "pre_race_fair_odds": 76.82,
-          "pre_race_ev": -0.232,
+          "pre_race_ev": 0.7443,
           "ortho_score": -0.726,
           "ortho_rank": 10,
           "has_vet_red_90d": false,
@@ -45039,7 +45145,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 59.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 134.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -45284,8 +45390,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 22.0,
-          "place_odds": 5.4,
+          "win_odds": 39.0,
+          "place_odds": 7.5,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:57.137+08:00",
@@ -45311,36 +45417,46 @@
               "ts": "2026-12-13T15:15:30.763+08:00",
               "win_odds": 22.0,
               "place_odds": 5.4
+            },
+            {
+              "ts": "2026-12-13T15:28:46.187+08:00",
+              "win_odds": 39.0,
+              "place_odds": 7.5
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:30.763+08:00",
+          "odds_updated_at": "2026-12-13T15:28:46.187+08:00",
           "live_odds_module": {
-            "module_score": 53.6,
-            "odds_drop_score": 41.1,
-            "multipool_score": 72.3,
+            "module_score": 59.7,
+            "odds_drop_score": 47.0,
+            "multipool_score": 78.7,
             "has_multipool": true,
             "opening_win_odds": 18.0,
-            "mid_win_odds": 20.0,
-            "prev_win_odds": 21.0,
-            "latest_win_odds": 22.0,
+            "mid_win_odds": 21.0,
+            "prev_win_odds": 22.0,
+            "latest_win_odds": 39.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 22.2,
+            "rebound_pct": 116.7,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.245,
-            "has_place_money": false,
-            "qin_implied_prob": 0.0423,
-            "qpl_implied_prob": 0.0492,
+            "place_win_ratio": 0.192,
+            "has_place_money": true,
+            "qin_implied_prob": 0.0251,
+            "qpl_implied_prob": 0.0317,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.23,
+            "qin_heat_ratio": 1.37,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+22%)",
+                "label": "尾盤回飛 (+117%)",
                 "kind": "drift"
+              },
+              {
+                "code": "place_money",
+                "label": "位置有飛",
+                "kind": "place"
               },
               {
                 "code": "qin_stealth",
@@ -45704,18 +45820,18 @@
             "composite_score": 55.32,
             "model_win_prob": 0.0356,
             "fair_odds": 28.08,
-            "expected_value": -0.2165,
+            "expected_value": 0.3889,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0204,
-          "live_fair_odds": 48.93,
-          "live_ev": -0.5504,
+          "live_win_prob": 0.0263,
+          "live_fair_odds": 38.04,
+          "live_ev": 0.0251,
           "pre_race_win_prob": 0.0387,
           "pre_race_fair_odds": 25.85,
-          "pre_race_ev": -0.149,
+          "pre_race_ev": 0.5086,
           "ortho_score": 0.092,
           "ortho_rank": 7,
           "has_vet_red_90d": false,
@@ -45725,7 +45841,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 22.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 39.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -45795,10 +45911,10 @@
           }
         ]
       },
-      "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+      "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
       "odds_source": "graphql",
-      "win_pool_investment": 3001684,
-      "place_pool_investment": 1992482,
+      "win_pool_investment": 3420675,
+      "place_pool_investment": 2249948,
       "is_finished": false,
       "actual_result": null,
       "horses": [
@@ -46066,7 +46182,7 @@
             }
           ],
           "hot_favourite": true,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
             "module_score": 76.0,
             "odds_drop_score": 73.2,
@@ -46082,10 +46198,10 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": null,
             "has_place_money": false,
-            "qin_implied_prob": 0.2448,
-            "qpl_implied_prob": 0.2086,
+            "qin_implied_prob": 0.2455,
+            "qpl_implied_prob": 0.2083,
             "qin_top10_count": 7,
-            "qpl_top10_count": 7,
+            "qpl_top10_count": 6,
             "qin_heat_ratio": 0.83,
             "fake_drop_guard": false,
             "market_signals": [
@@ -46464,9 +46580,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.6277,
-          "live_fair_odds": 1.59,
-          "live_ev": 0.8832,
+          "live_win_prob": 0.6228,
+          "live_fair_odds": 1.61,
+          "live_ev": 0.8684,
           "pre_race_win_prob": 0.263,
           "pre_race_fair_odds": 3.8,
           "pre_race_ev": -0.2109,
@@ -46625,8 +46741,8 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 20.0,
-          "place_odds": 4.6,
+          "win_odds": 19.0,
+          "place_odds": 4.4,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.737+08:00",
@@ -46657,10 +46773,15 @@
               "ts": "2026-12-13T15:15:34.737+08:00",
               "win_odds": 20.0,
               "place_odds": 4.6
+            },
+            {
+              "ts": "2026-12-13T15:25:34.737+08:00",
+              "win_odds": 19.0,
+              "place_odds": 4.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
             "module_score": 68.4,
             "odds_drop_score": 50.0,
@@ -46669,18 +46790,18 @@
             "opening_win_odds": 20.0,
             "mid_win_odds": 19.0,
             "prev_win_odds": 20.0,
-            "latest_win_odds": 20.0,
-            "odds_drop_pct": 0.0,
-            "rebound_pct": 5.3,
-            "drop_rate_per_min": 0.0,
+            "latest_win_odds": 19.0,
+            "odds_drop_pct": 5.0,
+            "rebound_pct": 0.0,
+            "drop_rate_per_min": 0.01,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.23,
+            "place_win_ratio": 0.232,
             "has_place_money": false,
-            "qin_implied_prob": 0.0647,
-            "qpl_implied_prob": 0.0656,
+            "qin_implied_prob": 0.0643,
+            "qpl_implied_prob": 0.0652,
             "qin_top10_count": 2,
             "qpl_top10_count": 2,
-            "qin_heat_ratio": 1.59,
+            "qin_heat_ratio": 1.49,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -46784,18 +46905,18 @@
             "composite_score": 49.35,
             "model_win_prob": 0.0073,
             "fair_odds": 137.71,
-            "expected_value": -0.8548,
+            "expected_value": -0.862,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0202,
-          "live_fair_odds": 49.6,
-          "live_ev": -0.5968,
+          "live_win_prob": 0.02,
+          "live_fair_odds": 49.99,
+          "live_ev": -0.6199,
           "pre_race_win_prob": 0.0704,
           "pre_race_fair_odds": 14.21,
-          "pre_race_ev": 0.4071,
+          "pre_race_ev": 0.3367,
           "ortho_score": 1.03,
           "ortho_rank": 2,
           "has_vet_red_90d": false,
@@ -46805,7 +46926,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 20.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 19.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -46956,7 +47077,7 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 39.0,
+          "win_odds": 40.0,
           "place_odds": 8.7,
           "odds_history": [
             {
@@ -46993,32 +47114,42 @@
               "ts": "2026-12-13T15:15:34.737+08:00",
               "win_odds": 39.0,
               "place_odds": 8.7
+            },
+            {
+              "ts": "2026-12-13T15:25:34.737+08:00",
+              "win_odds": 40.0,
+              "place_odds": 8.7
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 63.6,
-            "odds_drop_score": 50.0,
+            "module_score": 70.2,
+            "odds_drop_score": 61.0,
             "multipool_score": 84.0,
             "has_multipool": true,
             "opening_win_odds": 43.0,
             "mid_win_odds": 39.0,
-            "prev_win_odds": 40.0,
-            "latest_win_odds": 39.0,
-            "odds_drop_pct": 9.3,
-            "rebound_pct": 8.3,
+            "prev_win_odds": 39.0,
+            "latest_win_odds": 40.0,
+            "odds_drop_pct": 7.0,
+            "rebound_pct": 11.1,
             "drop_rate_per_min": 0.01,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.223,
-            "has_place_money": false,
-            "qin_implied_prob": 0.0366,
-            "qpl_implied_prob": 0.0436,
+            "place_win_ratio": 0.217,
+            "has_place_money": true,
+            "qin_implied_prob": 0.0358,
+            "qpl_implied_prob": 0.0429,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
             "qin_heat_ratio": 1.91,
             "fake_drop_guard": false,
             "market_signals": [
+              {
+                "code": "place_money",
+                "label": "位置有飛",
+                "kind": "place"
+              },
               {
                 "code": "qin_stealth",
                 "label": "連贏暗飛",
@@ -47136,18 +47267,18 @@
             "composite_score": 49.25,
             "model_win_prob": 0.0072,
             "fair_odds": 139.84,
-            "expected_value": -0.7211,
+            "expected_value": -0.714,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.016,
-          "live_fair_odds": 62.57,
-          "live_ev": -0.3767,
+          "live_win_prob": 0.0215,
+          "live_fair_odds": 46.5,
+          "live_ev": -0.1399,
           "pre_race_win_prob": 0.0476,
           "pre_race_fair_odds": 21.01,
-          "pre_race_ev": 0.8566,
+          "pre_race_ev": 0.9042,
           "ortho_score": -0.407,
           "ortho_rank": 9,
           "has_vet_red_90d": false,
@@ -47157,7 +47288,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 39.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 40.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -47412,7 +47543,7 @@
           },
           "scratched": false,
           "win_odds": 17.0,
-          "place_odds": 3.8,
+          "place_odds": 3.9,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.737+08:00",
@@ -47448,29 +47579,34 @@
               "ts": "2026-12-13T15:15:34.737+08:00",
               "win_odds": 17.0,
               "place_odds": 3.8
+            },
+            {
+              "ts": "2026-12-13T15:25:34.737+08:00",
+              "win_odds": 17.0,
+              "place_odds": 3.9
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 43.3,
+            "module_score": 42.1,
             "odds_drop_score": 36.0,
-            "multipool_score": 54.2,
+            "multipool_score": 51.2,
             "has_multipool": true,
             "opening_win_odds": 11.0,
             "mid_win_odds": 15.0,
-            "prev_win_odds": 15.0,
+            "prev_win_odds": 17.0,
             "latest_win_odds": 17.0,
             "odds_drop_pct": 0.0,
             "rebound_pct": 54.5,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.224,
+            "place_win_ratio": 0.229,
             "has_place_money": false,
-            "qin_implied_prob": 0.0433,
-            "qpl_implied_prob": 0.0495,
+            "qin_implied_prob": 0.0434,
+            "qpl_implied_prob": 0.0491,
             "qin_top10_count": 1,
-            "qpl_top10_count": 1,
+            "qpl_top10_count": 0,
             "qin_heat_ratio": 0.96,
             "fake_drop_guard": false,
             "market_signals": [
@@ -47841,9 +47977,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0189,
-          "live_fair_odds": 52.78,
-          "live_ev": -0.6779,
+          "live_win_prob": 0.0178,
+          "live_fair_odds": 56.23,
+          "live_ev": -0.6976,
           "pre_race_win_prob": 0.0281,
           "pre_race_fair_odds": 35.64,
           "pre_race_ev": -0.523,
@@ -48150,7 +48286,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
             "module_score": 57.7,
             "odds_drop_score": 50.0,
@@ -48166,8 +48302,8 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.295,
             "has_place_money": false,
-            "qin_implied_prob": 0.0977,
-            "qpl_implied_prob": 0.1028,
+            "qin_implied_prob": 0.0979,
+            "qpl_implied_prob": 0.1037,
             "qin_top10_count": 2,
             "qpl_top10_count": 2,
             "qin_heat_ratio": 1.16,
@@ -48536,9 +48672,9 @@
             "is_strong_value": false,
             "is_longshot_value": true
           },
-          "live_win_prob": 0.102,
-          "live_fair_odds": 9.81,
-          "live_ev": -0.0314,
+          "live_win_prob": 0.1011,
+          "live_fair_odds": 9.89,
+          "live_ev": -0.0391,
           "pre_race_win_prob": 0.0543,
           "pre_race_fair_odds": 18.42,
           "pre_race_ev": -0.4843,
@@ -48709,7 +48845,7 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 79.0,
+          "win_odds": 80.0,
           "place_odds": 16.0,
           "odds_history": [
             {
@@ -48741,35 +48877,40 @@
               "ts": "2026-12-13T15:15:34.737+08:00",
               "win_odds": 79.0,
               "place_odds": 16.0
+            },
+            {
+              "ts": "2026-12-13T15:25:34.737+08:00",
+              "win_odds": 80.0,
+              "place_odds": 16.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 61.8,
+            "module_score": 61.6,
             "odds_drop_score": 47.0,
-            "multipool_score": 84.0,
+            "multipool_score": 83.6,
             "has_multipool": true,
             "opening_win_odds": 51.0,
             "mid_win_odds": 65.0,
-            "prev_win_odds": 70.0,
-            "latest_win_odds": 79.0,
+            "prev_win_odds": 79.0,
+            "latest_win_odds": 80.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 54.9,
+            "rebound_pct": 56.9,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.203,
+            "place_win_ratio": 0.2,
             "has_place_money": true,
-            "qin_implied_prob": 0.0148,
-            "qpl_implied_prob": 0.0164,
+            "qin_implied_prob": 0.0145,
+            "qpl_implied_prob": 0.016,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.51,
+            "qin_heat_ratio": 1.48,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+55%)",
+                "label": "尾盤回飛 (+57%)",
                 "kind": "drift"
               },
               {
@@ -48902,18 +49043,18 @@
             "composite_score": 50.78,
             "model_win_prob": 0.009,
             "fair_odds": 110.6,
-            "expected_value": -0.2857,
+            "expected_value": -0.2766,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0173,
-          "live_fair_odds": 57.69,
-          "live_ev": 0.3694,
+          "live_win_prob": 0.017,
+          "live_fair_odds": 58.69,
+          "live_ev": 0.3631,
           "pre_race_win_prob": 0.0486,
           "pre_race_fair_odds": 20.56,
-          "pre_race_ev": 2.8416,
+          "pre_race_ev": 2.8902,
           "ortho_score": -0.407,
           "ortho_rank": 10,
           "has_vet_red_90d": false,
@@ -48923,7 +49064,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 79.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 80.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -49210,11 +49351,11 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 52.2,
+            "module_score": 53.6,
             "odds_drop_score": 47.0,
-            "multipool_score": 60.1,
+            "multipool_score": 63.5,
             "has_multipool": true,
             "opening_win_odds": 10.0,
             "mid_win_odds": 15.0,
@@ -49226,11 +49367,11 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.207,
             "has_place_money": true,
-            "qin_implied_prob": 0.0535,
-            "qpl_implied_prob": 0.0659,
+            "qin_implied_prob": 0.0549,
+            "qpl_implied_prob": 0.0658,
             "qin_top10_count": 1,
-            "qpl_top10_count": 1,
-            "qin_heat_ratio": 1.09,
+            "qpl_top10_count": 2,
+            "qin_heat_ratio": 1.1,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -49608,9 +49749,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0422,
-          "live_fair_odds": 23.71,
-          "live_ev": -0.3674,
+          "live_win_prob": 0.0446,
+          "live_fair_odds": 22.41,
+          "live_ev": -0.3305,
           "pre_race_win_prob": 0.0949,
           "pre_race_fair_odds": 10.54,
           "pre_race_ev": 0.423,
@@ -49912,11 +50053,11 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 56.3,
+            "module_score": 57.5,
             "odds_drop_score": 50.0,
-            "multipool_score": 65.8,
+            "multipool_score": 68.8,
             "has_multipool": true,
             "opening_win_odds": 3.9,
             "mid_win_odds": 4.2,
@@ -49928,10 +50069,10 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.341,
             "has_place_money": false,
-            "qin_implied_prob": 0.1853,
-            "qpl_implied_prob": 0.1693,
+            "qin_implied_prob": 0.1861,
+            "qpl_implied_prob": 0.171,
             "qin_top10_count": 3,
-            "qpl_top10_count": 3,
+            "qpl_top10_count": 4,
             "qin_heat_ratio": 0.95,
             "fake_drop_guard": false,
             "market_signals": []
@@ -50300,9 +50441,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0341,
-          "live_fair_odds": 29.36,
-          "live_ev": -0.8501,
+          "live_win_prob": 0.0357,
+          "live_fair_odds": 28.0,
+          "live_ev": -0.8428,
           "pre_race_win_prob": 0.0908,
           "pre_race_fair_odds": 11.02,
           "pre_race_ev": -0.6006,
@@ -50499,7 +50640,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
             "module_score": 61.8,
             "odds_drop_score": 47.0,
@@ -50515,11 +50656,11 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.182,
             "has_place_money": true,
-            "qin_implied_prob": 0.0188,
-            "qpl_implied_prob": 0.0231,
+            "qin_implied_prob": 0.0186,
+            "qpl_implied_prob": 0.0229,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.69,
+            "qin_heat_ratio": 1.66,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -50647,9 +50788,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.015,
-          "live_fair_odds": 66.72,
-          "live_ev": -0.0108,
+          "live_win_prob": 0.0149,
+          "live_fair_odds": 67.25,
+          "live_ev": -0.0186,
           "pre_race_win_prob": 0.0674,
           "pre_race_fair_odds": 14.83,
           "pre_race_ev": 3.4491,
@@ -50908,7 +51049,7 @@
           },
           "scratched": false,
           "win_odds": 34.0,
-          "place_odds": 6.6,
+          "place_odds": 6.7,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.737+08:00",
@@ -50939,10 +51080,15 @@
               "ts": "2026-12-13T15:15:34.737+08:00",
               "win_odds": 34.0,
               "place_odds": 6.6
+            },
+            {
+              "ts": "2026-12-13T15:25:34.737+08:00",
+              "win_odds": 34.0,
+              "place_odds": 6.7
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
             "module_score": 50.1,
             "odds_drop_score": 48.7,
@@ -50950,16 +51096,16 @@
             "has_multipool": true,
             "opening_win_odds": 26.0,
             "mid_win_odds": 34.0,
-            "prev_win_odds": 33.0,
+            "prev_win_odds": 34.0,
             "latest_win_odds": 34.0,
             "odds_drop_pct": 0.0,
             "rebound_pct": 30.8,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.194,
+            "place_win_ratio": 0.197,
             "has_place_money": true,
-            "qin_implied_prob": 0.0218,
-            "qpl_implied_prob": 0.029,
+            "qin_implied_prob": 0.022,
+            "qpl_implied_prob": 0.0288,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
             "qin_heat_ratio": 1.05,
@@ -51337,9 +51483,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0317,
-          "live_fair_odds": 31.6,
-          "live_ev": 0.0761,
+          "live_win_prob": 0.0314,
+          "live_fair_odds": 31.85,
+          "live_ev": 0.0676,
           "pre_race_win_prob": 0.0647,
           "pre_race_fair_odds": 15.45,
           "pre_race_ev": 1.2008,
@@ -51600,7 +51746,7 @@
           },
           "scratched": false,
           "win_odds": 55.0,
-          "place_odds": 10.0,
+          "place_odds": 9.7,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.737+08:00",
@@ -51631,30 +51777,35 @@
               "ts": "2026-12-13T15:15:34.737+08:00",
               "win_odds": 55.0,
               "place_odds": 10.0
+            },
+            {
+              "ts": "2026-12-13T15:25:34.737+08:00",
+              "win_odds": 55.0,
+              "place_odds": 9.7
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 50.4,
+            "module_score": 50.6,
             "odds_drop_score": 48.6,
-            "multipool_score": 53.2,
+            "multipool_score": 53.6,
             "has_multipool": true,
             "opening_win_odds": 42.0,
             "mid_win_odds": 53.0,
-            "prev_win_odds": 54.0,
+            "prev_win_odds": 55.0,
             "latest_win_odds": 55.0,
             "odds_drop_pct": 0.0,
             "rebound_pct": 31.0,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.182,
+            "place_win_ratio": 0.176,
             "has_place_money": true,
-            "qin_implied_prob": 0.0137,
-            "qpl_implied_prob": 0.0183,
+            "qin_implied_prob": 0.0139,
+            "qpl_implied_prob": 0.0184,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.07,
+            "qin_heat_ratio": 1.08,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -52034,8 +52185,8 @@
             "is_longshot_value": false
           },
           "live_win_prob": 0.0178,
-          "live_fair_odds": 56.22,
-          "live_ev": -0.0217,
+          "live_fair_odds": 56.15,
+          "live_ev": -0.0205,
           "pre_race_win_prob": 0.0161,
           "pre_race_fair_odds": 62.3,
           "pre_race_ev": -0.1172,
@@ -52207,7 +52358,7 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 50.0,
+          "win_odds": 51.0,
           "place_odds": 10.0,
           "odds_history": [
             {
@@ -52234,35 +52385,40 @@
               "ts": "2026-12-13T14:10:34.737+08:00",
               "win_odds": 50.0,
               "place_odds": 10.0
+            },
+            {
+              "ts": "2026-12-13T15:25:34.737+08:00",
+              "win_odds": 51.0,
+              "place_odds": 10.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 63.5,
-            "odds_drop_score": 51.0,
-            "multipool_score": 82.2,
+            "module_score": 62.7,
+            "odds_drop_score": 50.0,
+            "multipool_score": 81.8,
             "has_multipool": true,
             "opening_win_odds": 40.0,
-            "mid_win_odds": 46.0,
-            "prev_win_odds": 49.0,
-            "latest_win_odds": 50.0,
+            "mid_win_odds": 49.0,
+            "prev_win_odds": 50.0,
+            "latest_win_odds": 51.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 25.0,
+            "rebound_pct": 27.5,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.2,
+            "place_win_ratio": 0.196,
             "has_place_money": true,
-            "qin_implied_prob": 0.0218,
-            "qpl_implied_prob": 0.0258,
+            "qin_implied_prob": 0.0214,
+            "qpl_implied_prob": 0.025,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.45,
+            "qin_heat_ratio": 1.44,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+25%)",
+                "label": "尾盤回飛 (+28%)",
                 "kind": "drift"
               },
               {
@@ -52387,18 +52543,18 @@
             "composite_score": 50.92,
             "model_win_prob": 0.0093,
             "fair_odds": 108.07,
-            "expected_value": -0.5374,
+            "expected_value": -0.5281,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0191,
-          "live_fair_odds": 52.48,
-          "live_ev": -0.0473,
+          "live_win_prob": 0.0182,
+          "live_fair_odds": 54.89,
+          "live_ev": -0.0708,
           "pre_race_win_prob": 0.0674,
           "pre_race_fair_odds": 14.83,
-          "pre_race_ev": 2.3705,
+          "pre_race_ev": 2.4379,
           "ortho_score": 1.03,
           "ortho_rank": 4,
           "has_vet_red_90d": false,
@@ -52408,7 +52564,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 50.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 51.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -52559,7 +52715,7 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 5.0,
+          "win_odds": 5.2,
           "place_odds": 2.4,
           "odds_history": [
             {
@@ -52596,30 +52752,35 @@
               "ts": "2026-12-13T15:15:34.737+08:00",
               "win_odds": 5.0,
               "place_odds": 2.4
+            },
+            {
+              "ts": "2026-12-13T15:25:34.737+08:00",
+              "win_odds": 5.2,
+              "place_odds": 2.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 73.4,
-            "odds_drop_score": 74.9,
-            "multipool_score": 71.2,
+            "module_score": 72.8,
+            "odds_drop_score": 73.0,
+            "multipool_score": 72.5,
             "has_multipool": true,
             "opening_win_odds": 6.9,
-            "mid_win_odds": 4.8,
-            "prev_win_odds": 5.2,
-            "latest_win_odds": 5.0,
-            "odds_drop_pct": 27.5,
-            "rebound_pct": 4.2,
+            "mid_win_odds": 5.1,
+            "prev_win_odds": 5.0,
+            "latest_win_odds": 5.2,
+            "odds_drop_pct": 24.6,
+            "rebound_pct": 8.3,
             "drop_rate_per_min": 0.03,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.48,
+            "place_win_ratio": 0.462,
             "has_place_money": false,
-            "qin_implied_prob": 0.1308,
-            "qpl_implied_prob": 0.1196,
+            "qin_implied_prob": 0.1302,
+            "qpl_implied_prob": 0.1199,
             "qin_top10_count": 3,
             "qpl_top10_count": 3,
-            "qin_heat_ratio": 0.76,
+            "qin_heat_ratio": 0.79,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -52629,7 +52790,7 @@
               },
               {
                 "code": "steamer_strong",
-                "label": "急跌落飛 (-28%)",
+                "label": "急跌落飛 (-25%)",
                 "kind": "steamer"
               }
             ]
@@ -52744,18 +52905,18 @@
             "composite_score": 50.12,
             "model_win_prob": 0.0082,
             "fair_odds": 122.23,
-            "expected_value": -0.9591,
+            "expected_value": -0.9575,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0276,
-          "live_fair_odds": 36.22,
-          "live_ev": -0.862,
+          "live_win_prob": 0.0266,
+          "live_fair_odds": 37.54,
+          "live_ev": -0.8615,
           "pre_race_win_prob": 0.0443,
           "pre_race_fair_odds": 22.57,
-          "pre_race_ev": -0.7785,
+          "pre_race_ev": -0.7696,
           "ortho_score": 0.379,
           "ortho_rank": 6,
           "has_vet_red_90d": false,
@@ -52947,11 +53108,11 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:34.737+08:00",
+          "odds_updated_at": "2026-12-13T15:25:34.737+08:00",
           "live_odds_module": {
-            "module_score": 50.6,
+            "module_score": 50.5,
             "odds_drop_score": 41.4,
-            "multipool_score": 64.5,
+            "multipool_score": 64.1,
             "has_multipool": true,
             "opening_win_odds": 14.0,
             "mid_win_odds": 16.0,
@@ -52963,11 +53124,11 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.271,
             "has_place_money": false,
-            "qin_implied_prob": 0.0523,
-            "qpl_implied_prob": 0.0625,
+            "qin_implied_prob": 0.0515,
+            "qpl_implied_prob": 0.0629,
             "qin_top10_count": 1,
             "qpl_top10_count": 1,
-            "qin_heat_ratio": 1.19,
+            "qin_heat_ratio": 1.18,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -53101,9 +53262,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0106,
-          "live_fair_odds": 94.68,
-          "live_ev": -0.8204,
+          "live_win_prob": 0.0104,
+          "live_fair_odds": 95.87,
+          "live_ev": -0.8227,
           "pre_race_win_prob": 0.0425,
           "pre_race_fair_odds": 23.53,
           "pre_race_ev": -0.2775,
@@ -53181,10 +53342,10 @@
           }
         ]
       },
-      "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+      "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
       "odds_source": "graphql",
-      "win_pool_investment": 1841929,
-      "place_pool_investment": 1107421,
+      "win_pool_investment": 1945444,
+      "place_pool_investment": 1183612,
       "is_finished": false,
       "actual_result": null,
       "horses": [
@@ -53370,7 +53531,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
             "module_score": 69.2,
             "odds_drop_score": 50.0,
@@ -53386,11 +53547,11 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.336,
             "has_place_money": false,
-            "qin_implied_prob": 0.1228,
-            "qpl_implied_prob": 0.1083,
+            "qin_implied_prob": 0.1223,
+            "qpl_implied_prob": 0.1077,
             "qin_top10_count": 4,
             "qpl_top10_count": 4,
-            "qin_heat_ratio": 1.57,
+            "qin_heat_ratio": 1.56,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -53524,9 +53685,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.067,
-          "live_fair_odds": 14.93,
-          "live_ev": -0.2634,
+          "live_win_prob": 0.0654,
+          "live_fair_odds": 15.3,
+          "live_ev": -0.2811,
           "pre_race_win_prob": 0.0621,
           "pre_race_fair_odds": 16.09,
           "pre_race_ev": -0.3165,
@@ -53737,7 +53898,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
             "module_score": 86.1,
             "odds_drop_score": 84.0,
@@ -53753,8 +53914,8 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.426,
             "has_place_money": false,
-            "qin_implied_prob": 0.1656,
-            "qpl_implied_prob": 0.1445,
+            "qin_implied_prob": 0.1649,
+            "qpl_implied_prob": 0.1437,
             "qin_top10_count": 4,
             "qpl_top10_count": 4,
             "qin_heat_ratio": 1.03,
@@ -53896,9 +54057,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1501,
-          "live_fair_odds": 6.66,
-          "live_ev": -0.1897,
+          "live_win_prob": 0.1465,
+          "live_fair_odds": 6.83,
+          "live_ev": -0.2091,
           "pre_race_win_prob": 0.0536,
           "pre_race_fair_odds": 18.64,
           "pre_race_ev": -0.7104,
@@ -54151,8 +54312,8 @@
             "reason": "預計單頭領放，跟前守好位不致落後太遠，直路率先發力佔優。"
           },
           "scratched": false,
-          "win_odds": 23.0,
-          "place_odds": 4.8,
+          "win_odds": 24.0,
+          "place_odds": 4.9,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:34.247+08:00",
@@ -54188,35 +54349,40 @@
               "ts": "2026-12-13T15:15:26.517+08:00",
               "win_odds": 23.0,
               "place_odds": 4.8
+            },
+            {
+              "ts": "2026-12-13T15:25:26.520+08:00",
+              "win_odds": 24.0,
+              "place_odds": 4.9
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 48.4,
+            "module_score": 49.5,
             "odds_drop_score": 47.0,
-            "multipool_score": 50.5,
+            "multipool_score": 53.2,
             "has_multipool": true,
             "opening_win_odds": 17.0,
-            "mid_win_odds": 23.0,
+            "mid_win_odds": 24.0,
             "prev_win_odds": 23.0,
-            "latest_win_odds": 23.0,
-            "odds_drop_pct": 4.2,
-            "rebound_pct": 35.3,
+            "latest_win_odds": 24.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 41.2,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.209,
+            "place_win_ratio": 0.204,
             "has_place_money": true,
-            "qin_implied_prob": 0.0297,
-            "qpl_implied_prob": 0.0416,
+            "qin_implied_prob": 0.0303,
+            "qpl_implied_prob": 0.0418,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.01,
+            "qin_heat_ratio": 1.07,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+35%)",
+                "label": "尾盤回飛 (+41%)",
                 "kind": "drift"
               },
               {
@@ -54584,18 +54750,18 @@
             "composite_score": 68.64,
             "model_win_prob": 0.4299,
             "fair_odds": 2.33,
-            "expected_value": 8.8888,
+            "expected_value": 9.3188,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1844,
-          "live_fair_odds": 5.42,
-          "live_ev": 3.2409,
+          "live_win_prob": 0.1893,
+          "live_fair_odds": 5.28,
+          "live_ev": 3.544,
           "pre_race_win_prob": 0.0479,
           "pre_race_fair_odds": 20.87,
-          "pre_race_ev": 0.1019,
+          "pre_race_ev": 0.1498,
           "ortho_score": 0.334,
           "ortho_rank": 5,
           "has_vet_red_90d": false,
@@ -54605,7 +54771,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 23.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 24.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -54810,7 +54976,7 @@
             }
           ],
           "hot_favourite": true,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
             "module_score": 78.4,
             "odds_drop_score": 84.0,
@@ -54827,7 +54993,7 @@
             "place_win_ratio": 0.512,
             "has_place_money": false,
             "qin_implied_prob": 0.1037,
-            "qpl_implied_prob": 0.1004,
+            "qpl_implied_prob": 0.1002,
             "qin_top10_count": 4,
             "qpl_top10_count": 4,
             "qin_heat_ratio": 0.54,
@@ -54961,9 +55127,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1089,
-          "live_fair_odds": 9.18,
-          "live_ev": -0.5316,
+          "live_win_prob": 0.1063,
+          "live_fair_odds": 9.41,
+          "live_ev": -0.5429,
           "pre_race_win_prob": 0.0621,
           "pre_race_fair_odds": 16.09,
           "pre_race_ev": -0.7328,
@@ -55134,8 +55300,8 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 5.4,
-          "place_odds": 2.0,
+          "win_odds": 5.5,
+          "place_odds": 2.1,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:34.247+08:00",
@@ -55166,35 +55332,40 @@
               "ts": "2026-12-13T15:15:26.517+08:00",
               "win_odds": 5.4,
               "place_odds": 2.0
+            },
+            {
+              "ts": "2026-12-13T15:25:26.520+08:00",
+              "win_odds": 5.5,
+              "place_odds": 2.1
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 59.7,
-            "odds_drop_score": 43.0,
-            "multipool_score": 84.7,
+            "module_score": 59.5,
+            "odds_drop_score": 42.2,
+            "multipool_score": 85.5,
             "has_multipool": true,
             "opening_win_odds": 4.6,
             "mid_win_odds": 5.1,
-            "prev_win_odds": 5.2,
-            "latest_win_odds": 5.4,
+            "prev_win_odds": 5.4,
+            "latest_win_odds": 5.5,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 17.4,
+            "rebound_pct": 19.6,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.37,
+            "place_win_ratio": 0.382,
             "has_place_money": false,
-            "qin_implied_prob": 0.1536,
-            "qpl_implied_prob": 0.1372,
+            "qin_implied_prob": 0.1532,
+            "qpl_implied_prob": 0.1369,
             "qin_top10_count": 4,
             "qpl_top10_count": 4,
-            "qin_heat_ratio": 0.97,
+            "qin_heat_ratio": 0.99,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+17%)",
+                "label": "尾盤回飛 (+20%)",
                 "kind": "drift"
               },
               {
@@ -55322,18 +55493,18 @@
             "composite_score": 50.58,
             "model_win_prob": 0.0267,
             "fair_odds": 37.49,
-            "expected_value": -0.856,
+            "expected_value": -0.8533,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0444,
-          "live_fair_odds": 22.54,
-          "live_ev": -0.7604,
+          "live_win_prob": 0.0429,
+          "live_fair_odds": 23.31,
+          "live_ev": -0.764,
           "pre_race_win_prob": 0.0509,
           "pre_race_fair_odds": 19.64,
-          "pre_race_ev": -0.7251,
+          "pre_race_ev": -0.72,
           "ortho_score": -0.812,
           "ortho_rank": 11,
           "has_vet_red_90d": false,
@@ -55495,7 +55666,7 @@
             "reason": "預計單頭領放，此駒屬「資料不足」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 20.0,
+          "win_odds": 19.0,
           "place_odds": 4.9,
           "odds_history": [
             {
@@ -55527,30 +55698,35 @@
               "ts": "2026-12-13T15:15:26.517+08:00",
               "win_odds": 20.0,
               "place_odds": 4.9
+            },
+            {
+              "ts": "2026-12-13T15:25:26.520+08:00",
+              "win_odds": 19.0,
+              "place_odds": 4.9
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 60.4,
+            "module_score": 59.3,
             "odds_drop_score": 50.0,
-            "multipool_score": 76.0,
+            "multipool_score": 73.2,
             "has_multipool": true,
             "opening_win_odds": 19.0,
             "mid_win_odds": 20.0,
             "prev_win_odds": 20.0,
-            "latest_win_odds": 20.0,
-            "odds_drop_pct": 0.0,
-            "rebound_pct": 5.3,
-            "drop_rate_per_min": 0.0,
+            "latest_win_odds": 19.0,
+            "odds_drop_pct": 5.0,
+            "rebound_pct": 0.0,
+            "drop_rate_per_min": 0.01,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.245,
+            "place_win_ratio": 0.258,
             "has_place_money": false,
-            "qin_implied_prob": 0.0476,
-            "qpl_implied_prob": 0.0588,
+            "qin_implied_prob": 0.048,
+            "qpl_implied_prob": 0.0589,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.31,
+            "qin_heat_ratio": 1.25,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -55670,18 +55846,18 @@
             "composite_score": 50.7,
             "model_win_prob": 0.0272,
             "fair_odds": 36.78,
-            "expected_value": -0.4562,
+            "expected_value": -0.4834,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0464,
-          "live_fair_odds": 21.53,
-          "live_ev": -0.071,
+          "live_win_prob": 0.0431,
+          "live_fair_odds": 23.21,
+          "live_ev": -0.1813,
           "pre_race_win_prob": 0.0783,
           "pre_race_fair_odds": 12.78,
-          "pre_race_ev": 0.5654,
+          "pre_race_ev": 0.4871,
           "ortho_score": 0.943,
           "ortho_rank": 3,
           "has_vet_red_90d": false,
@@ -55691,7 +55867,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 20.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 19.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -55904,11 +56080,11 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 54.1,
+            "module_score": 53.9,
             "odds_drop_score": 38.9,
-            "multipool_score": 76.9,
+            "multipool_score": 76.4,
             "has_multipool": true,
             "opening_win_odds": 18.0,
             "mid_win_odds": 22.0,
@@ -55920,11 +56096,11 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.261,
             "has_place_money": false,
-            "qin_implied_prob": 0.0433,
-            "qpl_implied_prob": 0.0504,
+            "qin_implied_prob": 0.043,
+            "qpl_implied_prob": 0.0498,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.33,
+            "qin_heat_ratio": 1.32,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -56073,9 +56249,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0886,
-          "live_fair_odds": 11.28,
-          "live_ev": 1.0386,
+          "live_win_prob": 0.0857,
+          "live_fair_odds": 11.67,
+          "live_ev": 0.9713,
           "pre_race_win_prob": 0.107,
           "pre_race_fair_odds": 9.34,
           "pre_race_ev": 1.4613,
@@ -56326,7 +56502,7 @@
           },
           "scratched": false,
           "win_odds": 28.0,
-          "place_odds": 5.9,
+          "place_odds": 6.1,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:34.247+08:00",
@@ -56357,30 +56533,35 @@
               "ts": "2026-12-13T15:15:26.517+08:00",
               "win_odds": 28.0,
               "place_odds": 5.9
+            },
+            {
+              "ts": "2026-12-13T15:25:26.520+08:00",
+              "win_odds": 28.0,
+              "place_odds": 6.1
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 51.6,
+            "module_score": 51.4,
             "odds_drop_score": 47.0,
-            "multipool_score": 58.5,
+            "multipool_score": 58.1,
             "has_multipool": true,
             "opening_win_odds": 19.0,
             "mid_win_odds": 29.0,
-            "prev_win_odds": 29.0,
+            "prev_win_odds": 28.0,
             "latest_win_odds": 28.0,
             "odds_drop_pct": 3.4,
             "rebound_pct": 47.4,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.211,
+            "place_win_ratio": 0.218,
             "has_place_money": true,
-            "qin_implied_prob": 0.0313,
-            "qpl_implied_prob": 0.0374,
+            "qin_implied_prob": 0.0312,
+            "qpl_implied_prob": 0.0372,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.19,
+            "qin_heat_ratio": 1.18,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -56651,9 +56832,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0821,
-          "live_fair_odds": 12.17,
-          "live_ev": 1.2999,
+          "live_win_prob": 0.0794,
+          "live_fair_odds": 12.59,
+          "live_ev": 1.2241,
           "pre_race_win_prob": 0.0468,
           "pre_race_fair_odds": 21.39,
           "pre_race_ev": 0.3093,
@@ -56913,7 +57094,7 @@
           },
           "scratched": false,
           "win_odds": 12.0,
-          "place_odds": 3.1,
+          "place_odds": 2.9,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:34.247+08:00",
@@ -56949,14 +57130,19 @@
               "ts": "2026-12-13T15:15:26.517+08:00",
               "win_odds": 12.0,
               "place_odds": 3.1
+            },
+            {
+              "ts": "2026-12-13T15:25:26.520+08:00",
+              "win_odds": 12.0,
+              "place_odds": 2.9
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 41.4,
+            "module_score": 41.6,
             "odds_drop_score": 36.0,
-            "multipool_score": 49.5,
+            "multipool_score": 50.0,
             "has_multipool": true,
             "opening_win_odds": 7.5,
             "mid_win_odds": 12.0,
@@ -56966,13 +57152,13 @@
             "rebound_pct": 60.0,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.258,
+            "place_win_ratio": 0.242,
             "has_place_money": false,
-            "qin_implied_prob": 0.0608,
-            "qpl_implied_prob": 0.0729,
+            "qin_implied_prob": 0.0613,
+            "qpl_implied_prob": 0.0739,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.99,
+            "qin_heat_ratio": 1.0,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -57346,9 +57532,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0189,
-          "live_fair_odds": 52.93,
-          "live_ev": -0.7733,
+          "live_win_prob": 0.0186,
+          "live_fair_odds": 53.73,
+          "live_ev": -0.7767,
           "pre_race_win_prob": 0.07,
           "pre_race_fair_odds": 14.28,
           "pre_race_ev": -0.1599,
@@ -57611,7 +57797,7 @@
             "reason": "預計單頭領放，此駒屬「居中」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 21.0,
+          "win_odds": 22.0,
           "place_odds": 4.7,
           "odds_history": [
             {
@@ -57648,36 +57834,46 @@
               "ts": "2026-12-13T15:15:26.517+08:00",
               "win_odds": 21.0,
               "place_odds": 4.7
+            },
+            {
+              "ts": "2026-12-13T15:25:26.520+08:00",
+              "win_odds": 22.0,
+              "place_odds": 4.7
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 41.2,
-            "odds_drop_score": 36.0,
-            "multipool_score": 49.1,
+            "module_score": 48.8,
+            "odds_drop_score": 47.0,
+            "multipool_score": 51.4,
             "has_multipool": true,
             "opening_win_odds": 15.0,
             "mid_win_odds": 21.0,
-            "prev_win_odds": 22.0,
-            "latest_win_odds": 21.0,
-            "odds_drop_pct": 4.5,
-            "rebound_pct": 40.0,
-            "drop_rate_per_min": 0.01,
+            "prev_win_odds": 21.0,
+            "latest_win_odds": 22.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 46.7,
+            "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.224,
-            "has_place_money": false,
-            "qin_implied_prob": 0.0345,
+            "place_win_ratio": 0.214,
+            "has_place_money": true,
+            "qin_implied_prob": 0.0347,
             "qpl_implied_prob": 0.0411,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.98,
+            "qin_heat_ratio": 1.03,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+40%)",
+                "label": "尾盤回飛 (+47%)",
                 "kind": "drift"
+              },
+              {
+                "code": "place_money",
+                "label": "位置有飛",
+                "kind": "place"
               }
             ]
           },
@@ -58041,18 +58237,18 @@
             "composite_score": 56.16,
             "model_win_prob": 0.0629,
             "fair_odds": 15.89,
-            "expected_value": 0.3217,
+            "expected_value": 0.3846,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0345,
-          "live_fair_odds": 29.02,
-          "live_ev": -0.2764,
+          "live_win_prob": 0.0478,
+          "live_fair_odds": 20.94,
+          "live_ev": 0.0506,
           "pre_race_win_prob": 0.1677,
           "pre_race_fair_odds": 5.96,
-          "pre_race_ev": 2.5214,
+          "pre_race_ev": 2.689,
           "ortho_score": -0.063,
           "ortho_rank": 6,
           "has_vet_red_90d": false,
@@ -58062,7 +58258,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 21.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 22.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -58313,8 +58509,8 @@
             "reason": "預計單頭領放，此駒屬「居中」，需視早段能否主動跟前。"
           },
           "scratched": false,
-          "win_odds": 15.0,
-          "place_odds": 4.5,
+          "win_odds": 14.0,
+          "place_odds": 4.2,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:34.247+08:00",
@@ -58355,35 +58551,40 @@
               "ts": "2026-12-13T15:15:26.517+08:00",
               "win_odds": 15.0,
               "place_odds": 4.5
+            },
+            {
+              "ts": "2026-12-13T15:25:26.520+08:00",
+              "win_odds": 14.0,
+              "place_odds": 4.2
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 61.5,
-            "odds_drop_score": 71.9,
-            "multipool_score": 46.0,
+            "module_score": 62.4,
+            "odds_drop_score": 74.8,
+            "multipool_score": 43.7,
             "has_multipool": true,
             "opening_win_odds": 12.0,
             "mid_win_odds": 16.0,
-            "prev_win_odds": 16.0,
-            "latest_win_odds": 15.0,
-            "odds_drop_pct": 11.8,
-            "rebound_pct": 25.0,
-            "drop_rate_per_min": 0.01,
+            "prev_win_odds": 15.0,
+            "latest_win_odds": 14.0,
+            "odds_drop_pct": 17.6,
+            "rebound_pct": 16.7,
+            "drop_rate_per_min": 0.02,
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.3,
             "has_place_money": false,
-            "qin_implied_prob": 0.0444,
-            "qpl_implied_prob": 0.0541,
+            "qin_implied_prob": 0.0447,
+            "qpl_implied_prob": 0.0552,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.91,
+            "qin_heat_ratio": 0.86,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "steamer_accel",
-                "label": "臨門加速落飛 (-12%)",
+                "label": "臨門加速落飛 (-18%)",
                 "kind": "steamer"
               }
             ]
@@ -58748,30 +58949,23 @@
             "composite_score": 57.64,
             "model_win_prob": 0.0791,
             "fair_odds": 12.64,
-            "expected_value": 0.1864,
+            "expected_value": 0.1073,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1032,
-          "live_fair_odds": 9.69,
-          "live_ev": 0.5477,
+          "live_win_prob": 0.105,
+          "live_fair_odds": 9.53,
+          "live_ev": 0.4697,
           "pre_race_win_prob": 0.111,
           "pre_race_fair_odds": 9.01,
-          "pre_race_ev": 0.6655,
+          "pre_race_ev": 0.5545,
           "ortho_score": -2.03,
           "ortho_rank": 13,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
-          "risk_flags": [
-            {
-              "code": "longshot_no_win",
-              "label": "冷門獨贏禁區",
-              "severity": "rule",
-              "detail": "獨贏賠率 15.0 倍 >= 15x，強制純位置（禁買獨贏）"
-            }
-          ],
+          "risk_flags": [],
           "p1b_staking": {
             "roles": [],
             "label": "--",
@@ -58921,7 +59115,7 @@
           },
           "scratched": false,
           "win_odds": 36.0,
-          "place_odds": 7.2,
+          "place_odds": 7.5,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:34.247+08:00",
@@ -58957,30 +59151,35 @@
               "ts": "2026-12-13T15:15:26.517+08:00",
               "win_odds": 36.0,
               "place_odds": 7.2
+            },
+            {
+              "ts": "2026-12-13T15:25:26.520+08:00",
+              "win_odds": 36.0,
+              "place_odds": 7.5
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
-            "module_score": 49.4,
+            "module_score": 49.6,
             "odds_drop_score": 49.6,
-            "multipool_score": 49.1,
+            "multipool_score": 49.5,
             "has_multipool": true,
             "opening_win_odds": 28.0,
-            "mid_win_odds": 29.0,
-            "prev_win_odds": 33.0,
+            "mid_win_odds": 32.0,
+            "prev_win_odds": 36.0,
             "latest_win_odds": 36.0,
             "odds_drop_pct": 0.0,
             "rebound_pct": 28.6,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.2,
+            "place_win_ratio": 0.208,
             "has_place_money": true,
-            "qin_implied_prob": 0.0199,
-            "qpl_implied_prob": 0.0242,
+            "qin_implied_prob": 0.02,
+            "qpl_implied_prob": 0.0247,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.98,
+            "qin_heat_ratio": 0.99,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -59103,9 +59302,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0273,
-          "live_fair_odds": 36.65,
-          "live_ev": -0.0177,
+          "live_win_prob": 0.0269,
+          "live_fair_odds": 37.2,
+          "live_ev": -0.0324,
           "pre_race_win_prob": 0.0834,
           "pre_race_fair_odds": 12.0,
           "pre_race_ev": 2.0007,
@@ -59323,7 +59522,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:26.517+08:00",
+          "odds_updated_at": "2026-12-13T15:25:26.520+08:00",
           "live_odds_module": {
             "module_score": 59.0,
             "odds_drop_score": 36.0,
@@ -59339,8 +59538,8 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.4,
             "has_place_money": false,
-            "qin_implied_prob": 0.1427,
-            "qpl_implied_prob": 0.1291,
+            "qin_implied_prob": 0.1428,
+            "qpl_implied_prob": 0.129,
             "qin_top10_count": 4,
             "qpl_top10_count": 4,
             "qin_heat_ratio": 1.17,
@@ -59490,9 +59689,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0443,
-          "live_fair_odds": 22.6,
-          "live_ev": -0.6902,
+          "live_win_prob": 0.0432,
+          "live_fair_odds": 23.15,
+          "live_ev": -0.6977,
           "pre_race_win_prob": 0.0591,
           "pre_race_fair_odds": 16.91,
           "pre_race_ev": -0.586,
@@ -59578,10 +59777,10 @@
           }
         ]
       },
-      "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+      "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
       "odds_source": "graphql",
-      "win_pool_investment": 2574191,
-      "place_pool_investment": 1622655,
+      "win_pool_investment": 2700623,
+      "place_pool_investment": 1723416,
       "is_finished": false,
       "actual_result": null,
       "horses": [
@@ -59851,7 +60050,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
             "module_score": 68.4,
             "odds_drop_score": 50.0,
@@ -59867,11 +60066,11 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.24,
             "has_place_money": false,
-            "qin_implied_prob": 0.0958,
-            "qpl_implied_prob": 0.0954,
+            "qin_implied_prob": 0.0952,
+            "qpl_implied_prob": 0.0963,
             "qin_top10_count": 2,
             "qpl_top10_count": 2,
-            "qin_heat_ratio": 1.77,
+            "qin_heat_ratio": 1.76,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -60237,9 +60436,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1388,
-          "live_fair_odds": 7.2,
-          "live_ev": 1.0824,
+          "live_win_prob": 0.1417,
+          "live_fair_odds": 7.06,
+          "live_ev": 1.1257,
           "pre_race_win_prob": 0.0788,
           "pre_race_fair_odds": 12.69,
           "pre_race_ev": 0.1821,
@@ -60533,7 +60732,7 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
             "module_score": 37.1,
             "odds_drop_score": 36.0,
@@ -60549,8 +60748,8 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.24,
             "has_place_money": false,
-            "qin_implied_prob": 0.0367,
-            "qpl_implied_prob": 0.0447,
+            "qin_implied_prob": 0.0369,
+            "qpl_implied_prob": 0.0448,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
             "qin_heat_ratio": 0.75,
@@ -60924,9 +61123,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0151,
-          "live_fair_odds": 66.32,
-          "live_ev": -0.7738,
+          "live_win_prob": 0.0154,
+          "live_fair_odds": 64.97,
+          "live_ev": -0.7691,
           "pre_race_win_prob": 0.0365,
           "pre_race_fair_odds": 27.4,
           "pre_race_ev": -0.4525,
@@ -61183,7 +61382,7 @@
           },
           "scratched": false,
           "win_odds": 13.0,
-          "place_odds": 3.4,
+          "place_odds": 3.1,
           "odds_history": [
             {
               "ts": "2026-12-13T00:31:00.520+08:00",
@@ -61209,27 +61408,32 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 13.0,
               "place_odds": 3.4
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 13.0,
+              "place_odds": 3.1
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
             "module_score": 66.9,
             "odds_drop_score": 50.0,
             "multipool_score": 92.3,
             "has_multipool": true,
             "opening_win_odds": 12.0,
-            "mid_win_odds": 12.0,
+            "mid_win_odds": 13.0,
             "prev_win_odds": 13.0,
             "latest_win_odds": 13.0,
             "odds_drop_pct": 0.0,
             "rebound_pct": 8.3,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.262,
+            "place_win_ratio": 0.238,
             "has_place_money": false,
-            "qin_implied_prob": 0.0788,
-            "qpl_implied_prob": 0.0887,
+            "qin_implied_prob": 0.0786,
+            "qpl_implied_prob": 0.089,
             "qin_top10_count": 2,
             "qpl_top10_count": 3,
             "qin_heat_ratio": 1.34,
@@ -61598,9 +61802,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1245,
-          "live_fair_odds": 8.03,
-          "live_ev": 0.6182,
+          "live_win_prob": 0.1271,
+          "live_fair_odds": 7.87,
+          "live_ev": 0.6519,
           "pre_race_win_prob": 0.062,
           "pre_race_fair_odds": 16.14,
           "pre_race_ev": -0.1945,
@@ -61766,7 +61970,7 @@
           },
           "scratched": false,
           "win_odds": 14.0,
-          "place_odds": 4.0,
+          "place_odds": 4.1,
           "odds_history": [
             {
               "ts": "2026-12-13T00:31:00.520+08:00",
@@ -61782,14 +61986,19 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 14.0,
               "place_odds": 4.0
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 14.0,
+              "place_odds": 4.1
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 55.7,
+            "module_score": 55.6,
             "odds_drop_score": 62.1,
-            "multipool_score": 46.2,
+            "multipool_score": 45.8,
             "has_multipool": true,
             "opening_win_odds": 16.0,
             "mid_win_odds": 14.0,
@@ -61799,13 +62008,13 @@
             "rebound_pct": 0.0,
             "drop_rate_per_min": 0.01,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.286,
+            "place_win_ratio": 0.293,
             "has_place_money": false,
-            "qin_implied_prob": 0.0477,
-            "qpl_implied_prob": 0.0507,
+            "qin_implied_prob": 0.0475,
+            "qpl_implied_prob": 0.0503,
             "qin_top10_count": 1,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.85,
+            "qin_heat_ratio": 0.84,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -61984,9 +62193,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.019,
-          "live_fair_odds": 52.64,
-          "live_ev": -0.734,
+          "live_win_prob": 0.0193,
+          "live_fair_odds": 51.8,
+          "live_ev": -0.7297,
           "pre_race_win_prob": 0.0456,
           "pre_race_fair_odds": 21.93,
           "pre_race_ev": -0.3617,
@@ -62236,7 +62445,7 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 7.7,
+          "win_odds": 7.6,
           "place_odds": 2.6,
           "odds_history": [
             {
@@ -62278,35 +62487,40 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 7.7,
               "place_odds": 2.6
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 7.6,
+              "place_odds": 2.6
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 62.9,
-            "odds_drop_score": 62.1,
-            "multipool_score": 64.1,
+            "module_score": 63.1,
+            "odds_drop_score": 63.1,
+            "multipool_score": 63.2,
             "has_multipool": true,
             "opening_win_odds": 8.8,
             "mid_win_odds": 7.8,
-            "prev_win_odds": 7.6,
-            "latest_win_odds": 7.7,
-            "odds_drop_pct": 12.5,
-            "rebound_pct": 1.3,
-            "drop_rate_per_min": 0.01,
+            "prev_win_odds": 7.7,
+            "latest_win_odds": 7.6,
+            "odds_drop_pct": 13.6,
+            "rebound_pct": 0.0,
+            "drop_rate_per_min": 0.02,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.338,
+            "place_win_ratio": 0.342,
             "has_place_money": false,
-            "qin_implied_prob": 0.1,
-            "qpl_implied_prob": 0.1058,
+            "qin_implied_prob": 0.1007,
+            "qpl_implied_prob": 0.1061,
             "qin_top10_count": 2,
             "qpl_top10_count": 3,
-            "qin_heat_ratio": 0.98,
+            "qin_heat_ratio": 0.96,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "steamer_mild",
-                "label": "有飛到 (-12%)",
+                "label": "有飛到 (-14%)",
                 "kind": "mild_steamer"
               }
             ]
@@ -62664,18 +62878,18 @@
             "composite_score": 59.72,
             "model_win_prob": 0.0637,
             "fair_odds": 15.7,
-            "expected_value": -0.5096,
+            "expected_value": -0.516,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0736,
-          "live_fair_odds": 13.59,
-          "live_ev": -0.4333,
+          "live_win_prob": 0.0758,
+          "live_fair_odds": 13.19,
+          "live_ev": -0.4237,
           "pre_race_win_prob": 0.0628,
           "pre_race_fair_odds": 15.91,
-          "pre_race_ev": -0.5161,
+          "pre_race_ev": -0.5224,
           "ortho_score": 0.903,
           "ortho_rank": 3,
           "has_vet_red_90d": false,
@@ -62900,7 +63114,7 @@
             "reason": "預計正常步速均勢，此駒屬「跟前」，容易佔據有利位置。"
           },
           "scratched": false,
-          "win_odds": 5.4,
+          "win_odds": 5.3,
           "place_odds": 2.3,
           "odds_history": [
             {
@@ -62932,30 +63146,35 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 5.4,
               "place_odds": 2.3
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 5.3,
+              "place_odds": 2.3
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 68.9,
+            "module_score": 68.4,
             "odds_drop_score": 50.0,
-            "multipool_score": 97.2,
+            "multipool_score": 95.9,
             "has_multipool": true,
             "opening_win_odds": 5.2,
             "mid_win_odds": 5.3,
-            "prev_win_odds": 5.3,
-            "latest_win_odds": 5.4,
-            "odds_drop_pct": 6.9,
-            "rebound_pct": 3.8,
+            "prev_win_odds": 5.4,
+            "latest_win_odds": 5.3,
+            "odds_drop_pct": 8.6,
+            "rebound_pct": 1.9,
             "drop_rate_per_min": 0.01,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.426,
+            "place_win_ratio": 0.434,
             "has_place_money": false,
-            "qin_implied_prob": 0.1993,
-            "qpl_implied_prob": 0.1751,
+            "qin_implied_prob": 0.1982,
+            "qpl_implied_prob": 0.1765,
             "qin_top10_count": 5,
             "qpl_top10_count": 5,
-            "qin_heat_ratio": 1.25,
+            "qin_heat_ratio": 1.22,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -63222,18 +63441,18 @@
             "composite_score": 66.47,
             "model_win_prob": 0.1802,
             "fair_odds": 5.55,
-            "expected_value": -0.0269,
+            "expected_value": -0.045,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.2011,
-          "live_fair_odds": 4.97,
-          "live_ev": 0.0857,
+          "live_win_prob": 0.2006,
+          "live_fair_odds": 4.99,
+          "live_ev": 0.063,
           "pre_race_win_prob": 0.1834,
           "pre_race_fair_odds": 5.45,
-          "pre_race_ev": -0.0098,
+          "pre_race_ev": -0.0282,
           "ortho_score": -0.006,
           "ortho_rank": 7,
           "has_vet_red_90d": false,
@@ -63435,8 +63654,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 35.0,
-          "place_odds": 7.3,
+          "win_odds": 36.0,
+          "place_odds": 7.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:31:00.520+08:00",
@@ -63472,35 +63691,40 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 35.0,
               "place_odds": 7.3
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 36.0,
+              "place_odds": 7.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 58.4,
-            "odds_drop_score": 49.2,
-            "multipool_score": 72.3,
+            "module_score": 57.9,
+            "odds_drop_score": 47.7,
+            "multipool_score": 73.2,
             "has_multipool": true,
             "opening_win_odds": 36.0,
-            "mid_win_odds": 32.0,
-            "prev_win_odds": 33.0,
-            "latest_win_odds": 35.0,
-            "odds_drop_pct": 2.8,
-            "rebound_pct": 29.6,
+            "mid_win_odds": 33.0,
+            "prev_win_odds": 35.0,
+            "latest_win_odds": 36.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 33.3,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.209,
+            "place_win_ratio": 0.194,
             "has_place_money": true,
-            "qin_implied_prob": 0.0253,
-            "qpl_implied_prob": 0.0316,
+            "qin_implied_prob": 0.0252,
+            "qpl_implied_prob": 0.0315,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.23,
+            "qin_heat_ratio": 1.25,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+30%)",
+                "label": "尾盤回飛 (+33%)",
                 "kind": "drift"
               },
               {
@@ -63729,18 +63953,18 @@
             "composite_score": 56.83,
             "model_win_prob": 0.0409,
             "fair_odds": 24.45,
-            "expected_value": 0.4313,
+            "expected_value": 0.4722,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0439,
-          "live_fair_odds": 22.8,
-          "live_ev": 0.5348,
+          "live_win_prob": 0.0437,
+          "live_fair_odds": 22.86,
+          "live_ev": 0.5748,
           "pre_race_win_prob": 0.0373,
           "pre_race_fair_odds": 26.79,
-          "pre_race_ev": 0.3064,
+          "pre_race_ev": 0.3437,
           "ortho_score": 0.249,
           "ortho_rank": 6,
           "has_vet_red_90d": false,
@@ -63750,7 +63974,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 35.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 36.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -63993,8 +64217,8 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 49.0,
-          "place_odds": 9.5,
+          "win_odds": 50.0,
+          "place_odds": 9.1,
           "odds_history": [
             {
               "ts": "2026-12-13T00:31:00.520+08:00",
@@ -64025,35 +64249,40 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 49.0,
               "place_odds": 9.5
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 50.0,
+              "place_odds": 9.1
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 50.0,
-            "odds_drop_score": 49.4,
-            "multipool_score": 50.9,
+            "module_score": 49.6,
+            "odds_drop_score": 48.4,
+            "multipool_score": 51.4,
             "has_multipool": true,
             "opening_win_odds": 38.0,
             "mid_win_odds": 47.0,
-            "prev_win_odds": 47.0,
-            "latest_win_odds": 49.0,
+            "prev_win_odds": 49.0,
+            "latest_win_odds": 50.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 28.9,
+            "rebound_pct": 31.6,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.194,
+            "place_win_ratio": 0.182,
             "has_place_money": true,
             "qin_implied_prob": 0.0146,
             "qpl_implied_prob": 0.019,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.02,
+            "qin_heat_ratio": 1.03,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+29%)",
+                "label": "尾盤回飛 (+32%)",
                 "kind": "drift"
               },
               {
@@ -64413,18 +64642,18 @@
             "composite_score": 63.24,
             "model_win_prob": 0.1096,
             "fair_odds": 9.12,
-            "expected_value": 4.3719,
+            "expected_value": 4.4815,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0593,
-          "live_fair_odds": 16.85,
-          "live_ev": 1.9081,
+          "live_win_prob": 0.0595,
+          "live_fair_odds": 16.81,
+          "live_ev": 1.9738,
           "pre_race_win_prob": 0.0357,
           "pre_race_fair_odds": 27.99,
-          "pre_race_ev": 0.7508,
+          "pre_race_ev": 0.7865,
           "ortho_score": -0.022,
           "ortho_rank": 8,
           "has_vet_red_90d": false,
@@ -64434,7 +64663,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 49.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 50.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -64677,8 +64906,8 @@
             "reason": "預計正常步速均勢，此駒屬「前領」，容易佔據有利位置。"
           },
           "scratched": false,
-          "win_odds": 44.0,
-          "place_odds": 8.1,
+          "win_odds": 46.0,
+          "place_odds": 8.4,
           "odds_history": [
             {
               "ts": "2026-12-13T00:31:00.520+08:00",
@@ -64709,35 +64938,40 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 44.0,
               "place_odds": 8.1
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 46.0,
+              "place_odds": 8.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 49.3,
-            "odds_drop_score": 52.1,
-            "multipool_score": 45.0,
+            "module_score": 48.3,
+            "odds_drop_score": 49.9,
+            "multipool_score": 46.0,
             "has_multipool": true,
             "opening_win_odds": 37.0,
             "mid_win_odds": 37.0,
-            "prev_win_odds": 40.0,
-            "latest_win_odds": 44.0,
+            "prev_win_odds": 44.0,
+            "latest_win_odds": 46.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 22.2,
+            "rebound_pct": 27.8,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.184,
+            "place_win_ratio": 0.183,
             "has_place_money": true,
-            "qin_implied_prob": 0.0143,
-            "qpl_implied_prob": 0.0185,
+            "qin_implied_prob": 0.0142,
+            "qpl_implied_prob": 0.0182,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.89,
+            "qin_heat_ratio": 0.91,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+22%)",
+                "label": "尾盤回飛 (+28%)",
                 "kind": "drift"
               },
               {
@@ -65097,18 +65331,18 @@
             "composite_score": 42.88,
             "model_win_prob": 0.0048,
             "fair_odds": 209.29,
-            "expected_value": -0.7898,
+            "expected_value": -0.7802,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0064,
-          "live_fair_odds": 155.99,
-          "live_ev": -0.7179,
+          "live_win_prob": 0.0062,
+          "live_fair_odds": 160.02,
+          "live_ev": -0.7125,
           "pre_race_win_prob": 0.0099,
           "pre_race_fair_odds": 100.68,
-          "pre_race_ev": -0.563,
+          "pre_race_ev": -0.5431,
           "ortho_score": -0.995,
           "ortho_rank": 13,
           "has_vet_red_90d": false,
@@ -65118,7 +65352,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 44.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 46.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -65349,7 +65583,7 @@
           },
           "scratched": false,
           "win_odds": 30.0,
-          "place_odds": 6.3,
+          "place_odds": 6.4,
           "odds_history": [
             {
               "ts": "2026-12-13T00:31:00.520+08:00",
@@ -65385,30 +65619,35 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 30.0,
               "place_odds": 6.3
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 30.0,
+              "place_odds": 6.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 55.0,
+            "module_score": 54.7,
             "odds_drop_score": 53.0,
-            "multipool_score": 58.1,
+            "multipool_score": 57.2,
             "has_multipool": true,
             "opening_win_odds": 31.0,
             "mid_win_odds": 28.0,
-            "prev_win_odds": 29.0,
+            "prev_win_odds": 30.0,
             "latest_win_odds": 30.0,
             "odds_drop_pct": 3.2,
             "rebound_pct": 20.0,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.21,
+            "place_win_ratio": 0.213,
             "has_place_money": true,
             "qin_implied_prob": 0.0271,
-            "qpl_implied_prob": 0.0365,
+            "qpl_implied_prob": 0.036,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.18,
+            "qin_heat_ratio": 1.16,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -65674,9 +65913,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0705,
-          "live_fair_odds": 14.19,
-          "live_ev": 1.1136,
+          "live_win_prob": 0.0709,
+          "live_fair_odds": 14.1,
+          "live_ev": 1.128,
           "pre_race_win_prob": 0.0481,
           "pre_race_fair_odds": 20.78,
           "pre_race_ev": 0.4435,
@@ -65918,7 +66157,7 @@
             "reason": "預計正常步速均勢，此駒屬「居中」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 9.2,
+          "win_odds": 9.1,
           "place_odds": 3.4,
           "odds_history": [
             {
@@ -65945,30 +66184,35 @@
               "ts": "2026-12-13T13:50:41.613+08:00",
               "win_odds": 9.2,
               "place_odds": 3.4
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 9.1,
+              "place_odds": 3.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 53.9,
+            "module_score": 53.7,
             "odds_drop_score": 50.0,
-            "multipool_score": 59.8,
+            "multipool_score": 59.3,
             "has_multipool": true,
             "opening_win_odds": 8.9,
-            "mid_win_odds": 8.6,
-            "prev_win_odds": 8.7,
-            "latest_win_odds": 9.2,
-            "odds_drop_pct": 1.1,
-            "rebound_pct": 7.0,
+            "mid_win_odds": 8.7,
+            "prev_win_odds": 9.2,
+            "latest_win_odds": 9.1,
+            "odds_drop_pct": 2.2,
+            "rebound_pct": 5.8,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.37,
+            "place_win_ratio": 0.374,
             "has_place_money": false,
-            "qin_implied_prob": 0.0805,
+            "qin_implied_prob": 0.0811,
             "qpl_implied_prob": 0.0874,
             "qin_top10_count": 2,
             "qpl_top10_count": 2,
-            "qin_heat_ratio": 0.95,
+            "qin_heat_ratio": 0.94,
             "fake_drop_guard": false,
             "market_signals": []
           },
@@ -66321,18 +66565,18 @@
             "composite_score": 56.38,
             "model_win_prob": 0.0381,
             "fair_odds": 26.25,
-            "expected_value": -0.6495,
+            "expected_value": -0.6533,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0339,
-          "live_fair_odds": 29.49,
-          "live_ev": -0.6881,
+          "live_win_prob": 0.0343,
+          "live_fair_odds": 29.16,
+          "live_ev": -0.6879,
           "pre_race_win_prob": 0.0593,
           "pre_race_fair_odds": 16.87,
-          "pre_race_ev": -0.4546,
+          "pre_race_ev": -0.4605,
           "ortho_score": 1.641,
           "ortho_rank": 2,
           "has_vet_red_90d": false,
@@ -66502,8 +66746,8 @@
             "reason": "預計正常步速均勢，此駒屬「資料不足」，勝負回歸本身實力與檔位發揮。"
           },
           "scratched": false,
-          "win_odds": 61.0,
-          "place_odds": 13.0,
+          "win_odds": 62.0,
+          "place_odds": 14.0,
           "odds_history": [
             {
               "ts": "2026-12-13T00:31:00.520+08:00",
@@ -66544,27 +66788,32 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 61.0,
               "place_odds": 13.0
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 62.0,
+              "place_odds": 14.0
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 46.4,
-            "odds_drop_score": 48.0,
+            "module_score": 39.3,
+            "odds_drop_score": 36.1,
             "multipool_score": 44.1,
             "has_multipool": true,
             "opening_win_odds": 46.0,
             "mid_win_odds": 60.0,
-            "prev_win_odds": 62.0,
-            "latest_win_odds": 61.0,
-            "odds_drop_pct": 1.6,
-            "rebound_pct": 32.6,
+            "prev_win_odds": 61.0,
+            "latest_win_odds": 62.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 34.8,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.213,
-            "has_place_money": true,
-            "qin_implied_prob": 0.0103,
-            "qpl_implied_prob": 0.0128,
+            "place_win_ratio": 0.226,
+            "has_place_money": false,
+            "qin_implied_prob": 0.0102,
+            "qpl_implied_prob": 0.0126,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
             "qin_heat_ratio": 0.87,
@@ -66572,13 +66821,8 @@
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+33%)",
+                "label": "尾盤回飛 (+35%)",
                 "kind": "drift"
-              },
-              {
-                "code": "place_money",
-                "label": "位置有飛",
-                "kind": "place"
               }
             ]
           },
@@ -66745,18 +66989,18 @@
             "composite_score": 49.47,
             "model_win_prob": 0.0132,
             "fair_odds": 75.88,
-            "expected_value": -0.1961,
+            "expected_value": -0.1829,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0114,
-          "live_fair_odds": 87.65,
-          "live_ev": -0.3041,
+          "live_win_prob": 0.0084,
+          "live_fair_odds": 119.16,
+          "live_ev": -0.4797,
           "pre_race_win_prob": 0.052,
           "pre_race_fair_odds": 19.24,
-          "pre_race_ev": 2.1704,
+          "pre_race_ev": 2.2224,
           "ortho_score": 0.569,
           "ortho_rank": 4,
           "has_vet_red_90d": false,
@@ -66766,7 +67010,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 61.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 62.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -67045,11 +67289,11 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 48.8,
+            "module_score": 48.5,
             "odds_drop_score": 43.0,
-            "multipool_score": 57.6,
+            "multipool_score": 56.8,
             "has_multipool": true,
             "opening_win_odds": 18.0,
             "mid_win_odds": 19.0,
@@ -67062,10 +67306,10 @@
             "place_win_ratio": 0.22,
             "has_place_money": false,
             "qin_implied_prob": 0.0421,
-            "qpl_implied_prob": 0.0528,
+            "qpl_implied_prob": 0.0519,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.17,
+            "qin_heat_ratio": 1.15,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -67400,9 +67644,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0337,
-          "live_fair_odds": 29.64,
-          "live_ev": -0.3252,
+          "live_win_prob": 0.034,
+          "live_fair_odds": 29.44,
+          "live_ev": -0.3206,
           "pre_race_win_prob": 0.0918,
           "pre_race_fair_odds": 10.89,
           "pre_race_ev": 0.8359,
@@ -67622,7 +67866,7 @@
             "reason": "預計正常步速均勢，此駒屬「前領」，容易佔據有利位置。"
           },
           "scratched": false,
-          "win_odds": 2.8,
+          "win_odds": 2.9,
           "place_odds": 1.6,
           "odds_history": [
             {
@@ -67649,30 +67893,35 @@
               "ts": "2026-12-13T15:15:41.613+08:00",
               "win_odds": 2.8,
               "place_odds": 1.6
+            },
+            {
+              "ts": "2026-12-13T15:25:41.613+08:00",
+              "win_odds": 2.9,
+              "place_odds": 1.6
             }
           ],
           "hot_favourite": true,
-          "odds_updated_at": "2026-12-13T15:15:41.613+08:00",
+          "odds_updated_at": "2026-12-13T15:25:41.613+08:00",
           "live_odds_module": {
-            "module_score": 69.9,
-            "odds_drop_score": 66.5,
-            "multipool_score": 75.0,
+            "module_score": 68.7,
+            "odds_drop_score": 64.0,
+            "multipool_score": 75.8,
             "has_multipool": true,
             "opening_win_odds": 3.2,
-            "mid_win_odds": 3.1,
-            "prev_win_odds": 3.0,
-            "latest_win_odds": 2.8,
-            "odds_drop_pct": 17.6,
-            "rebound_pct": 0.0,
+            "mid_win_odds": 3.0,
+            "prev_win_odds": 2.8,
+            "latest_win_odds": 2.9,
+            "odds_drop_pct": 14.7,
+            "rebound_pct": 3.6,
             "drop_rate_per_min": 0.02,
             "hkjc_odds_drop_value": null,
             "place_win_ratio": null,
             "has_place_money": false,
-            "qin_implied_prob": 0.2274,
-            "qpl_implied_prob": 0.1811,
+            "qin_implied_prob": 0.2284,
+            "qpl_implied_prob": 0.1804,
             "qin_top10_count": 6,
             "qpl_top10_count": 5,
-            "qin_heat_ratio": 0.71,
+            "qin_heat_ratio": 0.73,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -67682,7 +67931,7 @@
               },
               {
                 "code": "steamer_mild",
-                "label": "有飛到 (-18%)",
+                "label": "有飛到 (-15%)",
                 "kind": "mild_steamer"
               }
             ]
@@ -67913,18 +68162,18 @@
             "composite_score": 64.42,
             "model_win_prob": 0.1315,
             "fair_odds": 7.61,
-            "expected_value": -0.6319,
+            "expected_value": -0.6188,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1688,
-          "live_fair_odds": 5.92,
-          "live_ev": -0.5272,
+          "live_win_prob": 0.1631,
+          "live_fair_odds": 6.13,
+          "live_ev": -0.5271,
           "pre_race_win_prob": 0.1968,
           "pre_race_fair_odds": 5.08,
-          "pre_race_ev": -0.449,
+          "pre_race_ev": -0.4294,
           "ortho_score": -1.877,
           "ortho_rank": 14,
           "has_vet_red_90d": false,
@@ -68034,10 +68283,10 @@
           }
         ]
       },
-      "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+      "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
       "odds_source": "graphql",
-      "win_pool_investment": 1668395,
-      "place_pool_investment": 1183159,
+      "win_pool_investment": 1798263,
+      "place_pool_investment": 1274409,
       "is_finished": false,
       "actual_result": null,
       "horses": [
@@ -68273,7 +68522,7 @@
           },
           "scratched": false,
           "win_odds": 17.0,
-          "place_odds": 5.8,
+          "place_odds": 6.1,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -68294,10 +68543,15 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 17.0,
               "place_odds": 5.8
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 17.0,
+              "place_odds": 6.1
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
             "module_score": 61.3,
             "odds_drop_score": 50.0,
@@ -68305,16 +68559,16 @@
             "has_multipool": true,
             "opening_win_odds": 15.0,
             "mid_win_odds": 16.0,
-            "prev_win_odds": 16.0,
+            "prev_win_odds": 17.0,
             "latest_win_odds": 17.0,
             "odds_drop_pct": 0.0,
             "rebound_pct": 13.3,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.341,
+            "place_win_ratio": 0.359,
             "has_place_money": false,
-            "qin_implied_prob": 0.0559,
-            "qpl_implied_prob": 0.0602,
+            "qin_implied_prob": 0.0555,
+            "qpl_implied_prob": 0.0606,
             "qin_top10_count": 1,
             "qpl_top10_count": 1,
             "qin_heat_ratio": 1.23,
@@ -68685,9 +68939,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1376,
-          "live_fair_odds": 7.27,
-          "live_ev": 1.3392,
+          "live_win_prob": 0.1332,
+          "live_fair_odds": 7.51,
+          "live_ev": 1.2645,
           "pre_race_win_prob": 0.0546,
           "pre_race_fair_odds": 18.33,
           "pre_race_ev": -0.0724,
@@ -68958,8 +69212,8 @@
             "reason": "預計前段火併，此駒屬「跟前」，走位留放將成關鍵。"
           },
           "scratched": false,
-          "win_odds": 28.0,
-          "place_odds": 7.1,
+          "win_odds": 29.0,
+          "place_odds": 7.4,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -68990,32 +69244,43 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 28.0,
               "place_odds": 7.1
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 29.0,
+              "place_odds": 7.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 48.9,
-            "odds_drop_score": 50.0,
-            "multipool_score": 47.3,
+            "module_score": 45.4,
+            "odds_drop_score": 43.6,
+            "multipool_score": 48.2,
             "has_multipool": true,
             "opening_win_odds": 25.0,
             "mid_win_odds": 27.0,
-            "prev_win_odds": 27.0,
-            "latest_win_odds": 28.0,
+            "prev_win_odds": 28.0,
+            "latest_win_odds": 29.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 12.0,
+            "rebound_pct": 16.0,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.254,
+            "place_win_ratio": 0.255,
             "has_place_money": false,
             "qin_implied_prob": 0.024,
-            "qpl_implied_prob": 0.0299,
+            "qpl_implied_prob": 0.0295,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.94,
+            "qin_heat_ratio": 0.96,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [
+              {
+                "code": "late_drift",
+                "label": "尾盤回飛 (+16%)",
+                "kind": "drift"
+              }
+            ]
           },
           "actual_result": null,
           "rating": {
@@ -69368,18 +69633,18 @@
             "composite_score": 54.6,
             "model_win_prob": 0.0212,
             "fair_odds": 47.17,
-            "expected_value": -0.4065,
+            "expected_value": -0.3853,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0197,
-          "live_fair_odds": 50.65,
-          "live_ev": -0.4472,
+          "live_win_prob": 0.0163,
+          "live_fair_odds": 61.5,
+          "live_ev": -0.5284,
           "pre_race_win_prob": 0.0255,
           "pre_race_fair_odds": 39.24,
-          "pre_race_ev": -0.2865,
+          "pre_race_ev": -0.261,
           "ortho_score": -0.706,
           "ortho_rank": 10,
           "has_vet_red_90d": false,
@@ -69389,7 +69654,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 28.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 29.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -69649,7 +69914,7 @@
           },
           "scratched": false,
           "win_odds": 27.0,
-          "place_odds": 6.6,
+          "place_odds": 6.7,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -69685,27 +69950,32 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 27.0,
               "place_odds": 6.6
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 27.0,
+              "place_odds": 6.7
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
             "module_score": 59.7,
             "odds_drop_score": 50.0,
             "multipool_score": 74.2,
             "has_multipool": true,
             "opening_win_odds": 24.0,
-            "mid_win_odds": 24.0,
-            "prev_win_odds": 26.0,
+            "mid_win_odds": 26.0,
+            "prev_win_odds": 27.0,
             "latest_win_odds": 27.0,
             "odds_drop_pct": 0.0,
             "rebound_pct": 12.5,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.244,
+            "place_win_ratio": 0.248,
             "has_place_money": false,
-            "qin_implied_prob": 0.0345,
-            "qpl_implied_prob": 0.0413,
+            "qin_implied_prob": 0.0342,
+            "qpl_implied_prob": 0.0412,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
             "qin_heat_ratio": 1.27,
@@ -70076,9 +70346,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0775,
-          "live_fair_odds": 12.91,
-          "live_ev": 1.0914,
+          "live_win_prob": 0.075,
+          "live_fair_odds": 13.34,
+          "live_ev": 1.0246,
           "pre_race_win_prob": 0.0562,
           "pre_race_fair_odds": 17.8,
           "pre_race_ev": 0.5167,
@@ -70345,8 +70615,8 @@
             "reason": "預計前段火併，此駒屬「跟前」，走位留放將成關鍵。"
           },
           "scratched": false,
-          "win_odds": 6.8,
-          "place_odds": 2.4,
+          "win_odds": 7.0,
+          "place_odds": 2.5,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -70382,30 +70652,35 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 6.8,
               "place_odds": 2.4
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 7.0,
+              "place_odds": 2.5
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 66.0,
+            "module_score": 68.1,
             "odds_drop_score": 50.0,
-            "multipool_score": 89.9,
+            "multipool_score": 95.2,
             "has_multipool": true,
             "opening_win_odds": 7.5,
-            "mid_win_odds": 7.0,
+            "mid_win_odds": 6.8,
             "prev_win_odds": 6.8,
-            "latest_win_odds": 6.8,
-            "odds_drop_pct": 9.3,
-            "rebound_pct": 0.0,
+            "latest_win_odds": 7.0,
+            "odds_drop_pct": 6.7,
+            "rebound_pct": 2.9,
             "drop_rate_per_min": 0.01,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.353,
+            "place_win_ratio": 0.357,
             "has_place_money": false,
-            "qin_implied_prob": 0.1551,
-            "qpl_implied_prob": 0.1344,
+            "qin_implied_prob": 0.1565,
+            "qpl_implied_prob": 0.1349,
             "qin_top10_count": 3,
-            "qpl_top10_count": 3,
-            "qin_heat_ratio": 1.22,
+            "qpl_top10_count": 4,
+            "qin_heat_ratio": 1.27,
             "fake_drop_guard": false,
             "market_signals": [
               {
@@ -70770,18 +71045,18 @@
             "composite_score": 62.21,
             "model_win_prob": 0.0684,
             "fair_odds": 14.63,
-            "expected_value": -0.5352,
+            "expected_value": -0.5215,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0986,
-          "live_fair_odds": 10.14,
-          "live_ev": -0.3292,
+          "live_win_prob": 0.1052,
+          "live_fair_odds": 9.5,
+          "live_ev": -0.2635,
           "pre_race_win_prob": 0.0951,
           "pre_race_fair_odds": 10.51,
-          "pre_race_ev": -0.3531,
+          "pre_race_ev": -0.3341,
           "ortho_score": 0.308,
           "ortho_rank": 8,
           "has_vet_red_90d": false,
@@ -71069,7 +71344,7 @@
             }
           ],
           "hot_favourite": true,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
             "module_score": 61.9,
             "odds_drop_score": 50.0,
@@ -71085,8 +71360,8 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": null,
             "has_place_money": false,
-            "qin_implied_prob": 0.2187,
-            "qpl_implied_prob": 0.1868,
+            "qin_implied_prob": 0.219,
+            "qpl_implied_prob": 0.1865,
             "qin_top10_count": 8,
             "qpl_top10_count": 7,
             "qin_heat_ratio": 0.86,
@@ -71457,9 +71732,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1333,
-          "live_fair_odds": 7.5,
-          "live_ev": -0.5469,
+          "live_win_prob": 0.129,
+          "live_fair_odds": 7.75,
+          "live_ev": -0.5614,
           "pre_race_win_prob": 0.1868,
           "pre_race_fair_odds": 5.35,
           "pre_race_ev": -0.365,
@@ -71720,8 +71995,8 @@
             "reason": "預計前段步速偏快，居中留力可坐收漁人之利。"
           },
           "scratched": false,
-          "win_odds": 16.0,
-          "place_odds": 4.5,
+          "win_odds": 17.0,
+          "place_odds": 4.6,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -71752,32 +72027,43 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 16.0,
               "place_odds": 4.5
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 17.0,
+              "place_odds": 4.6
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 56.0,
+            "module_score": 62.4,
             "odds_drop_score": 50.0,
-            "multipool_score": 65.0,
+            "multipool_score": 81.0,
             "has_multipool": true,
             "opening_win_odds": 16.0,
             "mid_win_odds": 16.0,
             "prev_win_odds": 16.0,
-            "latest_win_odds": 16.0,
+            "latest_win_odds": 17.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 6.7,
+            "rebound_pct": 13.3,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.281,
+            "place_win_ratio": 0.271,
             "has_place_money": false,
-            "qin_implied_prob": 0.0574,
-            "qpl_implied_prob": 0.0637,
+            "qin_implied_prob": 0.058,
+            "qpl_implied_prob": 0.0639,
             "qin_top10_count": 1,
             "qpl_top10_count": 1,
-            "qin_heat_ratio": 1.2,
+            "qin_heat_ratio": 1.29,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [
+              {
+                "code": "qin_stealth",
+                "label": "連贏暗飛",
+                "kind": "qin_stealth"
+              }
+            ]
           },
           "actual_result": null,
           "rating": {
@@ -72133,18 +72419,18 @@
             "composite_score": 61.98,
             "model_win_prob": 0.066,
             "fair_odds": 15.15,
-            "expected_value": 0.0564,
+            "expected_value": 0.1225,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0607,
-          "live_fair_odds": 16.48,
-          "live_ev": -0.029,
+          "live_win_prob": 0.0789,
+          "live_fair_odds": 12.67,
+          "live_ev": 0.342,
           "pre_race_win_prob": 0.0591,
           "pre_race_fair_odds": 16.93,
-          "pre_race_ev": -0.0548,
+          "pre_race_ev": 0.0043,
           "ortho_score": 0.924,
           "ortho_rank": 4,
           "has_vet_red_90d": false,
@@ -72154,7 +72440,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 16.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 17.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -72313,8 +72599,8 @@
             "reason": "預計前段火併，此駒屬「資料不足」，走位留放將成關鍵。"
           },
           "scratched": false,
-          "win_odds": 19.0,
-          "place_odds": 5.2,
+          "win_odds": 20.0,
+          "place_odds": 5.4,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -72345,36 +72631,41 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 19.0,
               "place_odds": 5.2
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 20.0,
+              "place_odds": 5.4
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 55.5,
-            "odds_drop_score": 70.5,
-            "multipool_score": 32.9,
+            "module_score": 43.5,
+            "odds_drop_score": 56.3,
+            "multipool_score": 24.2,
             "has_multipool": true,
             "opening_win_odds": 20.0,
             "mid_win_odds": 24.0,
-            "prev_win_odds": 22.0,
-            "latest_win_odds": 19.0,
-            "odds_drop_pct": 20.8,
-            "rebound_pct": 0.0,
+            "prev_win_odds": 19.0,
+            "latest_win_odds": 20.0,
+            "odds_drop_pct": 16.7,
+            "rebound_pct": 5.3,
             "drop_rate_per_min": 0.02,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.274,
+            "place_win_ratio": 0.27,
             "has_place_money": false,
-            "qin_implied_prob": 0.0237,
-            "qpl_implied_prob": 0.0287,
+            "qin_implied_prob": 0.0235,
+            "qpl_implied_prob": 0.0285,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.62,
-            "fake_drop_guard": false,
+            "qin_heat_ratio": 0.65,
+            "fake_drop_guard": true,
             "market_signals": [
               {
-                "code": "steamer_strong",
-                "label": "急跌落飛 (-21%)",
-                "kind": "steamer"
+                "code": "steamer_mild",
+                "label": "有飛到 (-17%)",
+                "kind": "mild_steamer"
               }
             ]
           },
@@ -72541,18 +72832,18 @@
             "composite_score": 51.37,
             "model_win_prob": 0.0129,
             "fair_odds": 77.48,
-            "expected_value": -0.7548,
+            "expected_value": -0.7419,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0189,
-          "live_fair_odds": 52.86,
-          "live_ev": -0.6406,
+          "live_win_prob": 0.0105,
+          "live_fair_odds": 95.01,
+          "live_ev": -0.7895,
           "pre_race_win_prob": 0.0703,
           "pre_race_fair_odds": 14.23,
-          "pre_race_ev": 0.3349,
+          "pre_race_ev": 0.4052,
           "ortho_score": 1.108,
           "ortho_rank": 3,
           "has_vet_red_90d": false,
@@ -72562,7 +72853,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 19.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 20.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -72790,8 +73081,8 @@
             "reason": "同場有 3 匹或以上前領馬，早段搶放火併容易令末段轉弱。"
           },
           "scratched": false,
-          "win_odds": 13.0,
-          "place_odds": 4.2,
+          "win_odds": 11.0,
+          "place_odds": 3.5,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -72827,41 +73118,41 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 13.0,
               "place_odds": 4.2
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 11.0,
+              "place_odds": 3.5
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 71.9,
-            "odds_drop_score": 67.5,
-            "multipool_score": 78.5,
+            "module_score": 69.0,
+            "odds_drop_score": 77.3,
+            "multipool_score": 56.5,
             "has_multipool": true,
             "opening_win_odds": 16.0,
-            "mid_win_odds": 14.0,
-            "prev_win_odds": 14.0,
-            "latest_win_odds": 13.0,
-            "odds_drop_pct": 18.8,
+            "mid_win_odds": 13.0,
+            "prev_win_odds": 13.0,
+            "latest_win_odds": 11.0,
+            "odds_drop_pct": 31.2,
             "rebound_pct": 0.0,
-            "drop_rate_per_min": 0.02,
+            "drop_rate_per_min": 0.03,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.323,
+            "place_win_ratio": 0.318,
             "has_place_money": false,
-            "qin_implied_prob": 0.0712,
-            "qpl_implied_prob": 0.0761,
+            "qin_implied_prob": 0.071,
+            "qpl_implied_prob": 0.076,
             "qin_top10_count": 1,
             "qpl_top10_count": 1,
-            "qin_heat_ratio": 1.19,
+            "qin_heat_ratio": 1.01,
             "fake_drop_guard": false,
             "market_signals": [
               {
-                "code": "smart_money_sync",
-                "label": "大戶全面落飛",
-                "kind": "smart_money"
-              },
-              {
-                "code": "steamer_mild",
-                "label": "有飛到 (-19%)",
-                "kind": "mild_steamer"
+                "code": "steamer_strong",
+                "label": "急跌落飛 (-31%)",
+                "kind": "steamer"
               }
             ]
           },
@@ -73215,18 +73506,18 @@
             "composite_score": 63.44,
             "model_win_prob": 0.0826,
             "fair_odds": 12.11,
-            "expected_value": 0.0737,
+            "expected_value": -0.0915,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1479,
-          "live_fair_odds": 6.76,
-          "live_ev": 0.9222,
+          "live_win_prob": 0.1252,
+          "live_fair_odds": 7.99,
+          "live_ev": 0.3773,
           "pre_race_win_prob": 0.0456,
           "pre_race_fair_odds": 21.93,
-          "pre_race_ev": -0.4073,
+          "pre_race_ev": -0.4985,
           "ortho_score": -1.553,
           "ortho_rank": 14,
           "has_vet_red_90d": false,
@@ -73492,7 +73783,7 @@
           },
           "scratched": false,
           "win_odds": 10.0,
-          "place_odds": 2.6,
+          "place_odds": 2.8,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -73518,14 +73809,19 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 10.0,
               "place_odds": 2.6
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 10.0,
+              "place_odds": 2.8
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 58.9,
+            "module_score": 57.7,
             "odds_drop_score": 50.0,
-            "multipool_score": 72.2,
+            "multipool_score": 69.2,
             "has_multipool": true,
             "opening_win_odds": 9.4,
             "mid_win_odds": 10.0,
@@ -73535,12 +73831,12 @@
             "rebound_pct": 6.4,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.26,
+            "place_win_ratio": 0.28,
             "has_place_money": false,
-            "qin_implied_prob": 0.0914,
-            "qpl_implied_prob": 0.0956,
+            "qin_implied_prob": 0.0908,
+            "qpl_implied_prob": 0.0954,
             "qin_top10_count": 2,
-            "qpl_top10_count": 3,
+            "qpl_top10_count": 2,
             "qin_heat_ratio": 1.16,
             "fake_drop_guard": false,
             "market_signals": []
@@ -73907,9 +74203,9 @@
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0742,
-          "live_fair_odds": 13.48,
-          "live_ev": -0.2583,
+          "live_win_prob": 0.0679,
+          "live_fair_odds": 14.72,
+          "live_ev": -0.3207,
           "pre_race_win_prob": 0.0686,
           "pre_race_fair_odds": 14.57,
           "pre_race_ev": -0.3137,
@@ -74162,8 +74458,8 @@
             "reason": "預計前段火併，此駒屬「跟前」，走位留放將成關鍵。"
           },
           "scratched": false,
-          "win_odds": 36.0,
-          "place_odds": 8.6,
+          "win_odds": 37.0,
+          "place_odds": 8.9,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -74204,35 +74500,40 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 36.0,
               "place_odds": 8.6
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 37.0,
+              "place_odds": 8.9
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 42.8,
-            "odds_drop_score": 42.0,
-            "multipool_score": 44.1,
+            "module_score": 42.3,
+            "odds_drop_score": 40.7,
+            "multipool_score": 44.6,
             "has_multipool": true,
             "opening_win_odds": 30.0,
             "mid_win_odds": 34.0,
-            "prev_win_odds": 34.0,
-            "latest_win_odds": 36.0,
+            "prev_win_odds": 36.0,
+            "latest_win_odds": 37.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 20.0,
+            "rebound_pct": 23.3,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.239,
+            "place_win_ratio": 0.241,
             "has_place_money": false,
             "qin_implied_prob": 0.0162,
-            "qpl_implied_prob": 0.0225,
+            "qpl_implied_prob": 0.0221,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.87,
+            "qin_heat_ratio": 0.88,
             "fake_drop_guard": false,
             "market_signals": [
               {
                 "code": "late_drift",
-                "label": "尾盤回飛 (+20%)",
+                "label": "尾盤回飛 (+23%)",
                 "kind": "drift"
               }
             ]
@@ -74595,18 +74896,18 @@
             "composite_score": 50.2,
             "model_win_prob": 0.0108,
             "fair_odds": 92.9,
-            "expected_value": -0.6125,
+            "expected_value": -0.6017,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0093,
-          "live_fair_odds": 107.87,
-          "live_ev": -0.6663,
+          "live_win_prob": 0.0088,
+          "live_fair_odds": 114.03,
+          "live_ev": -0.6755,
           "pre_race_win_prob": 0.0289,
           "pre_race_fair_odds": 34.62,
-          "pre_race_ev": 0.0398,
+          "pre_race_ev": 0.0687,
           "ortho_score": 1.262,
           "ortho_rank": 1,
           "has_vet_red_90d": false,
@@ -74616,7 +74917,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 36.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 37.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -74870,8 +75171,8 @@
             "reason": "預計前段步速偏快，居中留力可坐收漁人之利。"
           },
           "scratched": false,
-          "win_odds": 8.2,
-          "place_odds": 2.8,
+          "win_odds": 7.6,
+          "place_odds": 2.5,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -74907,32 +75208,43 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 8.2,
               "place_odds": 2.8
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 7.6,
+              "place_odds": 2.5
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 56.9,
-            "odds_drop_score": 50.0,
-            "multipool_score": 67.2,
+            "module_score": 63.5,
+            "odds_drop_score": 65.5,
+            "multipool_score": 60.6,
             "has_multipool": true,
             "opening_win_odds": 9.1,
-            "mid_win_odds": 7.6,
-            "prev_win_odds": 7.7,
-            "latest_win_odds": 8.2,
-            "odds_drop_pct": 9.9,
-            "rebound_pct": 10.8,
-            "drop_rate_per_min": 0.01,
+            "mid_win_odds": 7.7,
+            "prev_win_odds": 8.2,
+            "latest_win_odds": 7.6,
+            "odds_drop_pct": 16.5,
+            "rebound_pct": 2.7,
+            "drop_rate_per_min": 0.02,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.341,
+            "place_win_ratio": 0.329,
             "has_place_money": false,
-            "qin_implied_prob": 0.105,
-            "qpl_implied_prob": 0.1008,
+            "qin_implied_prob": 0.1046,
+            "qpl_implied_prob": 0.1006,
             "qin_top10_count": 2,
-            "qpl_top10_count": 3,
-            "qin_heat_ratio": 1.05,
+            "qpl_top10_count": 2,
+            "qin_heat_ratio": 0.97,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [
+              {
+                "code": "steamer_mild",
+                "label": "有飛到 (-16%)",
+                "kind": "mild_steamer"
+              }
+            ]
           },
           "actual_result": null,
           "rating": {
@@ -75290,18 +75602,18 @@
             "composite_score": 65.26,
             "model_win_prob": 0.1093,
             "fair_odds": 9.15,
-            "expected_value": -0.1039,
+            "expected_value": -0.1695,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.09,
-          "live_fair_odds": 11.11,
-          "live_ev": -0.2619,
+          "live_win_prob": 0.1182,
+          "live_fair_odds": 8.46,
+          "live_ev": -0.1019,
           "pre_race_win_prob": 0.1045,
           "pre_race_fair_odds": 9.57,
-          "pre_race_ev": -0.1433,
+          "pre_race_ev": -0.206,
           "ortho_score": 0.417,
           "ortho_rank": 7,
           "has_vet_red_90d": false,
@@ -75547,8 +75859,8 @@
             "reason": "預計前段火併，此駒屬「跟前」，走位留放將成關鍵。"
           },
           "scratched": false,
-          "win_odds": 35.0,
-          "place_odds": 8.2,
+          "win_odds": 37.0,
+          "place_odds": 8.6,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -75584,32 +75896,43 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 35.0,
               "place_odds": 8.2
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 37.0,
+              "place_odds": 8.6
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 51.3,
-            "odds_drop_score": 50.0,
-            "multipool_score": 53.2,
+            "module_score": 48.3,
+            "odds_drop_score": 43.8,
+            "multipool_score": 55.0,
             "has_multipool": true,
             "opening_win_odds": 32.0,
-            "mid_win_odds": 33.0,
-            "prev_win_odds": 34.0,
-            "latest_win_odds": 35.0,
+            "mid_win_odds": 34.0,
+            "prev_win_odds": 35.0,
+            "latest_win_odds": 37.0,
             "odds_drop_pct": 0.0,
-            "rebound_pct": 9.4,
+            "rebound_pct": 15.6,
             "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.234,
+            "place_win_ratio": 0.232,
             "has_place_money": false,
-            "qin_implied_prob": 0.022,
-            "qpl_implied_prob": 0.027,
+            "qin_implied_prob": 0.0217,
+            "qpl_implied_prob": 0.0267,
             "qin_top10_count": 0,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 1.07,
+            "qin_heat_ratio": 1.11,
             "fake_drop_guard": false,
-            "market_signals": []
+            "market_signals": [
+              {
+                "code": "late_drift",
+                "label": "尾盤回飛 (+16%)",
+                "kind": "drift"
+              }
+            ]
           },
           "actual_result": null,
           "rating": {
@@ -75964,18 +76287,18 @@
             "composite_score": 53.68,
             "model_win_prob": 0.0184,
             "fair_odds": 54.35,
-            "expected_value": -0.356,
+            "expected_value": -0.3192,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.02,
-          "live_fair_odds": 50.06,
-          "live_ev": -0.3009,
+          "live_win_prob": 0.0168,
+          "live_fair_odds": 59.4,
+          "live_ev": -0.3771,
           "pre_race_win_prob": 0.0389,
           "pre_race_fair_odds": 25.68,
-          "pre_race_ev": 0.3627,
+          "pre_race_ev": 0.4406,
           "ortho_score": 0.629,
           "ortho_rank": 6,
           "has_vet_red_90d": false,
@@ -75985,7 +76308,7 @@
               "code": "longshot_no_win",
               "label": "冷門獨贏禁區",
               "severity": "rule",
-              "detail": "獨贏賠率 35.0 倍 >= 15x，強制純位置（禁買獨贏）"
+              "detail": "獨贏賠率 37.0 倍 >= 15x，強制純位置（禁買獨贏）"
             }
           ],
           "p1b_staking": {
@@ -76228,8 +76551,8 @@
             "reason": "預計前段步速偏快，居中留力可坐收漁人之利。"
           },
           "scratched": false,
-          "win_odds": 10.0,
-          "place_odds": 4.3,
+          "win_odds": 11.0,
+          "place_odds": 4.6,
           "odds_history": [
             {
               "ts": "2026-12-13T00:30:59.050+08:00",
@@ -76265,30 +76588,35 @@
               "ts": "2026-12-13T15:15:23.117+08:00",
               "win_odds": 10.0,
               "place_odds": 4.3
+            },
+            {
+              "ts": "2026-12-13T15:25:59.013+08:00",
+              "win_odds": 11.0,
+              "place_odds": 4.6
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 44.0,
+            "module_score": 44.6,
             "odds_drop_score": 50.0,
-            "multipool_score": 35.0,
+            "multipool_score": 36.4,
             "has_multipool": true,
             "opening_win_odds": 10.0,
-            "mid_win_odds": 10.0,
-            "prev_win_odds": 11.0,
-            "latest_win_odds": 10.0,
-            "odds_drop_pct": 9.1,
-            "rebound_pct": 0.0,
-            "drop_rate_per_min": 0.01,
+            "mid_win_odds": 11.0,
+            "prev_win_odds": 10.0,
+            "latest_win_odds": 11.0,
+            "odds_drop_pct": 0.0,
+            "rebound_pct": 10.0,
+            "drop_rate_per_min": 0.0,
             "hkjc_odds_drop_value": null,
-            "place_win_ratio": 0.43,
+            "place_win_ratio": 0.418,
             "has_place_money": false,
             "qin_implied_prob": 0.0461,
-            "qpl_implied_prob": 0.0461,
+            "qpl_implied_prob": 0.0459,
             "qin_top10_count": 1,
             "qpl_top10_count": 0,
-            "qin_heat_ratio": 0.57,
+            "qin_heat_ratio": 0.63,
             "fake_drop_guard": false,
             "market_signals": []
           },
@@ -76642,18 +76970,18 @@
             "composite_score": 55.73,
             "model_win_prob": 0.0252,
             "fair_odds": 39.68,
-            "expected_value": -0.748,
+            "expected_value": -0.7228,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0178,
-          "live_fair_odds": 56.26,
-          "live_ev": -0.8223,
+          "live_win_prob": 0.0177,
+          "live_fair_odds": 56.53,
+          "live_ev": -0.8054,
           "pre_race_win_prob": 0.0748,
           "pre_race_fair_odds": 13.37,
-          "pre_race_ev": -0.2522,
+          "pre_race_ev": -0.1774,
           "ortho_score": 1.11,
           "ortho_rank": 2,
           "has_vet_red_90d": false,
@@ -76925,11 +77253,11 @@
             }
           ],
           "hot_favourite": false,
-          "odds_updated_at": "2026-12-13T15:15:23.117+08:00",
+          "odds_updated_at": "2026-12-13T15:25:59.013+08:00",
           "live_odds_module": {
-            "module_score": 53.0,
+            "module_score": 54.3,
             "odds_drop_score": 50.0,
-            "multipool_score": 57.4,
+            "multipool_score": 60.8,
             "has_multipool": true,
             "opening_win_odds": 11.0,
             "mid_win_odds": 10.0,
@@ -76941,11 +77269,11 @@
             "hkjc_odds_drop_value": null,
             "place_win_ratio": 0.31,
             "has_place_money": false,
-            "qin_implied_prob": 0.0789,
-            "qpl_implied_prob": 0.0868,
+            "qin_implied_prob": 0.079,
+            "qpl_implied_prob": 0.0882,
             "qin_top10_count": 1,
-            "qpl_top10_count": 1,
-            "qin_heat_ratio": 1.03,
+            "qpl_top10_count": 2,
+            "qin_heat_ratio": 1.04,
             "fake_drop_guard": false,
             "market_signals": []
           },
@@ -77243,9 +77571,9 @@
             "is_strong_value": true,
             "is_longshot_value": true
           },
-          "live_win_prob": 0.0946,
-          "live_fair_odds": 10.57,
-          "live_ev": -0.0538,
+          "live_win_prob": 0.0973,
+          "live_fair_odds": 10.28,
+          "live_ev": -0.0274,
           "pre_race_win_prob": 0.0913,
           "pre_race_fair_odds": 10.96,
           "pre_race_ev": -0.0874,
