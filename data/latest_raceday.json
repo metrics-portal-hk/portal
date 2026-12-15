@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-14T03:37:27.577344+00:00",
+  "generated_at": "2026-12-15T03:38:03.549044+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-16",
@@ -12,7 +12,7 @@
     "going_category": "fast",
     "total_races": 9,
     "finished_races": 0,
-    "odds_updated_at": "2026-12-14T03:37:27.577330+00:00"
+    "odds_updated_at": "2026-12-15T03:38:03.549028+00:00"
   },
   "races": [
     {
@@ -692,11 +692,11 @@
           "live_win_prob": 0.0292,
           "live_fair_odds": 34.24,
           "live_ev": null,
-          "pre_race_win_prob": 0.0375,
-          "pre_race_fair_odds": 26.66,
+          "pre_race_win_prob": 0.0366,
+          "pre_race_fair_odds": 27.33,
           "pre_race_ev": null,
-          "ortho_score": -0.166,
-          "ortho_rank": 8,
+          "ortho_score": -0.361,
+          "ortho_rank": 9,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -1340,11 +1340,11 @@
           "live_win_prob": 0.2437,
           "live_fair_odds": 4.1,
           "live_ev": null,
-          "pre_race_win_prob": 0.1367,
-          "pre_race_fair_odds": 7.32,
+          "pre_race_win_prob": 0.1333,
+          "pre_race_fair_odds": 7.5,
           "pre_race_ev": null,
-          "ortho_score": 0.648,
-          "ortho_rank": 3,
+          "ortho_score": 0.487,
+          "ortho_rank": 4,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -1487,13 +1487,23 @@
             "layoff_tooltip": "距上仗 14 日，處於 14–28 天黃金間隔期"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-12-02",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "擠迫",
+              "受擠",
+              "失去平衡"
+            ],
+            "incident_text": "「齊歡最樂」(J182) 躍出時在受擠迫之際嚴重失去平衡，與一駒互相大力觸碰。(239)",
+            "summary_excerpt": "「齊歡最樂」(J182) 躍出時在受擠迫之際嚴重失去平衡，與一駒互相大力觸碰。(239)",
+            "tooltip": "上仗競賽事件（2026-12-02）：「齊歡最樂」(J182) 躍出時在受擠迫之際嚴重失去平衡，與一駒互相大力觸碰。(239)"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -2001,21 +2011,23 @@
           "live_win_prob": 0.0993,
           "live_fair_odds": 10.08,
           "live_ev": null,
-          "pre_race_win_prob": 0.1582,
-          "pre_race_fair_odds": 6.32,
+          "pre_race_win_prob": 0.1756,
+          "pre_race_fair_odds": 5.7,
           "pre_race_ev": null,
-          "ortho_score": -0.118,
-          "ortho_rank": 7,
+          "ortho_score": 0.817,
+          "ortho_rank": 3,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [],
-            "label": "--",
+            "roles": [
+              "高賠首選觀望"
+            ],
+            "label": "建議觀望",
             "win_stake": 0,
             "place_stake": 0,
             "total_stake": 0,
-            "note": ""
+            "note": "高賠首選・建議觀望"
           }
         },
         {
@@ -2655,23 +2667,21 @@
           "live_win_prob": 0.0632,
           "live_fair_odds": 15.83,
           "live_ev": null,
-          "pre_race_win_prob": 0.1618,
-          "pre_race_fair_odds": 6.18,
+          "pre_race_win_prob": 0.1578,
+          "pre_race_fair_odds": 6.34,
           "pre_race_ev": null,
-          "ortho_score": 2.144,
+          "ortho_score": 2.044,
           "ortho_rank": 1,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "高賠首選觀望"
-            ],
-            "label": "建議觀望",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
             "place_stake": 0,
             "total_stake": 0,
-            "note": "高賠首選・建議觀望"
+            "note": ""
           }
         },
         {
@@ -3308,11 +3318,11 @@
           "live_win_prob": 0.1395,
           "live_fair_odds": 7.17,
           "live_ev": null,
-          "pre_race_win_prob": 0.1501,
-          "pre_race_fair_odds": 6.66,
+          "pre_race_win_prob": 0.1464,
+          "pre_race_fair_odds": 6.83,
           "pre_race_ev": null,
-          "ortho_score": 0.169,
-          "ortho_rank": 6,
+          "ortho_score": -0.012,
+          "ortho_rank": 7,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -3455,13 +3465,23 @@
             "layoff_tooltip": "距上仗 38 日，期間試閘 1 次"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-11-08",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "擠迫",
+              "碰撞",
+              "受擠"
+            ],
+            "incident_text": "「光明傳承」(J215) 接近二百五十米處時被碰撞。接近二百米處時受擠迫。(167)",
+            "summary_excerpt": "「光明傳承」(J215) 接近二百五十米處時被碰撞。接近二百米處時受擠迫。(167)",
+            "tooltip": "上仗競賽事件（2026-11-08）：「光明傳承」(J215) 接近二百五十米處時被碰撞。接近二百米處時受擠迫。(167)"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -3956,11 +3976,11 @@
           "live_win_prob": 0.0379,
           "live_fair_odds": 26.37,
           "live_ev": null,
-          "pre_race_win_prob": 0.0259,
-          "pre_race_fair_odds": 38.64,
+          "pre_race_win_prob": 0.0287,
+          "pre_race_fair_odds": 34.82,
           "pre_race_ev": null,
-          "ortho_score": -1.215,
-          "ortho_rank": 11,
+          "ortho_score": -0.325,
+          "ortho_rank": 8,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -4115,8 +4135,8 @@
             "prev_run_date": "2026-12-02",
             "badges": [],
             "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
+            "incident_text": "「型到爆」(H011) 出閘僅屬一般。騎師未能就坐騎在直路上未能追前提供任何解釋。賽後接受獸醫檢查，並無發現任何明顯異常之處。(239)",
+            "summary_excerpt": "「型到爆」(H011) 出閘僅屬一般。騎師未能就坐騎在直路上未能追前提供任何解釋。賽後接受獸醫檢查，並無發現任何明顯異常之處。(239)",
             "tooltip": ""
           },
           "closing_kick": {
@@ -4615,11 +4635,11 @@
           "live_win_prob": 0.0599,
           "live_fair_odds": 16.69,
           "live_ev": null,
-          "pre_race_win_prob": 0.0849,
-          "pre_race_fair_odds": 11.77,
+          "pre_race_win_prob": 0.0828,
+          "pre_race_fair_odds": 12.07,
           "pre_race_ev": null,
-          "ortho_score": -0.382,
-          "ortho_rank": 9,
+          "ortho_score": -0.586,
+          "ortho_rank": 10,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -4766,8 +4786,8 @@
             "prev_run_date": "2026-11-18",
             "badges": [],
             "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
+            "incident_text": "「多利神駒」(G292) 騎師表示，他獲指示讓自外檔出閘的坐騎於早段留後競跑。助理練馬師代表不在場的練馬師確認所發出的策騎指示。(198)",
+            "summary_excerpt": "「多利神駒」(G292) 騎師表示，他獲指示讓自外檔出閘的坐騎於早段留後競跑。助理練馬師代表不在場的練馬師確認所發出的策騎指示。(198)",
             "tooltip": ""
           },
           "closing_kick": {
@@ -5263,10 +5283,10 @@
           "live_win_prob": 0.0535,
           "live_fair_odds": 18.69,
           "live_ev": null,
-          "pre_race_win_prob": 0.082,
-          "pre_race_fair_odds": 12.2,
+          "pre_race_win_prob": 0.08,
+          "pre_race_fair_odds": 12.51,
           "pre_race_ev": null,
-          "ortho_score": 0.968,
+          "ortho_score": 0.82,
           "ortho_rank": 2,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -5422,8 +5442,8 @@
             "prev_run_date": "2026-11-14",
             "badges": [],
             "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
+            "incident_text": "「海洋帝君」(K230) 賽後接受獸醫檢查，並無發現任何明顯異常之處。大敗而回，但小組接納不理想的跑道場地狀況或會影響馬匹的表現。其後已試閘及格。(189)",
+            "summary_excerpt": "「海洋帝君」(K230) 賽後接受獸醫檢查，並無發現任何明顯異常之處。大敗而回，但小組接納不理想的跑道場地狀況或會影響馬匹的表現。其後已試閘及格。(189)",
             "tooltip": ""
           },
           "closing_kick": {
@@ -5921,11 +5941,11 @@
           "live_win_prob": 0.0271,
           "live_fair_odds": 36.92,
           "live_ev": null,
-          "pre_race_win_prob": 0.0334,
-          "pre_race_fair_odds": 29.9,
+          "pre_race_win_prob": 0.0326,
+          "pre_race_fair_odds": 30.66,
           "pre_race_ev": null,
-          "ortho_score": 0.318,
-          "ortho_rank": 5,
+          "ortho_score": 0.143,
+          "ortho_rank": 6,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -6072,8 +6092,8 @@
             "prev_run_date": "2026-12-02",
             "badges": [],
             "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
+            "incident_text": "「揚威四海」(K120) 起步時急促向外斜跑，與一駒互相大力觸碰。(239)",
+            "summary_excerpt": "「揚威四海」(K120) 起步時急促向外斜跑，與一駒互相大力觸碰。(239)",
             "tooltip": ""
           },
           "closing_kick": {
@@ -6591,11 +6611,11 @@
           "live_win_prob": 0.0099,
           "live_fair_odds": 100.79,
           "live_ev": null,
-          "pre_race_win_prob": 0.0248,
-          "pre_race_fair_odds": 40.38,
+          "pre_race_win_prob": 0.0241,
+          "pre_race_fair_odds": 41.41,
           "pre_race_ev": null,
-          "ortho_score": 0.398,
-          "ortho_rank": 4,
+          "ortho_score": 0.227,
+          "ortho_rank": 5,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -6742,8 +6762,8 @@
             "prev_run_date": "2026-12-02",
             "badges": [],
             "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
+            "incident_text": "「架勢奇爸」(G312) 出閘僅屬一般。(239)",
+            "summary_excerpt": "「架勢奇爸」(G312) 出閘僅屬一般。(239)",
             "tooltip": ""
           },
           "closing_kick": {
@@ -7251,11 +7271,11 @@
           "live_win_prob": 0.1315,
           "live_fair_odds": 7.6,
           "live_ev": null,
-          "pre_race_win_prob": 0.07,
-          "pre_race_fair_odds": 14.28,
+          "pre_race_win_prob": 0.0683,
+          "pre_race_fair_odds": 14.64,
           "pre_race_ev": null,
-          "ortho_score": -1.01,
-          "ortho_rank": 10,
+          "ortho_score": -1.24,
+          "ortho_rank": 11,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -7398,13 +7418,21 @@
             "layoff_tooltip": "距上仗 28 日，處於 14–28 天黃金間隔期"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-11-18",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "收慢"
+            ],
+            "incident_text": "「幸運同行」(J331) 出閘緩慢。接近一百五十米處時收慢。騎師表示，她嘗試讓坐騎在一駒自六百米處起開始推進時跟隨該駒上前，不過坐騎對催策反應平平，直路上衝刺僅屬一般。賽後接受獸醫檢查，並無發現任何明顯異常之處。(198)",
+            "summary_excerpt": "接近一百五十米處時收慢。",
+            "tooltip": "上仗競賽事件（2026-11-18）：接近一百五十米處時收慢。"
           },
           "closing_kick": {
             "has_closing_kick": true,
@@ -7904,10 +7932,10 @@
           "live_win_prob": 0.1053,
           "live_fair_odds": 9.5,
           "live_ev": null,
-          "pre_race_win_prob": 0.0346,
-          "pre_race_fair_odds": 28.94,
+          "pre_race_win_prob": 0.0337,
+          "pre_race_fair_odds": 29.67,
           "pre_race_ev": null,
-          "ortho_score": -1.753,
+          "ortho_score": -2.014,
           "ortho_rank": 12,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -15703,7 +15731,7 @@
         ]
       },
       "odds_updated_at": null,
-      "odds_source": "playwright",
+      "odds_source": "none",
       "win_pool_investment": null,
       "place_pool_investment": null,
       "is_finished": false,
@@ -27225,6 +27253,14 @@
           ],
           "fast_gallops": [
             {
+              "date": "2026-12-15",
+              "track": "沙田 全天候",
+              "section_times": "33.0 (33.0)",
+              "final_400m_sec": 33.0,
+              "rider": "助手",
+              "comment": "輕鬆快跳，保持狀態"
+            },
+            {
               "date": "2026-12-07",
               "track": "沙田 全天候",
               "section_times": "29.6 25.7 (55.3)",
@@ -27255,14 +27291,6 @@
               "final_400m_sec": 32.1,
               "rider": "助手",
               "comment": "輕鬆快跳，保持狀態"
-            },
-            {
-              "date": "2026-11-23",
-              "track": "沙田 全天候",
-              "section_times": "30.5 23.7 (54.2)",
-              "final_400m_sec": 23.7,
-              "rider": "霍宏聲",
-              "comment": "拍「飛來閃耀」末段增速理想，走勢暢順"
             }
           ],
           "model_features": {
