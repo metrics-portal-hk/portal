@@ -1,6 +1,7 @@
 # HKJC 專案架構與開發備忘（GEMINI.md）
 
 ## 1. 雲端即時更新架構（Firebase 2nd Gen + RTDB）
+- **主力網站（Firebase Hosting）**：`https://hkjc-horse.web.app`（`public: "web"`，HTML/JS `no-cache`；GitHub 僅作程式碼版本控制）
 - **專案 ID**：`hkjc-horse`
 - **Functions 區域**：香港 `asia-east2`（Python 3.12，2nd Gen）；已設定 Artifact Registry **1 天自動清理**。
 - **RTDB 區域與網址**：新加坡 `asia-southeast1`（`https://hkjc-horse-default-rtdb.asia-southeast1.firebasedatabase.app`）
