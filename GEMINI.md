@@ -17,5 +17,6 @@
 
 ## 3. 待辦下一步與省配額鐵律
 - **雙 AI 模式（已上線）**：模式 A（`S0_Baseline` QIN+QPL 零改動，缺往績 `>=25%` 顯示警示不阻斷）＋ 模式 B（`ModeB_P06_EV110_F25` 僅限連贏 QIN，權重檔 [slim3_modeb_params.json](file:///c:/Users/heidi/Desktop/HKJC/functions/slim3_modeb_params.json)，缺往績 `>=25%` 自動跳過）；前端支援一鍵切換並由 GitHub Raw 讀取底表（RTDB `/live/latest.json` 兜底）。
+- **RTDB 權限與賽後段速（已補齊）**：[database.rules.json](file:///c:/Users/heidi/Desktop/HKJC/database.rules.json) 已開放 `/live/latest`、`/live/status` 與 `/history` 公開唯讀；[sectional_parser.py](file:///c:/Users/heidi/Desktop/HKJC/scraper/parsers/sectional_parser.py) 與 [run.py](file:///c:/Users/heidi/Desktop/HKJC/scraper/run.py) 賽後自動補齊 `DisplaySectionalTime` 沿途走位與尾 400 米段速。
 - **待辦下一步**：觀察今晚 `2026-12-16` 跑馬地 T-5 分鐘 8 秒高頻輪詢與雙 AI 模式實戰表現。
 - **省配額與開發鐵律**：禁止全域掃描 `data/`、`reports/`；終端機輸出維持精簡摘要；介面統一使用香港繁體中文賽馬術語（見 `.agents/rules/hkjc-rules.md`）；嚴禁提交 `.tools/`、`.secrets/`、`functions/venv/`、`reports/`、`data/backtest*`。

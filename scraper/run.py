@@ -69,7 +69,11 @@ from scraper.parsers.racecard_parser import (
     fetch_racecard,
 )
 from scraper.parsers.results_parser import fetch_race_result
-from scraper.parsers.sectional_parser import parse_sectional_html
+from scraper.parsers.sectional_parser import (
+    fetch_race_sectionals,
+    lookup_std_last_400m,
+    parse_sectional_html,
+)
 from scraper.parsers.standard_time_parser import fetch_standard_times
 from scraper.parsers.vet_parser import (
     fetch_race_vet_records,
@@ -253,6 +257,88 @@ def _apply_race_result_to_horses(
         else:
             h["actual_result"] = None
     return True
+
+
+def apply_post_race_sectionals_to_race(
+    client: HKJCClient,
+    horses: list[dict[str, Any]],
+    race_no: int,
+    race_date_iso: str,
+    venue_code: str,
+    surface: str,
+    distance_m: int,
+    race_class: str,
+) -> int:
+    """抓取並回填單場賽後沿途走位（actual_result.running_position）與尾 400 米段速（running_sectional）。"""
+    try:
+        sec_map = fetch_race_sectionals(client, race_date_iso, int(race_no))
+    except Exception as exc:
+        logger.warning("第 %d 場分段時間抓取略過：%s", race_no, exc)
+        return 0
+    if not sec_map:
+        return 0
+
+    std_400 = lookup_std_last_400m(venue_code, surface, int(distance_m or 1200), race_class)
+    filled = 0
+    for h in horses:
+        if h.get("scratched"):
+            continue
+        sno = h.get("saddle_no")
+        hid = str(h.get("horse_id") or "")
+        brand = hid.split("_")[-1] if "_" in hid else ""
+        hname = str(h.get("horse_name") or "").strip()
+
+        sec_item = (
+            sec_map.get(f"saddle:{sno}")
+            or (sec_map.get(brand) if brand else None)
+            or (sec_map.get(hname) if hname else None)
+        )
+        if not sec_item:
+            continue
+
+        ar = h.get("actual_result")
+        if isinstance(ar, dict) and sec_item.get("running_position"):
+            ar["running_position"] = sec_item["running_position"]
+
+        rs = h.get("running_sectional")
+        if not isinstance(rs, dict):
+            rs = {}
+            h["running_sectional"] = rs
+
+        l400 = sec_item.get("last_400m_sec")
+        if l400 is not None:
+            rs["last_400m_sec"] = l400
+            rs["last_400m_rank"] = sec_item.get("last_400m_rank")
+            rs["last_200m_sec"] = sec_item.get("last_200m_sec")
+            rs["last_200m_rank"] = sec_item.get("last_200m_rank")
+            rs["section_splits"] = sec_item.get("section_splits") or []
+
+            diff_sec = round(float(l400) - float(std_400), 2)
+            splits = list(rs.get("recent_splits") or [])
+            if not any(
+                isinstance(s, dict) and s.get("date") == race_date_iso and int(s.get("race_no") or 0) == int(race_no)
+                for s in splits
+            ):
+                splits.insert(
+                    0,
+                    {
+                        "date": race_date_iso,
+                        "race_no": int(race_no),
+                        "last_400m_sec": l400,
+                        "last_400m_rank": sec_item.get("last_400m_rank"),
+                        "last_200m_sec": sec_item.get("last_200m_sec"),
+                        "std_last_400m": std_400,
+                        "diff_sec": diff_sec,
+                    },
+                )
+            rs["recent_splits"] = splits[:6]
+            diffs = [float(s["diff_sec"]) for s in rs["recent_splits"] if isinstance(s, dict) and isinstance(s.get("diff_sec"), (int, float))]
+            if diffs:
+                rs["avg_last_400m_diff_sec"] = round(sum(diffs) / len(diffs), 2)
+            filled += 1
+        elif sec_item.get("running_position"):
+            filled += 1
+    return filled
 
 
 def run_live_scrape(
@@ -574,6 +660,17 @@ def run_live_scrape(
                         "runners": {},
                         "dividends": {"win": [], "place": [], "quinella": [], "quinella_place": {}},
                     }
+                else:
+                    apply_post_race_sectionals_to_race(
+                        client,
+                        horses_out,
+                        rno,
+                        rd_date,
+                        rd_venue,
+                        race_meta.get("surface") or "",
+                        int(race_meta.get("distance_m") or 1200),
+                        race_meta.get("race_class") or "",
+                    )
 
             # 計算獨立「臨場落飛與多彩池（WIN/PLA + QIN/QPL）」模組（30% 動態權重）
             win_inv_sum = sum(
@@ -843,6 +940,16 @@ def run_odds_only_update(
                             "top3": race_result.get("top3") or [],
                             "dividends": race_result.get("dividends") or {"win": [], "place": [], "quinella": [], "quinella_place": {}},
                         }
+                        apply_post_race_sectionals_to_race(
+                            client,
+                            race.get("horses") or [],
+                            rno,
+                            rd_date,
+                            rd_venue,
+                            race.get("surface") or "",
+                            int(race.get("distance_m") or 1200),
+                            race.get("race_class") or "",
+                        )
                         logger.info("第 %d 場已更新為完賽並寫入賽果派彩。", rno)
 
             recalculate_race_ev(race)

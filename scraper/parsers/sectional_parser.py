@@ -89,15 +89,30 @@ def parse_sectional_html(html: str) -> dict[str, dict[str, Any]]:
 
         rank_raw = cells[0].get_text(" ", strip=True)
         finish_rank = int(rank_raw) if rank_raw.isdigit() else None
+        saddle_raw = cells[1].get_text(" ", strip=True)
+        saddle_no = int(saddle_raw) if saddle_raw.isdigit() else None
         horse_text = cells[2].get_text(" ", strip=True)
         brand_no = _extract_brand_no(horse_text)
         horse_name = _extract_clean_name(horse_text)
         if not horse_name:
             continue
 
-        # 欄位 3 到倒數第 2 欄為第 1 段至第 6 段；取最後一個非空分段中的 400m 與最後 200m 時間
+        # 欄位 3 到倒數第 2 欄為第 1 段至第 6 段；提取沿途走位、各段時間、最後 400m 與最後 200m 時間
+        running_positions: list[int] = []
+        section_splits: list[float] = []
         last_400m: Optional[float] = None
         last_200m: Optional[float] = None
+        for seg_cell in cells[3:-1]:
+            seg_txt = seg_cell.get_text(" ", strip=True)
+            if not seg_txt:
+                continue
+            pos_m = re.match(r"^\s*(\d{1,2})\b", seg_txt)
+            if pos_m:
+                running_positions.append(int(pos_m.group(1)))
+            nums = [float(x) for x in re.findall(r"\b(\d{1,2}\.\d{2})\b", seg_txt)]
+            if nums:
+                section_splits.append(nums[0])
+
         for seg_cell in reversed(cells[3:-1]):
             seg_txt = seg_cell.get_text(" ", strip=True)
             if not seg_txt:
@@ -112,14 +127,17 @@ def parse_sectional_html(html: str) -> dict[str, dict[str, Any]]:
                     last_200m = candidates_200[-1]
                 break
 
-        if last_400m is None:
+        if last_400m is None and not running_positions:
             continue
 
         parsed_entries.append(
             {
+                "saddle_no": saddle_no,
                 "brand_no": brand_no,
                 "horse_name": horse_name,
                 "finish_rank": finish_rank,
+                "running_position": "-".join(str(p) for p in running_positions) if running_positions else None,
+                "section_splits": section_splits,
                 "last_400m_sec": last_400m,
                 "last_200m_sec": last_200m,
             }
@@ -129,19 +147,21 @@ def parse_sectional_html(html: str) -> dict[str, dict[str, Any]]:
         return {}
 
     # 計算全場最後 400 米與最後 200 米締速排名（1 = 全場最快末段）
-    sorted_times = sorted(e["last_400m_sec"] for e in parsed_entries)
+    sorted_times = sorted(e["last_400m_sec"] for e in parsed_entries if e["last_400m_sec"] is not None)
     sorted_200 = sorted(e["last_200m_sec"] for e in parsed_entries if e["last_200m_sec"] is not None)
     field_size = len(parsed_entries)
     by_key: dict[str, dict[str, Any]] = {}
 
     for e in parsed_entries:
-        sec_rank = sorted_times.index(e["last_400m_sec"]) + 1
+        sec_rank = (sorted_times.index(e["last_400m_sec"]) + 1) if e["last_400m_sec"] is not None else None
         sec_200_rank = (
             (sorted_200.index(e["last_200m_sec"]) + 1)
             if e["last_200m_sec"] is not None
             else None
         )
         item = {
+            "running_position": e["running_position"],
+            "section_splits": e["section_splits"],
             "last_400m_sec": e["last_400m_sec"],
             "last_400m_rank": sec_rank,
             "last_200m_sec": e["last_200m_sec"],
@@ -149,6 +169,8 @@ def parse_sectional_html(html: str) -> dict[str, dict[str, Any]]:
             "field_size": field_size,
             "finish_rank": e["finish_rank"],
         }
+        if e["saddle_no"] is not None:
+            by_key[f"saddle:{e['saddle_no']}"] = item
         if e["brand_no"]:
             by_key[e["brand_no"]] = item
         by_key[e["horse_name"]] = item
