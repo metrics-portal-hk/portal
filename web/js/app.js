@@ -1061,6 +1061,7 @@ function toggleR0LayoutVisibility(isR0) {
   const singleRaceIds = [
     "raceHeaderCard",
     "kpiCollapseWrap",
+    "modeBPanel",
     "reviewSection",
     "raceTableCard",
     "compareSection",
@@ -1081,6 +1082,193 @@ function computeMissingFormPct(race) {
   if (active.length === 0) return 0;
   const miss = active.filter((h) => Array.isArray(h.recent_runs) && h.recent_runs.length === 0).length;
   return miss / active.length;
+}
+
+function getHorseNameMap(race) {
+  const map = new Map();
+  for (const h of race?.horses || []) {
+    const sno = Number(h?.saddle_no);
+    if (Number.isFinite(sno) && sno > 0) {
+      map.set(sno, String(h?.horse_name || "").trim());
+    }
+  }
+  return map;
+}
+
+function formatPairWithNames(race, pairArr, fallbackPairStr = "") {
+  const nameMap = getHorseNameMap(race);
+  if (Array.isArray(pairArr) && pairArr.length >= 2) {
+    return pairArr
+      .slice(0, 2)
+      .map((n) => {
+        const sno = Number(n);
+        const hname = nameMap.get(sno);
+        return hname && hname !== `#${sno}` ? `#${sno} ${hname}` : `#${sno}`;
+      })
+      .join(" × ");
+  }
+  return fallbackPairStr || "--";
+}
+
+function formatModeBPostTime(race) {
+  const raw = String(race?.post_time || race?.start_time || "").trim();
+  if (!raw) return "--";
+  const hm = raw.match(/(\d{1,2}:\d{2})/);
+  return hm ? hm[1] : raw;
+}
+
+function wrapR0WithDualCollapsibles(r0El) {
+  if (!r0El || !state.dataset) return;
+  const races = [...(state.dataset.races || [])].sort((a, b) => Number(a.race_no) - Number(b.race_no));
+  const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+
+  // 在原 Mode A 內容中，針對缺往績 >= 25% 場次補上警示標籤，並統計精選數
+  const qinBetRaces = new Set();
+  const modeARaceByNo = new Map(races.map((r) => [Number(r.race_no), r]));
+  r0El.querySelectorAll(".focus-qin-chip.qin-priority").forEach((chip) => {
+    const row = chip.closest("tr");
+    const m = (row?.textContent || "").match(/R(\d+)/i);
+    if (m) qinBetRaces.add(Number(m[1]));
+  });
+  const modeABetCount = getUnlockedBettableRaceNos().size;
+  const modeAQinCount = qinBetRaces.size;
+
+  r0El.querySelectorAll("tr").forEach((tr) => {
+    const m = (tr.querySelector("td")?.textContent || "").match(/\bR?(\d{1,2})\b/);
+    if (!m) return;
+    const r = modeARaceByNo.get(Number(m[1]));
+    if (!r) return;
+    const pct = computeMissingFormPct(r);
+    if ((r.missing_form_warning || pct >= 0.25) && !tr.querySelector(".tag-missing-form")) {
+      const td = tr.querySelector("td");
+      if (td) {
+        const tag = document.createElement("span");
+        tag.className = "tag tag-missing-form";
+        tag.style.marginLeft = "6px";
+        tag.style.fontSize = "10.5px";
+        tag.textContent = `⚠️ 缺往績 ${Math.round(pct * 100)}%`;
+        td.appendChild(tag);
+      }
+    }
+  });
+
+  // 摺疊區 1：將原 Mode A 節點搬移入 <details open>（保留所有既有事件監聽）
+  const detailsA = document.createElement("details");
+  detailsA.open = true;
+  detailsA.className = "r0-fold-card r0-fold-modea";
+  const summaryA = document.createElement("summary");
+  summaryA.className = "r0-fold-summary";
+  summaryA.innerHTML = `
+    <span class="r0-fold-title">模式 A：主力穩健（S0_Baseline）全場焦點</span>
+    <span class="r0-fold-stats num">建議出手 ${modeABetCount} 場 · 連贏/位置Q精選 ${modeAQinCount} 場</span>
+  `;
+  const bodyA = document.createElement("div");
+  bodyA.className = "r0-fold-body";
+  while (r0El.firstChild) {
+    bodyA.appendChild(r0El.firstChild);
+  }
+  detailsA.appendChild(summaryA);
+  detailsA.appendChild(bodyA);
+
+  // 摺疊區 2：模式 B 全場 R1–R9 逐場清單
+  let betCnt = 0;
+  let skipCnt = 0;
+  const rowsHtml = races
+    .map((r) => {
+      const rno = Number(r.race_no);
+      const locked = rno > maxAllowed;
+      const mb = r.mode_b || null;
+      const distTxt = r.distance_m ? `${r.distance_m}m` : "";
+      const metaParts = [r.race_class, r.surface, distTxt].filter(Boolean).join(" · ");
+      const pct = computeMissingFormPct(r);
+      const warnTag =
+        r.missing_form_warning || pct >= 0.25
+          ? ` <span class="tag tag-missing-form" style="font-size:10.5px;">⚠️ 缺往績 ${Math.round(pct * 100)}%</span>`
+          : "";
+
+      let resultHtml = `<span class="r0-modeb-pending">待雲端輪詢（距開跑前自動更新）</span>`;
+      if (mb && mb.status === "BET") {
+        betCnt += 1;
+        const pairTxt = formatPairWithNames(r, mb.pick, mb.pair);
+        const pmPct = typeof mb.p_model === "number" ? `${(mb.p_model * 100).toFixed(1)}%` : "--";
+        const pqPct = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
+        const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
+        resultHtml = `
+          <span class="r0-modeb-bet-pill num">推薦連贏：${pairTxt}</span>
+          <span class="r0-modeb-metrics num">
+            <span>P_model <strong>${pmPct}</strong></span>
+            <span>P_mkt ${pqPct}</span>
+            <span>EV <strong>${evTxt}</strong></span>
+          </span>
+        `;
+      } else if (mb && mb.status === "SKIP_MISSING_FORM") {
+        skipCnt += 1;
+        resultHtml = `<span class="r0-modeb-skip">跳過：缺往績 ≥25%</span>`;
+      } else if (mb && mb.status === "SKIP_NO_VALUE") {
+        skipCnt += 1;
+        resultHtml = `<span class="r0-modeb-skip">觀望：無達標中冷</span>`;
+      }
+
+      return `
+        <tr class="r0-modeb-row ${locked ? "is-locked" : ""}" data-jump-race="${rno}">
+          <td class="r0-modeb-race-no num">R${rno}${locked ? " 🔒" : ""}</td>
+          <td>
+            <div style="font-weight:600;color:#0f172a;">${r.race_name || `第 ${rno} 場`}${warnTag}</div>
+            <div class="r0-modeb-race-meta">${metaParts || "--"}</div>
+          </td>
+          <td class="num" style="white-space:nowrap;color:#334155;">${formatModeBPostTime(r)}</td>
+          <td>${resultHtml}</td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  const detailsB = document.createElement("details");
+  detailsB.open = true;
+  detailsB.className = "r0-fold-card r0-fold-modeb";
+  detailsB.innerHTML = `
+    <summary class="r0-fold-summary">
+      <span class="r0-fold-title">模式 B：中冷連贏（Slim3・ModeB_P06_EV110_F25）全場總覽</span>
+      <span class="r0-fold-stats num">推薦投注 ${betCnt} 場 · 跳過 ${skipCnt} 場 · 位置Q關閉</span>
+    </summary>
+    <div class="r0-fold-body">
+      <div class="r0-modeb-table-wrap">
+        <table class="r0-modeb-table">
+          <thead>
+            <tr>
+              <th>場次</th>
+              <th>賽事名稱・班次途程</th>
+              <th>開跑時間</th>
+              <th>模式 B 連贏推薦結果</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  detailsB.querySelectorAll("tr.r0-modeb-row[data-jump-race]").forEach((row) => {
+    row.addEventListener("click", () => {
+      const targetNo = Number(row.getAttribute("data-jump-race"));
+      if (!Number.isFinite(targetNo) || targetNo <= 0) return;
+      if (targetNo > maxAllowed) {
+        showBanner("權限僅開放頭兩場查看，請點擊右上角「切換／登入帳號」登入解鎖全部場次。", "info");
+        return;
+      }
+      state.currentRaceNo = targetNo;
+      state.goingOverride = null;
+      state.selectedSaddles.clear();
+      state.expandedSaddles.clear();
+      resetSectionDefaults();
+      showBanner("");
+      renderRaceTabs();
+      renderAllForCurrentRace();
+    });
+  });
+
+  r0El.appendChild(detailsA);
+  r0El.appendChild(detailsB);
 }
 
 function renderAiModeAndMissingForm(race) {
@@ -1119,15 +1307,23 @@ function renderAiModeAndMissingForm(race) {
       const warnTag = showWarn
         ? `<span class="tag tag-missing-form">⚠️ 外隊/新馬缺往績（${pctText}）</span>`
         : "";
+      const raceLabel = `第 ${race.race_no} 場${race.race_name ? ` - ${race.race_name}` : ""}`;
       let bodyHtml = `<div class="mode-b-skip-box">尚未收到本場模式 B 即時計算結果，等待雲端串流更新…</div>`;
       if (mb && mb.status === "BET") {
+        const pairTxt = formatPairWithNames(race, mb.pick, mb.pair);
         const pmPct = typeof mb.p_model === "number" ? `${(mb.p_model * 100).toFixed(1)}%` : "--";
         const pqPct = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
         const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
-        const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0 ? mb.top4.map((n) => `#${n}`).join(" / ") : "--";
+        const nameMap = getHorseNameMap(race);
+        const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0
+          ? mb.top4.map((n) => {
+              const nm = nameMap.get(Number(n));
+              return nm && nm !== `#${n}` ? `#${n} ${nm}` : `#${n}`;
+            }).join(" / ")
+          : "--";
         bodyHtml = `
           <div class="mode-b-bet-box">
-            <div class="mode-b-pair num">連贏推薦：${mb.pair || (Array.isArray(mb.pick) ? mb.pick.map((n) => `#${n}`).join(" × ") : "--")}</div>
+            <div class="mode-b-pair num">連贏推薦：${pairTxt}</div>
             <div class="mode-b-metrics num">
               <span><strong>模型勝率 P_model：</strong>${pmPct}</span>
               <span><strong>市場代理 P_mkt：</strong>${pqPct}</span>
@@ -1144,7 +1340,7 @@ function renderAiModeAndMissingForm(race) {
       }
       modeBEl.innerHTML = `
         <div class="mode-b-header">
-          <h3 class="mode-b-title">模式 B｜中冷連贏（Slim3・ModeB_P06_EV110_F25）</h3>
+          <h3 class="mode-b-title">${raceLabel}｜模式 B 中冷連贏（Slim3・ModeB_P06_EV110_F25）</h3>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             ${warnTag}
             <span class="mode-b-note">模式 B 專攻連贏，位置Q關閉</span>
@@ -1213,6 +1409,7 @@ function renderAllForCurrentRace() {
         });
       },
     });
+    wrapR0WithDualCollapsibles(r0El);
 
     renderOddsTimestamp(getCurrentRace());
     if (excelStealth) {
