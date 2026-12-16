@@ -8489,6 +8489,107 @@
         "leader_count": 2,
         "debut_count": 0,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.2728,
+            "is_pick": true,
+            "p_mkt": 0.0759,
+            "p_model": 0.0966,
+            "pair": [
+              2,
+              12
+            ],
+            "qin_odds": 13.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.2582,
+            "is_pick": false,
+            "p_mkt": 0.0467,
+            "p_model": 0.0587,
+            "pair": [
+              2,
+              5
+            ],
+            "qin_odds": 15.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.1687,
+            "is_pick": false,
+            "p_mkt": 0.0578,
+            "p_model": 0.0675,
+            "pair": [
+              2,
+              4
+            ],
+            "qin_odds": 15.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.1025,
+            "is_pick": false,
+            "p_mkt": 0.0414,
+            "p_model": 0.0456,
+            "pair": [
+              5,
+              12
+            ],
+            "qin_odds": 21.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.0242,
+            "is_pick": false,
+            "p_mkt": 0.0513,
+            "p_model": 0.0525,
+            "pair": [
+              4,
+              12
+            ],
+            "qin_odds": 17.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.0114,
+            "is_pick": false,
+            "p_mkt": 0.0315,
+            "p_model": 0.0319,
+            "pair": [
+              4,
+              5
+            ],
+            "qin_odds": 21.0,
+            "qualified": false
+          }
+        ],
+        "ev_ratio": 1.2728,
+        "p_mkt": 0.0759,
+        "p_model": 0.0966,
+        "pair": "#2 × #12",
+        "pick": [
+          2,
+          12
+        ],
+        "qin_odds": 13.0,
+        "reason": "達標中冷連贏",
+        "status": "BET",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          2,
+          12,
+          4,
+          5
+        ],
+        "settled": true,
+        "stake": 10,
+        "hit": false,
+        "payout": 0.0,
+        "net_pl": -10.0
       }
     },
     {
@@ -16794,6 +16895,98 @@
         "leader_count": 2,
         "debut_count": 0,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.4354,
+            "is_pick": false,
+            "p_mkt": 0.0417,
+            "p_model": 0.0599,
+            "pair": [
+              4,
+              7
+            ],
+            "qin_odds": 21.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.2993,
+            "is_pick": false,
+            "p_mkt": 0.0417,
+            "p_model": 0.0542,
+            "pair": [
+              1,
+              4
+            ],
+            "qin_odds": 18.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.2484,
+            "is_pick": false,
+            "p_mkt": 0.0337,
+            "p_model": 0.0421,
+            "pair": [
+              1,
+              7
+            ],
+            "qin_odds": 29.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.1769,
+            "is_pick": false,
+            "p_mkt": 0.037,
+            "p_model": 0.0435,
+            "pair": [
+              4,
+              9
+            ],
+            "qin_odds": 18.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.1306,
+            "is_pick": false,
+            "p_mkt": 0.0299,
+            "p_model": 0.0338,
+            "pair": [
+              7,
+              9
+            ],
+            "qin_odds": 32.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.0231,
+            "is_pick": false,
+            "p_mkt": 0.0299,
+            "p_model": 0.0306,
+            "pair": [
+              1,
+              9
+            ],
+            "qin_odds": 26.0,
+            "qualified": false
+          }
+        ],
+        "reason": "無達標中冷連贏（需 P≥6% 且 EV≥1.10）",
+        "status": "SKIP_NO_VALUE",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          4,
+          7,
+          1,
+          9
+        ],
+        "settled": true,
+        "stake": 0,
+        "hit": false,
+        "payout": 0.0,
+        "net_pl": 0.0
       }
     },
     {
@@ -24696,6 +24889,107 @@
         "leader_count": 2,
         "debut_count": 0,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.3121,
+            "is_pick": true,
+            "p_mkt": 0.1326,
+            "p_model": 0.174,
+            "pair": [
+              4,
+              8
+            ],
+            "qin_odds": 6.3,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.2336,
+            "is_pick": false,
+            "p_mkt": 0.0718,
+            "p_model": 0.0885,
+            "pair": [
+              4,
+              12
+            ],
+            "qin_odds": 10.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.2188,
+            "is_pick": false,
+            "p_mkt": 0.1124,
+            "p_model": 0.1369,
+            "pair": [
+              1,
+              4
+            ],
+            "qin_odds": 8.5,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 0.9812,
+            "is_pick": false,
+            "p_mkt": 0.0473,
+            "p_model": 0.0464,
+            "pair": [
+              8,
+              12
+            ],
+            "qin_odds": 17.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.9704,
+            "is_pick": false,
+            "p_mkt": 0.0742,
+            "p_model": 0.072,
+            "pair": [
+              1,
+              8
+            ],
+            "qin_odds": 10.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.9098,
+            "is_pick": false,
+            "p_mkt": 0.04,
+            "p_model": 0.0364,
+            "pair": [
+              1,
+              12
+            ],
+            "qin_odds": 23.0,
+            "qualified": false
+          }
+        ],
+        "ev_ratio": 1.3121,
+        "p_mkt": 0.1326,
+        "p_model": 0.174,
+        "pair": "#4 × #8",
+        "pick": [
+          4,
+          8
+        ],
+        "qin_odds": 6.3,
+        "reason": "達標中冷連贏",
+        "status": "BET",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          4,
+          8,
+          1,
+          12
+        ],
+        "settled": true,
+        "stake": 10,
+        "hit": true,
+        "payout": 63.5,
+        "net_pl": 53.5
       }
     },
     {
@@ -33001,6 +33295,98 @@
         "leader_count": 1,
         "debut_count": 0,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.1314,
+            "is_pick": false,
+            "p_mkt": 0.0403,
+            "p_model": 0.0456,
+            "pair": [
+              4,
+              12
+            ],
+            "qin_odds": 24.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.0655,
+            "is_pick": false,
+            "p_mkt": 0.0431,
+            "p_model": 0.0459,
+            "pair": [
+              4,
+              9
+            ],
+            "qin_odds": 27.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.0549,
+            "is_pick": false,
+            "p_mkt": 0.0249,
+            "p_model": 0.0262,
+            "pair": [
+              9,
+              12
+            ],
+            "qin_odds": 29.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.0067,
+            "is_pick": false,
+            "p_mkt": 0.0494,
+            "p_model": 0.0497,
+            "pair": [
+              4,
+              10
+            ],
+            "qin_odds": 21.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.9965,
+            "is_pick": false,
+            "p_mkt": 0.0285,
+            "p_model": 0.0284,
+            "pair": [
+              10,
+              12
+            ],
+            "qin_odds": 30.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.9384,
+            "is_pick": false,
+            "p_mkt": 0.0305,
+            "p_model": 0.0286,
+            "pair": [
+              9,
+              10
+            ],
+            "qin_odds": 28.0,
+            "qualified": false
+          }
+        ],
+        "reason": "無達標中冷連贏（需 P≥6% 且 EV≥1.10）",
+        "status": "SKIP_NO_VALUE",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          4,
+          10,
+          9,
+          12
+        ],
+        "settled": true,
+        "stake": 0,
+        "hit": false,
+        "payout": 0.0,
+        "net_pl": 0.0
       }
     },
     {
@@ -40936,6 +41322,107 @@
         "leader_count": 0,
         "debut_count": 1,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0833,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.1834,
+            "is_pick": true,
+            "p_mkt": 0.0963,
+            "p_model": 0.114,
+            "pair": [
+              2,
+              7
+            ],
+            "qin_odds": 9.2,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.1391,
+            "is_pick": false,
+            "p_mkt": 0.0624,
+            "p_model": 0.0711,
+            "pair": [
+              6,
+              7
+            ],
+            "qin_odds": 13.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.1044,
+            "is_pick": false,
+            "p_mkt": 0.0732,
+            "p_model": 0.0809,
+            "pair": [
+              7,
+              12
+            ],
+            "qin_odds": 13.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 0.9375,
+            "is_pick": false,
+            "p_mkt": 0.0268,
+            "p_model": 0.0252,
+            "pair": [
+              2,
+              6
+            ],
+            "qin_odds": 28.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.909,
+            "is_pick": false,
+            "p_mkt": 0.0315,
+            "p_model": 0.0286,
+            "pair": [
+              2,
+              12
+            ],
+            "qin_odds": 25.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.8739,
+            "is_pick": false,
+            "p_mkt": 0.0204,
+            "p_model": 0.0178,
+            "pair": [
+              6,
+              12
+            ],
+            "qin_odds": 31.0,
+            "qualified": false
+          }
+        ],
+        "ev_ratio": 1.1834,
+        "p_mkt": 0.0963,
+        "p_model": 0.114,
+        "pair": "#2 × #7",
+        "pick": [
+          2,
+          7
+        ],
+        "qin_odds": 9.2,
+        "reason": "達標中冷連贏",
+        "status": "BET",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          7,
+          2,
+          12,
+          6
+        ],
+        "settled": true,
+        "stake": 10,
+        "hit": false,
+        "payout": 0.0,
+        "net_pl": -10.0
       }
     },
     {
@@ -49236,6 +49723,107 @@
         "leader_count": 2,
         "debut_count": 0,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.4069,
+            "is_pick": true,
+            "p_mkt": 0.0596,
+            "p_model": 0.0839,
+            "pair": [
+              1,
+              10
+            ],
+            "qin_odds": 13.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.199,
+            "is_pick": false,
+            "p_mkt": 0.1113,
+            "p_model": 0.1334,
+            "pair": [
+              6,
+              10
+            ],
+            "qin_odds": 8.1,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.1448,
+            "is_pick": false,
+            "p_mkt": 0.0353,
+            "p_model": 0.0404,
+            "pair": [
+              1,
+              6
+            ],
+            "qin_odds": 21.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.072,
+            "is_pick": false,
+            "p_mkt": 0.0725,
+            "p_model": 0.0778,
+            "pair": [
+              9,
+              10
+            ],
+            "qin_odds": 11.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.022,
+            "is_pick": false,
+            "p_mkt": 0.0229,
+            "p_model": 0.0234,
+            "pair": [
+              1,
+              9
+            ],
+            "qin_odds": 29.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.8714,
+            "is_pick": false,
+            "p_mkt": 0.043,
+            "p_model": 0.0375,
+            "pair": [
+              6,
+              9
+            ],
+            "qin_odds": 20.0,
+            "qualified": false
+          }
+        ],
+        "ev_ratio": 1.4069,
+        "p_mkt": 0.0596,
+        "p_model": 0.0839,
+        "pair": "#1 × #10",
+        "pick": [
+          1,
+          10
+        ],
+        "qin_odds": 13.0,
+        "reason": "達標中冷連贏",
+        "status": "BET",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          10,
+          6,
+          1,
+          9
+        ],
+        "settled": true,
+        "stake": 10,
+        "hit": false,
+        "payout": 0.0,
+        "net_pl": -10.0
       }
     },
     {
@@ -57188,6 +57776,107 @@
         "leader_count": 0,
         "debut_count": 0,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.3301,
+            "is_pick": true,
+            "p_mkt": 0.1514,
+            "p_model": 0.2014,
+            "pair": [
+              1,
+              11
+            ],
+            "qin_odds": 5.5,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.1289,
+            "is_pick": false,
+            "p_mkt": 0.0776,
+            "p_model": 0.0876,
+            "pair": [
+              1,
+              10
+            ],
+            "qin_odds": 11.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.0941,
+            "is_pick": false,
+            "p_mkt": 0.0944,
+            "p_model": 0.1033,
+            "pair": [
+              1,
+              7
+            ],
+            "qin_odds": 9.7,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.052,
+            "is_pick": false,
+            "p_mkt": 0.0369,
+            "p_model": 0.0389,
+            "pair": [
+              10,
+              11
+            ],
+            "qin_odds": 19.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.0196,
+            "is_pick": false,
+            "p_mkt": 0.045,
+            "p_model": 0.0459,
+            "pair": [
+              7,
+              11
+            ],
+            "qin_odds": 17.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.8616,
+            "is_pick": false,
+            "p_mkt": 0.0229,
+            "p_model": 0.0197,
+            "pair": [
+              7,
+              10
+            ],
+            "qin_odds": 31.0,
+            "qualified": false
+          }
+        ],
+        "ev_ratio": 1.3301,
+        "p_mkt": 0.1514,
+        "p_model": 0.2014,
+        "pair": "#1 × #11",
+        "pick": [
+          1,
+          11
+        ],
+        "qin_odds": 5.5,
+        "reason": "達標中冷連贏",
+        "status": "BET",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          1,
+          11,
+          7,
+          10
+        ],
+        "settled": true,
+        "stake": 10,
+        "hit": false,
+        "payout": 0.0,
+        "net_pl": -10.0
       }
     },
     {
@@ -64800,6 +65489,107 @@
         "leader_count": 3,
         "debut_count": 1,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0833,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.3336,
+            "is_pick": true,
+            "p_mkt": 0.0739,
+            "p_model": 0.0985,
+            "pair": [
+              2,
+              8
+            ],
+            "qin_odds": 11.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.2113,
+            "is_pick": false,
+            "p_mkt": 0.0972,
+            "p_model": 0.1178,
+            "pair": [
+              2,
+              6
+            ],
+            "qin_odds": 10.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.0977,
+            "is_pick": false,
+            "p_mkt": 0.0813,
+            "p_model": 0.0892,
+            "pair": [
+              2,
+              10
+            ],
+            "qin_odds": 10.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.8503,
+            "is_pick": false,
+            "p_mkt": 0.0228,
+            "p_model": 0.0194,
+            "pair": [
+              6,
+              8
+            ],
+            "qin_odds": 35.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.7696,
+            "is_pick": false,
+            "p_mkt": 0.0191,
+            "p_model": 0.0147,
+            "pair": [
+              8,
+              10
+            ],
+            "qin_odds": 32.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.6989,
+            "is_pick": false,
+            "p_mkt": 0.0251,
+            "p_model": 0.0176,
+            "pair": [
+              6,
+              10
+            ],
+            "qin_odds": 28.0,
+            "qualified": false
+          }
+        ],
+        "ev_ratio": 1.3336,
+        "p_mkt": 0.0739,
+        "p_model": 0.0985,
+        "pair": "#2 × #8",
+        "pick": [
+          2,
+          8
+        ],
+        "qin_odds": 11.0,
+        "reason": "達標中冷連贏",
+        "status": "BET",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          2,
+          6,
+          8,
+          10
+        ],
+        "settled": true,
+        "stake": 10,
+        "hit": false,
+        "payout": 0.0,
+        "net_pl": -10.0
       }
     },
     {
@@ -72782,7 +73572,123 @@
         "leader_count": 2,
         "debut_count": 0,
         "field_size": 12
+      },
+      "race_missing_form_pct": 0.0,
+      "missing_form_warning": false,
+      "mode_b": {
+        "combos": [
+          {
+            "ev_ratio": 1.3478,
+            "is_pick": true,
+            "p_mkt": 0.0876,
+            "p_model": 0.118,
+            "pair": [
+              2,
+              8
+            ],
+            "qin_odds": 10.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.2613,
+            "is_pick": false,
+            "p_mkt": 0.0915,
+            "p_model": 0.1154,
+            "pair": [
+              7,
+              8
+            ],
+            "qin_odds": 9.9,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.1995,
+            "is_pick": false,
+            "p_mkt": 0.0697,
+            "p_model": 0.0836,
+            "pair": [
+              3,
+              8
+            ],
+            "qin_odds": 12.0,
+            "qualified": true
+          },
+          {
+            "ev_ratio": 1.0717,
+            "is_pick": false,
+            "p_mkt": 0.0639,
+            "p_model": 0.0685,
+            "pair": [
+              2,
+              7
+            ],
+            "qin_odds": 14.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 1.0184,
+            "is_pick": false,
+            "p_mkt": 0.0486,
+            "p_model": 0.0495,
+            "pair": [
+              2,
+              3
+            ],
+            "qin_odds": 18.0,
+            "qualified": false
+          },
+          {
+            "ev_ratio": 0.9527,
+            "is_pick": false,
+            "p_mkt": 0.0508,
+            "p_model": 0.0484,
+            "pair": [
+              3,
+              7
+            ],
+            "qin_odds": 17.0,
+            "qualified": false
+          }
+        ],
+        "ev_ratio": 1.3478,
+        "p_mkt": 0.0876,
+        "p_model": 0.118,
+        "pair": "#2 × #8",
+        "pick": [
+          2,
+          8
+        ],
+        "qin_odds": 10.0,
+        "reason": "達標中冷連贏",
+        "status": "BET",
+        "strategy": "ModeB_P06_EV110_F25",
+        "top4": [
+          8,
+          2,
+          7,
+          3
+        ],
+        "settled": true,
+        "stake": 10,
+        "hit": true,
+        "payout": 103.5,
+        "net_pl": 93.5
       }
     }
-  ]
+  ],
+  "mode_b_daily_summary": {
+    "date": "2026-12-16",
+    "venue": "HV",
+    "total_races": 9,
+    "bet_races": 7,
+    "skip_missing_form": 0,
+    "skip_no_value": 2,
+    "settled_bets": 7,
+    "hits": 2,
+    "hit_rate": 28.57,
+    "total_stake": 70.0,
+    "total_payout": 167.0,
+    "net_pl": 97.0,
+    "roi_pct": 138.57
+  }
 }
