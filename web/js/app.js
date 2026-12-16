@@ -1170,22 +1170,35 @@ function _isExoticRefCard(el) {
 }
 
 function _stripSingleHorseCardStakes(card) {
-  // 1) 標題：模型首選（<6x 投） -> 模型首選（<6x）
-  card.querySelectorAll("h3, h4, .card-title, .strategy-title, .review-card-title, strong, span, div").forEach((el) => {
+  // 1) 標題：模型首選（<6x 投） -> 模型首選（<6x），並移除 Top-1 純位$40 / $30 等標題字樣
+  card.querySelectorAll("h3, h4, .card-title, .strategy-title, .review-card-title, .strategy-head, strong, span, div").forEach((el) => {
     if (el.children.length > 0) return;
-    const t = el.textContent || "";
-    if (/模型首選\s*[（(]\s*<6x\s*投\s*[)）]/.test(t)) {
-      el.textContent = t.replace(/模型首選\s*[（(]\s*<6x\s*投\s*[)）]/g, "模型首選（<6x）");
-    }
+    let t = el.textContent || "";
+    const orig = t;
+    t = t.replace(/模型首選\s*[（(]\s*<6x\s*投\s*[)）]/g, "模型首選（<6x）");
+    t = t.replace(/[（(]\s*Top-1\s*[・·]?\s*純位置?\$?\d+P?\s*[)）]/g, "");
+    t = t.replace(/Top-1\s*[・·]?\s*純位置?\$?\d+P?/g, "");
+    t = t.replace(/本場觀望\s*[（(]\s*\$0\s*[)）]/g, "焦點馬訊號：無");
+    t = t.replace(/觀望\s*\$0/g, "焦點馬訊號：無");
+    if (t !== orig) el.textContent = t.trim();
   });
 
   // 2) 判斷本單馬卡是否達標
   const rawCardText = card.textContent || "";
   const isHit =
-    /(?:建議注碼[：:]\s*\$(?:[1-9]\d*))|(?:(?:獨贏|位置)\s*\$(?:[1-9]\d*))|(?:(?:精選|建議)出手)/.test(rawCardText) &&
-    !/無符合|暫無|未達標|無達標/.test(rawCardText);
+    /(?:建議注碼[：:]\s*\$(?:[1-9]\d*))|(?:投入\s*\$(?:[1-9]\d*))|(?:(?:獨贏|位置)\s*\$(?:[1-9]\d*))|(?:(?:精選|建議)出手)/.test(rawCardText) &&
+    !/無符合|暫無|未達標|無達標|本場觀望|焦點馬訊號：無/.test(rawCardText);
 
-  // 3) 清除所有金額與投注字樣（含括號內 (獨贏 $10 / 位置 $30) 等）
+  // 3) 清除賽後底部「投入 $X ... · 總派彩 $X · 淨盈虧 $X（ROI ...）」整列金額統計
+  card.querySelectorAll(".strategy-metrics, .review-metrics, div, p").forEach((el) => {
+    if (el.children.length > 0 && !el.classList.contains("strategy-metrics")) return;
+    const t = el.textContent || "";
+    if (/投入\s*\$\d+/.test(t) && (/派彩/.test(t) || /淨盈虧/.test(t) || /ROI/.test(t))) {
+      el.textContent = isHit ? "焦點馬訊號：達標（僅作配腳／馬膽參考）" : "焦點馬訊號：無";
+    }
+  });
+
+  // 4) 清除其餘文字節點中的金額與投注字樣（含括號內 (獨贏 $10 / 位置 $30) 等）
   const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
   const nodes = [];
   let n = walker.nextNode();
@@ -1196,8 +1209,8 @@ function _stripSingleHorseCardStakes(card) {
   for (const tn of nodes) {
     let t = tn.nodeValue || "";
     if (!t.trim()) continue;
-    // 移除所有括號內金額明細
     t = t.replace(/[（(]\s*(?:獨贏|位置|W|P)[^)）]*\$\d+[^)）]*[)）]/g, "");
+    t = t.replace(/[（(]\s*Top-1\s*[・·]?\s*純位置?\$?\d+P?\s*[)）]/g, "");
     t = t.replace(/[・·]?\s*\$10W\s*\+\s*\$30P/g, "");
     t = t.replace(/[・·]?\s*純位置?\s*\$?\d+P?/g, "");
     t = t.replace(/[・·]?\s*\$40W(?:\s*轉?純獨贏)?/g, "");
@@ -1206,6 +1219,7 @@ function _stripSingleHorseCardStakes(card) {
       const amt = m ? Number(m[1]) : 0;
       t = t.replace(/建議注碼[：:]\s*\$\d+\s*[WP]?/g, amt > 0 ? "焦點馬訊號：達標（僅作配腳／馬膽參考）" : "焦點馬訊號：無");
     }
+    t = t.replace(/本場觀望\s*[（(]\s*\$0\s*[)）]/g, "焦點馬訊號：無");
     t = t.replace(/(?:精選|建議)出手(?:\s*\$\d+\s*[WP]?)?/g, "焦點馬訊號：達標（僅作配腳／馬膽參考）");
     t = t.replace(/觀望\s*\$0/g, "焦點馬訊號：無");
     t = t.replace(/[（(]\s*[)）]/g, "").replace(/[ \t]{2,}/g, " ");
@@ -1292,7 +1306,25 @@ function stripSingleHorseStakeLabels(rootEl, { isOverview = false } = {}) {
     if (m && Number(m[1]) > 0) exoticBetCnt += 1;
   }
 
-  // 3) 修正摺疊列右側統計文案：「本場擬投 X / 5 項策略」 -> 「焦點馬訊號 X / 3 · 複式擬投 Y / 2」
+  // 3) 清理「本日已完賽累計覆盤」上方 3 列單馬統計（不動連贏 / 位置Q 列）
+  rootEl.querySelectorAll(".day-summary-bar > div, .day-summary-bar > p").forEach((row) => {
+    const t = row.textContent || "";
+    if (t.includes("連贏") || t.includes("位置Q")) return;
+    if (t.includes("模型首選") || t.includes("正值博") || t.includes("半冷")) {
+      let cleaned = t
+        .replace(/[（(]\s*Top-1\s*[・·]?\s*純位置?\$?\d+P?\s*[)）]/g, "")
+        .replace(/\s*純位置?\s*\$?\d+P?/g, "")
+        .replace(/\s*[・·|｜]\s*(?:總?投入|總?派彩|淨盈虧|ROI)[^|｜\n]*/g, "")
+        .replace(/\s*投入\s*\$[\d,.]+[^（(\n]*(?:[（(][^）)]*[）)])?/g, "")
+        .replace(/出手\s*(\d+\s*\/\s*\d+\s*場)/g, "焦點訊號 $1")
+        .replace(/[（(]\s*[)）]/g, "")
+        .replace(/[ \t]{2,}/g, " ")
+        .trim();
+      row.textContent = cleaned;
+    }
+  });
+
+  // 4) 修正摺疊列右側統計文案：「本場擬投 X / 5 項策略」 -> 「焦點馬訊號 X / 3 · 複式擬投 Y / 2」
   const summaryWalker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
   let sn = summaryWalker.nextNode();
   while (sn) {
@@ -1622,6 +1654,138 @@ function wrapR0WithDualCollapsibles(r0El) {
   r0El.appendChild(detailsB);
 }
 
+function _evaluateModeAQinRace(race) {
+  const horses = (race?.horses || []).filter((h) => !h.scratched);
+  const valid = horses.filter((h) => typeof h.win_odds === "number" && h.win_odds > 1.0);
+  if (valid.length < 2) return { bettable: false, hit: false, stake: 0, payout: 0 };
+
+  const minOdd = Math.min(...valid.map((h) => Number(h.win_odds)));
+  const invSum = valid.reduce((acc, h) => acc + 1.0 / Number(h.win_odds), 0);
+  const scored = valid
+    .map((h) => {
+      const qi = (1.0 / Number(h.win_odds)) / invSum;
+      const sc = 1.075 * Math.log(qi) + 0.03 * Number(h.ortho_score || 0);
+      return { sno: Number(h.saddle_no), odd: Number(h.win_odds), sc };
+    })
+    .sort((a, b) => (b.sc - a.sc) || (a.odd - b.odd) || (a.sno - b.sno));
+
+  const pair = [scored[0].sno, scored[1].sno].sort((a, b) => a - b);
+  const cls = String(race?.race_class || "");
+  const n = horses.length;
+  const chaosSkip = minOdd > 4.5;
+  const class12 = new Set(["第一班", "第二班", "一級賽", "二級賽", "三級賽", "表列賽", "新馬賽"]);
+  const qinCore = class12.has(cls) || cls === "第五班" || (n >= 7 && n <= 10);
+  if (chaosSkip || !qinCore) return { bettable: false, hit: false, stake: 0, payout: 0 };
+
+  const top3 = race?.actual_result?.top3 || [];
+  if (top3.length < 2) return { bettable: true, hit: false, stake: 10, payout: 0 };
+  const top2Set = new Set(top3.slice(0, 2).map((x) => Number(x.saddle_no)));
+  const hit = top2Set.size === 2 && top2Set.has(pair[0]) && top2Set.has(pair[1]);
+
+  let payout = 0;
+  if (hit) {
+    const qinDiv = race?.actual_result?.dividends?.quinella;
+    if (qinDiv && typeof qinDiv.payout_per_10 === "number") {
+      payout = Number(qinDiv.payout_per_10);
+    } else if (Array.isArray(qinDiv)) {
+      const m = qinDiv.find((x) => {
+        const ps = String(x.combination || "").replace(",", "-").split("-").map((s) => Number(s.trim())).filter(Boolean);
+        return ps.length === 2 && ps.includes(pair[0]) && ps.includes(pair[1]);
+      });
+      if (m && typeof m.payout_per_10 === "number") payout = Number(m.payout_per_10);
+    }
+  }
+  return { bettable: true, hit, stake: 10, payout };
+}
+
+function buildModeBCumulativeReviewHtml(dataset) {
+  const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+  const finishedRaces = (dataset?.races || []).filter(
+    (r) => Number(r.race_no) <= maxAllowed && (r.is_finished || isValidRaceResult(r))
+  );
+  if (finishedRaces.length === 0) return "";
+
+  const totalFin = finishedRaces.length;
+  let bBets = 0;
+  let bHits = 0;
+  let bSkips = 0;
+  let bStake = 0;
+  let bPay = 0;
+
+  let abBets = 0;
+  let abHits = 0;
+  let abStake = 0;
+  let abPay = 0;
+
+  for (const r of finishedRaces) {
+    const mb = r.mode_b || null;
+    if (mb && mb.status === "BET") {
+      bBets += 1;
+      const stk = Number(mb.stake || 10);
+      const pay = Number(mb.payout || 0);
+      bStake += stk;
+      bPay += pay;
+      if (mb.hit) bHits += 1;
+    } else if (mb) {
+      bSkips += 1;
+    }
+
+    // 雙 AI 連贏聯動（A 優先・無 A 補 B）
+    const aRes = _evaluateModeAQinRace(r);
+    if (aRes.bettable) {
+      abBets += 1;
+      abStake += aRes.stake;
+      abPay += aRes.payout;
+      if (aRes.hit) abHits += 1;
+    } else if (mb && mb.status === "BET") {
+      abBets += 1;
+      abStake += Number(mb.stake || 10);
+      abPay += Number(mb.payout || 0);
+      if (mb.hit) abHits += 1;
+    }
+  }
+
+  // 若單場缺結算欄位，回退讀取頂層 mode_b_daily_summary
+  const ds = dataset?.mode_b_daily_summary;
+  if (bBets === 0 && ds && Number(ds.settled_bets) > 0) {
+    bBets = Number(ds.settled_bets);
+    bHits = Number(ds.hits || 0);
+    bSkips = Number(ds.skip_missing_form || 0) + Number(ds.skip_no_value || 0);
+    bStake = Number(ds.total_stake || 0);
+    bPay = Number(ds.total_payout || 0);
+  }
+
+  const fmtRow = (label, bets, hits, skipTxt, stake, pay) => {
+    const wr = bets > 0 ? ((hits / bets) * 100).toFixed(1) : "0.0";
+    const net = pay - stake;
+    const roi = stake > 0 ? ((net / stake) * 100).toFixed(1) : "0.0";
+    const netSign = net >= 0 ? "+" : "-";
+    const roiSign = Number(roi) >= 0 ? "+" : "";
+    const cls = net >= 0 ? "mb-pl-pos" : "mb-pl-neg";
+    return `
+      <div class="mb-cum-row num">
+        <span class="mb-cum-row-label">${label}</span>
+        <span>出手 ${bets}/${totalFin} 場（命中 ${hits} 場，命中率 ${wr}%${skipTxt}）</span>
+        <span>總投入 $${stake.toFixed(0)}</span>
+        <span>總派彩 $${pay.toFixed(1)}</span>
+        <span class="${cls}">淨盈虧 ${netSign}$${Math.abs(net).toFixed(1)}（ROI ${roiSign}${roi}%）</span>
+      </div>
+    `;
+  };
+
+  return `
+    <div class="mb-cum-review-card">
+      <div class="mb-cum-review-head">
+        <span class="mb-cum-review-title">本日已完賽累計覆盤（第 1–${totalFin} 場）</span>
+      </div>
+      <div class="day-summary-bar" style="margin-top:0;">
+        ${fmtRow("中冷連贏（Slim3）", bBets, bHits, ` · 跳過 ${bSkips} 場`, bStake, bPay)}
+        ${fmtRow("雙 AI 連贏聯動（A 優先・無 A 補 B）", abBets, abHits, "", abStake, abPay)}
+      </div>
+    </div>
+  `;
+}
+
 function renderAiModeAndMissingForm(race) {
   const switchEl = document.getElementById("aiModeSwitch");
   if (switchEl) {
@@ -1712,6 +1876,7 @@ function renderAiModeAndMissingForm(race) {
           </div>
         </div>
         ${bodyHtml}
+        ${buildModeBCumulativeReviewHtml(state.dataset)}
       `;
     }
   } else {

@@ -4034,3 +4034,56 @@ td.col-ev,
   color: #991b1b;
   border: 1px solid #fca5a5;
 }
+
+.mb-cum-review-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+}
+
+.mb-cum-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.mb-cum-review-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #003366;
+}
+
+.mb-cum-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  color: #334155;
+}
+
+.mb-cum-row-label {
+  font-weight: 700;
+  color: #0f172a;
+  background: #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.mb-pl-pos {
+  font-weight: 800;
+  color: #15803d;
+}
+
+.mb-pl-neg {
+  font-weight: 800;
+  color: #b91c1c;
+}
