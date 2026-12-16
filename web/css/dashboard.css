@@ -3990,3 +3990,47 @@ td.col-ev,
   border: 1px solid #cbd5e1;
   font-weight: 500;
 }
+
+/* 模式 B 每日總結條與賽後結算標籤 */
+.mb-daily-summary-bar {
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #003366;
+  font-size: 13px;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mb-daily-summary-bar strong {
+  color: #003366;
+}
+
+.mb-settle-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-left: 6px;
+}
+
+.mb-settle-pill.is-hit {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.mb-settle-pill.is-miss {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}

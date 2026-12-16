@@ -32,7 +32,8 @@ const STORAGE_KEYS = {
   aiMode: "hkjc_ai_mode_v1",
 };
 
-const RTDB_LIVE_LATEST_URL = "https://hkjc-horse-default-rtdb.asia-southeast1.firebasedatabase.app/live/latest.json";
+const RTDB_BASE_URL = "https://hkjc-horse-default-rtdb.asia-southeast1.firebasedatabase.app";
+const RTDB_LIVE_LATEST_URL = `${RTDB_BASE_URL}/live/latest.json`;
 const GITHUB_RAW_DATA_BASE = "https://raw.githubusercontent.com/metrics-portal-hk/portal/main/data/";
 const IS_FIREBASE_HOSTING = /(?:^|\.)(?:web\.app|firebaseapp\.com)$/i.test(window.location.hostname || "");
 const DATA_BASE_URL = IS_FIREBASE_HOSTING ? GITHUB_RAW_DATA_BASE : "../data/";
@@ -560,6 +561,24 @@ async function loadIndexAndDataset(targetFile = null, { preserveState = false } 
     state.dataset = await fetchJsonNoCache(fileToLoad);
     state.lastDataStamp = getDatasetStamp(state.dataset);
     loadedFromStatic = true;
+
+    // 若賽馬日內有場次缺少 mode_b，嘗試從 RTDB /history/{date}/mode_b 補齊
+    const dsDate = String(state.dataset?.raceday?.date || "").trim();
+    const needsModeB = (state.dataset?.races || []).some((r) => !r.mode_b);
+    if (dsDate && needsModeB) {
+      try {
+        const histMb = await fetchJsonNoCache(`${RTDB_BASE_URL}/history/${dsDate}/mode_b.json`);
+        const mbMap = _asRtdbMap(histMb);
+        for (const r of state.dataset.races || []) {
+          const rnoKey = String(r.race_no);
+          if (!r.mode_b && mbMap[rnoKey] && typeof mbMap[rnoKey] === "object") {
+            r.mode_b = mbMap[rnoKey];
+          }
+        }
+      } catch {
+        // 歷史快照無資料則安全略過
+      }
+    }
   } catch {
     // 靜態底表讀取失敗時，不顯示紅字錯誤，直接改由 RTDB /live/latest.json 獨立啟動
     try {
@@ -1386,6 +1405,58 @@ function buildModeBCombosTableHtml(race, mb) {
   `;
 }
 
+function buildModeBDailySummaryHtml(dataset) {
+  const races = dataset?.races || [];
+  let settledBets = 0;
+  let hits = 0;
+  let totalStake = 0;
+  let totalPayout = 0;
+
+  for (const r of races) {
+    const mb = r?.mode_b;
+    if (mb && mb.settled && mb.status === "BET") {
+      settledBets += 1;
+      totalStake += Number(mb.stake || 10);
+      totalPayout += Number(mb.payout || 0);
+      if (mb.hit) hits += 1;
+    }
+  }
+
+  const s = dataset?.mode_b_daily_summary;
+  if (settledBets === 0 && s && Number(s.settled_bets) > 0) {
+    settledBets = Number(s.settled_bets);
+    hits = Number(s.hits || 0);
+    totalStake = Number(s.total_stake || 0);
+    totalPayout = Number(s.total_payout || 0);
+  }
+  if (settledBets === 0) return "";
+
+  const winRate = ((hits / settledBets) * 100).toFixed(1);
+  const netPl = totalPayout - totalStake;
+  const roiPct = totalStake > 0 ? ((netPl / totalStake) * 100).toFixed(1) : "0.0";
+  const netSign = netPl >= 0 ? "+" : "-";
+  const roiSign = Number(roiPct) >= 0 ? "+" : "";
+  const plColor = netPl >= 0 ? "#15803d" : "#b91c1c";
+
+  return `
+    <div class="mb-daily-summary-bar num">
+      <span><strong>模式 B 每日總結：</strong>出手 ${settledBets} 場 · 命中 ${hits} 場（勝率 ${winRate}%）· 總投入 $${totalStake.toFixed(0)} · 總派彩 $${totalPayout.toFixed(1)}</span>
+      <span style="font-weight:800;color:${plColor};">淨盈虧 ${netSign}$${Math.abs(netPl).toFixed(1)}（當日 ROI ${roiSign}${roiPct}%）</span>
+    </div>
+  `;
+}
+
+function buildModeBSettlePillHtml(mb) {
+  if (!mb || !mb.settled || mb.status !== "BET") return "";
+  if (mb.hit) {
+    const pay = Number(mb.payout || 0).toFixed(1);
+    const net = Number(mb.net_pl || 0).toFixed(1);
+    return `<span class="mb-settle-pill is-hit num">✅ 命中（派 $${pay} · 淨 +$${net}）</span>`;
+  }
+  const stk = Number(mb.stake || 10).toFixed(0);
+  return `<span class="mb-settle-pill is-miss num">❌ 未中（-$${stk}）</span>`;
+}
+
 function wrapR0WithDualCollapsibles(r0El) {
   if (!r0El || !state.dataset) return;
   const races = [...(state.dataset.races || [])].sort((a, b) => Number(a.race_no) - Number(b.race_no));
@@ -1462,7 +1533,9 @@ function wrapR0WithDualCollapsibles(r0El) {
           ? ` <span class="tag tag-missing-form" style="font-size:10.5px;">⚠️ 缺往績 ${Math.round(pct * 100)}%</span>`
           : "";
 
-      let resultHtml = `<span class="r0-modeb-pending">待雲端輪詢（距開跑前自動更新）</span>`;
+      let resultHtml = r.is_finished
+        ? `<span class="r0-modeb-skip">已完賽（無快照）</span>`
+        : `<span class="r0-modeb-pending">待雲端輪詢（距開跑前自動更新）</span>`;
       if (mb && mb.status === "BET") {
         betCnt += 1;
         const pairTxt = formatPairWithNames(r, mb.pick, mb.pair);
@@ -1470,8 +1543,10 @@ function wrapR0WithDualCollapsibles(r0El) {
         const pmPct = typeof mb.p_model === "number" ? `${(mb.p_model * 100).toFixed(1)}%` : "--";
         const pqPct = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
         const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
+        const settleHtml = buildModeBSettlePillHtml(mb);
         resultHtml = `
           <span class="r0-modeb-bet-pill num">推薦連贏：${pairTxt}</span>
+          ${settleHtml}
           <span class="r0-modeb-metrics num">
             <span>連贏倍率 <strong>${qinTxt}</strong> · 模型勝率 <strong>${pmPct}</strong> · 市場代理 ${pqPct} · 值博倍數 <strong>${evTxt}</strong></span>
           </span>
@@ -1507,6 +1582,7 @@ function wrapR0WithDualCollapsibles(r0El) {
       <span class="r0-fold-stats num">推薦投注 ${betCnt} 場 · 跳過 ${skipCnt} 場 · 位置Q關閉</span>
     </summary>
     <div class="r0-fold-body">
+      ${buildModeBDailySummaryHtml(state.dataset)}
       <div class="r0-modeb-table-wrap">
         <table class="r0-modeb-table">
           <thead>
@@ -1583,13 +1659,17 @@ function renderAiModeAndMissingForm(race) {
         ? `<span class="tag tag-missing-form">⚠️ 外隊/新馬缺往績（${pctText}）</span>`
         : "";
       const raceLabel = `第 ${race.race_no} 場${race.race_name ? ` - ${race.race_name}` : ""}`;
-      let bodyHtml = `<div class="mode-b-skip-box">尚未收到本場模式 B 即時計算結果，等待雲端串流更新…</div>`;
+      const raceFin = Boolean(race?.is_finished || isValidRaceResult(race));
+      let bodyHtml = raceFin
+        ? `<div class="mode-b-skip-box">本場已完賽（無模式 B 記錄）</div>`
+        : `<div class="mode-b-skip-box">尚未收到本場模式 B 即時計算結果，等待雲端串流更新…</div>`;
       if (mb && mb.status === "BET") {
         const pairTxt = formatPairWithNamesAndOdds(race, mb.pick, mb.pair);
         const qinTxt = formatQinOddsText(mb.qin_odds);
         const pmPct = typeof mb.p_model === "number" ? `${(mb.p_model * 100).toFixed(1)}%` : "--";
         const pqPct = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
         const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
+        const settleHtml = buildModeBSettlePillHtml(mb);
         const infoMap = getHorseInfoMap(race);
         const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0
           ? mb.top4.map((n) => {
@@ -1600,7 +1680,7 @@ function renderAiModeAndMissingForm(race) {
           : "--";
         bodyHtml = `
           <div class="mode-b-bet-box">
-            <div class="mode-b-pair num">連贏推薦：${pairTxt}</div>
+            <div class="mode-b-pair num">連贏推薦：${pairTxt} ${settleHtml}</div>
             <div class="mode-b-metrics num">
               <span><strong>連贏倍率：</strong>${qinTxt}</span>
               <span><strong>模型勝率：</strong>${pmPct}</span>

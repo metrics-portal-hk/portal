@@ -995,12 +995,21 @@ def _poll_once_and_publish(
         rs = races_static.get(str(rno))
         if not rs:
             continue
+        prev_r = races_live.get(str(rno)) or {}
+        if prev_r.get("is_closed") and isinstance(prev_r.get("mode_b"), dict) and prev_r["mode_b"].get("status"):
+            closed_set.add(rno)
+            continue
         pool = _fetch_race_pm_pools(client, date_str, venue_code, rno)
         last_http_status = int(pool.get("http_status") or last_http_status)
         if not pool.get("ok"):
             continue
         live_obj = _recompute_race_live(rs, pool)
         races_live[str(rno)] = live_obj
+        if isinstance(live_obj.get("mode_b"), dict) and live_obj["mode_b"].get("status"):
+            try:
+                db.reference(f"/history/{date_str}/mode_b/{rno}").set(live_obj["mode_b"])
+            except Exception as exc:
+                logger.warning("寫入 /history/%s/mode_b/%d 略過：%s", date_str, rno, exc)
         if pool.get("is_closed"):
             closed_set.add(rno)
         if active_r is not None and rno == int(active_r["race_no"]):
@@ -1128,6 +1137,12 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
 
     ctx = _determine_active_race(static_data, closed_set, _now_hk())
     if ctx["all_finished"]:
+        for rno_k, r_val in prev_races_live.items():
+            if isinstance(r_val, dict) and isinstance(r_val.get("mode_b"), dict):
+                try:
+                    db.reference(f"/history/{today_str}/mode_b/{rno_k}").set(r_val["mode_b"])
+                except Exception:
+                    pass
         db.reference("/static/today/all_finished").set(True)
         db.reference("/live/status/all_finished").set(True)
         return

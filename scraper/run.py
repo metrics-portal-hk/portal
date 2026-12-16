@@ -59,6 +59,7 @@ from scraper.config import (
     SECTIONAL_TIME_URL,
 )
 from scraper.http_client import HKJCClient
+from scraper.mode_b_helper import enrich_and_settle_mode_b
 from scraper.parsers.horse_parser import fetch_horse_profile
 from scraper.parsers.incident_parser import fetch_race_last_incidents
 from scraper.parsers.odds_parser import fetch_race_wp_odds
@@ -200,6 +201,8 @@ def save_raceday_outputs(dataset: dict[str, Any]) -> Path:
             if int(race.get("race_no") or 0) in cleared_nos:
                 recalculate_race_ev(race)
         apply_linear_f_and_tags_to_raceday(dataset)
+
+    enrich_and_settle_mode_b(dataset)
 
     rd = dataset["raceday"]
     date_str = rd.get("date") or datetime.now().strftime("%Y-%m-%d")
