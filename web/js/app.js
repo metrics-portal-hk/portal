@@ -1692,10 +1692,10 @@ function _evaluateModeAQinRace(race) {
   const chaosSkip = minOdd > 4.5;
   const class12 = new Set(["第一班", "第二班", "一級賽", "二級賽", "三級賽", "表列賽", "新馬賽"]);
   const qinCore = class12.has(cls) || cls === "第五班" || (n >= 7 && n <= 10);
-  if (chaosSkip || !qinCore) return { bettable: false, hit: false, stake: 0, payout: 0 };
+  if (chaosSkip || !qinCore) return { bettable: false, pair, hit: false, stake: 0, payout: 0 };
 
   const top3 = race?.actual_result?.top3 || [];
-  if (top3.length < 2) return { bettable: true, hit: false, stake: 10, payout: 0 };
+  if (top3.length < 2) return { bettable: true, pair, hit: false, stake: 10, payout: 0 };
   const top2Set = new Set(top3.slice(0, 2).map((x) => Number(x.saddle_no)));
   const hit = top2Set.size === 2 && top2Set.has(pair[0]) && top2Set.has(pair[1]);
 
@@ -1712,7 +1712,7 @@ function _evaluateModeAQinRace(race) {
       if (m && typeof m.payout_per_10 === "number") payout = Number(m.payout_per_10);
     }
   }
-  return { bettable: true, hit, stake: 10, payout };
+  return { bettable: true, pair, hit, stake: 10, payout };
 }
 
 function buildModeBCumulativeReviewHtml(dataset) {
@@ -2233,11 +2233,147 @@ function renderAllForCurrentRace() {
     document.getElementById("kpiInlineSummary")
   );
   syncStaticCollapsibleUi(activeCount);
+function applyKpiAndBriefForAiMode(race, activeCount) {
+  const kpiGridEl = document.getElementById("kpiGrid");
+  const kpiSummaryEl = document.getElementById("kpiInlineSummary");
+  const briefEl = document.getElementById("raceQuickBrief");
+
+  if (state.aiMode !== "B") {
+    // 模式 A：順手移除卡 1 副標殘留的 ( Top-1 純位$40 ) 字樣
+    if (kpiGridEl) {
+      kpiGridEl.querySelectorAll(".kpi-sub").forEach((el) => {
+        const t = el.textContent || "";
+        if (/純位|Top-1/.test(t) && /\$\d+/.test(t)) {
+          el.textContent = t
+            .replace(/[（(]\s*(?:Top-1\s*[・·]?\s*)?純位置?\$\d+P?\s*[)）]/g, "")
+            .replace(/[・·]?\s*純位置?\$\d+P?/g, "")
+            .trim();
+        }
+      });
+    }
+    return;
+  }
+
+  const mb = race?.mode_b || null;
+  const combos = Array.isArray(mb?.combos) ? mb.combos : [];
+  const qualCnt = combos.filter((c) => c.qualified).length;
+  const missingPct = computeMissingFormPct(race);
+  const pctInt = Math.round(missingPct * 100);
+  const missingPass = missingPct < 0.25;
+
+  if (kpiSummaryEl) {
+    if (mb?.status === "BET") {
+      const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
+      kpiSummaryEl.textContent = `${activeCount} 匹 | 達標 ${qualCnt}/${combos.length || 6} 組 | 推薦：${mb.pair || "--"}（值博 ${evTxt}）`;
+    } else if (mb?.status === "SKIP_MISSING_FORM") {
+      kpiSummaryEl.textContent = `${activeCount} 匹 | 本場跳過：缺往績 ≥25%`;
+    } else if (mb?.status === "SKIP_NO_VALUE") {
+      kpiSummaryEl.textContent = `${activeCount} 匹 | 達標 ${qualCnt}/${combos.length || 6} 組 | 本場觀望：無達標中冷`;
+    } else {
+      kpiSummaryEl.textContent = `${activeCount} 匹 | 待雲端更新`;
+    }
+  }
+
+  if (kpiGridEl) {
+    const isBet = mb?.status === "BET";
+    const card3Val = isBet ? formatPairWithNamesAndOdds(race, mb.pick, mb.pair) : "本場觀望（無達標組合）";
+    const card3Sub = isBet
+      ? `連贏倍率 ${formatQinOddsText(mb.qin_odds)} · 專攻連贏，位置Q關閉`
+      : "專攻連贏，位置Q關閉";
+
+    let card4Title = "推薦組值博倍數";
+    let card4Val = "--";
+    let card4Sub = "模型勝率 -- · 市場代理 --（待雲端更新）";
+    if (isBet) {
+      card4Val = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
+      const pm = typeof mb.p_model === "number" ? `${(mb.p_model * 100).toFixed(1)}%` : "--";
+      const pq = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
+      card4Sub = `模型勝率 ${pm} · 市場代理 ${pq}`;
+    } else if (combos.length > 0) {
+      const topC = combos[0];
+      card4Title = "6 組最高值博倍數";
+      card4Val = typeof topC.ev_ratio === "number" ? `${topC.ev_ratio.toFixed(2)}x` : "--";
+      const pm = typeof topC.p_model === "number" ? `${(topC.p_model * 100).toFixed(1)}%` : "--";
+      const pq = typeof topC.p_mkt === "number" ? `${(topC.p_mkt * 100).toFixed(1)}%` : "--";
+      card4Sub = `模型勝率 ${pm} · 市場代理 ${pq}（未達門檻）`;
+    }
+
+    kpiGridEl.innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">參賽馬匹 / 缺往績比例</div>
+        <div class="kpi-value num">${activeCount} 匹 / ${pctInt}%</div>
+        <div class="kpi-sub">門檻：缺往績 &lt; 25%（${missingPass ? "通過" : "超標跳過"}）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">達標連贏 / 候選組合</div>
+        <div class="kpi-value num">${qualCnt} 組 / ${combos.length} 組</div>
+        <div class="kpi-sub">門檻：模型勝率 ≥ 6% · 值博倍數 ≥ 1.10x</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">模式 B 推薦連贏</div>
+        <div class="kpi-value num" style="${isBet ? "color:#15803d;" : ""}">${card3Val}</div>
+        <div class="kpi-sub">${card3Sub}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">${card4Title}</div>
+        <div class="kpi-value num">${card4Val}</div>
+        <div class="kpi-sub">${card4Sub}</div>
+      </div>
+    `;
+  }
+
+  if (briefEl) {
+    const leftCol = briefEl.children[0] ? briefEl.children[0].outerHTML : `<div class="quick-brief-item"><div class="quick-brief-label">形勢與移欄</div><div class="quick-brief-value">--</div></div>`;
+    const infoMap = getHorseInfoMap(race);
+    const top4Html = Array.isArray(mb?.top4) && mb.top4.length > 0
+      ? mb.top4
+          .map((n) => {
+            const sno = Number(n);
+            const info = infoMap.get(sno);
+            const nm = info?.name && info.name !== `#${sno}` ? `#${sno} ${info.name}` : `#${sno}`;
+            return info?.winOdd ? `${nm} (${info.winOdd.toFixed(1)}倍)` : nm;
+          })
+          .join(" · ")
+      : "待雲端更新";
+
+    const aRes = _evaluateModeAQinRace(race);
+    const aPairTxt = Array.isArray(aRes.pair) && aRes.pair.length === 2 ? `#${aRes.pair[0]} × #${aRes.pair[1]}` : "";
+    let linkageTxt = "模式 A 觀望，由模式 B 補位";
+    if (aRes.bettable) {
+      const bPick = Array.isArray(mb?.pick) ? [...mb.pick].sort((a, b) => a - b) : null;
+      const samePair =
+        mb?.status === "BET" &&
+        bPick &&
+        bPick.length === 2 &&
+        bPick[0] === aRes.pair[0] &&
+        bPick[1] === aRes.pair[1];
+      linkageTxt = samePair
+        ? "與模式 A 同組，實戰只買 1 注不加碼"
+        : `同場模式 A 優先（A 推 ${aPairTxt}）`;
+    }
+    const paceTxt = race?.pace_forecast?.projected_pace || "步速正常";
+    const missNote = missingPass ? "通過缺往績 <25% 門檻" : "缺往績 ≥25% 自動跳過";
+
+    briefEl.innerHTML = `
+      ${leftCol}
+      <div class="quick-brief-item">
+        <div class="quick-brief-label">前 4 名候選馬（Slim3）</div>
+        <div class="quick-brief-value num">${top4Html}</div>
+      </div>
+      <div class="quick-brief-item">
+        <div class="quick-brief-label">模式 B 決策與風控提示</div>
+        <div class="quick-brief-value">${missNote} · ${linkageTxt} · ${paceTxt}</div>
+      </div>
+    `;
+  }
+}
+
   renderQuickBrief(document.getElementById("raceQuickBrief"), {
     race,
     raceday: rd,
     evaluatedList: evaluated,
   });
+  applyKpiAndBriefForAiMode(race, activeCount);
 
   const lowProbCount = evaluated.filter((x) => !x.horse.scratched && (x.winProb ?? 0) < 0.05).length;
   const hideLowBtn = document.getElementById("hideLowProbBtn");
