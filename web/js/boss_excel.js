@@ -1,10 +1,10 @@
 /**
- * 獨立全螢幕可改寫模擬 Excel 扮工模式
- * - 完全獨立於業務資料與賽馬術語，僅儲存於 localStorage ("hkjc_boss_excel_v2")
- * - 支援 A–L × 1–35 網格編輯、簡易公式 (=SUM/AVERAGE/COUNT/+ - * /)、3 工作表、匯出 CSV、Alt+Q 切換
+ * Standalone Full-Screen Editable Simulated Excel Mode
+ * - Completely isolated from business data; persisted in localStorage ("hkjc_boss_excel_v3")
+ * - Supports A-L x 1-35 editable grid, formulas (=SUM/AVERAGE/COUNT/+ - * /), 3 sheets, CSV export, Alt+Q toggle
  */
 
-const STORAGE_KEY = "hkjc_boss_excel_v2";
+const STORAGE_KEY = "hkjc_boss_excel_v3";
 const COLS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"];
 const DEFAULT_ROWS = 35;
 
@@ -16,123 +16,136 @@ function createDefaultWorkbook() {
         label: "Progress_Summary",
         rowCount: DEFAULT_ROWS,
         cells: {
-          A1: { v: "2026 年度核心基建與系統交付進度表", b: true },
-          A2: { v: "部門：工程與營運規劃組", b: false },
-          D2: { v: "更新週期：雙週檢討", b: false },
-          A4: { v: "項目編號", b: true, a: "center" },
-          B4: { v: "工作項目", b: true },
-          C4: { v: "負責組別", b: true, a: "center" },
-          D4: { v: "預計工時", b: true, a: "right" },
-          E4: { v: "已完成工時", b: true, a: "right" },
-          F4: { v: "進度百分比", b: true, a: "right" },
-          G4: { v: "狀態", b: true, a: "center" },
-          A5: { v: "PRJ-101", a: "center" },
-          B5: { v: "雲端節點遷移與負載測試" },
-          C5: { v: "架構組", a: "center" },
-          D5: { v: "120", a: "right" },
-          E5: { v: "108", a: "right" },
-          F5: { v: "=E5/D5", a: "right" },
-          G5: { v: "進行中", a: "center" },
-          A6: { v: "PRJ-102", a: "center" },
-          B6: { v: "資料庫權限稽核與備份演練" },
-          C6: { v: "安全組", a: "center" },
-          D6: { v: "80", a: "right" },
-          E6: { v: "80", a: "right" },
-          F6: { v: "=E6/D6", a: "right" },
-          G6: { v: "已驗收", a: "center" },
-          A7: { v: "PRJ-103", a: "center" },
-          B7: { v: "前端響應式介面重構（第一期）" },
-          C7: { v: "體驗組", a: "center" },
-          D7: { v: "96", a: "right" },
-          E7: { v: "84", a: "right" },
-          F7: { v: "=E7/D7", a: "right" },
-          G7: { v: "進行中", a: "center" },
-          A8: { v: "PRJ-104", a: "center" },
-          B8: { v: "自動化排程監控與告警整合" },
-          C8: { v: "維運組", a: "center" },
-          D8: { v: "64", a: "right" },
-          E8: { v: "64", a: "right" },
-          F8: { v: "=E8/D8", a: "right" },
-          G8: { v: "已驗收", a: "center" },
-          A9: { v: "PRJ-105", a: "center" },
-          B9: { v: "季度報表匯出效能優化" },
-          C9: { v: "數據組", a: "center" },
-          D9: { v: "48", a: "right" },
-          E9: { v: "36", a: "right" },
-          F9: { v: "=E9/D9", a: "right" },
-          G9: { v: "測試中", a: "center" },
-          A10: { v: "PRJ-106", a: "center" },
-          B10: { v: "災難復原切換文件修訂" },
-          C10: { v: "維運組", a: "center" },
-          D10: { v: "40", a: "right" },
-          E10: { v: "32", a: "right" },
-          F10: { v: "=E10/D10", a: "right" },
-          G10: { v: "進行中", a: "center" },
-          B12: { v: "總計工時", b: true },
-          D12: { v: "=SUM(D5:D10)", b: true, a: "right" },
-          E12: { v: "=SUM(E5:E10)", b: true, a: "right" },
-          F12: { v: "=E12/D12", b: true, a: "right" },
-          B13: { v: "平均單項工時", b: true },
-          D13: { v: "=AVERAGE(D5:D10)", a: "right" },
-          E13: { v: "=AVERAGE(E5:E10)", a: "right" },
-          B14: { v: "納管項目數", b: true },
-          D14: { v: "=COUNT(D5:D10)", a: "right" },
+          A1: { v: "2026 Master Works & Coordination Progress Schedule", b: true },
+          A2: { v: "Division: Engineering & Site Coordination", b: false },
+          D2: { v: "Review Cycle: Bi-Weekly", b: false },
+          A4: { v: "Item", b: true, a: "center" },
+          B4: { v: "Work Package", b: true },
+          C4: { v: "Trade / Dept", b: true, a: "center" },
+          D4: { v: "Planned Start", b: true, a: "center" },
+          E4: { v: "Target Finish", b: true, a: "center" },
+          F4: { v: "Progress (%)", b: true, a: "right" },
+          G4: { v: "Status", b: true, a: "center" },
+          H4: { v: "Remarks", b: true },
+          A5: { v: "WP-01", a: "center" },
+          B5: { v: "Site Hoarding & Traffic Diversion Setup" },
+          C5: { v: "Civil / Logistics", a: "center" },
+          D5: { v: "2026-10-05", a: "center" },
+          E5: { v: "2026-11-15", a: "center" },
+          F5: { v: "100", a: "right" },
+          G5: { v: "Completed", a: "center" },
+          H5: { v: "Signed off by site inspector" },
+          A6: { v: "WP-02", a: "center" },
+          B6: { v: "Underground Utility Detection & Trial Pits" },
+          C6: { v: "Geotech / Survey", a: "center" },
+          D6: { v: "2026-10-18", a: "center" },
+          E6: { v: "2026-12-20", a: "center" },
+          F6: { v: "90", a: "right" },
+          G6: { v: "In Progress", a: "center" },
+          H6: { v: "2 pits pending utility clearance" },
+          A7: { v: "WP-03", a: "center" },
+          B7: { v: "Foundation Piling & Cap Concrete Pour" },
+          C7: { v: "Structural", a: "center" },
+          D7: { v: "2026-11-02", a: "center" },
+          E7: { v: "2027-01-30", a: "center" },
+          F7: { v: "72", a: "right" },
+          G7: { v: "In Progress", a: "center" },
+          H7: { v: "Cube test batch #14 passed" },
+          A8: { v: "WP-04", a: "center" },
+          B8: { v: "MEP Riser & Chiller Plant Shop Drawings" },
+          C8: { v: "MEP / BIM", a: "center" },
+          D8: { v: "2026-11-10", a: "center" },
+          E8: { v: "2026-12-28", a: "center" },
+          F8: { v: "85", a: "right" },
+          G8: { v: "Under Review", a: "center" },
+          H8: { v: "Awaiting consultant Rev.C comment" },
+          A9: { v: "WP-05", a: "center" },
+          B9: { v: "Fire Services & LV Switchboard Submission" },
+          C9: { v: "E&M", a: "center" },
+          D9: { v: "2026-11-24", a: "center" },
+          E9: { v: "2027-02-12", a: "center" },
+          F9: { v: "55", a: "right" },
+          G9: { v: "In Progress", a: "center" },
+          H9: { v: "Long-lead switchgear PO issued" },
+          A10: { v: "WP-06", a: "center" },
+          B10: { v: "Facade Curtain Wall Wind Load Mockup" },
+          C10: { v: "Facade", a: "center" },
+          D10: { v: "2026-12-01", a: "center" },
+          E10: { v: "2027-02-28", a: "center" },
+          F10: { v: "40", a: "right" },
+          G10: { v: "Scheduled", a: "center" },
+          H10: { v: "Lab slot booked for Jan W2" },
+          B12: { v: "Overall Average Progress (%)", b: true },
+          F12: { v: "=AVERAGE(F5:F10)", b: true, a: "right" },
+          B13: { v: "Active Work Packages", b: true },
+          F13: { v: "=COUNT(F5:F10)", a: "right" },
         },
       },
       Cost_Tracker: {
         label: "Cost_Tracker",
         rowCount: DEFAULT_ROWS,
         cells: {
-          A1: { v: "Q4 營運與雲端資源費用明細表 (HKD)", b: true },
-          A3: { v: "科目代碼", b: true, a: "center" },
-          B3: { v: "費用說明", b: true },
-          C3: { v: "核定預算", b: true, a: "right" },
-          D3: { v: "實際支出", b: true, a: "right" },
-          E3: { v: "剩餘額度", b: true, a: "right" },
-          F3: { v: "執行率", b: true, a: "right" },
-          A4: { v: "OP-201", a: "center" },
-          B4: { v: "雲端運算執行個體託管" },
-          C4: { v: "18500", a: "right" },
-          D4: { v: "16240", a: "right" },
-          E4: { v: "=C4-D4", a: "right" },
-          F4: { v: "=D4/C4", a: "right" },
-          A5: { v: "OP-202", a: "center" },
-          B5: { v: "物件儲存與備份流量" },
-          C5: { v: "6200", a: "right" },
-          D5: { v: "5180", a: "right" },
-          E5: { v: "=C5-D5", a: "right" },
-          F5: { v: "=D5/C5", a: "right" },
-          A6: { v: "OP-203", a: "center" },
-          B6: { v: "內容傳遞與憑證授權" },
-          C6: { v: "4800", a: "right" },
-          D6: { v: "4200", a: "right" },
-          E6: { v: "=C6-D6", a: "right" },
-          F6: { v: "=D6/C6", a: "right" },
-          A7: { v: "OP-204", a: "center" },
-          B7: { v: "監控日誌保留與告警服務" },
-          C7: { v: "3500", a: "right" },
-          D7: { v: "2940", a: "right" },
-          E7: { v: "=C7-D7", a: "right" },
-          F7: { v: "=D7/C7", a: "right" },
-          A8: { v: "OP-205", a: "center" },
-          B8: { v: "行政雜支與團隊訓練" },
-          C8: { v: "5000", a: "right" },
-          D8: { v: "3850", a: "right" },
-          E8: { v: "=C8-D8", a: "right" },
-          F8: { v: "=D8/C8", a: "right" },
-          B10: { v: "合計", b: true },
-          C10: { v: "=SUM(C4:C8)", b: true, a: "right" },
-          D10: { v: "=SUM(D4:D8)", b: true, a: "right" },
-          E10: { v: "=SUM(E4:E8)", b: true, a: "right" },
-          F10: { v: "=D10/C10", b: true, a: "right" },
+          A1: { v: "Q4 Material & Subcontract Cost Breakdown (HKD)", b: true },
+          A3: { v: "Ref No.", b: true, a: "center" },
+          B3: { v: "Description", b: true },
+          C3: { v: "Unit", b: true, a: "center" },
+          D3: { v: "Qty", b: true, a: "right" },
+          E3: { v: "Unit Rate (HKD)", b: true, a: "right" },
+          F3: { v: "Amount (HKD)", b: true, a: "right" },
+          G3: { v: "Budget (HKD)", b: true, a: "right" },
+          H3: { v: "Variance (HKD)", b: true, a: "right" },
+          A4: { v: "MAT-101", a: "center" },
+          B4: { v: "Grade 45D Ready-Mix Concrete Supply" },
+          C4: { v: "m3", a: "center" },
+          D4: { v: "240", a: "right" },
+          E4: { v: "1180", a: "right" },
+          F4: { v: "=D4*E4", a: "right" },
+          G4: { v: "300000", a: "right" },
+          H4: { v: "=G4-F4", a: "right" },
+          A5: { v: "MAT-102", a: "center" },
+          B5: { v: "High-Yield Deformed Steel Rebar (T25)" },
+          C5: { v: "tonne", a: "center" },
+          D5: { v: "38", a: "right" },
+          E5: { v: "6450", a: "right" },
+          F5: { v: "=D5*E5", a: "right" },
+          G5: { v: "260000", a: "right" },
+          H5: { v: "=G5-F5", a: "right" },
+          A6: { v: "SUB-201", a: "center" },
+          B6: { v: "Temporary Shoring & Sheet Piling Works" },
+          C6: { v: "m2", a: "center" },
+          D6: { v: "420", a: "right" },
+          E6: { v: "920", a: "right" },
+          F6: { v: "=D6*E6", a: "right" },
+          G6: { v: "400000", a: "right" },
+          H6: { v: "=G6-F6", a: "right" },
+          A7: { v: "SUB-202", a: "center" },
+          B7: { v: "MEP Pre-Fabricated Pipe Rack Installation" },
+          C7: { v: "lot", a: "center" },
+          D7: { v: "12", a: "right" },
+          E7: { v: "14500", a: "right" },
+          F7: { v: "=D7*E7", a: "right" },
+          G7: { v: "185000", a: "right" },
+          H7: { v: "=G7-F7", a: "right" },
+          A8: { v: "LAB-301", a: "center" },
+          B8: { v: "Site Surveying & Non-Destructive Testing" },
+          C8: { v: "visit", a: "center" },
+          D8: { v: "16", a: "right" },
+          E8: { v: "4200", a: "right" },
+          F8: { v: "=D8*E8", a: "right" },
+          G8: { v: "75000", a: "right" },
+          H8: { v: "=G8-F8", a: "right" },
+          B10: { v: "Total (HKD)", b: true },
+          F10: { v: "=SUM(F4:F8)", b: true, a: "right" },
+          G10: { v: "=SUM(G4:G8)", b: true, a: "right" },
+          H10: { v: "=SUM(H4:H8)", b: true, a: "right" },
         },
       },
       Scratchpad: {
         label: "Scratchpad",
         rowCount: DEFAULT_ROWS,
         cells: {
-          A1: { v: "臨時工作草稿區", b: true },
-          A2: { v: "可自由輸入數字或公式（例如 =SUM(A4:A8)）", b: false },
+          A1: { v: "Working Notes & Ad-hoc Calculations", b: true },
+          A2: { v: "Enter values or formulas (e.g. =SUM(A4:A8))", b: false },
         },
       },
     },
@@ -148,7 +161,7 @@ function loadWorkbook() {
       return parsed;
     }
   } catch {
-    // 忽略損毀儲存資料
+    // Ignore corrupted storage
   }
   return createDefaultWorkbook();
 }
@@ -157,7 +170,7 @@ function saveWorkbook(wb) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(wb));
   } catch {
-    // 忽略儲存空間限制
+    // Ignore quota errors
   }
 }
 
@@ -194,7 +207,6 @@ function evalCellFormula(sheet, ref, visited = new Set()) {
 
   let expr = raw.slice(1).trim();
 
-  // SUM / AVERAGE / COUNT
   expr = expr.replace(/\b(SUM|AVERAGE|COUNT)\s*\(\s*([A-La-l]\d+)\s*:\s*([A-La-l]\d+)\s*\)/gi, (_, fn, a, b) => {
     const refs = expandRange(a, b);
     const nums = [];
@@ -211,14 +223,12 @@ function evalCellFormula(sheet, ref, visited = new Set()) {
     return ufn === "SUM" ? String(sum) : String(sum / nums.length);
   });
 
-  // 單一儲存格參照
   expr = expr.replace(/\b([A-La-l]\d+)\b/g, (m) => {
     const val = evalCellFormula(sheet, m.toUpperCase(), new Set(visited));
     const num = Number(val);
     return val !== "" && Number.isFinite(num) ? String(num) : "0";
   });
 
-  // 僅允許安全四則運算字元
   if (!/^[0-9+\-*/().\s]+$/.test(expr)) return "#ERR";
   try {
     const res = Function(`"use strict"; return (${expr});`)();
@@ -233,10 +243,9 @@ export function initBossExcelController({ toggleBtnEl = null } = {}) {
   let wb = loadWorkbook();
   let isOpen = false;
   let activeCell = "A1";
-  let activeTab = "常用";
+  let activeTab = "Home";
   let prevTitle = document.title;
 
-  // 建立獨立全螢幕覆蓋層
   const overlay = document.createElement("div");
   overlay.id = "bossExcelOverlay";
   overlay.className = "boss-excel-overlay hidden";
@@ -254,11 +263,6 @@ export function initBossExcelController({ toggleBtnEl = null } = {}) {
     if (!cell) return "";
     const val = evalCellFormula(sheet, ref);
     if (val === "") return "";
-    const raw = String(cell.v ?? "");
-    if (raw.startsWith("=") && /^=\s*[A-L]\d+\s*\/\s*[A-L]\d+\s*$/i.test(raw)) {
-      const n = Number(val);
-      if (Number.isFinite(n)) return `${(n * 100).toFixed(1)}%`;
-    }
     return val;
   }
 
@@ -277,9 +281,9 @@ export function initBossExcelController({ toggleBtnEl = null } = {}) {
     if (Number.isFinite(activeVal) && String(sheet.cells?.[activeCell]?.v ?? "").trim() !== "") {
       const total = nums.reduce((a, b) => a + b, 0);
       const avg = nums.length > 0 ? total / nums.length : 0;
-      sumEl.textContent = `平均: ${avg.toFixed(1)}  計數: ${nums.length}  加總: ${total.toFixed(1)}`;
+      sumEl.textContent = `Ready  |  Average: ${avg.toFixed(1)}  Count: ${nums.length}  Sum: ${total.toFixed(1)}`;
     } else {
-      sumEl.textContent = `計數: ${nums.length}`;
+      sumEl.textContent = `Ready  |  Count: ${nums.length}`;
     }
   }
 
@@ -398,7 +402,7 @@ export function initBossExcelController({ toggleBtnEl = null } = {}) {
   function render() {
     const sheet = getSheet();
     const maxRows = sheet.rowCount || DEFAULT_ROWS;
-    const tabs = ["常用", "插入", "版面配置", "公式", "檢視"];
+    const tabs = ["File", "Home", "Insert", "Page Layout", "Formulas", "Data", "Review", "View"];
     const headCols = COLS.map((c) => `<th>${c}</th>`).join("");
     let bodyRows = "";
     for (let r = 1; r <= maxRows; r += 1) {
@@ -423,29 +427,29 @@ export function initBossExcelController({ toggleBtnEl = null } = {}) {
       <div class="boss-titlebar">
         <div class="boss-title-left">
           <span class="boss-x-icon">X</span>
-          <span class="boss-autosave">自動儲存</span>
-          <span class="boss-title-doc">Project_Schedule_2026.xlsx - 已儲存</span>
+          <span class="boss-autosave">AutoSave On</span>
+          <span class="boss-title-doc">Project_Schedule_2026.xlsx - Saved</span>
         </div>
-        <button type="button" id="bossMobileExitBtn" class="boss-mobile-exit" title="返回（Alt+Q）">✕</button>
+        <button type="button" id="bossMobileExitBtn" class="boss-mobile-exit" title="Close (Alt+Q)">✕</button>
       </div>
       <div class="boss-menubar">
         ${tabs.map((t) => `<button type="button" class="boss-menu-tab ${t === activeTab ? "is-active" : ""}" data-ribbon-tab="${t}">${t}</button>`).join("")}
       </div>
       <div class="boss-ribbon">
-        <button type="button" class="boss-tool-btn" id="bossBoldBtn" title="粗體"><strong>B</strong></button>
-        <button type="button" class="boss-tool-btn" data-align="left" title="靠左對齊">≡ 左</button>
-        <button type="button" class="boss-tool-btn" data-align="center" title="置中對齊">≡ 中</button>
-        <button type="button" class="boss-tool-btn" data-align="right" title="靠右對齊">≡ 右</button>
+        <button type="button" class="boss-tool-btn" id="bossBoldBtn" title="Bold"><strong>B</strong> Bold</button>
+        <button type="button" class="boss-tool-btn" data-align="left" title="Align Left">Align Left</button>
+        <button type="button" class="boss-tool-btn" data-align="center" title="Align Center">Align Center</button>
+        <button type="button" class="boss-tool-btn" data-align="right" title="Align Right">Align Right</button>
         <span class="boss-tool-sep"></span>
-        <button type="button" class="boss-tool-btn" id="bossAddRowBtn">+ 新增列</button>
-        <button type="button" class="boss-tool-btn" id="bossClearCellBtn">清除儲存格</button>
-        <button type="button" class="boss-tool-btn" id="bossExportCsvBtn">匯出 CSV</button>
-        <button type="button" class="boss-tool-btn" id="bossResetTplBtn">還原預設範本</button>
+        <button type="button" class="boss-tool-btn" id="bossAddRowBtn" title="Insert Row">+ Insert Row</button>
+        <button type="button" class="boss-tool-btn" id="bossClearCellBtn" title="Clear Cell">Clear Cell</button>
+        <button type="button" class="boss-tool-btn" id="bossExportCsvBtn" title="Export CSV">Export CSV</button>
+        <button type="button" class="boss-tool-btn" id="bossResetTplBtn" title="Reset Default Template">Reset Default</button>
       </div>
       <div class="boss-fx-bar">
-        <input type="text" id="bossExcelNameBox" class="boss-name-box" value="${activeCell}" readonly aria-label="儲存格位置" />
+        <input type="text" id="bossExcelNameBox" class="boss-name-box" value="${activeCell}" readonly aria-label="Name Box" />
         <span class="boss-fx-label"><em>f</em><sub>x</sub></span>
-        <input type="text" id="bossExcelFxInput" class="boss-fx-input" value="${String(sheet.cells?.[activeCell]?.v ?? "").replace(/"/g, "&quot;")}" aria-label="資料編輯列" />
+        <input type="text" id="bossExcelFxInput" class="boss-fx-input" value="${String(sheet.cells?.[activeCell]?.v ?? "").replace(/"/g, "&quot;")}" aria-label="Formula Bar" />
       </div>
       <div class="boss-grid-wrap" tabindex="0">
         <table class="boss-grid">
@@ -458,9 +462,9 @@ export function initBossExcelController({ toggleBtnEl = null } = {}) {
       <div class="boss-statusbar">
         <div class="boss-sheet-tabs">${sheetTabsHtml}</div>
         <div class="boss-status-right">
-          <span id="bossExcelStats">就緒</span>
+          <span id="bossExcelStats">Ready</span>
           <span>100%</span>
-          <button type="button" id="bossStatusExitBtn" class="boss-status-exit" title="返回系統（Alt+Q）">檢視模式 ✕</button>
+          <button type="button" id="bossStatusExitBtn" class="boss-status-exit" title="Normal View (Alt+Q)">Normal ✕</button>
         </div>
       </div>
     `;
@@ -475,7 +479,7 @@ export function initBossExcelController({ toggleBtnEl = null } = {}) {
 
     overlay.querySelectorAll("[data-ribbon-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeTab = btn.getAttribute("data-ribbon-tab") || "常用";
+        activeTab = btn.getAttribute("data-ribbon-tab") || "Home";
         overlay.querySelectorAll("[data-ribbon-tab]").forEach((b) => b.classList.toggle("is-active", b === btn));
       });
     });

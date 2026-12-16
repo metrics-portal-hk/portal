@@ -20,7 +20,7 @@ import {
   renderReviewPanel,
 } from "./review_panel.js?v=20261211j";
 import { initManualFetchController } from "./manual_fetch.js?v=20261211j";
-import { initBossExcelController } from "./boss_excel.js?v=20261217d";
+import { initBossExcelController } from "./boss_excel.js?v=20261217e";
 import { initBetTrackerController } from "./bet_tracker.js?v=20261211j";
 import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211j";
 import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211j";
