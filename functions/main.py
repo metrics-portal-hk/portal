@@ -152,8 +152,12 @@ def _harville_qin_prob(p: list[float], i: int, j: int) -> float:
     return t1 + t2
 
 
-def _compute_mode_b_qin(runners: list[dict[str, Any]], race_missing_form_pct: float) -> dict[str, Any]:
-    """計算模式 B（ModeB_P06_EV110_F25，僅限連贏 QIN）。"""
+def _compute_mode_b_qin(
+    runners: list[dict[str, Any]],
+    race_missing_form_pct: float,
+    qin_odds: Optional[dict[str, float]] = None,
+) -> dict[str, Any]:
+    """計算模式 B（ModeB_P06_EV110_F25，僅限連贏 QIN），保留前 4 名全部 6 組明細。"""
     th = _SLIM3_PARAMS.get("thresholds") or {}
     min_p_model = float(th.get("min_p_model", 0.06))
     min_ev_ratio = float(th.get("min_ev_ratio", 1.10))
@@ -162,6 +166,7 @@ def _compute_mode_b_qin(runners: list[dict[str, Any]], race_missing_form_pct: fl
     weights = [float(x) for x in (_SLIM3_PARAMS.get("weights") or [1.1085, 0.0886, 0.0521, 0.0397])]
     tau = max(0.05, float(_SLIM3_PARAMS.get("tau", 1.031)))
     strategy_name = str(_SLIM3_PARAMS.get("strategy") or "ModeB_P06_EV110_F25")
+    qin_map = qin_odds or {}
 
     valid_runners = [
         r for r in runners
@@ -172,7 +177,9 @@ def _compute_mode_b_qin(runners: list[dict[str, Any]], race_missing_form_pct: fl
             "status": "SKIP_NO_VALUE",
             "strategy": strategy_name,
             "reason": "有效賠率馬匹不足，無法計算",
+            "qin_odds": None,
             "top4": [],
+            "combos": [],
         }
 
     q_vals = [float(r["market_q_i"]) for r in valid_runners]
@@ -195,49 +202,67 @@ def _compute_mode_b_qin(runners: list[dict[str, Any]], race_missing_form_pct: fl
     k = min(top_k, len(valid_runners))
     cand_idx = sorted(range(len(valid_runners)), key=lambda i: -p_model[i])[:k]
     top4_saddles = [int(valid_runners[i]["saddle_no"]) for i in cand_idx]
+    missing_blocked = race_missing_form_pct >= max_missing_pct
 
-    if race_missing_form_pct >= max_missing_pct:
-        return {
-            "status": "SKIP_MISSING_FORM",
-            "strategy": strategy_name,
-            "reason": "缺往績馬匹 ≥ 25%，自動跳過",
-            "top4": top4_saddles,
-        }
-
-    best: Optional[dict[str, Any]] = None
-    best_ratio = min_ev_ratio
+    combos: list[dict[str, Any]] = []
     for a in range(len(cand_idx)):
         i = cand_idx[a]
         for b in range(a + 1, len(cand_idx)):
             j = cand_idx[b]
             pm = _harville_qin_prob(p_model, i, j)
             pq = _harville_qin_prob(q_norm, i, j)
-            if pq <= 1e-6 or pm < min_p_model:
-                continue
-            ratio = pm / pq
-            if ratio >= best_ratio:
-                best_ratio = ratio
-                pair_saddles = sorted([int(valid_runners[i]["saddle_no"]), int(valid_runners[j]["saddle_no"])])
-                best = {
-                    "status": "BET",
-                    "strategy": strategy_name,
-                    "pick": pair_saddles,
-                    "pair": f"#{pair_saddles[0]} × #{pair_saddles[1]}",
-                    "p_model": round(pm, 4),
-                    "p_mkt": round(pq, 4),
-                    "ev_ratio": round(ratio, 4),
-                    "top4": top4_saddles,
-                    "reason": "達標中冷連贏",
-                }
+            ratio = (pm / pq) if pq > 1e-6 else 0.0
+            pair_saddles = sorted([int(valid_runners[i]["saddle_no"]), int(valid_runners[j]["saddle_no"])])
+            pkey = f"{pair_saddles[0]}-{pair_saddles[1]}"
+            q_odd = qin_map.get(pkey)
+            qualified = (not missing_blocked) and (pm >= min_p_model) and (ratio >= min_ev_ratio)
+            combos.append({
+                "pair": pair_saddles,
+                "qin_odds": round(float(q_odd), 1) if isinstance(q_odd, (int, float)) else None,
+                "p_model": round(pm, 4),
+                "p_mkt": round(pq, 4),
+                "ev_ratio": round(ratio, 4),
+                "qualified": qualified,
+                "is_pick": False,
+            })
 
-    if best is not None:
-        return best
+    combos.sort(key=lambda x: (-float(x["ev_ratio"]), -float(x["p_model"])))
+
+    if missing_blocked:
+        return {
+            "status": "SKIP_MISSING_FORM",
+            "strategy": strategy_name,
+            "reason": "缺往績馬匹 ≥ 25%，自動跳過",
+            "qin_odds": None,
+            "top4": top4_saddles,
+            "combos": combos,
+        }
+
+    pick_combo = next((c for c in combos if c["qualified"]), None)
+    if pick_combo is not None:
+        pick_combo["is_pick"] = True
+        ps = pick_combo["pair"]
+        return {
+            "status": "BET",
+            "strategy": strategy_name,
+            "pick": ps,
+            "pair": f"#{ps[0]} × #{ps[1]}",
+            "qin_odds": pick_combo["qin_odds"],
+            "p_model": pick_combo["p_model"],
+            "p_mkt": pick_combo["p_mkt"],
+            "ev_ratio": pick_combo["ev_ratio"],
+            "top4": top4_saddles,
+            "combos": combos,
+            "reason": "達標中冷連贏",
+        }
 
     return {
         "status": "SKIP_NO_VALUE",
         "strategy": strategy_name,
         "reason": "無達標中冷連贏（需 P≥6% 且 EV≥1.10）",
+        "qin_odds": None,
         "top4": top4_saddles,
+        "combos": combos,
     }
 
 RACECARD_URL = "https://racing.hkjc.com/zh-hk/local/information/racecard"
@@ -487,6 +512,7 @@ def _fetch_race_pm_pools(
             "error": last_err,
             "win_odds": {},
             "place_odds": {},
+            "qin_odds": {},
             "win_odds_drop": {},
             "hot_favourites": [],
             "pool_status": "",
@@ -504,6 +530,7 @@ def _fetch_race_pm_pools(
 def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
     win_odds: dict[str, float] = {}
     place_odds: dict[str, float] = {}
+    qin_odds: dict[str, float] = {}
     win_odds_drop: dict[str, float] = {}
     hot_favourites: set[int] = set()
     odds_updated_at: Optional[str] = None
@@ -547,6 +574,13 @@ def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
                         hot_favourites.add(int(comb))
                 elif otype == "PLA" and comb.isdigit():
                     place_odds[str(int(comb))] = val
+                elif otype == "QIN":
+                    parts = re.split(r"[,\-\s/]+", comb)
+                    if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+                        a, b = int(parts[0]), int(parts[1])
+                        if a > 0 and b > 0 and a != b:
+                            x, y = (a, b) if a < b else (b, a)
+                            qin_odds[f"{x}-{y}"] = val
 
     primary_status = win_status or (statuses[0] if statuses else "")
     primary_sell = win_sell_status or (sell_statuses[0] if sell_statuses else "")
@@ -560,6 +594,7 @@ def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
     return {
         "win_odds": win_odds,
         "place_odds": place_odds,
+        "qin_odds": qin_odds,
         "win_odds_drop": win_odds_drop,
         "hot_favourites": sorted(hot_favourites),
         "odds_updated_at": odds_updated_at or _now_iso(),
@@ -729,7 +764,7 @@ def _recompute_race_live(race_static: dict[str, Any], pool: dict[str, Any]) -> d
     else:
         race_missing_form_pct = float(race_static.get("race_missing_form_pct") or 0.0)
     missing_form_warning = race_missing_form_pct >= 0.25
-    mode_b_rec = _compute_mode_b_qin(runners, race_missing_form_pct)
+    mode_b_rec = _compute_mode_b_qin(runners, race_missing_form_pct, pool.get("qin_odds") or {})
 
     # RTDB 精簡結構：以馬號作 key 方便前端 O(1) 合併
     odds_map = {str(r["saddle_no"]): r["win_odds"] for r in runners if r["win_odds"] is not None}

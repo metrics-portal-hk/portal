@@ -3945,3 +3945,48 @@ td.col-ev,
 .r0-modeb-row.is-locked {
   opacity: 0.6;
 }
+
+/* 模式 B 前 4 名 6 組連贏明細表 */
+.mb-combos-wrap {
+  margin-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 10px;
+}
+
+.mb-combos-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #003366;
+  margin-bottom: 6px;
+}
+
+.mb-combos-table tr.is-pick-row td {
+  background: #f0fdf4;
+}
+
+.mb-status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mb-status-pill.is-pick {
+  background: #065f46;
+  color: #ffffff;
+}
+
+.mb-status-pill.is-qual {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.mb-status-pill.is-muted {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  font-weight: 500;
+}

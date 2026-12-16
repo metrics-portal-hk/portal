@@ -1288,6 +1288,104 @@ function stripSingleHorseStakeLabels(rootEl, { isOverview = false } = {}) {
   }
 }
 
+function getHorseInfoMap(race) {
+  const map = new Map();
+  for (const h of race?.horses || []) {
+    const sno = Number(h?.saddle_no);
+    if (Number.isFinite(sno) && sno > 0) {
+      const name = String(h?.horse_name || "").trim();
+      const winOdd = typeof h?.win_odds === "number" && Number.isFinite(h.win_odds)
+        ? h.win_odds
+        : null;
+      map.set(sno, { name, winOdd });
+    }
+  }
+  return map;
+}
+
+function formatPairWithNamesAndOdds(race, pairArr, fallbackPairStr = "") {
+  const infoMap = getHorseInfoMap(race);
+  if (Array.isArray(pairArr) && pairArr.length >= 2) {
+    return pairArr
+      .slice(0, 2)
+      .map((n) => {
+        const sno = Number(n);
+        const info = infoMap.get(sno);
+        const label = info?.name && info.name !== `#${sno}` ? `#${sno} ${info.name}` : `#${sno}`;
+        return info?.winOdd ? `${label} (${info.winOdd.toFixed(1)}倍)` : label;
+      })
+      .join(" × ");
+  }
+  return fallbackPairStr || "--";
+}
+
+function formatQinOddsText(val) {
+  return typeof val === "number" && Number.isFinite(val) && val > 0 ? `${val.toFixed(1)} 倍` : "--";
+}
+
+function buildModeBCombosTableHtml(race, mb) {
+  const combos = Array.isArray(mb?.combos) ? mb.combos : [];
+  if (combos.length === 0) return "";
+  const isMissingBlocked = mb?.status === "SKIP_MISSING_FORM";
+  const rows = combos
+    .map((c) => {
+      const pairTxt = formatPairWithNamesAndOdds(race, c.pair, "");
+      const qinTxt = formatQinOddsText(c.qin_odds);
+      const pmVal = typeof c.p_model === "number" ? c.p_model : null;
+      const pqVal = typeof c.p_mkt === "number" ? c.p_mkt : null;
+      const evVal = typeof c.ev_ratio === "number" ? c.ev_ratio : null;
+      const pmTxt = pmVal !== null ? `${(pmVal * 100).toFixed(1)}%` : "--";
+      const pqTxt = pqVal !== null ? `${(pqVal * 100).toFixed(1)}%` : "--";
+      const evTxt = evVal !== null ? `${evVal.toFixed(2)}x` : "--";
+
+      let statusBadge = `<span class="mb-status-pill is-muted">值博不足</span>`;
+      let rowClass = "";
+      if (isMissingBlocked) {
+        statusBadge = `<span class="mb-status-pill is-muted">缺往績跳過</span>`;
+      } else if (c.is_pick) {
+        statusBadge = `<span class="mb-status-pill is-pick">推薦投注</span>`;
+        rowClass = "is-pick-row";
+      } else if (c.qualified) {
+        statusBadge = `<span class="mb-status-pill is-qual">達標次選</span>`;
+      } else if (pmVal !== null && pmVal < 0.06) {
+        statusBadge = `<span class="mb-status-pill is-muted">勝率不足</span>`;
+      }
+
+      return `
+        <tr class="${rowClass}">
+          <td class="num" style="font-weight:600;color:#0f172a;">${pairTxt}</td>
+          <td class="num" style="font-weight:700;color:#003366;">${qinTxt}</td>
+          <td class="num">${pmTxt}</td>
+          <td class="num" style="color:#475569;">${pqTxt}</td>
+          <td class="num" style="font-weight:700;">${evTxt}</td>
+          <td>${statusBadge}</td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  return `
+    <div class="mb-combos-wrap">
+      <div class="mb-combos-title">前 4 名候選馬 6 組連贏明細（依值博倍數排序）</div>
+      <div class="r0-modeb-table-wrap">
+        <table class="r0-modeb-table mb-combos-table">
+          <thead>
+            <tr>
+              <th>連贏組合</th>
+              <th>連贏倍率</th>
+              <th>模型勝率</th>
+              <th>市場代理</th>
+              <th>值博倍數</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 function wrapR0WithDualCollapsibles(r0El) {
   if (!r0El || !state.dataset) return;
   const races = [...(state.dataset.races || [])].sort((a, b) => Number(a.race_no) - Number(b.race_no));
@@ -1368,13 +1466,14 @@ function wrapR0WithDualCollapsibles(r0El) {
       if (mb && mb.status === "BET") {
         betCnt += 1;
         const pairTxt = formatPairWithNames(r, mb.pick, mb.pair);
+        const qinTxt = formatQinOddsText(mb.qin_odds);
         const pmPct = typeof mb.p_model === "number" ? `${(mb.p_model * 100).toFixed(1)}%` : "--";
         const pqPct = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
         const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
         resultHtml = `
           <span class="r0-modeb-bet-pill num">推薦連贏：${pairTxt}</span>
           <span class="r0-modeb-metrics num">
-            <span>模型勝率 <strong>${pmPct}</strong> · 市場代理 ${pqPct} · 值博倍數 <strong>${evTxt}</strong></span>
+            <span>連贏倍率 <strong>${qinTxt}</strong> · 模型勝率 <strong>${pmPct}</strong> · 市場代理 ${pqPct} · 值博倍數 <strong>${evTxt}</strong></span>
           </span>
         `;
       } else if (mb && mb.status === "SKIP_MISSING_FORM") {
@@ -1486,33 +1585,43 @@ function renderAiModeAndMissingForm(race) {
       const raceLabel = `第 ${race.race_no} 場${race.race_name ? ` - ${race.race_name}` : ""}`;
       let bodyHtml = `<div class="mode-b-skip-box">尚未收到本場模式 B 即時計算結果，等待雲端串流更新…</div>`;
       if (mb && mb.status === "BET") {
-        const pairTxt = formatPairWithNames(race, mb.pick, mb.pair);
+        const pairTxt = formatPairWithNamesAndOdds(race, mb.pick, mb.pair);
+        const qinTxt = formatQinOddsText(mb.qin_odds);
         const pmPct = typeof mb.p_model === "number" ? `${(mb.p_model * 100).toFixed(1)}%` : "--";
         const pqPct = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
         const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
-        const nameMap = getHorseNameMap(race);
+        const infoMap = getHorseInfoMap(race);
         const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0
           ? mb.top4.map((n) => {
-              const nm = nameMap.get(Number(n));
-              return nm && nm !== `#${n}` ? `#${n} ${nm}` : `#${n}`;
+              const info = infoMap.get(Number(n));
+              const nm = info?.name && info.name !== `#${n}` ? `#${n} ${info.name}` : `#${n}`;
+              return info?.winOdd ? `${nm} (${info.winOdd.toFixed(1)}倍)` : nm;
             }).join(" / ")
           : "--";
         bodyHtml = `
           <div class="mode-b-bet-box">
             <div class="mode-b-pair num">連贏推薦：${pairTxt}</div>
             <div class="mode-b-metrics num">
+              <span><strong>連贏倍率：</strong>${qinTxt}</span>
               <span><strong>模型勝率：</strong>${pmPct}</span>
               <span><strong>市場代理：</strong>${pqPct}</span>
               <span><strong>值博倍數：</strong>${evTxt}</span>
             </div>
           </div>
           <div class="mode-b-sub num">模型前 4 名候選馬：${top4Txt}・條件：缺往績 &lt; 25% · 模型勝率 ≥ 6% · 值博倍數 ≥ 1.10</div>
+          ${buildModeBCombosTableHtml(race, mb)}
         `;
       } else if (mb && mb.status === "SKIP_MISSING_FORM") {
-        bodyHtml = `<div class="mode-b-skip-box is-missing">⏭️ 本場跳過：${mb.reason || "缺往績馬匹 ≥ 25%，自動跳過"}</div>`;
+        bodyHtml = `
+          <div class="mode-b-skip-box is-missing">⏭️ 本場跳過：${mb.reason || "缺往績馬匹 ≥ 25%，自動跳過"}</div>
+          ${buildModeBCombosTableHtml(race, mb)}
+        `;
       } else if (mb && mb.status === "SKIP_NO_VALUE") {
         const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0 ? `（模型前 4：${mb.top4.map((n) => `#${n}`).join(" / ")}）` : "";
-        bodyHtml = `<div class="mode-b-skip-box">⏭️ 本場觀望：${mb.reason || "無達標中冷連贏（需 P≥6% 且 EV≥1.10）"}${top4Txt}</div>`;
+        bodyHtml = `
+          <div class="mode-b-skip-box">⏭️ 本場觀望：${mb.reason || "無達標中冷連贏（需 P≥6% 且 EV≥1.10）"}${top4Txt}</div>
+          ${buildModeBCombosTableHtml(race, mb)}
+        `;
       }
       modeBEl.innerHTML = `
         <div class="mode-b-header">
