@@ -366,6 +366,15 @@ def _parse_pm_pools_payload(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _as_str_dict(obj: Any) -> dict[str, Any]:
+    """相容 Firebase RTDB 將連續數字鍵（如 1..9）轉為 JSON list 的行為。"""
+    if isinstance(obj, dict):
+        return {str(k): v for k, v in obj.items() if isinstance(v, dict)}
+    if isinstance(obj, list):
+        return {str(idx): v for idx, v in enumerate(obj) if isinstance(v, dict)}
+    return {}
+
+
 # ---------------------------------------------------------------------------
 # 記憶體快速重算（W / P / QIN / QPL）
 # ---------------------------------------------------------------------------
@@ -375,7 +384,7 @@ def _recompute_race_live(race_static: dict[str, Any], pool: dict[str, Any]) -> d
     win_odds_drop = pool.get("win_odds_drop") or {}
     hot_set = set(pool.get("hot_favourites") or [])
 
-    base_horses = race_static.get("horses") or {}
+    base_horses = _as_str_dict(race_static.get("horses"))
     # 若靜態基線無馬匹列表，以 GraphQL win_odds 馬號自動補齊
     saddle_keys = sorted(
         {str(k) for k in base_horses.keys()} | {str(k) for k in win_odds.keys()},
@@ -645,7 +654,7 @@ def _run_sync_raceday_static() -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 def _determine_active_race(static_data: dict[str, Any], closed_set: set[int], now_hk: datetime) -> dict[str, Any]:
     rd_date = str(static_data.get("date") or "")
-    races_map = static_data.get("races") or {}
+    races_map = _as_str_dict(static_data.get("races"))
     sorted_races = sorted(races_map.values(), key=lambda r: int(r.get("race_no", 0)))
 
     next_race = None
@@ -696,7 +705,7 @@ def _poll_once_and_publish(
     now_hk = _now_hk()
     date_str = str(static_data["date"])
     venue_code = str(static_data["venue_code"])
-    races_static = static_data.get("races") or {}
+    races_static = _as_str_dict(static_data.get("races"))
 
     ctx = _determine_active_race(static_data, closed_set, now_hk)
     active_r = ctx["active_race"]
@@ -833,14 +842,17 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
     ):
         return
 
-    existing_live = db.reference("/live/latest").get() or {}
+    raw_live = db.reference("/live/latest").get()
+    existing_live = raw_live if isinstance(raw_live, dict) else {}
     prev_races_live = (
-        existing_live.get("races")
-        if (isinstance(existing_live, dict) and existing_live.get("date") == today_str)
+        _as_str_dict(existing_live.get("races"))
+        if str(existing_live.get("date") or "") == today_str
         else {}
-    ) or {}
-    prev_status = existing_live.get("live_status") if isinstance(existing_live, dict) else {}
-    closed_set = {int(x) for x in (prev_status.get("closed_races") or [])}
+    )
+    raw_status = existing_live.get("live_status")
+    prev_status = raw_status if isinstance(raw_status, dict) else {}
+    raw_closed = prev_status.get("closed_races")
+    closed_set = {int(x) for x in (raw_closed if isinstance(raw_closed, list) else []) if str(x).isdigit()}
 
     ctx = _determine_active_race(static_data, closed_set, _now_hk())
     if ctx["all_finished"]:
