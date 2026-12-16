@@ -47,6 +47,12 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   margin: 0;
   font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -4127,4 +4133,442 @@ td.col-ev,
   color: #475569;
   font-size: 12px;
   font-weight: 600;
+}
+
+/* 桌面與手機響應式增強 */
+.card {
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.table-scroll,
+.r0-modeb-table-wrap,
+.r0-table-wrap,
+.compare-section .table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  .topbar-inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar-controls .control-group {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .topbar-controls .select-input,
+  .topbar-controls .btn,
+  .fetch-control-group .btn {
+    min-height: 38px;
+  }
+
+  .topbar-meta-strip {
+    padding: 6px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  .race-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+
+  .race-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .race-tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+
+  .scenario-controls,
+  .scenario-item,
+  .ai-mode-wrap,
+  .mode-a-controls-group,
+  .preset-panel-top,
+  .segmented {
+    width: 100%;
+  }
+
+  .scenario-controls,
+  .preset-panel-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .segmented .seg-btn,
+  .btn-dynamic-toggle {
+    flex: 1 1 auto;
+    min-height: 38px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .kpi-grid,
+  .quick-brief-bar,
+  .podium-grid,
+  .review-strategies-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  .kpi-card,
+  .mode-b-card,
+  .mb-cum-review-card {
+    padding: 12px;
+  }
+
+  .r0-fold-summary {
+    padding: 10px 12px;
+  }
+
+  .r0-fold-body {
+    padding: 10px;
+  }
+}
+
+/* 獨立全螢幕可改寫模擬 Excel 扮工模式 (#bossExcelOverlay) */
+.boss-excel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: "Calibri", "Segoe UI", "Microsoft JhengHei", sans-serif;
+  font-size: 13px;
+}
+
+.boss-excel-overlay.hidden {
+  display: none !important;
+}
+
+.boss-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #217346;
+  color: #ffffff;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+
+.boss-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.boss-x-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  color: #217346;
+  font-weight: 800;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.boss-autosave {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.boss-title-doc {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boss-mobile-exit {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.boss-mobile-exit:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.boss-menubar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 2px 10px 0;
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.boss-menu-tab {
+  border: none;
+  background: transparent;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  color: #333333;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.boss-menu-tab.is-active {
+  color: #217346;
+  font-weight: 700;
+  border-bottom-color: #217346;
+  background: #ffffff;
+}
+
+.boss-ribbon {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 5px 10px;
+  flex-shrink: 0;
+}
+
+.boss-tool-btn {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #1f2937;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.boss-tool-btn:hover {
+  background: #e5e7eb;
+}
+
+.boss-tool-sep {
+  width: 1px;
+  height: 18px;
+  background: #d1d5db;
+  margin: 0 3px;
+}
+
+.boss-fx-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 4px 10px;
+  flex-shrink: 0;
+}
+
+.boss-name-box {
+  width: 58px;
+  border: 1px solid #cbd5e1;
+  padding: 3px 6px;
+  font-size: 12px;
+  text-align: center;
+  background: #ffffff;
+  color: #111827;
+}
+
+.boss-fx-label {
+  color: #6b7280;
+  font-size: 13px;
+  padding: 0 4px;
+  user-select: none;
+}
+
+.boss-fx-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #cbd5e1;
+  padding: 3px 8px;
+  font-size: 12.5px;
+  color: #111827;
+}
+
+.boss-grid-wrap {
+  flex: 1;
+  overflow: auto;
+  outline: none;
+  background: #ffffff;
+}
+
+.boss-grid {
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 1120px;
+  width: 100%;
+}
+
+.boss-grid th,
+.boss-grid td {
+  border: 1px solid #e2e8f0;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boss-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+  text-align: center;
+  width: 96px;
+}
+
+.boss-grid th.boss-corner {
+  left: 0;
+  z-index: 4;
+  width: 42px;
+  color: #9ca3af;
+}
+
+.boss-grid th.boss-row-num {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+  text-align: center;
+  width: 42px;
+}
+
+.boss-td {
+  cursor: cell;
+  background: #ffffff;
+}
+
+.boss-td.is-active {
+  outline: 2px solid #217346;
+  outline-offset: -2px;
+  background: #f0fdf4;
+}
+
+.boss-cell-editor {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  padding: 0;
+  font-size: 12.5px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #111827;
+}
+
+.boss-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #f3f3f3;
+  border-top: 1px solid #d4d4d4;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  color: #4b5563;
+  flex-shrink: 0;
+}
+
+.boss-sheet-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.boss-sheet-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #4b5563;
+  cursor: pointer;
+  border-radius: 3px 3px 0 0;
+}
+
+.boss-sheet-tab.is-active {
+  background: #ffffff;
+  color: #217346;
+  font-weight: 700;
+  border-color: #d4d4d4;
+  border-bottom-color: #ffffff;
+}
+
+.boss-status-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.boss-status-exit {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 11.5px;
+  padding: 2px 6px;
+}
+
+.boss-status-exit:hover {
+  color: #111827;
 }

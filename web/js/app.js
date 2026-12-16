@@ -20,7 +20,7 @@ import {
   renderReviewPanel,
 } from "./review_panel.js?v=20261211j";
 import { initManualFetchController } from "./manual_fetch.js?v=20261211j";
-import { initExcelStealthController } from "./excel_stealth.js?v=20261211j";
+import { initBossExcelController } from "./boss_excel.js?v=20261217d";
 import { initBetTrackerController } from "./bet_tracker.js?v=20261211j";
 import { getRoleCapabilities, initAuthController } from "./auth.js?v=20261211j";
 import { renderPreRaceFocusOverview } from "./overview_panel.js?v=20261211j";
@@ -645,7 +645,6 @@ async function handleInlineReload() {
   state.isReloading = true;
   const btns = [
     document.getElementById("inlineReloadBtn"),
-    document.getElementById("excelInlineReloadBtn"),
   ].filter(Boolean);
   btns.forEach((b) => {
     b.classList.add("is-spinning");
@@ -2086,26 +2085,6 @@ function renderAllForCurrentRace() {
     wrapR0WithDualCollapsibles(r0El);
 
     renderOddsTimestamp(getCurrentRace());
-    if (excelStealth) {
-      excelStealth.syncFromApp({
-        caps: state.caps,
-        racedaysHtml: document.getElementById("racedaySelect")?.innerHTML || "",
-        currentFile: state.currentFile,
-        raceday: rd,
-        races: state.dataset?.races || [],
-        currentRaceNo: 0,
-        currentRace: null,
-        activeGoingCat: "fast",
-        presetKey: state.presetKey,
-        useDynamicModule: state.useDynamicModule,
-        filterMode: state.filterMode,
-        hideLowProb: state.hideLowProb,
-        sortMode: state.sortMode,
-        evaluatedList: [],
-        oddsTimeText: getLatestOddsTimestampText(getCurrentRace()),
-        bettableRaceNos: getUnlockedBettableRaceNos(),
-      });
-    }
     return;
   }
 
@@ -2465,27 +2444,6 @@ function applyKpiAndBriefForAiMode(race, activeCount) {
   if (betTracker) {
     betTracker.render();
   }
-
-  if (excelStealth) {
-    excelStealth.syncFromApp({
-      caps: state.caps,
-      racedaysHtml: document.getElementById("racedaySelect")?.innerHTML || "",
-      currentFile: state.currentFile,
-      raceday: rd,
-      races: state.dataset?.races || [],
-      currentRaceNo: race.race_no,
-      currentRace: race,
-      activeGoingCat,
-      presetKey: state.presetKey,
-      useDynamicModule: state.useDynamicModule,
-      filterMode: state.filterMode,
-      hideLowProb: state.hideLowProb,
-      sortMode: state.sortMode,
-      evaluatedList: evaluated,
-      oddsTimeText: getLatestOddsTimestampText(race),
-      bettableRaceNos: getUnlockedBettableRaceNos(),
-    });
-  }
 }
 
 function bindGlobalEvents() {
@@ -2609,7 +2567,9 @@ window.__HKJC_PORTAL_UTILS__ = {
 };
 
 // 初始化應用程式
-let excelStealth = null;
+const bossExcel = initBossExcelController({
+  toggleBtnEl: document.getElementById("stealthToggleBtn"),
+});
 const betTracker = initBetTrackerController({
   sectionEl: document.getElementById("betTrackerSection"),
   getContext: () => ({
@@ -2619,71 +2579,6 @@ const betTracker = initBetTrackerController({
   isExpanded: () => Boolean(state.sectionsExpanded.betTracker),
   onToggleExpand: (next) => {
     state.sectionsExpanded.betTracker = Boolean(next);
-  },
-});
-
-excelStealth = initExcelStealthController({
-  onSelectRaceday: (file) => {
-    if (getMaxAllowedRacedays() <= 1) return;
-    const sel = document.getElementById("racedaySelect");
-    if (sel) sel.value = file;
-    loadIndexAndDataset(file);
-  },
-  onSelectRaceNo: (rno) => {
-    const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
-    if (rno > maxAllowed) {
-      showBanner("權限僅開放頭兩場查看，請點擊右上角「切換／登入帳號」登入解鎖全部場次。", "info");
-      return;
-    }
-    if (rno === state.currentRaceNo) return;
-    state.currentRaceNo = rno;
-    state.goingOverride = null;
-    state.selectedSaddles.clear();
-    state.expandedSaddles.clear();
-    resetSectionDefaults();
-    showBanner("");
-    renderRaceTabs();
-    renderAllForCurrentRace();
-  },
-  onSelectGoing: (goingCat) => {
-    state.goingOverride = goingCat;
-    renderRaceTabs();
-    renderAllForCurrentRace();
-  },
-  onSelectPreset: (presetKey) => {
-    if (presetKey === state.presetKey) return;
-    state.presetKey = presetKey;
-    saveJsonStorage(STORAGE_KEYS.preset, state.presetKey);
-    renderWeightsPanel();
-    renderRaceTabs();
-    renderAllForCurrentRace();
-  },
-  onToggleDynamic: (enabled) => {
-    state.useDynamicModule = Boolean(enabled);
-    saveJsonStorage(STORAGE_KEYS.dynamicModule, state.useDynamicModule);
-    renderWeightsPanel();
-    renderRaceTabs();
-    renderAllForCurrentRace();
-  },
-  onSelectFilter: (filterMode) => {
-    state.filterMode = filterMode;
-    document.querySelectorAll("#filterPills .pill").forEach((p) => {
-      p.classList.toggle("active", p.dataset.filter === filterMode);
-    });
-    renderAllForCurrentRace();
-  },
-  onToggleHideLowProb: (hidden) => {
-    state.hideLowProb = Boolean(hidden);
-    renderAllForCurrentRace();
-  },
-  onSelectSort: (sortMode) => {
-    state.sortMode = sortMode;
-    const sel = document.getElementById("sortSelect");
-    if (sel) sel.value = sortMode;
-    renderAllForCurrentRace();
-  },
-  onRefreshData: () => {
-    handleInlineReload();
   },
 });
 
@@ -2720,9 +2615,7 @@ initManualFetchController({
 initAuthController({
   onAuthenticated: (caps) => {
     state.caps = caps;
-    if (excelStealth) {
-      excelStealth.syncTitleForAuth();
-    }
+    document.title = "香港賽馬賠率與值博率分析";
     loadIndexAndDataset(null, { preserveState: false });
   },
   onLoggedOut: () => {
@@ -2746,20 +2639,18 @@ initAuthController({
       "kpiInlineSummary",
       "raceQuickBrief",
       "reviewSection",
+      "modeBPanel",
       "compareSection",
       "betTrackerSection",
-      "excelSheetTabs",
       "presetWeightsBar",
       "r0OverviewSection",
     ]) {
       const el = document.getElementById(id);
       if (el) el.innerHTML = "";
     }
-    if (excelStealth) {
-      if (excelStealth.isStealth()) {
-        excelStealth.setStealth(false, { preserveTitle: true });
-      }
-      excelStealth.syncTitleForAuth();
+    if (bossExcel && bossExcel.isOpen()) {
+      bossExcel.close({ preserveTitle: true });
     }
+    document.title = "Workspace Portal - Sign In";
   },
 });

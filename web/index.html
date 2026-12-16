@@ -7,17 +7,8 @@
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='bold' fill='%23E2E8F0' font-family='sans-serif'%3EWP%3C/text%3E%3C/svg%3E" />
   <title>Workspace Portal - Sign In</title>
   <link rel="stylesheet" href="./css/auth.css?v=20261211j" />
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261217c" />
-  <link rel="stylesheet" href="./css/excel_stealth.css?v=20261211j" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261217d" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script>
-    try {
-      var hasSess = !!(localStorage.getItem("hkjc_portal_auth_v1") || sessionStorage.getItem("hkjc_portal_auth_v1"));
-      if (hasSess && localStorage.getItem("hkjc_excel_stealth_v1") === "1") {
-        document.documentElement.classList.add("excel-stealth-preload");
-      }
-    } catch (e) {}
-  </script>
 </head>
 <body class="auth-locked">
   <!-- 三級權限前端登入鎖（SHA-256 驗證，嚴禁明文） -->
@@ -61,133 +52,6 @@
       <button id="authPreviewBtn" type="button" class="auth-preview-btn">訪客預覽（免登入）</button>
     </div>
   </div>
-  <!-- Excel 扮工模式頂部介面（僅於 body.excel-stealth 顯示） -->
-  <div id="excelChromeTop" class="excel-chrome-top" aria-label="Excel 扮工模式工具列">
-    <div class="excel-titlebar">
-      <div class="excel-titlebar-left">
-        <span class="excel-app-icon" aria-hidden="true">X</span>
-        <span class="excel-qat-btn" title="自動儲存：已開啟">自動儲存</span>
-        <span class="excel-qat-icon" title="儲存">💾</span>
-        <span class="excel-qat-icon" title="復原">↶</span>
-        <span class="excel-qat-icon" title="取消復原">↷</span>
-      </div>
-      <div class="excel-titlebar-center" id="excelWorkbookTitle">Q4_Performance_Matrix_2026.xlsx - Excel</div>
-      <div class="excel-titlebar-right">
-        <button id="excelExitStealthBtn" type="button" class="excel-top-btn excel-exit-btn" title="退出扮工模式（Alt+E 或連按兩次 Esc）">✕ 退出扮工模式</button>
-        <button id="excelAuthActionBtn" type="button" class="excel-top-btn" title="登出帳號">登出</button>
-      </div>
-    </div>
-
-    <div class="excel-menubar">
-      <span class="excel-menu-file">檔案</span>
-      <span class="excel-menu-tab active">常用</span>
-      <span class="excel-menu-tab">插入</span>
-      <span class="excel-menu-tab">版面配置</span>
-      <span class="excel-menu-tab">公式</span>
-      <span class="excel-menu-tab">資料</span>
-      <span class="excel-menu-tab">檢閱</span>
-      <span class="excel-menu-tab">檢視</span>
-      <span class="excel-menu-right">
-        <span class="excel-menu-hint" id="excelRaceInfoStrip">Sheet1 | Ready</span>
-        <button id="excelInlineReloadBtn" type="button" class="excel-inline-reload" title="重新載入最新數據" aria-label="重新載入最新數據">↻</button>
-      </span>
-    </div>
-
-    <div class="excel-ribbon">
-      <!-- 裝飾性剪貼簿與字型區，還原桌面版 Excel 視覺 -->
-      <div class="excel-ribbon-group excel-ribbon-deco">
-        <div class="excel-ribbon-row">
-          <span class="excel-fake-select">Calibri</span>
-          <span class="excel-fake-select excel-fake-sm">11</span>
-        </div>
-        <div class="excel-ribbon-row">
-          <span class="excel-fake-btn"><strong>B</strong></span>
-          <span class="excel-fake-btn"><em>I</em></span>
-          <span class="excel-fake-btn"><u>U</u></span>
-          <span class="excel-fake-btn">⊞</span>
-          <span class="excel-fake-btn">≡</span>
-          <span class="excel-fake-btn">%</span>
-          <span class="excel-fake-btn">.00</span>
-        </div>
-        <div class="excel-group-label">字型與數字</div>
-      </div>
-
-      <!-- 資料來源：賽馬日與場地情境 -->
-      <div class="excel-ribbon-group">
-        <div class="excel-ribbon-row">
-          <label class="excel-ctl-label" for="excelRacedaySelect">工作簿</label>
-          <select id="excelRacedaySelect" class="excel-select" aria-label="切換賽馬日"></select>
-        </div>
-        <div class="excel-ribbon-row">
-          <label class="excel-ctl-label" for="excelGoingSelect">基準</label>
-          <select id="excelGoingSelect" class="excel-select excel-select-sm" aria-label="場地模擬">
-            <option value="fast">快地基準 (Fast)</option>
-            <option value="slow">慢地基準 (Slow)</option>
-          </select>
-          <span class="excel-pace-mini" id="excelPaceMini">--</span>
-        </div>
-        <div class="excel-group-label">資料來源</div>
-      </div>
-
-      <!-- 模型計算：權重預設與 30% 臨場落飛開關 -->
-      <div class="excel-ribbon-group">
-        <div class="excel-ribbon-row">
-          <label class="excel-ctl-label" for="excelPresetSelect">公式集</label>
-          <select id="excelPresetSelect" class="excel-select" aria-label="模型權重模式">
-            <option value="practical_opt">實戰優選</option>
-            <option value="form_focus">著重近況</option>
-            <option value="going_focus">著重場地</option>
-          </select>
-        </div>
-        <div class="excel-ribbon-row">
-          <label class="excel-check-label" title="開啟後採用：70% 恆常基礎模型分 ＋ 30% 臨場落飛異動分">
-            <input type="checkbox" id="excelDynamicCheck" />
-            <span>動態修正係數 (30% 落飛)</span>
-          </label>
-        </div>
-        <div class="excel-group-label">計算選項</div>
-      </div>
-
-      <!-- 排序與篩選 -->
-      <div class="excel-ribbon-group">
-        <div class="excel-ribbon-row">
-          <label class="excel-ctl-label" for="excelFilterSelect">篩選</label>
-          <select id="excelFilterSelect" class="excel-select" aria-label="篩選條件">
-            <option value="all">全部列 (All)</option>
-            <option value="positive">正偏差 (EV &gt; 0%)</option>
-            <option value="longshot">高值博 (EV ≥ 15%)</option>
-            <option value="signals">附註記列 (Notes)</option>
-          </select>
-        </div>
-        <div class="excel-ribbon-row">
-          <label class="excel-ctl-label" for="excelSortSelect">排序</label>
-          <select id="excelSortSelect" class="excel-select" aria-label="排序方式">
-            <option value="saddle_no">編號 (遞增)</option>
-            <option value="ev_desc">值博率 (遞減)</option>
-            <option value="win_prob_desc">模型勝率 (遞減)</option>
-            <option value="odds_asc">賠率 (遞增)</option>
-            <option value="rating_desc">評分 (遞減)</option>
-          </select>
-          <label class="excel-check-label" title="隱藏模型勝率低於 5% 之列">
-            <input type="checkbox" id="excelHideLowProbCheck" />
-            <span>隱藏 &lt;5%</span>
-          </label>
-        </div>
-        <div class="excel-group-label">排序與篩選</div>
-      </div>
-    </div>
-
-    <!-- 經典名稱方塊 (A1) 與公式編輯列 (fx) -->
-    <div class="excel-formula-bar">
-      <input id="excelNameBox" class="excel-name-box" type="text" readonly value="A1" aria-label="儲存格名稱方塊" />
-      <div class="excel-fx-controls" aria-hidden="true">
-        <span>✕</span>
-        <span>✓</span>
-        <span class="excel-fx-sym"><em>f</em><sub>x</sub></span>
-      </div>
-      <input id="excelFormulaInput" class="excel-formula-input" type="text" readonly value="=INDEX(Q4_MATRIX, 1, 1)" aria-label="公式編輯列" />
-    </div>
-  </div>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -212,7 +76,7 @@
             設定 Token
           </button>
         </div>
-        <button id="stealthToggleBtn" class="btn btn-ghost-dark btn-stealth-toggle" type="button" title="一鍵切換 Excel 扮工模式（快捷鍵：Alt+E 或連按兩次 Esc）">
+        <button id="stealthToggleBtn" class="btn btn-ghost-dark btn-stealth-toggle" type="button" title="一鍵切換模擬 Excel 扮工模式（快捷鍵：Alt+Q）">
           📊 扮工模式
         </button>
         <button id="authActionBtn" class="btn btn-ghost-dark" type="button" title="登出帳號並返回登入頁面">
@@ -390,23 +254,7 @@
         <div class="table-scroll">
           <table class="race-table" id="raceTable">
             <thead>
-              <tr class="excel-col-letters" aria-hidden="true">
-                <th class="excel-corner-cell">◢</th>
-                <th>A</th>
-                <th>B</th>
-                <th>C</th>
-                <th>D</th>
-                <th>E</th>
-                <th>F</th>
-                <th>G</th>
-                <th>H</th>
-                <th>I</th>
-                <th>J</th>
-                <th>K</th>
-                <th>L</th>
-              </tr>
               <tr>
-                <th class="excel-row-num-th" aria-hidden="true">1</th>
                 <th class="col-check sticky-col-check col-mobile-hide">對比</th>
                 <th class="col-num col-saddle sticky-col-saddle col-mobile-hide">馬號</th>
                 <th class="col-horse sticky-col-horse">馬名／騎練</th>
@@ -541,28 +389,11 @@
     </div>
   </div>
 
-  <!-- Excel 扮工模式底部工作表分頁列與狀態列（僅於 body.excel-stealth 顯示） -->
-  <div id="excelSheetBar" class="excel-sheet-bar" aria-label="Excel 工作表分頁">
-    <div class="excel-sheet-nav" aria-hidden="true">
-      <span>◀</span>
-      <span>▶</span>
-    </div>
-    <div id="excelSheetTabs" class="excel-sheet-tabs"></div>
-    <span class="excel-sheet-plus" aria-hidden="true">⊕</span>
-    <div class="excel-status-right">
-      <span id="excelStatusSummary">就緒</span>
-      <span class="excel-zoom">100%</span>
-    </div>
-  </div>
-
-  <!-- Excel 儲存格批註黃色浮動框（僅於懸停帶紅／橘三角儲存格時顯示） -->
-  <div id="excelCommentBox" class="excel-comment-box hidden" role="tooltip"></div>
-
   <footer class="footer">
     <span id="footerSource">HKJC 賽馬賠率與值博率分析系統・數據來源：data/latest_raceday.json・僅供量化數據研究與參考</span>
     <span id="footerUpdated">--</span>
   </footer>
 
-  <script type="module" src="./js/app.js?v=20261211j"></script>
+  <script type="module" src="./js/app.js?v=20261217d"></script>
 </body>
 </html>
