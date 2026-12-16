@@ -7,7 +7,7 @@
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='bold' fill='%23E2E8F0' font-family='sans-serif'%3EWP%3C/text%3E%3C/svg%3E" />
   <title>Workspace Portal - Sign In</title>
   <link rel="stylesheet" href="./css/auth.css?v=20261211j" />
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261217b" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261217c" />
   <link rel="stylesheet" href="./css/excel_stealth.css?v=20261211j" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
@@ -291,18 +291,21 @@
               <button type="button" class="seg-btn" data-ai-mode="B" aria-checked="false">模式 B｜中冷連贏（Slim3）</button>
             </div>
           </div>
-          <span class="scenario-label">恆常權重模式</span>
-          <div id="weightPresetButtons" class="segmented preset-segmented" role="radiogroup" aria-label="模型權重預設模式"></div>
-          <button
-            id="dynamicModuleToggle"
-            type="button"
-            class="btn btn-dynamic-toggle"
-            aria-pressed="false"
-            title="開啟後採用：70% 恆常基礎模型分 ＋ 30% 臨場落飛異動分"
-          >
-            <span class="toggle-dot"></span>
-            <span>啟用臨場落飛模組（30% 動態權重）</span>
-          </button>
+          <span id="modeBFixedPill" class="mode-b-fixed-pill hidden">Slim3 固定模型權重 · 即時獨贏市場代理（雲端自動同步）</span>
+          <div id="modeAControlsGroup" class="mode-a-controls-group">
+            <span class="scenario-label">恆常權重模式</span>
+            <div id="weightPresetButtons" class="segmented preset-segmented" role="radiogroup" aria-label="模型權重預設模式"></div>
+            <button
+              id="dynamicModuleToggle"
+              type="button"
+              class="btn btn-dynamic-toggle"
+              aria-pressed="false"
+              title="開啟後採用：70% 恆常基礎模型分 ＋ 30% 臨場落飛異動分"
+            >
+              <span class="toggle-dot"></span>
+              <span>啟用臨場落飛模組（30% 動態權重）</span>
+            </button>
+          </div>
         </div>
         <div id="presetWeightsBar" class="preset-weights-bar" aria-label="目前模式權重明細"></div>
       </div>

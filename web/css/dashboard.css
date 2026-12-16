@@ -4109,3 +4109,22 @@ td.col-ev,
 .mb-combos-table tr.is-winner-row td {
   background: #fefce8;
 }
+
+.mode-a-controls-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mode-b-fixed-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}

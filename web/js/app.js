@@ -1845,7 +1845,25 @@ function buildModeBOfficialPodiumHtml(race, reviewEl) {
   return podiumHtml + qinLine;
 }
 
+function syncAiModeWeightVisibility() {
+  const isModeB = state.aiMode === "B";
+  const modeACtrl = document.getElementById("modeAControlsGroup");
+  const weightsBar = document.getElementById("presetWeightsBar");
+  const modeBPill = document.getElementById("modeBFixedPill");
+  if (modeACtrl) modeACtrl.classList.toggle("hidden", isModeB);
+  if (weightsBar) weightsBar.classList.toggle("hidden", isModeB);
+  if (modeBPill) modeBPill.classList.toggle("hidden", !isModeB);
+
+  const weightsPanel = document.getElementById("weightsPanel");
+  if (weightsPanel) {
+    weightsPanel.querySelectorAll(".preset-panel-top > *:not(.ai-mode-wrap):not(#modeBFixedPill):not(#modeAControlsGroup)").forEach((el) => {
+      el.classList.toggle("hidden", isModeB);
+    });
+  }
+}
+
 function renderAiModeAndMissingForm(race) {
+  syncAiModeWeightVisibility();
   const switchEl = document.getElementById("aiModeSwitch");
   if (switchEl) {
     switchEl.querySelectorAll("button[data-ai-mode]").forEach((btn) => {
