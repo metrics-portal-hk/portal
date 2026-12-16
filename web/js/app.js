@@ -1117,6 +1117,52 @@ function formatModeBPostTime(race) {
   return hm ? hm[1] : raw;
 }
 
+function _replaceSingleHorseStakeText(str, isOverview = false) {
+  let out = String(str || "");
+  if (out.includes("精選低頻紀律")) {
+    return "單馬僅作焦點馬訊號參考，實戰注碼以連贏／位置Q 為準";
+  }
+  out = out.replace(/[・·]?\s*\$10W\s*\+\s*\$30P/g, isOverview ? " · 首選焦點" : "");
+  out = out.replace(/[・·]?\s*純位置?\s*\$40P?/g, isOverview ? " · 正值博焦點" : "");
+  out = out.replace(/[・·]?\s*純位置?\s*\$30P?/g, isOverview ? " · 半冷焦點" : "");
+  out = out.replace(/[・·]?\s*\$40W(?:\s*轉?純獨贏)?/g, isOverview ? " · 首選焦點" : "");
+  out = out.replace(/建議注碼[：:]\s*\$\d+\s*[WP]?/g, "焦點訊號：達標");
+  out = out.replace(/(?:精選|建議)出手\s*(?:\$\d+\s*[WP]?)?/g, "焦點訊號：達標");
+  out = out.replace(/觀望\s*\$0/g, "焦點訊號：無");
+  out = out.replace(/\(\s*·\s*/g, "(").replace(/^\s*·\s*/g, "").replace(/\s*·\s*$/g, "");
+  out = out.replace(/\(\s*\)/g, "").replace(/[ \t]{2,}/g, " ");
+  return out;
+}
+
+function stripSingleHorseStakeLabels(rootEl, { isOverview = false } = {}) {
+  if (!rootEl) return;
+  const skipSelector = ".qin-ref-bar, .qin-sub-tags, .qin-sub-chip, .focus-qin-chip, .mode-b-card, .r0-fold-modeb";
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const p = node.parentElement;
+      if (!p || p.closest(skipSelector)) return NodeFilter.FILTER_REJECT;
+      const txt = node.nodeValue || "";
+      if (txt.includes("連贏") || txt.includes("位置Q")) {
+        if (!txt.includes("精選低頻紀律")) return NodeFilter.FILTER_REJECT;
+      }
+      if (/10W|30P|40P|40W|純位|建議注碼|建議出手|精選出手|觀望\s*\$0|精選低頻紀律/.test(txt)) {
+        return NodeFilter.FILTER_ACCEPT;
+      }
+      return NodeFilter.FILTER_REJECT;
+    },
+  });
+  const nodes = [];
+  let n = walker.nextNode();
+  while (n) {
+    nodes.push(n);
+    n = walker.nextNode();
+  }
+  for (const tn of nodes) {
+    const nextVal = _replaceSingleHorseStakeText(tn.nodeValue, isOverview);
+    if (nextVal !== tn.nodeValue) tn.nodeValue = nextVal;
+  }
+}
+
 function wrapR0WithDualCollapsibles(r0El) {
   if (!r0El || !state.dataset) return;
   const races = [...(state.dataset.races || [])].sort((a, b) => Number(a.race_no) - Number(b.race_no));
@@ -1175,6 +1221,7 @@ function wrapR0WithDualCollapsibles(r0El) {
   }
   detailsA.appendChild(summaryA);
   detailsA.appendChild(bodyA);
+  stripSingleHorseStakeLabels(bodyA, { isOverview: true });
 
   // 摺疊區 2：模式 B 全場 R1–R9 逐場清單
   let betCnt = 0;
@@ -1611,6 +1658,7 @@ function renderAllForCurrentRace() {
     }
   );
   renderAiModeAndMissingForm(race);
+  stripSingleHorseStakeLabels(reviewSectionEl, { isOverview: false });
 
   renderRaceTable({
     tbody: document.getElementById("raceTableBody"),
