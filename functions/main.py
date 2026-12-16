@@ -273,11 +273,15 @@ PM_POOL_QUERY = (
     "oddsNodes{combString oddsValue hotFavourite oddsDropValue bankerOdds{combString oddsValue}}}}}"
 )
 
-HIGH_FREQ_BEFORE_SEC = 300.0   # T-5 分鐘
+HIGH_FREQ_BEFORE_SEC = 480.0   # T-8 分鐘
+MED_FREQ_BEFORE_SEC = 3600.0   # T-60 分鐘
 DELAY_SAFETY_CAP_SEC = 720.0   # 預定開跑後 +12 分鐘強制轉下一場
 ALL_RACES_GRACE_SEC = 1800.0   # 最後一場預定開跑後 +30 分鐘標記完賽
 LOOP_BUDGET_SEC = 52.0         # 單次 1 分鐘排程內高頻迴圈上限
 HIGH_FREQ_INTERVAL_SEC = 8.0   # 臨場 8 秒輪詢間隔
+MED_INTERVAL_SEC = 180.0       # 中頻 180 秒輪詢間隔
+FAR_INTERVAL_SEC = 3600.0      # 遠距 60 分鐘輪詢間隔
+JITTER_TOLERANCE_SEC = 15.0    # 排程抖動容差 15 秒
 
 CLOSED_POOL_STATUSES = {
     "CLOSED", "INTERIM", "PAY", "FINAL", "RESULT", "RESULTS",
@@ -975,7 +979,13 @@ def _poll_once_and_publish(
         "last_poll_at": _now_iso(),
         "last_recalc_ms": recalc_ms,
         "poll_mode": poll_mode,
-        "poll_interval_sec": HIGH_FREQ_INTERVAL_SEC if poll_mode == "high" else 60.0,
+        "poll_interval_sec": (
+            HIGH_FREQ_INTERVAL_SEC
+            if poll_mode == "high"
+            else MED_INTERVAL_SEC
+            if poll_mode == "medium"
+            else FAR_INTERVAL_SEC
+        ),
         "active_race_no": int(active_r["race_no"]) if active_r else None,
         "post_time": active_r.get("post_time", "") if active_r else "",
         "seconds_to_post": ctx["seconds_to_post"],
@@ -1088,16 +1098,40 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
         return
 
     sec_to_post = ctx["seconds_to_post"]
-    in_t5_window = sec_to_post is not None and sec_to_post <= HIGH_FREQ_BEFORE_SEC
+    if sec_to_post is not None and sec_to_post <= HIGH_FREQ_BEFORE_SEC:
+        target_mode = "high"
+    elif sec_to_post is not None and sec_to_post <= MED_FREQ_BEFORE_SEC:
+        target_mode = "medium"
+    else:
+        target_mode = "far"
+
+    # 節流秒退：far / medium 且檔位未升級時，未達目標間隔（預留 15s 容差）直接結束
+    tier_rank = {"far": 0, "low": 0, "medium": 1, "high": 2}
+    prev_mode = str(prev_status.get("poll_mode") or "")
+    if target_mode in ("far", "medium") and prev_mode in tier_rank and tier_rank[target_mode] <= tier_rank[prev_mode]:
+        last_poll_raw = str(prev_status.get("last_poll_at") or "").strip()
+        if last_poll_raw:
+            try:
+                last_poll_dt = datetime.fromisoformat(last_poll_raw.replace("Z", "+00:00"))
+                elapsed_since = (datetime.now(timezone.utc) - last_poll_dt.astimezone(timezone.utc)).total_seconds()
+                min_wait = (
+                    (FAR_INTERVAL_SEC - JITTER_TOLERANCE_SEC)
+                    if target_mode == "far"
+                    else (MED_INTERVAL_SEC - JITTER_TOLERANCE_SEC)
+                )
+                if elapsed_since < min_wait:
+                    return
+            except ValueError:
+                pass
 
     with httpx.Client(headers=GQL_HEADERS, timeout=8.0, follow_redirects=True, http2=False) as client:
-        if not in_t5_window:
-            status_payload, _ = _poll_once_and_publish(client, static_data, closed_set, "low", prev_races_live)
+        if target_mode != "high":
+            status_payload, _ = _poll_once_and_publish(client, static_data, closed_set, target_mode, prev_races_live)
             if status_payload.get("all_finished"):
                 db.reference("/static/today/all_finished").set(True)
             return
 
-        # T-5 高頻模式：函式內執行約 52 秒，每 8 秒抓一次
+        # T-8 高頻模式：函式內執行約 52 秒，每 8 秒抓一次
         deadline = time.monotonic() + LOOP_BUDGET_SEC
         cur_races = prev_races_live
         while True:
@@ -1106,7 +1140,7 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
             if status_payload.get("all_finished"):
                 db.reference("/static/today/all_finished").set(True)
                 break
-            # 若當前場次已封盤且下一場不在 T-5，提前結束本輪迴圈
+            # 若當前場次已封盤且下一場不在 T-8，提前結束本輪迴圈
             next_sec = status_payload.get("seconds_to_post")
             if next_sec is not None and next_sec > HIGH_FREQ_BEFORE_SEC:
                 break

@@ -3676,6 +3676,22 @@ td.col-ev,
   font-weight: 600;
 }
 
+#goingSwitch .seg-btn,
+#aiModeSwitch .seg-btn {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+#goingSwitch .seg-btn.active,
+#aiModeSwitch .seg-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: none;
+  font-weight: 700;
+}
+
 .tag-missing-form {
   background: #fef3c7;
   color: #92400e;
