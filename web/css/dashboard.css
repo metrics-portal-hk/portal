@@ -2328,6 +2328,14 @@ td.col-ev,
   font-weight: 500;
 }
 
+.focus-qin-chip.is-qpl-pick,
+.qin-sub-chip.is-qpl-pick {
+  background: #fef3c7;
+  border: 1.5px solid #dc2626;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
 .qin-horse-pill {
   display: inline-flex;
   align-items: center;

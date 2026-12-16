@@ -1122,9 +1122,15 @@ function wrapR0WithDualCollapsibles(r0El) {
   const races = [...(state.dataset.races || [])].sort((a, b) => Number(a.race_no) - Number(b.race_no));
   const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
 
-  // 在原 Mode A 內容中，針對缺往績 >= 25% 場次補上警示標籤，並統計精選數
+  // 在原 Mode A 內容中，針對缺往績 >= 25% 場次補上警示標籤，並統計精選數與標記位置Q精選
   const qinBetRaces = new Set();
   const modeARaceByNo = new Map(races.map((r) => [Number(r.race_no), r]));
+  r0El.querySelectorAll(".focus-qin-chip, .qin-sub-chip").forEach((chip) => {
+    const txt = chip.textContent || "";
+    if (txt.includes("位置Q精選") && !txt.includes("觀察") && !txt.includes("$0")) {
+      chip.classList.add("is-qpl-pick");
+    }
+  });
   r0El.querySelectorAll(".focus-qin-chip.qin-priority").forEach((chip) => {
     const row = chip.closest("tr");
     const m = (row?.textContent || "").match(/R(\d+)/i);
@@ -1196,9 +1202,7 @@ function wrapR0WithDualCollapsibles(r0El) {
         resultHtml = `
           <span class="r0-modeb-bet-pill num">推薦連贏：${pairTxt}</span>
           <span class="r0-modeb-metrics num">
-            <span>P_model <strong>${pmPct}</strong></span>
-            <span>P_mkt ${pqPct}</span>
-            <span>EV <strong>${evTxt}</strong></span>
+            <span>模型勝率 <strong>${pmPct}</strong> · 市場代理 ${pqPct} · 值博倍數 <strong>${evTxt}</strong></span>
           </span>
         `;
       } else if (mb && mb.status === "SKIP_MISSING_FORM") {
@@ -1228,7 +1232,7 @@ function wrapR0WithDualCollapsibles(r0El) {
   detailsB.className = "r0-fold-card r0-fold-modeb";
   detailsB.innerHTML = `
     <summary class="r0-fold-summary">
-      <span class="r0-fold-title">模式 B：中冷連贏（Slim3・ModeB_P06_EV110_F25）全場總覽</span>
+      <span class="r0-fold-title">模式 B：中冷連贏（Slim3）全場總覽</span>
       <span class="r0-fold-stats num">推薦投注 ${betCnt} 場 · 跳過 ${skipCnt} 場 · 位置Q關閉</span>
     </summary>
     <div class="r0-fold-body">
@@ -1325,12 +1329,12 @@ function renderAiModeAndMissingForm(race) {
           <div class="mode-b-bet-box">
             <div class="mode-b-pair num">連贏推薦：${pairTxt}</div>
             <div class="mode-b-metrics num">
-              <span><strong>模型勝率 P_model：</strong>${pmPct}</span>
-              <span><strong>市場代理 P_mkt：</strong>${pqPct}</span>
-              <span><strong>值博倍數 EV Ratio：</strong>${evTxt}</span>
+              <span><strong>模型勝率：</strong>${pmPct}</span>
+              <span><strong>市場代理：</strong>${pqPct}</span>
+              <span><strong>值博倍數：</strong>${evTxt}</span>
             </div>
           </div>
-          <div class="mode-b-sub num">模型前 4 名候選馬：${top4Txt}・條件：缺往績 &lt; 25%、P ≥ 6%、EV ≥ 1.10</div>
+          <div class="mode-b-sub num">模型前 4 名候選馬：${top4Txt}・條件：缺往績 &lt; 25% · 模型勝率 ≥ 6% · 值博倍數 ≥ 1.10</div>
         `;
       } else if (mb && mb.status === "SKIP_MISSING_FORM") {
         bodyHtml = `<div class="mode-b-skip-box is-missing">⏭️ 本場跳過：${mb.reason || "缺往績馬匹 ≥ 25%，自動跳過"}</div>`;
@@ -1340,7 +1344,7 @@ function renderAiModeAndMissingForm(race) {
       }
       modeBEl.innerHTML = `
         <div class="mode-b-header">
-          <h3 class="mode-b-title">${raceLabel}｜模式 B 中冷連贏（Slim3・ModeB_P06_EV110_F25）</h3>
+          <h3 class="mode-b-title">${raceLabel}｜模式 B 中冷連贏（Slim3）</h3>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             ${warnTag}
             <span class="mode-b-note">模式 B 專攻連贏，位置Q關閉</span>
@@ -1356,6 +1360,12 @@ function renderAiModeAndMissingForm(race) {
     }
     if (reviewEl) {
       reviewEl.classList.remove("hidden");
+      reviewEl.querySelectorAll(".focus-qin-chip, .qin-sub-chip").forEach((chip) => {
+        const txt = chip.textContent || "";
+        if (txt.includes("位置Q精選") && !txt.includes("觀察") && !txt.includes("$0")) {
+          chip.classList.add("is-qpl-pick");
+        }
+      });
       const oldWarn = reviewEl.querySelector(".mode-a-missing-warn");
       if (oldWarn) oldWarn.remove();
       if (showWarn) {
