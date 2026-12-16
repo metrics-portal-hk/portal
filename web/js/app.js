@@ -31,6 +31,7 @@ const STORAGE_KEYS = {
   dynamicModule: "hkjc_dynamic_module_v1",
 };
 
+const RTDB_LIVE_LATEST_URL = "https://hkjc-horse-default-rtdb.asia-southeast1.firebasedatabase.app/live/latest.json";
 const AUTO_REFRESH_INTERVAL_MS = 60_000;
 
 function loadJsonStorage(key, fallback) {
@@ -79,6 +80,7 @@ const state = {
   },
   matrixMetric: "avg_rank",
   autoRefreshTimer: null,
+  rtdbStream: null,
   countdownTimer: null,
   lastDataStamp: "",
   isReloading: false,
@@ -158,17 +160,21 @@ export function computeNextRaceCountdown(dataset, nowMs = Date.now()) {
   }
   if (parsed.length === 0) return null;
 
-  // 優先挑選尚未開跑（diffMs >= 0）之最近一場；若已微幅超時開跑（2 分鐘內）則提示即將開跑
-  const upcoming = parsed.find((x) => x.diffMs >= -120_000);
+  // 優先挑選尚未開跑（diffMs >= 0）或已延遲但未超過安全上限（+12 分鐘）之最近一場
+  const upcoming = parsed.find((x) => x.diffMs >= -720_000);
   const target = upcoming || (parsed[0].diffMs >= -1800_000 ? parsed[0] : null);
   if (!target) return null;
 
-  const diffSec = Math.max(0, Math.floor(target.diffMs / 1000));
+  const isDelayed = target.diffMs < 0;
+  const delayedSec = isDelayed ? Math.floor(Math.abs(target.diffMs) / 1000) : 0;
+  const diffSec = isDelayed ? 0 : Math.floor(target.diffMs / 1000);
   return {
     raceNo: target.raceNo,
     postTime: target.postTime,
     diffSec,
-    isT5: diffSec >= 0 && diffSec <= 300,
+    isDelayed,
+    delayedSec,
+    isT5: isDelayed || (diffSec >= 0 && diffSec <= 300),
   };
 }
 
@@ -209,12 +215,19 @@ function renderCountdownTick() {
   cdEl.classList.remove("hidden");
   const clockStr = formatCountdownClock(info.diffSec);
 
-  if (info.isT5) {
+  const liveUpdatedAt = state.dataset?.live_status?.last_poll_at
+    ? ` · 雲端更新 ${new Date(state.dataset.live_status.last_poll_at).toLocaleTimeString("zh-HK", { hour12: false })}`
+    : "";
+
+  if (info.isDelayed) {
     cdEl.classList.add("is-t5-live");
-    cdEl.innerHTML = `<span class="t5-breathing-dot" aria-hidden="true"></span><span>T-5 高頻追蹤中・距 R${info.raceNo} 開跑 ${clockStr}</span>`;
+    cdEl.innerHTML = `<span class="t5-breathing-dot" aria-hidden="true"></span><span>高頻追蹤中・R${info.raceNo} 已延遲 ${info.delayedSec} 秒${liveUpdatedAt}</span>`;
+  } else if (info.isT5) {
+    cdEl.classList.add("is-t5-live");
+    cdEl.innerHTML = `<span class="t5-breathing-dot" aria-hidden="true"></span><span>T-5 高頻追蹤中・距 R${info.raceNo} 開跑 ${clockStr}${liveUpdatedAt}</span>`;
   } else {
     cdEl.classList.remove("is-t5-live");
-    cdEl.textContent = `距 R${info.raceNo} 開跑 ${clockStr}`;
+    cdEl.textContent = `距 R${info.raceNo} 開跑 ${clockStr}${liveUpdatedAt}`;
   }
 }
 
@@ -233,11 +246,106 @@ function syncCountdownTimer() {
   }
 }
 
+function stopRtdbLiveStream() {
+  if (state.rtdbStream) {
+    try {
+      state.rtdbStream.close();
+    } catch {
+      // 忽略關閉例外
+    }
+    state.rtdbStream = null;
+  }
+}
+
+function applyRtdbLivePayload(livePayload) {
+  if (!livePayload || typeof livePayload !== "object" || !state.dataset) return false;
+  const activeDate = String(state.dataset?.raceday?.date || "");
+  if (!activeDate || String(livePayload.date || "") !== activeDate) return false;
+
+  const liveRaces = livePayload.races || {};
+  let changed = false;
+  for (const race of state.dataset.races || []) {
+    if (race.is_finished) continue;
+    const lr = liveRaces[String(race.race_no)];
+    if (!lr || typeof lr !== "object") continue;
+
+    if (lr.live_recommendations) {
+      race.live_recommendations = lr.live_recommendations;
+    }
+    if (lr.odds_updated_at) {
+      race.odds_updated_at = lr.odds_updated_at;
+    }
+    const winMap = lr.win_odds || {};
+    const plaMap = lr.place_odds || {};
+    const qMap = lr.market_q_i || {};
+    const evMap = lr.pre_race_ev || {};
+    const hotSet = new Set(lr.hot_favourites || []);
+
+    for (const h of race.horses || []) {
+      const sk = String(h.saddle_no ?? "");
+      if (!sk) continue;
+      if (winMap[sk] !== undefined && winMap[sk] !== h.win_odds) {
+        h.win_odds = Number(winMap[sk]);
+        changed = true;
+      }
+      if (plaMap[sk] !== undefined && plaMap[sk] !== h.place_odds) {
+        h.place_odds = Number(plaMap[sk]);
+        changed = true;
+      }
+      if (qMap[sk] !== undefined) {
+        h.market_q_i = Number(qMap[sk]);
+      }
+      if (evMap[sk] !== undefined) {
+        h.pre_race_ev = Number(evMap[sk]);
+      }
+      h.hot_favourite = hotSet.has(Number(h.saddle_no));
+    }
+  }
+
+  if (livePayload.live_status) {
+    state.dataset.live_status = livePayload.live_status;
+    changed = true;
+  }
+  if (livePayload.odds_updated_at) {
+    state.dataset.odds_updated_at = livePayload.odds_updated_at;
+  }
+  return changed;
+}
+
+function startRtdbLiveStream() {
+  stopRtdbLiveStream();
+  if (typeof EventSource !== "function") return;
+  try {
+    const es = new EventSource(RTDB_LIVE_LATEST_URL);
+    es.addEventListener("put", (evt) => {
+      if (document.body.classList.contains("auth-locked") || !state.dataset) return;
+      try {
+        const msg = JSON.parse(evt.data || "{}");
+        if (msg?.path === "/" && applyRtdbLivePayload(msg.data)) {
+          renderHeaderMeta();
+          renderRaceTabs();
+          renderAllForCurrentRace();
+          syncCountdownTimer();
+        }
+      } catch {
+        // 忽略單次串流解析異常
+      }
+    });
+    es.onerror = () => {
+      // 串流短暫斷線交由瀏覽器自動重連與 60s 輪詢兜底
+    };
+    state.rtdbStream = es;
+  } catch {
+    state.rtdbStream = null;
+  }
+}
+
 function stopAutoRefreshTimer() {
   if (state.autoRefreshTimer) {
     clearInterval(state.autoRefreshTimer);
     state.autoRefreshTimer = null;
   }
+  stopRtdbLiveStream();
   window.__HKJC_AUTO_REFRESH_ACTIVE__ = false;
 }
 
@@ -273,6 +381,7 @@ function syncAutoRefreshTimer() {
     return;
   }
   window.__HKJC_AUTO_REFRESH_ACTIVE__ = true;
+  startRtdbLiveStream();
   state.autoRefreshTimer = setInterval(silentAutoRefreshTick, AUTO_REFRESH_INTERVAL_MS);
 }
 

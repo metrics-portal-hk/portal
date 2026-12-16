@@ -4,7 +4,13 @@ __pycache__/
 venv/
 cache/
 data/backtest_cache/
+data/backtest_3seasons_cache/
 data/horse_cache/
+reports/
 *.log
 .DS_Store
 Thumbs.db
+.tools/
+.secrets/
+functions/venv/
+functions/__pycache__/
