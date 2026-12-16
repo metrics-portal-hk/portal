@@ -7,7 +7,7 @@
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-weight='bold' fill='%23E2E8F0' font-family='sans-serif'%3EWP%3C/text%3E%3C/svg%3E" />
   <title>Workspace Portal - Sign In</title>
   <link rel="stylesheet" href="./css/auth.css?v=20261211j" />
-  <link rel="stylesheet" href="./css/dashboard.css?v=20261211j" />
+  <link rel="stylesheet" href="./css/dashboard.css?v=20261216a" />
   <link rel="stylesheet" href="./css/excel_stealth.css?v=20261211j" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
@@ -260,6 +260,7 @@
             <span id="raceClassBadge" class="tag tag-neutral">--</span>
             <span id="raceRatingBand" class="tag tag-outline">--</span>
             <span id="raceRailBadge" class="tag tag-rail">--</span>
+            <span id="raceMissingFormBadge" class="tag tag-missing-form hidden"></span>
           </div>
           <div class="race-meta-row" id="raceMetaRow"></div>
         </div>
@@ -283,6 +284,13 @@
       <!-- 3 組固定模型權重預設模式 + 獨立 30% 臨場落飛模組開關 -->
       <div id="weightsPanel" class="preset-panel">
         <div class="preset-panel-top">
+          <div class="ai-mode-wrap">
+            <span class="scenario-label">AI 模式切換</span>
+            <div id="aiModeSwitch" class="segmented ai-mode-segmented" role="radiogroup" aria-label="AI 雙模式切換">
+              <button type="button" class="seg-btn active" data-ai-mode="A" aria-checked="true">模式 A｜主力穩健（S0）</button>
+              <button type="button" class="seg-btn" data-ai-mode="B" aria-checked="false">模式 B｜中冷連贏（Slim3）</button>
+            </div>
+          </div>
           <span class="scenario-label">恆常權重模式</span>
           <div id="weightPresetButtons" class="segmented preset-segmented" role="radiogroup" aria-label="模型權重預設模式"></div>
           <button
@@ -320,6 +328,9 @@
         <div id="raceQuickBrief" class="quick-brief-bar" aria-label="本場速覽摘要"></div>
       </div>
     </section>
+
+    <!-- 模式 B 中冷連贏推薦卡片（僅限 QIN，模式 B 啟用時顯示） -->
+    <section id="modeBPanel" class="card mode-b-card hidden" aria-label="模式 B 中冷連贏推薦"></section>
 
     <!-- 單場策略與投注參考／賽後覆盤面板（含連贏與位置Q投注參考・預設展開） -->
     <section id="reviewSection" class="card review-section collapsible-card hidden"></section>

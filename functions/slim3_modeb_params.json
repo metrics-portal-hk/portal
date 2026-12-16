@@ -1,0 +1,30 @@
+{
+  "model_name": "Slim3_ModeB_QIN",
+  "strategy": "ModeB_P06_EV110_F25",
+  "features": [
+    "log_q",
+    "rank_pct_6_z",
+    "pace_fit_score_z",
+    "unlucky_closing_adj_z"
+  ],
+  "slim3_features": [
+    "rank_pct_6_z",
+    "pace_fit_score_z",
+    "unlucky_closing_adj_z"
+  ],
+  "weights": [
+    1.10851523,
+    0.08859239,
+    0.05207257,
+    0.03974803
+  ],
+  "l2": 100.0,
+  "tau": 1.030999,
+  "n_races_train": 1965,
+  "thresholds": {
+    "min_p_model": 0.06,
+    "min_ev_ratio": 1.1,
+    "max_missing_form_pct": 0.25,
+    "top_k": 4
+  }
+}

@@ -29,6 +29,7 @@ import { isValidRaceResult } from "./quinella_ref.js?v=20261211j";
 const STORAGE_KEYS = {
   preset: "hkjc_weight_preset_v3",
   dynamicModule: "hkjc_dynamic_module_v1",
+  aiMode: "hkjc_ai_mode_v1",
 };
 
 const RTDB_LIVE_LATEST_URL = "https://hkjc-horse-default-rtdb.asia-southeast1.firebasedatabase.app/live/latest.json";
@@ -73,6 +74,7 @@ const state = {
   focusFilter: "all",
   goingOverride: null,
   presetKey: loadInitialPresetKey(),
+  aiMode: loadJsonStorage(STORAGE_KEYS.aiMode, "A") === "B" ? "B" : "A",
   useDynamicModule: Boolean(loadJsonStorage(STORAGE_KEYS.dynamicModule, false)),
   temperature: DEFAULT_TEMPERATURE,
   filterMode: "all",
@@ -280,6 +282,16 @@ function applyRtdbLivePayload(livePayload) {
     if (lr.live_recommendations) {
       race.live_recommendations = lr.live_recommendations;
     }
+    if (lr.mode_b && typeof lr.mode_b === "object") {
+      race.mode_b = lr.mode_b;
+      changed = true;
+    }
+    if (typeof lr.race_missing_form_pct === "number") {
+      race.race_missing_form_pct = lr.race_missing_form_pct;
+    }
+    if (typeof lr.missing_form_warning === "boolean") {
+      race.missing_form_warning = lr.missing_form_warning;
+    }
     if (lr.odds_updated_at) {
       race.odds_updated_at = lr.odds_updated_at;
     }
@@ -466,6 +478,9 @@ function buildDatasetFromRtdbLive(livePayload) {
       post_time: lr.post_time || "",
       is_finished: Boolean(lr.is_finished),
       odds_updated_at: lr.odds_updated_at || livePayload.odds_updated_at || "",
+      race_missing_form_pct: typeof lr.race_missing_form_pct === "number" ? lr.race_missing_form_pct : 0,
+      missing_form_warning: Boolean(lr.missing_form_warning),
+      mode_b: lr.mode_b || null,
       live_recommendations: lr.live_recommendations || null,
       horses,
     };
@@ -1058,6 +1073,105 @@ function toggleR0LayoutVisibility(isR0) {
   }
 }
 
+function computeMissingFormPct(race) {
+  if (typeof race?.race_missing_form_pct === "number" && Number.isFinite(race.race_missing_form_pct)) {
+    return race.race_missing_form_pct;
+  }
+  const active = (race?.horses || []).filter((h) => !h.scratched);
+  if (active.length === 0) return 0;
+  const miss = active.filter((h) => Array.isArray(h.recent_runs) && h.recent_runs.length === 0).length;
+  return miss / active.length;
+}
+
+function renderAiModeAndMissingForm(race) {
+  const switchEl = document.getElementById("aiModeSwitch");
+  if (switchEl) {
+    switchEl.querySelectorAll("button[data-ai-mode]").forEach((btn) => {
+      const active = btn.getAttribute("data-ai-mode") === state.aiMode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-checked", active ? "true" : "false");
+    });
+  }
+
+  const missingPct = computeMissingFormPct(race);
+  const pctText = `${Math.round(missingPct * 100)}%`;
+  const showWarn = Boolean(race?.missing_form_warning || missingPct >= 0.25);
+
+  const badgeEl = document.getElementById("raceMissingFormBadge");
+  if (badgeEl) {
+    if (showWarn) {
+      badgeEl.textContent = `⚠️ 外隊/新馬缺往績（${pctText}）`;
+      badgeEl.classList.remove("hidden");
+    } else {
+      badgeEl.textContent = "";
+      badgeEl.classList.add("hidden");
+    }
+  }
+
+  const reviewEl = document.getElementById("reviewSection");
+  const modeBEl = document.getElementById("modeBPanel");
+
+  if (state.aiMode === "B") {
+    if (reviewEl) reviewEl.classList.add("hidden");
+    if (modeBEl) {
+      modeBEl.classList.remove("hidden");
+      const mb = race?.mode_b || null;
+      const warnTag = showWarn
+        ? `<span class="tag tag-missing-form">⚠️ 外隊/新馬缺往績（${pctText}）</span>`
+        : "";
+      let bodyHtml = `<div class="mode-b-skip-box">尚未收到本場模式 B 即時計算結果，等待雲端串流更新…</div>`;
+      if (mb && mb.status === "BET") {
+        const pmPct = typeof mb.p_model === "number" ? `${(mb.p_model * 100).toFixed(1)}%` : "--";
+        const pqPct = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
+        const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
+        const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0 ? mb.top4.map((n) => `#${n}`).join(" / ") : "--";
+        bodyHtml = `
+          <div class="mode-b-bet-box">
+            <div class="mode-b-pair num">連贏推薦：${mb.pair || (Array.isArray(mb.pick) ? mb.pick.map((n) => `#${n}`).join(" × ") : "--")}</div>
+            <div class="mode-b-metrics num">
+              <span><strong>模型勝率 P_model：</strong>${pmPct}</span>
+              <span><strong>市場代理 P_mkt：</strong>${pqPct}</span>
+              <span><strong>值博倍數 EV Ratio：</strong>${evTxt}</span>
+            </div>
+          </div>
+          <div class="mode-b-sub num">模型前 4 名候選馬：${top4Txt}・條件：缺往績 &lt; 25%、P ≥ 6%、EV ≥ 1.10</div>
+        `;
+      } else if (mb && mb.status === "SKIP_MISSING_FORM") {
+        bodyHtml = `<div class="mode-b-skip-box is-missing">⏭️ 本場跳過：${mb.reason || "缺往績馬匹 ≥ 25%，自動跳過"}</div>`;
+      } else if (mb && mb.status === "SKIP_NO_VALUE") {
+        const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0 ? `（模型前 4：${mb.top4.map((n) => `#${n}`).join(" / ")}）` : "";
+        bodyHtml = `<div class="mode-b-skip-box">⏭️ 本場觀望：${mb.reason || "無達標中冷連贏（需 P≥6% 且 EV≥1.10）"}${top4Txt}</div>`;
+      }
+      modeBEl.innerHTML = `
+        <div class="mode-b-header">
+          <h3 class="mode-b-title">模式 B｜中冷連贏（Slim3・ModeB_P06_EV110_F25）</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            ${warnTag}
+            <span class="mode-b-note">模式 B 專攻連贏，位置Q關閉</span>
+          </div>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+  } else {
+    if (modeBEl) {
+      modeBEl.classList.add("hidden");
+      modeBEl.innerHTML = "";
+    }
+    if (reviewEl) {
+      reviewEl.classList.remove("hidden");
+      const oldWarn = reviewEl.querySelector(".mode-a-missing-warn");
+      if (oldWarn) oldWarn.remove();
+      if (showWarn) {
+        const warnDiv = document.createElement("div");
+        warnDiv.className = "mode-a-missing-warn";
+        warnDiv.textContent = `⚠️ 外隊/新馬缺往績（${pctText}）：本場較多馬匹欠缺近仗往績，僅作警示提示，不阻斷模式 A 推薦。`;
+        reviewEl.prepend(warnDiv);
+      }
+    }
+  }
+}
+
 function renderAllForCurrentRace() {
   if (!state.dataset) return;
   const rd = state.dataset.raceday;
@@ -1289,6 +1403,7 @@ function renderAllForCurrentRace() {
       },
     }
   );
+  renderAiModeAndMissingForm(race);
 
   renderRaceTable({
     tbody: document.getElementById("raceTableBody"),
@@ -1566,6 +1681,18 @@ excelStealth = initExcelStealthController({
 
 renderWeightsPanel();
 bindGlobalEvents();
+const aiModeSwitchEl = document.getElementById("aiModeSwitch");
+if (aiModeSwitchEl) {
+  aiModeSwitchEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-ai-mode]");
+    if (!btn) return;
+    const next = btn.getAttribute("data-ai-mode") === "B" ? "B" : "A";
+    if (next === state.aiMode) return;
+    state.aiMode = next;
+    saveJsonStorage(STORAGE_KEYS.aiMode, next);
+    renderAllForCurrentRace();
+  });
+}
 
 initManualFetchController({
   fetchBtnEl: document.getElementById("manualFetchBtn"),

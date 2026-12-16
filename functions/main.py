@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -40,6 +41,204 @@ REGION = "asia-east2"
 HK_TZ = timezone(timedelta(hours=8))
 RTDB_URL = "https://hkjc-horse-default-rtdb.asia-southeast1.firebasedatabase.app"
 PAGES_BASE_URL = "https://metrics-portal-hk.github.io/portal"
+SLIM3_PARAMS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slim3_modeb_params.json")
+
+
+def _load_slim3_params() -> dict[str, Any]:
+    default_params = {
+        "model_name": "Slim3_ModeB_QIN",
+        "strategy": "ModeB_P06_EV110_F25",
+        "features": ["log_q", "rank_pct_6_z", "pace_fit_score_z", "unlucky_closing_adj_z"],
+        "weights": [1.10851523, 0.08859239, 0.05207257, 0.03974803],
+        "tau": 1.030999,
+        "thresholds": {
+            "min_p_model": 0.06,
+            "min_ev_ratio": 1.10,
+            "max_missing_form_pct": 0.25,
+            "top_k": 4,
+        },
+    }
+    try:
+        with open(SLIM3_PARAMS_PATH, "r", encoding="utf-8") as f:
+            loaded = json.load(f)
+            if isinstance(loaded, dict) and isinstance(loaded.get("weights"), list) and len(loaded["weights"]) == 4:
+                return loaded
+    except Exception as exc:
+        logger.warning("載入 slim3_modeb_params.json 失敗，使用內建預設權重：%s", exc)
+    return default_params
+
+
+_SLIM3_PARAMS = _load_slim3_params()
+
+
+def _extract_slim3_raw(horse: dict[str, Any], going_cat: str = "fast") -> list[float]:
+    """從靜態馬匹資料萃取 3 個 Slim3 原始訊號：[rank_pct_6, pace_fit_score, unlucky_closing_adj]。"""
+    runs = horse.get("recent_runs") or []
+    mf = horse.get("model_features") or {}
+
+    # 1) rank_pct_6: 近 6 仗名次百分位平均，缺失時退回 form_score / 100
+    pcts: list[float] = []
+    for run in runs[:6]:
+        if not isinstance(run, dict):
+            continue
+        pos = run.get("finishing_pos") or run.get("rank") or run.get("placing")
+        fld = run.get("field_size") or run.get("starters") or 12
+        try:
+            pos_f = float(pos)
+            fld_f = max(float(fld), 2.0)
+            if pos_f >= 1.0:
+                pcts.append(max(0.0, min(1.0, 1.0 - (pos_f - 1.0) / (fld_f - 1.0))))
+        except (TypeError, ValueError):
+            pass
+    if pcts:
+        r6 = sum(pcts) / len(pcts)
+    else:
+        r6 = float(mf.get("form_score") or 50.0) / 100.0
+
+    # 2) pace_fit_score: 依場地快慢取 pace_matrix 分數，若有數值 pace_fit 則優先
+    pf_raw = horse.get("pace_fit")
+    if isinstance(pf_raw, (int, float)):
+        pf = float(pf_raw)
+    elif isinstance(pf_raw, dict) and isinstance(pf_raw.get("score"), (int, float)):
+        pf = float(pf_raw["score"])
+    else:
+        key = "pace_matrix_slow_going_score" if str(going_cat).lower() == "slow" else "pace_matrix_fast_going_score"
+        pf = float(mf.get(key) or 50.0) / 100.0
+
+    # 3) unlucky_closing_adj: 結合上仗受阻訊號與末段強衝指標
+    uc = 0.0
+    inc = horse.get("last_run_incident")
+    if isinstance(inc, dict) and (inc.get("is_unlucky") or inc.get("has_incident") or inc.get("flag")):
+        uc += 0.5
+    ck = horse.get("closing_kick")
+    if isinstance(ck, dict) and (ck.get("is_strong_closer") or ck.get("flag")):
+        uc += 0.5
+    elif isinstance(ck, (int, float)):
+        uc += float(ck)
+    sec = horse.get("running_sectional")
+    if isinstance(sec, dict) and isinstance(sec.get("closing_score"), (int, float)):
+        uc += (float(sec["closing_score"]) - 50.0) / 100.0
+
+    return [round(r6, 5), round(pf, 5), round(uc, 5)]
+
+
+def _zscore_list(vals: list[float]) -> list[float]:
+    n = len(vals)
+    if n == 0:
+        return []
+    mean = sum(vals) / n
+    var = sum((x - mean) ** 2 for x in vals) / n
+    std = math.sqrt(var)
+    if std < 1e-9:
+        return [0.0] * n
+    return [(x - mean) / std for x in vals]
+
+
+def _softmax(vals: list[float]) -> list[float]:
+    if not vals:
+        return []
+    m = max(vals)
+    exps = [math.exp(max(-40.0, min(40.0, x - m))) for x in vals]
+    s = sum(exps)
+    if s <= 0:
+        return [1.0 / len(vals)] * len(vals)
+    return [e / s for e in exps]
+
+
+def _harville_qin_prob(p: list[float], i: int, j: int) -> float:
+    pi, pj = p[i], p[j]
+    t1 = (pi * pj / (1.0 - pi)) if (1.0 - pi) > 1e-9 else 0.0
+    t2 = (pj * pi / (1.0 - pj)) if (1.0 - pj) > 1e-9 else 0.0
+    return t1 + t2
+
+
+def _compute_mode_b_qin(runners: list[dict[str, Any]], race_missing_form_pct: float) -> dict[str, Any]:
+    """計算模式 B（ModeB_P06_EV110_F25，僅限連贏 QIN）。"""
+    th = _SLIM3_PARAMS.get("thresholds") or {}
+    min_p_model = float(th.get("min_p_model", 0.06))
+    min_ev_ratio = float(th.get("min_ev_ratio", 1.10))
+    max_missing_pct = float(th.get("max_missing_form_pct", 0.25))
+    top_k = int(th.get("top_k", 4))
+    weights = [float(x) for x in (_SLIM3_PARAMS.get("weights") or [1.1085, 0.0886, 0.0521, 0.0397])]
+    tau = max(0.05, float(_SLIM3_PARAMS.get("tau", 1.031)))
+    strategy_name = str(_SLIM3_PARAMS.get("strategy") or "ModeB_P06_EV110_F25")
+
+    valid_runners = [
+        r for r in runners
+        if isinstance(r.get("market_q_i"), (int, float)) and float(r["market_q_i"]) > 0
+    ]
+    if len(valid_runners) < 2:
+        return {
+            "status": "SKIP_NO_VALUE",
+            "strategy": strategy_name,
+            "reason": "有效賠率馬匹不足，無法計算",
+            "top4": [],
+        }
+
+    q_vals = [float(r["market_q_i"]) for r in valid_runners]
+    q_sum = sum(q_vals)
+    q_norm = [q / q_sum for q in q_vals] if q_sum > 0 else q_vals
+
+    r6_raw = [float((r.get("slim3_raw") or [0.5, 0.5, 0.0])[0]) for r in valid_runners]
+    pf_raw = [float((r.get("slim3_raw") or [0.5, 0.5, 0.0])[1]) for r in valid_runners]
+    uc_raw = [float((r.get("slim3_raw") or [0.5, 0.5, 0.0])[2]) for r in valid_runners]
+    z1 = _zscore_list(r6_raw)
+    z2 = _zscore_list(pf_raw)
+    z3 = _zscore_list(uc_raw)
+
+    logits = [
+        (weights[0] * math.log(max(q_norm[i], 1e-6)) + weights[1] * z1[i] + weights[2] * z2[i] + weights[3] * z3[i]) / tau
+        for i in range(len(valid_runners))
+    ]
+    p_model = _softmax(logits)
+
+    k = min(top_k, len(valid_runners))
+    cand_idx = sorted(range(len(valid_runners)), key=lambda i: -p_model[i])[:k]
+    top4_saddles = [int(valid_runners[i]["saddle_no"]) for i in cand_idx]
+
+    if race_missing_form_pct >= max_missing_pct:
+        return {
+            "status": "SKIP_MISSING_FORM",
+            "strategy": strategy_name,
+            "reason": "缺往績馬匹 ≥ 25%，自動跳過",
+            "top4": top4_saddles,
+        }
+
+    best: Optional[dict[str, Any]] = None
+    best_ratio = min_ev_ratio
+    for a in range(len(cand_idx)):
+        i = cand_idx[a]
+        for b in range(a + 1, len(cand_idx)):
+            j = cand_idx[b]
+            pm = _harville_qin_prob(p_model, i, j)
+            pq = _harville_qin_prob(q_norm, i, j)
+            if pq <= 1e-6 or pm < min_p_model:
+                continue
+            ratio = pm / pq
+            if ratio >= best_ratio:
+                best_ratio = ratio
+                pair_saddles = sorted([int(valid_runners[i]["saddle_no"]), int(valid_runners[j]["saddle_no"])])
+                best = {
+                    "status": "BET",
+                    "strategy": strategy_name,
+                    "pick": pair_saddles,
+                    "pair": f"#{pair_saddles[0]} × #{pair_saddles[1]}",
+                    "p_model": round(pm, 4),
+                    "p_mkt": round(pq, 4),
+                    "ev_ratio": round(ratio, 4),
+                    "top4": top4_saddles,
+                    "reason": "達標中冷連贏",
+                }
+
+    if best is not None:
+        return best
+
+    return {
+        "status": "SKIP_NO_VALUE",
+        "strategy": strategy_name,
+        "reason": "無達標中冷連贏（需 P≥6% 且 EV≥1.10）",
+        "top4": top4_saddles,
+    }
 
 RACECARD_URL = "https://racing.hkjc.com/zh-hk/local/information/racecard"
 ODDS_GRAPHQL_URL = "https://info.cld.hkjc.com/graphql/base/"
@@ -409,6 +608,8 @@ def _recompute_race_live(race_static: dict[str, Any], pool: dict[str, Any]) -> d
             "ortho_score": float(bh.get("ortho_score") or 0.0),
             "static_win_prob": bh.get("pre_race_win_prob"),
             "has_vet_red_90d": bool(bh.get("has_vet_red_90d", False)),
+            "missing_form": bool(bh.get("missing_form", False)),
+            "slim3_raw": bh.get("slim3_raw") or [0.5, 0.5, 0.0],
         })
 
     n = len(runners)
@@ -517,6 +718,15 @@ def _recompute_race_live(race_static: dict[str, Any], pool: dict[str, Any]) -> d
             ),
         }
 
+    # 缺往績比例與模式 B（僅限連贏 QIN）
+    if n > 0:
+        missing_count = sum(1 for r in runners if r.get("missing_form"))
+        race_missing_form_pct = round(missing_count / n, 4)
+    else:
+        race_missing_form_pct = float(race_static.get("race_missing_form_pct") or 0.0)
+    missing_form_warning = race_missing_form_pct >= 0.25
+    mode_b_rec = _compute_mode_b_qin(runners, race_missing_form_pct)
+
     # RTDB 精簡結構：以馬號作 key 方便前端 O(1) 合併
     odds_map = {str(r["saddle_no"]): r["win_odds"] for r in runners if r["win_odds"] is not None}
     place_map = {str(r["saddle_no"]): r["place_odds"] for r in runners if r["place_odds"] is not None}
@@ -535,6 +745,9 @@ def _recompute_race_live(race_static: dict[str, Any], pool: dict[str, Any]) -> d
         "market_q_i": q_map,
         "pre_race_ev": ev_map,
         "hot_favourites": pool.get("hot_favourites") or [],
+        "race_missing_form_pct": race_missing_form_pct,
+        "missing_form_warning": missing_form_warning,
+        "mode_b": mode_b_rec,
         "live_recommendations": {
             "top_pick": (
                 {
@@ -596,18 +809,30 @@ def _run_sync_raceday_static() -> dict[str, Any]:
                         logger.warning("抓取第 %d 場開跑時間略過：%s", rno, exc)
 
                 horses_dict: dict[str, dict[str, Any]] = {}
+                going_cat = str(sr.get("going_category") or "fast")
+                active_cnt = 0
+                missing_cnt = 0
                 for h in sr.get("horses") or []:
                     sno = h.get("saddle_no")
                     if sno is None:
                         continue
+                    is_scr = bool(h.get("scratched", False))
+                    is_miss = len(h.get("recent_runs") or []) == 0
+                    if not is_scr:
+                        active_cnt += 1
+                        if is_miss:
+                            missing_cnt += 1
                     horses_dict[str(int(sno))] = {
                         "saddle_no": int(sno),
                         "horse_name": h.get("horse_name", ""),
                         "ortho_score": float(h.get("ortho_score") or 0.0),
                         "pre_race_win_prob": h.get("pre_race_win_prob"),
                         "has_vet_red_90d": bool(h.get("has_vet_red_90d", False)),
-                        "scratched": bool(h.get("scratched", False)),
+                        "scratched": is_scr,
+                        "missing_form": is_miss,
+                        "slim3_raw": _extract_slim3_raw(h, going_cat),
                     }
+                race_missing_pct = round(missing_cnt / active_cnt, 4) if active_cnt > 0 else 0.0
 
                 # 驗證 HKJC GraphQL 連通性（只需記錄第一場或全部檢查）
                 if first_gql_status == 0:
@@ -620,6 +845,8 @@ def _run_sync_raceday_static() -> dict[str, Any]:
                     "race_class": str(sr.get("race_class") or ""),
                     "surface": str(sr.get("surface") or ""),
                     "is_finished": bool(sr.get("is_finished", False)),
+                    "race_missing_form_pct": race_missing_pct,
+                    "missing_form_warning": race_missing_pct >= 0.25,
                     "horses": horses_dict,
                 }
 
