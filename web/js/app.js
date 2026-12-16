@@ -1378,6 +1378,12 @@ function buildModeBCombosTableHtml(race, mb) {
   const combos = Array.isArray(mb?.combos) ? mb.combos : [];
   if (combos.length === 0) return "";
   const isMissingBlocked = mb?.status === "SKIP_MISSING_FORM";
+  const top3 = race?.actual_result?.top3 || [];
+  const top2Set =
+    Boolean(race?.is_finished || isValidRaceResult(race)) && top3.length >= 2
+      ? new Set(top3.slice(0, 2).map((x) => Number(x.saddle_no)))
+      : null;
+
   const rows = combos
     .map((c) => {
       const pairTxt = formatPairWithNamesAndOdds(race, c.pair, "");
@@ -1388,6 +1394,13 @@ function buildModeBCombosTableHtml(race, mb) {
       const pmTxt = pmVal !== null ? `${(pmVal * 100).toFixed(1)}%` : "--";
       const pqTxt = pqVal !== null ? `${(pqVal * 100).toFixed(1)}%` : "--";
       const evTxt = evVal !== null ? `${evVal.toFixed(2)}x` : "--";
+
+      const isWinnerCombo =
+        Boolean(top2Set) &&
+        Array.isArray(c.pair) &&
+        c.pair.length >= 2 &&
+        top2Set.has(Number(c.pair[0])) &&
+        top2Set.has(Number(c.pair[1]));
 
       let statusBadge = `<span class="mb-status-pill is-muted">值博不足</span>`;
       let rowClass = "";
@@ -1400,6 +1413,10 @@ function buildModeBCombosTableHtml(race, mb) {
         statusBadge = `<span class="mb-status-pill is-qual">達標次選</span>`;
       } else if (pmVal !== null && pmVal < 0.06) {
         statusBadge = `<span class="mb-status-pill is-muted">勝率不足</span>`;
+      }
+      if (isWinnerCombo) {
+        statusBadge += `<span class="mb-status-pill is-winner-combo">🏆 跑出</span>`;
+        if (!rowClass) rowClass = "is-winner-row";
       }
 
       return `
@@ -1786,6 +1803,48 @@ function buildModeBCumulativeReviewHtml(dataset) {
   `;
 }
 
+function buildModeBOfficialPodiumHtml(race, reviewEl) {
+  const existingPodium = reviewEl ? reviewEl.querySelector(".podium-grid") : null;
+  let podiumHtml = "";
+  if (existingPodium) {
+    podiumHtml = existingPodium.outerHTML;
+  } else {
+    const top3 = race?.actual_result?.top3 || [];
+    const rankLabels = ["冠軍", "亞軍", "季軍"];
+    const cards = top3.slice(0, 3).map((item, idx) => {
+      const sno = Number(item.saddle_no);
+      const cls = `podium-item podium-r${idx + 1}`;
+      return `
+        <div class="${cls}">
+          <span class="podium-rank">${rankLabels[idx] || `第${idx + 1}名`}</span>
+          <div>
+            <div class="podium-horse"><strong>#${sno} ${item.horse_name || ""}</strong></div>
+            <div class="podium-sub">${item.jockey || ""} · ${item.finish_time || ""}</div>
+          </div>
+        </div>
+      `;
+    });
+    podiumHtml = `<div class="podium-grid">${cards.join("")}</div>`;
+  }
+
+  const top3 = race?.actual_result?.top3 || [];
+  let qinLine = "";
+  if (top3.length >= 2) {
+    const s1 = Number(top3[0].saddle_no);
+    const s2 = Number(top3[1].saddle_no);
+    const qinDiv = race?.actual_result?.dividends?.quinella;
+    let qinPayTxt = "";
+    if (qinDiv && typeof qinDiv.payout_per_10 === "number") {
+      qinPayTxt = ` · 派彩 $${Number(qinDiv.payout_per_10).toFixed(1)}`;
+    } else if (Array.isArray(qinDiv) && qinDiv[0] && typeof qinDiv[0].payout_per_10 === "number") {
+      qinPayTxt = ` · 派彩 $${Number(qinDiv[0].payout_per_10).toFixed(1)}`;
+    }
+    const pairSaddles = [s1, s2].sort((a, b) => a - b);
+    qinLine = `<div class="mb-official-qin-line num">官方連贏賽果：#${pairSaddles[0]} × #${pairSaddles[1]}${qinPayTxt}</div>`;
+  }
+  return podiumHtml + qinLine;
+}
+
 function renderAiModeAndMissingForm(race) {
   const switchEl = document.getElementById("aiModeSwitch");
   if (switchEl) {
@@ -1834,6 +1893,14 @@ function renderAiModeAndMissingForm(race) {
         const pqPct = typeof mb.p_mkt === "number" ? `${(mb.p_mkt * 100).toFixed(1)}%` : "--";
         const evTxt = typeof mb.ev_ratio === "number" ? `${mb.ev_ratio.toFixed(2)}x` : "--";
         const settleHtml = buildModeBSettlePillHtml(mb);
+        const stakeVal = Number(mb.stake || 10);
+        const payVal = Number(mb.payout || 0);
+        const netVal = Number(mb.net_pl ?? (payVal - stakeVal));
+        const roiTxt = stakeVal > 0 ? `${netVal >= 0 ? "+" : ""}${((netVal / stakeVal) * 100).toFixed(1)}%` : "0.0%";
+        const netCls = netVal >= 0 ? "mb-pl-pos" : "mb-pl-neg";
+        const postRaceLedgerHtml = raceFin && mb.settled
+          ? `<div class="mode-b-sub num">結算明細：投入 $${stakeVal.toFixed(0)} · 派彩 $${payVal.toFixed(1)} · <span class="${netCls}">淨盈虧 ${netVal >= 0 ? "+" : "-"}$${Math.abs(netVal).toFixed(1)}（ROI ${roiTxt}）</span></div>`
+          : "";
         const infoMap = getHorseInfoMap(race);
         const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0
           ? mb.top4.map((n) => {
@@ -1852,32 +1919,85 @@ function renderAiModeAndMissingForm(race) {
               <span><strong>值博倍數：</strong>${evTxt}</span>
             </div>
           </div>
+          ${postRaceLedgerHtml}
           <div class="mode-b-sub num">模型前 4 名候選馬：${top4Txt}・條件：缺往績 &lt; 25% · 模型勝率 ≥ 6% · 值博倍數 ≥ 1.10</div>
           ${buildModeBCombosTableHtml(race, mb)}
         `;
       } else if (mb && mb.status === "SKIP_MISSING_FORM") {
+        const postRaceLedgerHtml = raceFin ? `<div class="mode-b-sub num">結算明細：投入 $0 · 派彩 $0.0 · 淨盈虧 $0.0</div>` : "";
         bodyHtml = `
           <div class="mode-b-skip-box is-missing">⏭️ 本場跳過：${mb.reason || "缺往績馬匹 ≥ 25%，自動跳過"}</div>
+          ${postRaceLedgerHtml}
           ${buildModeBCombosTableHtml(race, mb)}
         `;
       } else if (mb && mb.status === "SKIP_NO_VALUE") {
         const top4Txt = Array.isArray(mb.top4) && mb.top4.length > 0 ? `（模型前 4：${mb.top4.map((n) => `#${n}`).join(" / ")}）` : "";
+        const postRaceLedgerHtml = raceFin ? `<div class="mode-b-sub num">結算明細：投入 $0 · 派彩 $0.0 · 淨盈虧 $0.0</div>` : "";
         bodyHtml = `
           <div class="mode-b-skip-box">⏭️ 本場觀望：${mb.reason || "無達標中冷連贏（需 P≥6% 且 EV≥1.10）"}${top4Txt}</div>
+          ${postRaceLedgerHtml}
           ${buildModeBCombosTableHtml(race, mb)}
         `;
       }
-      modeBEl.innerHTML = `
-        <div class="mode-b-header">
-          <h3 class="mode-b-title">${raceLabel}｜模式 B 中冷連贏（Slim3）</h3>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            ${warnTag}
-            <span class="mode-b-note">模式 B 專攻連贏，位置Q關閉</span>
+
+      if (raceFin) {
+        const expanded = Boolean(state.sectionsExpanded.review);
+        const statusSummaryTxt =
+          mb?.status === "BET"
+            ? (mb.hit ? "命中" : "未中")
+            : (mb ? "跳過" : "無記錄");
+        modeBEl.classList.add("collapsible-card", "review-section");
+        modeBEl.classList.toggle("is-expanded", expanded);
+        modeBEl.style.padding = "0";
+        modeBEl.innerHTML = `
+          <button
+            type="button"
+            class="section-toggle-bar section-toggle-bar-flush"
+            id="modeBReviewToggleBtn"
+            aria-expanded="${expanded ? "true" : "false"}"
+          >
+            <span class="section-toggle-left">
+              <span class="section-toggle-caret" aria-hidden="true">${expanded ? "▾" : "▸"}</span>
+              <span class="section-toggle-label">${expanded ? "收摺賽後覆盤與策略回顧" : "展開賽後覆盤與策略回顧"}</span>
+            </span>
+            <span class="section-inline-summary num">已完賽 | 第 ${race.race_no} 場 · 模式 B（${statusSummaryTxt}）</span>
+          </button>
+          <div class="collapsible-section-body collapsible-card-body ${expanded ? "" : "hidden"}">
+            <div class="review-header" style="margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="tag badge-finished">已完賽</span>
+                <h3 class="mode-b-title" style="margin:0;">賽後覆盤與策略回顧（第 ${race.race_no} 場 · 模式 B 中冷連贏）</h3>
+                ${warnTag}
+              </div>
+              <span class="mode-b-note">模式 B 專攻連贏，位置Q關閉</span>
+            </div>
+            ${buildModeBOfficialPodiumHtml(race, reviewEl)}
+            <div style="margin-top:12px;">${bodyHtml}</div>
+            ${buildModeBCumulativeReviewHtml(state.dataset)}
           </div>
-        </div>
-        ${bodyHtml}
-        ${buildModeBCumulativeReviewHtml(state.dataset)}
-      `;
+        `;
+        const tBtn = document.getElementById("modeBReviewToggleBtn");
+        if (tBtn) {
+          tBtn.addEventListener("click", () => {
+            state.sectionsExpanded.review = !state.sectionsExpanded.review;
+            renderAllForCurrentRace();
+          });
+        }
+      } else {
+        modeBEl.classList.remove("collapsible-card", "review-section", "is-expanded");
+        modeBEl.style.padding = "";
+        modeBEl.innerHTML = `
+          <div class="mode-b-header">
+            <h3 class="mode-b-title">${raceLabel}｜模式 B 中冷連贏（Slim3）</h3>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              ${warnTag}
+              <span class="mode-b-note">模式 B 專攻連贏，位置Q關閉</span>
+            </div>
+          </div>
+          ${bodyHtml}
+          ${buildModeBCumulativeReviewHtml(state.dataset)}
+        `;
+      }
     }
   } else {
     if (modeBEl) {

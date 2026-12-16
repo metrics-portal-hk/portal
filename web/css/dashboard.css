@@ -4087,3 +4087,25 @@ td.col-ev,
   font-weight: 800;
   color: #b91c1c;
 }
+
+.mb-official-qin-line {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  font-size: 12.5px;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.mb-status-pill.is-winner-combo {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  margin-left: 4px;
+}
+
+.mb-combos-table tr.is-winner-row td {
+  background: #fefce8;
+}
