@@ -1117,40 +1117,57 @@ function formatModeBPostTime(race) {
   return hm ? hm[1] : raw;
 }
 
-function _replaceSingleHorseStakeText(str, isOverview = false) {
+function _cleanOverviewStakeText(str) {
   let out = String(str || "");
   if (out.includes("精選低頻紀律")) {
     return "單馬僅作焦點馬訊號參考，實戰注碼以連贏／位置Q 為準";
   }
-  out = out.replace(/[・·]?\s*\$10W\s*\+\s*\$30P/g, isOverview ? " · 首選焦點" : "");
-  out = out.replace(/[・·]?\s*純位置?\s*\$40P?/g, isOverview ? " · 正值博焦點" : "");
-  out = out.replace(/[・·]?\s*純位置?\s*\$30P?/g, isOverview ? " · 半冷焦點" : "");
-  out = out.replace(/[・·]?\s*\$40W(?:\s*轉?純獨贏)?/g, isOverview ? " · 首選焦點" : "");
-  out = out.replace(/建議注碼[：:]\s*\$\d+\s*[WP]?/g, "焦點訊號：達標");
-  out = out.replace(/(?:精選|建議)出手\s*(?:\$\d+\s*[WP]?)?/g, "焦點訊號：達標");
-  out = out.replace(/觀望\s*\$0/g, "焦點訊號：無");
+  out = out.replace(/[・·]?\s*\$10W\s*\+\s*\$30P/g, " · 首選焦點");
+  out = out.replace(/[・·]?\s*純位置?\s*\$40P?/g, " · 正值博焦點");
+  out = out.replace(/[・·]?\s*純位置?\s*\$30P?/g, " · 半冷焦點");
+  out = out.replace(/[・·]?\s*\$40W(?:\s*轉?純獨贏)?/g, " · 首選焦點");
+  out = out.replace(/[（(]\s*(?:獨贏|位置)[^)）]*\$\d+[^)）]*[)）]/g, "");
+  out = out.replace(/(?:獨贏|位置)\s*\$\d+\s*[WP]?/g, "");
+  out = out.replace(/\$\d+\s*[WP]?/g, "");
+  out = out.replace(/(?:精選|建議)出手/g, "焦點馬訊號");
+  out = out.replace(/觀望/g, "無訊號");
   out = out.replace(/\(\s*·\s*/g, "(").replace(/^\s*·\s*/g, "").replace(/\s*·\s*$/g, "");
-  out = out.replace(/\(\s*\)/g, "").replace(/[ \t]{2,}/g, " ");
+  out = out.replace(/[（(]\s*[)）]/g, "").replace(/[ \t]{2,}/g, " ").trim();
   return out;
 }
 
-function stripSingleHorseStakeLabels(rootEl, { isOverview = false } = {}) {
-  if (!rootEl) return;
-  const skipSelector = ".qin-ref-bar, .qin-sub-tags, .qin-sub-chip, .focus-qin-chip, .mode-b-card, .r0-fold-modeb";
-  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
-    acceptNode(node) {
-      const p = node.parentElement;
-      if (!p || p.closest(skipSelector)) return NodeFilter.FILTER_REJECT;
-      const txt = node.nodeValue || "";
-      if (txt.includes("連贏") || txt.includes("位置Q")) {
-        if (!txt.includes("精選低頻紀律")) return NodeFilter.FILTER_REJECT;
-      }
-      if (/10W|30P|40P|40W|純位|建議注碼|建議出手|精選出手|觀望\s*\$0|精選低頻紀律/.test(txt)) {
-        return NodeFilter.FILTER_ACCEPT;
-      }
-      return NodeFilter.FILTER_REJECT;
-    },
+function _isSingleHorseCard(el) {
+  const txt = el?.textContent || "";
+  return (
+    (txt.includes("模型首選") || txt.includes("正值博率") || txt.includes("半冷高值博")) &&
+    !txt.includes("連贏參考") &&
+    !txt.includes("位置Q參考")
+  );
+}
+
+function _isExoticRefCard(el) {
+  const txt = el?.textContent || "";
+  return (txt.includes("連贏") || txt.includes("位置Q")) && !_isSingleHorseCard(el);
+}
+
+function _stripSingleHorseCardStakes(card) {
+  // 1) 標題：模型首選（<6x 投） -> 模型首選（<6x）
+  card.querySelectorAll("h3, h4, .card-title, .strategy-title, .review-card-title, strong, span, div").forEach((el) => {
+    if (el.children.length > 0) return;
+    const t = el.textContent || "";
+    if (/模型首選\s*[（(]\s*<6x\s*投\s*[)）]/.test(t)) {
+      el.textContent = t.replace(/模型首選\s*[（(]\s*<6x\s*投\s*[)）]/g, "模型首選（<6x）");
+    }
   });
+
+  // 2) 判斷本單馬卡是否達標
+  const rawCardText = card.textContent || "";
+  const isHit =
+    /(?:建議注碼[：:]\s*\$(?:[1-9]\d*))|(?:(?:獨贏|位置)\s*\$(?:[1-9]\d*))|(?:(?:精選|建議)出手)/.test(rawCardText) &&
+    !/無符合|暫無|未達標|無達標/.test(rawCardText);
+
+  // 3) 清除所有金額與投注字樣（含括號內 (獨贏 $10 / 位置 $30) 等）
+  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
   const nodes = [];
   let n = walker.nextNode();
   while (n) {
@@ -1158,8 +1175,116 @@ function stripSingleHorseStakeLabels(rootEl, { isOverview = false } = {}) {
     n = walker.nextNode();
   }
   for (const tn of nodes) {
-    const nextVal = _replaceSingleHorseStakeText(tn.nodeValue, isOverview);
-    if (nextVal !== tn.nodeValue) tn.nodeValue = nextVal;
+    let t = tn.nodeValue || "";
+    if (!t.trim()) continue;
+    // 移除所有括號內金額明細
+    t = t.replace(/[（(]\s*(?:獨贏|位置|W|P)[^)）]*\$\d+[^)）]*[)）]/g, "");
+    t = t.replace(/[・·]?\s*\$10W\s*\+\s*\$30P/g, "");
+    t = t.replace(/[・·]?\s*純位置?\s*\$?\d+P?/g, "");
+    t = t.replace(/[・·]?\s*\$40W(?:\s*轉?純獨贏)?/g, "");
+    if (/建議注碼[：:]\s*\$\d+/.test(t)) {
+      const m = t.match(/建議注碼[：:]\s*\$(\d+)/);
+      const amt = m ? Number(m[1]) : 0;
+      t = t.replace(/建議注碼[：:]\s*\$\d+\s*[WP]?/g, amt > 0 ? "焦點馬訊號：達標（僅作配腳／馬膽參考）" : "焦點馬訊號：無");
+    }
+    t = t.replace(/(?:精選|建議)出手(?:\s*\$\d+\s*[WP]?)?/g, "焦點馬訊號：達標（僅作配腳／馬膽參考）");
+    t = t.replace(/觀望\s*\$0/g, "焦點馬訊號：無");
+    t = t.replace(/[（(]\s*[)）]/g, "").replace(/[ \t]{2,}/g, " ");
+    if (t !== tn.nodeValue) tn.nodeValue = t;
+  }
+  return isHit;
+}
+
+function stripSingleHorseStakeLabels(rootEl, { isOverview = false } = {}) {
+  if (!rootEl) return;
+
+  if (isOverview) {
+    const skipSelector = ".focus-qin-chip, .qin-sub-chip, .qin-sub-tags, .qin-ref-bar, .mode-b-card, .r0-fold-modeb";
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p || p.closest(skipSelector)) return NodeFilter.FILTER_REJECT;
+        const txt = node.nodeValue || "";
+        if (txt.includes("連贏") || txt.includes("位置Q")) {
+          return txt.includes("精選低頻紀律") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+        if (/10W|30P|40P|40W|純位|獨贏|位置|\$\d+|建議注碼|建議出手|精選出手|觀望|精選低頻紀律/.test(txt)) {
+          return NodeFilter.FILTER_ACCEPT;
+        }
+        return NodeFilter.FILTER_REJECT;
+      },
+    });
+    const nodes = [];
+    let n = walker.nextNode();
+    while (n) {
+      nodes.push(n);
+      n = walker.nextNode();
+    }
+    for (const tn of nodes) {
+      const nextVal = _cleanOverviewStakeText(tn.nodeValue);
+      if (nextVal !== tn.nodeValue) tn.nodeValue = nextVal;
+    }
+    return;
+  }
+
+  // 單場 #reviewSection：依卡片職責精準處理（不動連贏 / 位置Q 建議注碼）
+  // 1) 右上角紀律提示文字
+  const headerWalker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+  let hn = headerWalker.nextNode();
+  while (hn) {
+    if ((hn.nodeValue || "").includes("精選低頻紀律")) {
+      hn.nodeValue = "單馬僅作焦點馬訊號參考，實戰注碼以連贏／位置Q 為準";
+    }
+    hn = headerWalker.nextNode();
+  }
+
+  // 2) 找出 3 張單馬卡與 2 張複式卡（取最內層符合單一標題之卡片節點）
+  const allCandidates = Array.from(rootEl.querySelectorAll("article, section, div")).filter((el) => {
+    const childSingle = Array.from(el.children).some((c) => _isSingleHorseCard(c));
+    return _isSingleHorseCard(el) && !childSingle;
+  });
+
+  // 僅針對包含「模型首選」「正值博率」「半冷高值博」之一且不混含另一張的葉卡片
+  const singleCards = allCandidates.filter((el) => {
+    const t = el.textContent || "";
+    const hits =
+      (t.includes("模型首選") ? 1 : 0) +
+      (t.includes("正值博率") ? 1 : 0) +
+      (t.includes("半冷高值博") ? 1 : 0);
+    return hits === 1;
+  });
+
+  let focusHitCnt = 0;
+  for (const card of singleCards) {
+    if (_stripSingleHorseCardStakes(card)) focusHitCnt += 1;
+  }
+
+  // 統計 2 張複式卡（連贏 / 位置Q）擬投場數（保留其原本「建議注碼：$XX / $0（觀察）」不動）
+  const exoticCards = Array.from(rootEl.querySelectorAll("article, section, div")).filter((el) => {
+    const childExotic = Array.from(el.children).some((c) => _isExoticRefCard(c));
+    if (!_isExoticRefCard(el) || childExotic) return false;
+    const t = el.textContent || "";
+    const hits = (t.includes("連贏") ? 1 : 0) + (t.includes("位置Q") ? 1 : 0);
+    return hits === 1 && t.includes("建議注碼");
+  });
+  let exoticBetCnt = 0;
+  for (const ec of exoticCards) {
+    const m = (ec.textContent || "").match(/建議注碼[：:]\s*\$(\d+)/);
+    if (m && Number(m[1]) > 0) exoticBetCnt += 1;
+  }
+
+  // 3) 修正摺疊列右側統計文案：「本場擬投 X / 5 項策略」 -> 「焦點馬訊號 X / 3 · 複式擬投 Y / 2」
+  const summaryWalker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+  let sn = summaryWalker.nextNode();
+  while (sn) {
+    const t = sn.nodeValue || "";
+    if (/本場擬投\s*\d+\s*\/\s*5\s*項策略/.test(t)) {
+      sn.nodeValue = t.replace(
+        /本場擬投\s*\d+\s*\/\s*5\s*項策略/g,
+        `焦點馬訊號 ${focusHitCnt} / 3 · 複式擬投 ${exoticBetCnt} / 2`
+      );
+    }
+    sn = summaryWalker.nextNode();
   }
 }
 
