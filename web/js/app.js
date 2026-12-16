@@ -32,7 +32,15 @@ const STORAGE_KEYS = {
 };
 
 const RTDB_LIVE_LATEST_URL = "https://hkjc-horse-default-rtdb.asia-southeast1.firebasedatabase.app/live/latest.json";
+const GITHUB_RAW_DATA_BASE = "https://raw.githubusercontent.com/metrics-portal-hk/portal/main/data/";
+const IS_FIREBASE_HOSTING = /(?:^|\.)(?:web\.app|firebaseapp\.com)$/i.test(window.location.hostname || "");
+const DATA_BASE_URL = IS_FIREBASE_HOSTING ? GITHUB_RAW_DATA_BASE : "../data/";
 const AUTO_REFRESH_INTERVAL_MS = 60_000;
+
+function buildDataUrl(relPath) {
+  const clean = String(relPath || "").replace(/^(?:\.\.\/)?data\//, "").replace(/^\/+/, "");
+  return `${DATA_BASE_URL}${clean}`;
+}
 
 function loadJsonStorage(key, fallback) {
   try {
@@ -60,7 +68,7 @@ const state = {
   caps: getRoleCapabilities("preview"),
   indexData: null,
   dataset: null,
-  currentFile: "../data/latest_raceday.json",
+  currentFile: buildDataUrl("latest_raceday.json"),
   currentRaceNo: 1, // 0 = 全場焦點（純事前）；1..N = 單場次
   focusFilter: "all",
   goingOverride: null,
@@ -398,17 +406,108 @@ function getSortedLiveRacedays(indexData = state.indexData) {
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 }
 
+function _asRtdbMap(raw) {
+  if (!raw) return {};
+  if (Array.isArray(raw)) {
+    const out = {};
+    raw.forEach((val, idx) => {
+      if (val !== null && val !== undefined) out[String(idx)] = val;
+    });
+    return out;
+  }
+  return typeof raw === "object" ? raw : {};
+}
+
+function buildDatasetFromRtdbLive(livePayload) {
+  if (!livePayload || typeof livePayload !== "object") return null;
+  const dateStr = String(livePayload.date || "").trim();
+  const venueCode = String(livePayload.venue_code || "ST").trim().toUpperCase();
+  const venueName = venueCode === "HV" ? "跑馬地" : venueCode === "ST" ? "沙田" : venueCode;
+  const liveRacesMap = _asRtdbMap(livePayload.races);
+  const raceNos = Object.keys(liveRacesMap)
+    .map((k) => Number(k))
+    .filter((n) => Number.isFinite(n) && n > 0)
+    .sort((a, b) => a - b);
+
+  if (!dateStr || raceNos.length === 0) return null;
+
+  const races = raceNos.map((rno) => {
+    const lr = liveRacesMap[String(rno)] || {};
+    const winMap = _asRtdbMap(lr.win_odds);
+    const plaMap = _asRtdbMap(lr.place_odds);
+    const qMap = _asRtdbMap(lr.market_q_i);
+    const evMap = _asRtdbMap(lr.pre_race_ev);
+    const hotSet = new Set(Array.isArray(lr.hot_favourites) ? lr.hot_favourites.map(Number) : []);
+
+    const saddleNos = Array.from(
+      new Set([...Object.keys(winMap), ...Object.keys(plaMap), ...Object.keys(qMap)])
+    )
+      .map((k) => Number(k))
+      .filter((n) => Number.isFinite(n) && n > 0)
+      .sort((a, b) => a - b);
+
+    const horses = saddleNos.map((sno) => {
+      const sk = String(sno);
+      return {
+        saddle_no: sno,
+        horse_name: `#${sno}`,
+        win_odds: winMap[sk] !== undefined ? Number(winMap[sk]) : null,
+        place_odds: plaMap[sk] !== undefined ? Number(plaMap[sk]) : null,
+        market_q_i: qMap[sk] !== undefined ? Number(qMap[sk]) : null,
+        pre_race_ev: evMap[sk] !== undefined ? Number(evMap[sk]) : null,
+        hot_favourite: hotSet.has(sno),
+        scores: {},
+      };
+    });
+
+    return {
+      race_no: rno,
+      race_name: `第 ${rno} 場`,
+      post_time: lr.post_time || "",
+      is_finished: Boolean(lr.is_finished),
+      odds_updated_at: lr.odds_updated_at || livePayload.odds_updated_at || "",
+      live_recommendations: lr.live_recommendations || null,
+      horses,
+    };
+  });
+
+  const raceday = {
+    date: dateStr,
+    venue_code: venueCode,
+    venue_name: venueName,
+    meeting_type: "",
+    total_races: races.length,
+    finished_races: races.filter((r) => r.is_finished).length,
+    data_mode: "live",
+  };
+  const indexData = {
+    updated_at: livePayload.odds_updated_at || "",
+    racedays: [
+      {
+        ...raceday,
+        file: RTDB_LIVE_LATEST_URL,
+      },
+    ],
+  };
+  const dataset = {
+    raceday,
+    odds_updated_at: livePayload.odds_updated_at || "",
+    live_status: livePayload.live_status || null,
+    races,
+  };
+  return { indexData, dataset };
+}
+
 function resolveRequestedFileFromUrl() {
   try {
     const params = new URLSearchParams(window.location.search || "");
     const qFile = (params.get("file") || "").trim();
     if (qFile) {
-      if (qFile.startsWith("../data/")) return qFile;
-      return `../data/${qFile.replace(/^\/?(?:data\/)?/, "")}`;
+      return buildDataUrl(qFile);
     }
     const qDate = (params.get("date") || "").trim();
     if (/^\d{4}-\d{2}-\d{2}$/.test(qDate)) {
-      return `../data/history/${qDate}.json`;
+      return buildDataUrl(`history/${qDate}.json`);
     }
   } catch {
     // 略過 URL 解析錯誤
@@ -420,68 +519,90 @@ async function loadIndexAndDataset(targetFile = null, { preserveState = false } 
   if (!preserveState) {
     showBanner("正在載入香港賽馬會真實賽事數據...", false);
   }
+  let liveRacedays = [];
+  let loadedFromStatic = false;
   try {
-    state.indexData = await fetchJsonNoCache("../data/index.json");
-    let liveRacedays = getSortedLiveRacedays(state.indexData);
+    state.indexData = await fetchJsonNoCache(buildDataUrl("index.json"));
+    liveRacedays = getSortedLiveRacedays(state.indexData);
 
     const maxDays = getMaxAllowedRacedays();
     if (Number.isFinite(maxDays) && liveRacedays.length > maxDays) {
       liveRacedays = liveRacedays.slice(0, maxDays);
     }
 
-    const allowedFiles = new Set(liveRacedays.map((item) => `../data/${item.file}`));
-    const latestFile = liveRacedays.length > 0 ? `../data/${liveRacedays[0].file}` : "../data/latest_raceday.json";
-    let fileToLoad = targetFile || resolveRequestedFileFromUrl() || latestFile;
+    const allowedFiles = new Set(liveRacedays.map((item) => buildDataUrl(item.file)));
+    const latestFile = liveRacedays.length > 0 ? buildDataUrl(liveRacedays[0].file) : buildDataUrl("latest_raceday.json");
+    let fileToLoad = targetFile && targetFile !== RTDB_LIVE_LATEST_URL
+      ? buildDataUrl(targetFile)
+      : (resolveRequestedFileFromUrl() || latestFile);
 
     // 權限防護：任何未列入該角色允許清單之歷史檔案（包含網址參數指定第 3 個更早賽日）強制回退至最新賽馬日
     if (allowedFiles.size > 0 && !allowedFiles.has(fileToLoad)) {
       fileToLoad = latestFile;
     }
 
-    const prevRaceNo = state.currentRaceNo;
     state.currentFile = fileToLoad;
     state.dataset = await fetchJsonNoCache(fileToLoad);
     state.lastDataStamp = getDatasetStamp(state.dataset);
-
-    const races = state.dataset.races || [];
-    const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
-
-    if (preserveState) {
-      if (prevRaceNo === 0) {
-        state.currentRaceNo = 0;
-      } else if (
-        prevRaceNo <= maxAllowed &&
-        races.some((r) => r.race_no === prevRaceNo)
-      ) {
-        state.currentRaceNo = prevRaceNo;
-      } else {
-        const firstAllowed = races.find((r) => Number(r.race_no) <= maxAllowed) || races[0];
-        state.currentRaceNo = firstAllowed?.race_no || 1;
+    loadedFromStatic = true;
+  } catch {
+    // 靜態底表讀取失敗時，不顯示紅字錯誤，直接改由 RTDB /live/latest.json 獨立啟動
+    try {
+      const livePayload = await fetchJsonNoCache(RTDB_LIVE_LATEST_URL);
+      const fallback = buildDatasetFromRtdbLive(livePayload);
+      if (fallback) {
+        state.indexData = fallback.indexData;
+        state.dataset = fallback.dataset;
+        state.currentFile = RTDB_LIVE_LATEST_URL;
+        state.lastDataStamp = getDatasetStamp(state.dataset);
+        liveRacedays = getSortedLiveRacedays(state.indexData);
       }
+    } catch {
+      // 保留現有畫面狀態，由 RTDB EventSource 背景重試
+    }
+  }
+
+  if (!loadedFromStatic && !state.dataset) {
+    renderRacedaySelect([]);
+    syncAutoRefreshTimer();
+    showBanner("正在連線即時賠率串流（RTDB）...", false);
+    return;
+  }
+
+  const prevRaceNo = state.currentRaceNo;
+  const races = state.dataset.races || [];
+  const maxAllowed = state.caps?.maxAllowedRaceNo ?? Infinity;
+
+  if (preserveState) {
+    if (prevRaceNo === 0) {
+      state.currentRaceNo = 0;
+    } else if (
+      prevRaceNo <= maxAllowed &&
+      races.some((r) => r.race_no === prevRaceNo)
+    ) {
+      state.currentRaceNo = prevRaceNo;
     } else {
-      state.selectedSaddles.clear();
-      state.expandedSaddles.clear();
-      resetSectionDefaults();
-      state.goingOverride = null;
       const firstAllowed = races.find((r) => Number(r.race_no) <= maxAllowed) || races[0];
       state.currentRaceNo = firstAllowed?.race_no || 1;
     }
+  } else {
+    state.selectedSaddles.clear();
+    state.expandedSaddles.clear();
+    resetSectionDefaults();
+    state.goingOverride = null;
+    const firstAllowed = races.find((r) => Number(r.race_no) <= maxAllowed) || races[0];
+    state.currentRaceNo = firstAllowed?.race_no || 1;
+  }
 
-    renderRacedaySelect(liveRacedays);
-    renderHeaderMeta();
-    renderWeightsPanel();
-    renderRaceTabs();
-    renderAllForCurrentRace();
-    syncCountdownTimer();
-    syncAutoRefreshTimer();
-    if (!preserveState) {
-      showBanner("");
-    }
-  } catch (err) {
-    showBanner(
-      `無法載入香港賽馬會賽事數據（${err.message}）。請先執行「py -m scraper.run」抓取最新真實賽馬日並透過本地伺服器開啟本頁。`,
-      true
-    );
+  renderRacedaySelect(liveRacedays);
+  renderHeaderMeta();
+  renderWeightsPanel();
+  renderRaceTabs();
+  renderAllForCurrentRace();
+  syncCountdownTimer();
+  syncAutoRefreshTimer();
+  if (!preserveState) {
+    showBanner("");
   }
 }
 
@@ -525,14 +646,14 @@ function renderRacedaySelect(liveRacedays = null) {
   if (list.length === 0) {
     const rd = state.dataset?.raceday;
     select.innerHTML = rd
-      ? `<option value="../data/latest_raceday.json" selected>${rd.date} ${rd.venue_name}${rd.meeting_type || ""}（${rd.total_races}場）</option>`
+      ? `<option value="${RTDB_LIVE_LATEST_URL}" selected>${rd.date} ${rd.venue_name}${rd.meeting_type || ""}（${rd.total_races}場）</option>`
       : `<option value="">暫無已公佈排位之賽馬日</option>`;
     return;
   }
 
   select.innerHTML = list
     .map((item) => {
-      const path = `../data/${item.file}`;
+      const path = String(item.file || "").startsWith("http") ? item.file : buildDataUrl(item.file);
       const finInfo = item.finished_races > 0 ? `・已完賽 ${item.finished_races} 場` : "・待開跑";
       const label = `${item.date} ${item.venue_name}${item.meeting_type || ""}（${item.total_races}場${finInfo}）`;
       return `<option value="${path}" ${path === state.currentFile ? "selected" : ""}>${label}</option>`;
