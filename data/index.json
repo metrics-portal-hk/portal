@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T04:31:22.669068+00:00",
+  "updated_at": "2026-12-20T05:07:59.845344+00:00",
   "retention_days": 16,
   "latest_file": "latest_raceday.json",
   "racedays": [
@@ -10,10 +10,10 @@
       "venue_name": "沙田",
       "meeting_type": "日賽",
       "total_races": 11,
-      "finished_races": 0,
+      "finished_races": 1,
       "data_mode": "live",
       "file": "history/2026-12-20.json",
-      "generated_at": "2026-12-20T04:31:22.289421+00:00"
+      "generated_at": "2026-12-20T05:07:59.560390+00:00"
     },
     {
       "id": "2026-12-16",
