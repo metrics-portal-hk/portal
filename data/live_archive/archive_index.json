@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-20T14:11:17+08:00",
+  "updated_at_hkt": "2026-12-20T15:07:35+08:00",
   "total_racedays": 4,
   "racedays": [
     {
@@ -7,14 +7,14 @@
       "venue_code": "ST",
       "season": "2026-27",
       "file": "2026-27/2026-12-20_ST.json.gz",
-      "size_kb": 51.7,
+      "size_kb": 65.05,
       "total_races": 11,
-      "total_snapshots": 41,
-      "t5_covered_races": 1,
+      "total_snapshots": 73,
+      "t5_covered_races": 2,
       "reconciled_races": 0,
       "pre_race_archived": true,
       "post_race_reconciled": false,
-      "last_updated_hkt": "2026-12-20T14:11:17+08:00"
+      "last_updated_hkt": "2026-12-20T15:07:35+08:00"
     },
     {
       "date": "2026-12-16",
