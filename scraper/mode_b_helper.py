@@ -314,10 +314,13 @@ def enrich_and_settle_mode_b(
 
         if isinstance(frozen, dict) and frozen.get("status"):
             mb = dict(frozen)
+            mb.setdefault("decision_source", "live_frozen")
         elif existing and existing.get("status"):
             mb = dict(existing)
+            mb.setdefault("decision_source", "live_frozen" if mb.get("snapshot_ts_hkt") else "post_backfill")
         else:
             mb = calc_mb
+            mb.setdefault("decision_source", "post_backfill")
 
         if not isinstance(race.get("race_missing_form_pct"), (int, float)):
             race["race_missing_form_pct"] = calc_pct

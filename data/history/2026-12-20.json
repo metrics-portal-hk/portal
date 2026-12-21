@@ -61171,12 +61171,32 @@
             "profile_label": "跟前守好位",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 1.24,
             "fast_score": 73.0,
             "slow_score": 65.0,
             "detail": "跟前守好位",
             "tooltip": "走位結構：跟前守好位（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 24.39,
+                "last_400m_rank": 12,
+                "last_200m_sec": 12.73,
+                "std_last_400m": 23.15,
+                "diff_sec": 1.24
+              }
+            ],
+            "last_400m_sec": 24.39,
+            "last_400m_rank": 12,
+            "last_200m_sec": 12.73,
+            "last_200m_rank": 12,
+            "section_splits": [
+              13.28,
+              21.57,
+              23.34,
+              24.39
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -61283,7 +61303,8 @@
             "rank_text": "6",
             "beaten_lengths": 2.25,
             "finish_time": "1:22.58",
-            "win_odds": 17.0
+            "win_odds": 17.0,
+            "running_position": "1-1-1-6"
           },
           "rating": {
             "current": 76,
@@ -61710,12 +61731,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.19,
             "fast_score": 52.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 23.34,
+                "last_400m_rank": 1,
+                "last_200m_sec": 12.04,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.19
+              }
+            ],
+            "last_400m_sec": 23.34,
+            "last_400m_rank": 1,
+            "last_200m_sec": 12.04,
+            "last_200m_rank": 2,
+            "section_splits": [
+              14.2,
+              22.01,
+              23.02,
+              23.34
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -61842,7 +61883,8 @@
             "rank_text": "5",
             "beaten_lengths": 2.25,
             "finish_time": "1:22.57",
-            "win_odds": 44.0
+            "win_odds": 44.0,
+            "running_position": "13-13-13-5"
           },
           "rating": {
             "current": 70,
@@ -62282,12 +62324,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.76,
             "fast_score": 52.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 23.91,
+                "last_400m_rank": 7,
+                "last_200m_sec": 12.37,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.76
+              }
+            ],
+            "last_400m_sec": 23.91,
+            "last_400m_rank": 7,
+            "last_200m_sec": 12.37,
+            "last_200m_rank": 4,
+            "section_splits": [
+              13.32,
+              21.65,
+              23.34,
+              23.91
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -62399,7 +62461,8 @@
             "rank_text": "1",
             "beaten_lengths": 0.0,
             "finish_time": "1:22.22",
-            "win_odds": 2.2
+            "win_odds": 2.2,
+            "running_position": "2-2-2-1"
           },
           "rating": {
             "current": 69,
@@ -62984,12 +63047,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.92,
             "fast_score": 52.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 24.07,
+                "last_400m_rank": 8,
+                "last_200m_sec": 12.57,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.92
+              }
+            ],
+            "last_400m_sec": 24.07,
+            "last_400m_rank": 8,
+            "last_200m_sec": 12.57,
+            "last_200m_rank": 9,
+            "section_splits": [
+              14.0,
+              21.77,
+              22.98,
+              24.07
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -63096,7 +63179,8 @@
             "rank_text": "10",
             "beaten_lengths": 3.75,
             "finish_time": "1:22.82",
-            "win_odds": 7.2
+            "win_odds": 7.2,
+            "running_position": "11-11-7-10"
           },
           "rating": {
             "current": 67,
@@ -63676,12 +63760,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.67,
             "fast_score": 52.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 23.82,
+                "last_400m_rank": 5,
+                "last_200m_sec": 12.4,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.67
+              }
+            ],
+            "last_400m_sec": 23.82,
+            "last_400m_rank": 5,
+            "last_200m_sec": 12.4,
+            "last_200m_rank": 6,
+            "section_splits": [
+              13.76,
+              21.49,
+              23.18,
+              23.82
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -63793,7 +63897,8 @@
             "rank_text": "2",
             "beaten_lengths": 0.2,
             "finish_time": "1:22.25",
-            "win_odds": 12.0
+            "win_odds": 12.0,
+            "running_position": "7-5-3-2"
           },
           "rating": {
             "current": 66,
@@ -64277,12 +64382,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 2.17,
             "fast_score": 52.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 25.32,
+                "last_400m_rank": 13,
+                "last_200m_sec": 13.54,
+                "std_last_400m": 23.15,
+                "diff_sec": 2.17
+              }
+            ],
+            "last_400m_sec": 25.32,
+            "last_400m_rank": 13,
+            "last_200m_sec": 13.54,
+            "last_200m_rank": 14,
+            "section_splits": [
+              14.32,
+              22.25,
+              23.42,
+              25.32
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -64394,7 +64519,8 @@
             "rank_text": "14",
             "beaten_lengths": 19.25,
             "finish_time": "1:25.31",
-            "win_odds": 85.0
+            "win_odds": 85.0,
+            "running_position": "14-14-14-14"
           },
           "rating": {
             "current": 65,
@@ -64747,12 +64873,32 @@
             "profile_label": "後列末段強衝",
             "badge": "末段強衝",
             "badge_kind": "surge",
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.68,
             "fast_score": 68.0,
             "slow_score": 76.0,
             "detail": "11-22 走位 7-8-7-3（第3名），直路追越 4 駒",
             "tooltip": "走位結構：後列末段強衝（C+3 窄欄利跟前守好位）；11-22 走位 7-8-7-3（第3名），直路追越 4 駒",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 23.83,
+                "last_400m_rank": 6,
+                "last_200m_sec": 12.37,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.68
+              }
+            ],
+            "last_400m_sec": 23.83,
+            "last_400m_rank": 6,
+            "last_200m_sec": 12.37,
+            "last_200m_rank": 4,
+            "section_splits": [
+              13.84,
+              21.73,
+              23.26,
+              23.83
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -64869,7 +65015,8 @@
             "rank_text": "7",
             "beaten_lengths": 2.75,
             "finish_time": "1:22.66",
-            "win_odds": 9.5
+            "win_odds": 9.5,
+            "running_position": "9-9-9-7"
           },
           "rating": {
             "current": 65,
@@ -65263,12 +65410,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 1.07,
             "fast_score": 57.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 24.22,
+                "last_400m_rank": 11,
+                "last_200m_sec": 12.64,
+                "std_last_400m": 23.15,
+                "diff_sec": 1.07
+              }
+            ],
+            "last_400m_sec": 24.22,
+            "last_400m_rank": 11,
+            "last_200m_sec": 12.64,
+            "last_200m_rank": 10,
+            "section_splits": [
+              13.64,
+              21.73,
+              23.46,
+              24.22
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -65390,7 +65557,8 @@
             "rank_text": "12",
             "beaten_lengths": 5.25,
             "finish_time": "1:23.05",
-            "win_odds": 14.0
+            "win_odds": 14.0,
+            "running_position": "6-6-8-12"
           },
           "rating": {
             "current": 65,
@@ -65815,12 +65983,32 @@
             "profile_label": "早段搶放透支",
             "badge": "搶放透支",
             "badge_kind": "burnout",
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.99,
             "fast_score": 36.0,
             "slow_score": 30.0,
             "detail": "早段搶放透支",
             "tooltip": "走位結構：早段搶放透支（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 24.14,
+                "last_400m_rank": 9,
+                "last_200m_sec": 12.56,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.99
+              }
+            ],
+            "last_400m_sec": 24.14,
+            "last_400m_rank": 9,
+            "last_200m_sec": 12.56,
+            "last_200m_rank": 8,
+            "section_splits": [
+              13.4,
+              21.77,
+              23.42,
+              24.14
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -65942,7 +66130,8 @@
             "rank_text": "9",
             "beaten_lengths": 3.25,
             "finish_time": "1:22.73",
-            "win_odds": 12.0
+            "win_odds": 12.0,
+            "running_position": "4-4-4-9"
           },
           "rating": {
             "current": 65,
@@ -66441,12 +66630,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 1.04,
             "fast_score": 52.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 24.19,
+                "last_400m_rank": 10,
+                "last_200m_sec": 12.65,
+                "std_last_400m": 23.15,
+                "diff_sec": 1.04
+              }
+            ],
+            "last_400m_sec": 24.19,
+            "last_400m_rank": 10,
+            "last_200m_sec": 12.65,
+            "last_200m_rank": 11,
+            "section_splits": [
+              13.6,
+              21.77,
+              23.46,
+              24.19
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -66563,7 +66772,8 @@
             "rank_text": "11",
             "beaten_lengths": 5.0,
             "finish_time": "1:23.02",
-            "win_odds": 39.0
+            "win_odds": 39.0,
+            "running_position": "5-7-10-11"
           },
           "rating": {
             "current": 64,
@@ -66917,12 +67127,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.6,
             "fast_score": 57.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 23.75,
+                "last_400m_rank": 4,
+                "last_200m_sec": 12.45,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.6
+              }
+            ],
+            "last_400m_sec": 23.75,
+            "last_400m_rank": 4,
+            "last_200m_sec": 12.45,
+            "last_200m_rank": 7,
+            "section_splits": [
+              14.0,
+              21.85,
+              23.1,
+              23.75
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -67039,7 +67269,8 @@
             "rank_text": "8",
             "beaten_lengths": 3.0,
             "finish_time": "1:22.70",
-            "win_odds": 16.0
+            "win_odds": 16.0,
+            "running_position": "12-12-11-8"
           },
           "rating": {
             "current": 64,
@@ -67434,12 +67665,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 2.18,
             "fast_score": 52.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 25.33,
+                "last_400m_rank": 14,
+                "last_200m_sec": 13.35,
+                "std_last_400m": 23.15,
+                "diff_sec": 2.18
+              }
+            ],
+            "last_400m_sec": 25.33,
+            "last_400m_rank": 14,
+            "last_200m_sec": 13.35,
+            "last_200m_rank": 13,
+            "section_splits": [
+              13.32,
+              21.81,
+              23.46,
+              25.33
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -67566,7 +67817,8 @@
             "rank_text": "13",
             "beaten_lengths": 10.5,
             "finish_time": "1:23.92",
-            "win_odds": 112.0
+            "win_odds": 112.0,
+            "running_position": "3-3-5-13"
           },
           "rating": {
             "current": 64,
@@ -67959,12 +68211,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.34,
             "fast_score": 57.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 23.49,
+                "last_400m_rank": 2,
+                "last_200m_sec": 12.03,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.34
+              }
+            ],
+            "last_400m_sec": 23.49,
+            "last_400m_rank": 2,
+            "last_200m_sec": 12.03,
+            "last_200m_rank": 1,
+            "section_splits": [
+              13.84,
+              21.77,
+              23.42,
+              23.49
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -68071,7 +68343,8 @@
             "rank_text": "4",
             "beaten_lengths": 1.75,
             "finish_time": "1:22.52",
-            "win_odds": 9.7
+            "win_odds": 9.7,
+            "running_position": "10-10-12-4"
           },
           "rating": {
             "current": 62,
@@ -68526,12 +68799,32 @@
             "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
-            "avg_last_400m_diff_sec": null,
+            "avg_last_400m_diff_sec": 0.56,
             "fast_score": 52.0,
             "slow_score": 52.0,
             "detail": "中游均速推進",
             "tooltip": "走位結構：中游均速推進（C+3 窄欄利跟前守好位）",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-12-20",
+                "race_no": 8,
+                "last_400m_sec": 23.71,
+                "last_400m_rank": 3,
+                "last_200m_sec": 12.29,
+                "std_last_400m": 23.15,
+                "diff_sec": 0.56
+              }
+            ],
+            "last_400m_sec": 23.71,
+            "last_400m_rank": 3,
+            "last_200m_sec": 12.29,
+            "last_200m_rank": 3,
+            "section_splits": [
+              13.8,
+              21.65,
+              23.26,
+              23.71
+            ]
           },
           "vet_pedigree": {
             "pedigree": {
@@ -68653,7 +68946,8 @@
             "rank_text": "3",
             "beaten_lengths": 1.25,
             "finish_time": "1:22.42",
-            "win_odds": 77.0
+            "win_odds": 77.0,
+            "running_position": "8-8-6-3"
           },
           "rating": {
             "current": 61,

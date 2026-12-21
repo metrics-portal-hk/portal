@@ -203,6 +203,20 @@ def _compute_mode_b_qin(
     cand_idx = sorted(range(len(valid_runners)), key=lambda i: -p_model[i])[:k]
     top4_saddles = [int(valid_runners[i]["saddle_no"]) for i in cand_idx]
     missing_blocked = race_missing_form_pct >= max_missing_pct
+    snapshot_ts_hkt = _now_hk().isoformat(timespec="seconds")
+
+    # 純觀測影子欄位：真實 QIN 全表去水隱含機率（不改變既有 BET/SKIP 決策與排序）
+    expected_pairs = len(valid_runners) * (len(valid_runners) - 1) // 2
+    valid_qin_pairs = {
+        str(pk): float(ov)
+        for pk, ov in qin_map.items()
+        if isinstance(ov, (int, float)) and float(ov) > 1.0
+    }
+    p_qin_true_map: dict[str, float] = {}
+    if expected_pairs >= 1 and len(valid_qin_pairs) >= max(3, int(expected_pairs * 0.90)):
+        qin_inv_sum = sum(1.0 / ov for ov in valid_qin_pairs.values())
+        if qin_inv_sum > 0:
+            p_qin_true_map = {pk: (1.0 / ov) / qin_inv_sum for pk, ov in valid_qin_pairs.items()}
 
     combos: list[dict[str, Any]] = []
     for a in range(len(cand_idx)):
@@ -215,6 +229,9 @@ def _compute_mode_b_qin(
             pair_saddles = sorted([int(valid_runners[i]["saddle_no"]), int(valid_runners[j]["saddle_no"])])
             pkey = f"{pair_saddles[0]}-{pair_saddles[1]}"
             q_odd = qin_map.get(pkey)
+            p_qin_true = p_qin_true_map.get(pkey)
+            ev_true_qin = (pm / p_qin_true) if (p_qin_true is not None and p_qin_true > 1e-6) else None
+            proxy_gap = (pq - p_qin_true) if p_qin_true is not None else None
             qualified = (not missing_blocked) and (pm >= min_p_model) and (ratio >= min_ev_ratio)
             combos.append({
                 "pair": pair_saddles,
@@ -222,6 +239,9 @@ def _compute_mode_b_qin(
                 "p_model": round(pm, 4),
                 "p_mkt": round(pq, 4),
                 "ev_ratio": round(ratio, 4),
+                "p_qin_true": round(p_qin_true, 4) if p_qin_true is not None else None,
+                "ev_true_qin": round(ev_true_qin, 4) if ev_true_qin is not None else None,
+                "proxy_gap": round(proxy_gap, 5) if proxy_gap is not None else None,
                 "qualified": qualified,
                 "is_pick": False,
             })
@@ -234,6 +254,11 @@ def _compute_mode_b_qin(
             "strategy": strategy_name,
             "reason": "缺往績馬匹 ≥ 25%，自動跳過",
             "qin_odds": None,
+            "p_qin_true": None,
+            "ev_true_qin": None,
+            "proxy_gap": None,
+            "decision_source": "live_frozen",
+            "snapshot_ts_hkt": snapshot_ts_hkt,
             "top4": top4_saddles,
             "combos": combos,
         }
@@ -251,6 +276,11 @@ def _compute_mode_b_qin(
             "p_model": pick_combo["p_model"],
             "p_mkt": pick_combo["p_mkt"],
             "ev_ratio": pick_combo["ev_ratio"],
+            "p_qin_true": pick_combo["p_qin_true"],
+            "ev_true_qin": pick_combo["ev_true_qin"],
+            "proxy_gap": pick_combo["proxy_gap"],
+            "decision_source": "live_frozen",
+            "snapshot_ts_hkt": snapshot_ts_hkt,
             "top4": top4_saddles,
             "combos": combos,
             "reason": "達標中冷連贏",
@@ -261,6 +291,11 @@ def _compute_mode_b_qin(
         "strategy": strategy_name,
         "reason": "無達標中冷連贏（需 P≥6% 且 EV≥1.10）",
         "qin_odds": None,
+        "p_qin_true": None,
+        "ev_true_qin": None,
+        "proxy_gap": None,
+        "decision_source": "live_frozen",
+        "snapshot_ts_hkt": snapshot_ts_hkt,
         "top4": top4_saddles,
         "combos": combos,
     }
@@ -1150,12 +1185,10 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
 
     raw_live = db.reference("/live/latest").get()
     existing_live = raw_live if isinstance(raw_live, dict) else {}
-    prev_races_live = (
-        _as_str_dict(existing_live.get("races"))
-        if str(existing_live.get("date") or "") == today_str
-        else {}
-    )
-    raw_status = existing_live.get("live_status")
+    # 嚴格檢查日期：防止新賽馬日誤繼承上一賽馬日之 closed_races 與 prev_status
+    is_same_live_day = str(existing_live.get("date") or "") == today_str
+    prev_races_live = _as_str_dict(existing_live.get("races")) if is_same_live_day else {}
+    raw_status = existing_live.get("live_status") if is_same_live_day else {}
     prev_status = raw_status if isinstance(raw_status, dict) else {}
     raw_closed = prev_status.get("closed_races")
     closed_set = {int(x) for x in (raw_closed if isinstance(raw_closed, list) else []) if str(x).isdigit()}
