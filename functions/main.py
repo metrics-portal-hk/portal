@@ -823,6 +823,14 @@ def _run_sync_raceday_static() -> dict[str, Any]:
             "synced_at": _now_iso(),
         }
         db.reference("/static/today").set(payload)
+        db.reference("/live/status").update({
+            "poll_mode": "idle",
+            "poll_interval_sec": FAR_INTERVAL_SEC,
+            "all_finished": True,
+            "active_race_no": None,
+            "seconds_to_post": None,
+            "delayed_sec": 0,
+        })
         return {"has_racing": False, "date": today_str, "hkjc_http_status": 200, "static_written": True}
 
     venue_code = detected["venue_code"]
@@ -946,6 +954,10 @@ def _determine_active_race(static_data: dict[str, Any], closed_set: set[int], no
             all_done = len(closed_set) >= len(sorted_races)
         return {"active_race": None, "seconds_to_post": None, "delayed_sec": 0, "all_finished": all_done}
 
+    # 安全上限：已超過最後一場預定開跑時間 + ALL_RACES_GRACE_SEC 時，強制標記全場完賽
+    if last_post_dt is not None and (now_hk - last_post_dt).total_seconds() >= ALL_RACES_GRACE_SEC:
+        return {"active_race": None, "seconds_to_post": None, "delayed_sec": 0, "all_finished": True}
+
     r_obj, pdt = next_race
     if pdt is None:
         return {"active_race": r_obj, "seconds_to_post": None, "delayed_sec": 0, "all_finished": False}
@@ -1017,19 +1029,21 @@ def _poll_once_and_publish(
             active_sell_status = str(pool.get("sell_status") or "")
 
     recalc_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    effective_mode = "idle" if ctx["all_finished"] else poll_mode
+    effective_interval = (
+        HIGH_FREQ_INTERVAL_SEC
+        if effective_mode == "high"
+        else MED_INTERVAL_SEC
+        if effective_mode == "medium"
+        else FAR_INTERVAL_SEC
+    )
     status_payload = {
         "date": date_str,
         "venue_code": venue_code,
         "last_poll_at": _now_iso(),
         "last_recalc_ms": recalc_ms,
-        "poll_mode": poll_mode,
-        "poll_interval_sec": (
-            HIGH_FREQ_INTERVAL_SEC
-            if poll_mode == "high"
-            else MED_INTERVAL_SEC
-            if poll_mode == "medium"
-            else FAR_INTERVAL_SEC
-        ),
+        "poll_mode": effective_mode,
+        "poll_interval_sec": effective_interval,
         "active_race_no": int(active_r["race_no"]) if active_r else None,
         "post_time": active_r.get("post_time", "") if active_r else "",
         "seconds_to_post": ctx["seconds_to_post"],
@@ -1121,6 +1135,17 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
         or static_data.get("all_finished")
         or str(static_data.get("date") or "") != today_str
     ):
+        # 確保非賽馬日或已完賽後，/live/status 不會卡死於 high/medium
+        cur_mode = db.reference("/live/status/poll_mode").get()
+        if cur_mode != "idle":
+            db.reference("/live/status").update({
+                "poll_mode": "idle",
+                "poll_interval_sec": FAR_INTERVAL_SEC,
+                "all_finished": True,
+                "active_race_no": None,
+                "seconds_to_post": None,
+                "delayed_sec": 0,
+            })
         return
 
     raw_live = db.reference("/live/latest").get()
@@ -1144,7 +1169,14 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
                 except Exception:
                     pass
         db.reference("/static/today/all_finished").set(True)
-        db.reference("/live/status/all_finished").set(True)
+        db.reference("/live/status").update({
+            "poll_mode": "idle",
+            "poll_interval_sec": FAR_INTERVAL_SEC,
+            "all_finished": True,
+            "active_race_no": None,
+            "seconds_to_post": None,
+            "delayed_sec": 0,
+        })
         return
 
     sec_to_post = ctx["seconds_to_post"]
@@ -1179,6 +1211,12 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
             status_payload, _ = _poll_once_and_publish(client, static_data, closed_set, target_mode, prev_races_live)
             if status_payload.get("all_finished"):
                 db.reference("/static/today/all_finished").set(True)
+                db.reference("/live/status").update({
+                    "poll_mode": "idle",
+                    "poll_interval_sec": FAR_INTERVAL_SEC,
+                    "all_finished": True,
+                    "active_race_no": None,
+                })
             return
 
         # T-8 高頻模式：函式內執行約 52 秒，每 8 秒抓一次
@@ -1189,6 +1227,12 @@ def poll_live_odds(event: scheduler_fn.ScheduledEvent) -> None:
             status_payload, cur_races = _poll_once_and_publish(client, static_data, closed_set, "high", cur_races)
             if status_payload.get("all_finished"):
                 db.reference("/static/today/all_finished").set(True)
+                db.reference("/live/status").update({
+                    "poll_mode": "idle",
+                    "poll_interval_sec": FAR_INTERVAL_SEC,
+                    "all_finished": True,
+                    "active_race_no": None,
+                })
                 break
             # 若當前場次已封盤且下一場不在 T-8，提前結束本輪迴圈
             next_sec = status_payload.get("seconds_to_post")
