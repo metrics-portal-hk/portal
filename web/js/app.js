@@ -40,8 +40,16 @@ const DATA_BASE_URL = IS_FIREBASE_HOSTING ? GITHUB_RAW_DATA_BASE : "../data/";
 const AUTO_REFRESH_INTERVAL_MS = 60_000;
 
 function buildDataUrl(relPath) {
-  const clean = String(relPath || "").replace(/^(?:\.\.\/)?data\//, "").replace(/^\/+/, "");
+  const raw = String(relPath || "").trim();
+  if (!raw) return "";
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const clean = raw.replace(/^(?:\.\.\/)?data\//, "").replace(/^\/+/, "");
   return `${DATA_BASE_URL}${clean}`;
+}
+
+function extractDateFromPath(path) {
+  const match = String(path || "").match(/\b(\d{4}-\d{2}-\d{2})\b/);
+  return match ? match[1] : "";
 }
 
 function loadJsonStorage(key, fallback) {
@@ -71,6 +79,10 @@ const state = {
   indexData: null,
   dataset: null,
   currentFile: buildDataUrl("latest_raceday.json"),
+  latestLiveDate: "",
+  activeViewDate: "",
+  latestLiveSnapshot: null,
+  loadSeq: 0,
   currentRaceNo: 1, // 0 = 全場焦點（純事前）；1..N = 單場次
   focusFilter: "all",
   goingOverride: null,
@@ -113,6 +125,22 @@ function getDatasetStamp(ds) {
 
 function hasUnfinishedRaces(ds = state.dataset) {
   return Boolean((ds?.races || []).some((r) => !isValidRaceResult(r)));
+}
+
+function isViewingLatestLiveDay() {
+  if (!state.activeViewDate || !state.latestLiveDate) return false;
+  return state.activeViewDate === state.latestLiveDate;
+}
+
+function isLatestLiveDayUnfinished() {
+  const liveRacedays = getSortedLiveRacedays(state.indexData);
+  if (liveRacedays.length > 0) {
+    const latest = liveRacedays[0];
+    if (Number(latest.total_races || 0) > 0 && Number(latest.finished_races || 0) < Number(latest.total_races || 0)) {
+      return true;
+    }
+  }
+  return isViewingLatestLiveDay() && hasUnfinishedRaces();
 }
 
 function showBanner(msg, type = "info") {
@@ -205,11 +233,28 @@ function renderCountdownTick() {
   const cdEl = document.getElementById("nextRaceCountdown");
   if (!sepEl || !cdEl) return;
 
-  if (document.body.classList.contains("auth-locked") || !hasUnfinishedRaces()) {
+  if (document.body.classList.contains("auth-locked") || !state.dataset) {
     sepEl.classList.add("hidden");
     cdEl.classList.add("hidden");
     cdEl.classList.remove("is-t5-live");
     cdEl.innerHTML = "";
+    return;
+  }
+
+  if (!isViewingLatestLiveDay() || !hasUnfinishedRaces()) {
+    const races = state.dataset?.races || [];
+    const totalCnt = races.length;
+    const finCnt = races.filter((r) => isValidRaceResult(r)).length;
+    cdEl.classList.remove("is-t5-live");
+    if (totalCnt > 0 && finCnt > 0) {
+      sepEl.classList.remove("hidden");
+      cdEl.classList.remove("hidden");
+      cdEl.textContent = `已完賽 ${finCnt}/${totalCnt} 場`;
+    } else {
+      sepEl.classList.add("hidden");
+      cdEl.classList.add("hidden");
+      cdEl.innerHTML = "";
+    }
     return;
   }
 
@@ -252,7 +297,7 @@ function stopCountdownTimer() {
 function syncCountdownTimer() {
   stopCountdownTimer();
   renderCountdownTick();
-  if (!document.body.classList.contains("auth-locked") && hasUnfinishedRaces()) {
+  if (!document.body.classList.contains("auth-locked") && isViewingLatestLiveDay() && hasUnfinishedRaces()) {
     state.countdownTimer = setInterval(renderCountdownTick, 1000);
   }
 }
@@ -269,8 +314,12 @@ function stopRtdbLiveStream() {
 }
 
 function applyRtdbLivePayload(livePayload) {
-  if (!livePayload || typeof livePayload !== "object" || !state.dataset) return false;
-  const activeDate = String(state.dataset?.raceday?.date || "");
+  if (!livePayload || typeof livePayload !== "object") return false;
+  if (livePayload.date) {
+    state.latestLiveSnapshot = livePayload;
+  }
+  if (!state.dataset || !isViewingLatestLiveDay()) return false;
+  const activeDate = String(state.activeViewDate || state.dataset?.raceday?.date || "");
   if (!activeDate || String(livePayload.date || "") !== activeDate) return false;
 
   const liveRaces = livePayload.races || {};
@@ -334,19 +383,26 @@ function applyRtdbLivePayload(livePayload) {
 }
 
 function startRtdbLiveStream() {
-  stopRtdbLiveStream();
+  if (state.rtdbStream) return;
   if (typeof EventSource !== "function") return;
   try {
     const es = new EventSource(RTDB_LIVE_LATEST_URL);
     es.addEventListener("put", (evt) => {
-      if (document.body.classList.contains("auth-locked") || !state.dataset) return;
+      if (document.body.classList.contains("auth-locked")) return;
       try {
         const msg = JSON.parse(evt.data || "{}");
-        if (msg?.path === "/" && applyRtdbLivePayload(msg.data)) {
-          renderHeaderMeta();
-          renderRaceTabs();
-          renderAllForCurrentRace();
-          syncCountdownTimer();
+        if (msg?.path === "/" && msg.data && typeof msg.data === "object") {
+          if (msg.data.date) {
+            state.latestLiveSnapshot = msg.data;
+          }
+          // 瀏覽歷史賽馬日時僅更新背景快取，絕不覆寫目前畫面與下拉選單
+          if (!state.dataset || !isViewingLatestLiveDay()) return;
+          if (applyRtdbLivePayload(msg.data)) {
+            renderHeaderMeta();
+            renderRaceTabs();
+            renderAllForCurrentRace();
+            syncCountdownTimer();
+          }
         }
       } catch {
         // 忽略單次串流解析異常
@@ -361,34 +417,42 @@ function startRtdbLiveStream() {
   }
 }
 
-function stopAutoRefreshTimer() {
+function stopAutoRefreshTimer({ closeStream = false } = {}) {
   if (state.autoRefreshTimer) {
     clearInterval(state.autoRefreshTimer);
     state.autoRefreshTimer = null;
   }
-  stopRtdbLiveStream();
+  if (closeStream) {
+    stopRtdbLiveStream();
+  }
   window.__HKJC_AUTO_REFRESH_ACTIVE__ = false;
 }
 
 async function silentAutoRefreshTick() {
   if (document.body.classList.contains("auth-locked") || state.isReloading) return;
-  if (!hasUnfinishedRaces()) {
-    stopAutoRefreshTimer();
+  if (!isViewingLatestLiveDay() || !hasUnfinishedRaces()) {
+    stopAutoRefreshTimer({ closeStream: !isLatestLiveDayUnfinished() });
     return;
   }
+  const mySeq = state.loadSeq;
+  const targetUrl = state.currentFile;
   try {
-    const fresh = await fetchJsonNoCache(state.currentFile);
+    const fresh = await fetchJsonNoCache(targetUrl);
+    if (mySeq !== state.loadSeq || !isViewingLatestLiveDay() || targetUrl !== state.currentFile) return;
     const nextStamp = getDatasetStamp(fresh);
     if (!nextStamp || nextStamp === state.lastDataStamp) return;
 
     state.dataset = fresh;
     state.lastDataStamp = nextStamp;
+    if (state.latestLiveSnapshot) {
+      applyRtdbLivePayload(state.latestLiveSnapshot);
+    }
     renderHeaderMeta();
     renderRaceTabs();
     renderAllForCurrentRace();
     syncCountdownTimer();
     if (!hasUnfinishedRaces()) {
-      stopAutoRefreshTimer();
+      stopAutoRefreshTimer({ closeStream: true });
     }
   } catch {
     // 靜默背景更新遇到單次網路抖動時保持現狀
@@ -396,13 +460,22 @@ async function silentAutoRefreshTick() {
 }
 
 function syncAutoRefreshTimer() {
-  stopAutoRefreshTimer();
-  if (document.body.classList.contains("auth-locked") || !hasUnfinishedRaces()) {
+  stopAutoRefreshTimer({ closeStream: false });
+  if (document.body.classList.contains("auth-locked")) {
+    stopRtdbLiveStream();
+    window.__HKJC_AUTO_REFRESH_ACTIVE__ = false;
+    return;
+  }
+  if (isLatestLiveDayUnfinished()) {
+    startRtdbLiveStream();
+  } else {
+    stopRtdbLiveStream();
+  }
+  if (!isViewingLatestLiveDay() || !hasUnfinishedRaces()) {
     window.__HKJC_AUTO_REFRESH_ACTIVE__ = false;
     return;
   }
   window.__HKJC_AUTO_REFRESH_ACTIVE__ = true;
-  startRtdbLiveStream();
   state.autoRefreshTimer = setInterval(silentAutoRefreshTick, AUTO_REFRESH_INTERVAL_MS);
 }
 
@@ -532,13 +605,23 @@ function resolveRequestedFileFromUrl() {
 }
 
 async function loadIndexAndDataset(targetFile = null, { preserveState = false } = {}) {
+  const mySeq = ++state.loadSeq;
+  const explicitTarget = targetFile && targetFile !== RTDB_LIVE_LATEST_URL ? buildDataUrl(targetFile) : null;
+  const explicitTargetDate = explicitTarget ? extractDateFromPath(explicitTarget) : "";
+
   if (!preserveState) {
     showBanner("正在載入香港賽馬會真實賽事數據...", false);
   }
   let liveRacedays = [];
   let loadedFromStatic = false;
+  let resolvedFileToLoad = explicitTarget || "";
+  let resolvedTargetDate = explicitTargetDate;
+  let isHistoricalTarget = Boolean(explicitTargetDate && state.latestLiveDate && explicitTargetDate !== state.latestLiveDate);
+
   try {
-    state.indexData = await fetchJsonNoCache(buildDataUrl("index.json"));
+    const idxData = await fetchJsonNoCache(buildDataUrl("index.json"));
+    if (mySeq !== state.loadSeq) return;
+    state.indexData = idxData;
     liveRacedays = getSortedLiveRacedays(state.indexData);
 
     const maxDays = getMaxAllowedRacedays();
@@ -546,19 +629,34 @@ async function loadIndexAndDataset(targetFile = null, { preserveState = false } 
       liveRacedays = liveRacedays.slice(0, maxDays);
     }
 
-    const allowedFiles = new Set(liveRacedays.map((item) => buildDataUrl(item.file)));
+    state.latestLiveDate = String(liveRacedays[0]?.date || state.latestLiveDate || "");
+
+    const allowedFiles = new Set();
+    const fileToDateMap = new Map();
+    for (const item of liveRacedays) {
+      const normalized = buildDataUrl(item.file);
+      allowedFiles.add(normalized);
+      fileToDateMap.set(normalized, String(item.date || ""));
+    }
+
     const latestFile = liveRacedays.length > 0 ? buildDataUrl(liveRacedays[0].file) : buildDataUrl("latest_raceday.json");
-    let fileToLoad = targetFile && targetFile !== RTDB_LIVE_LATEST_URL
-      ? buildDataUrl(targetFile)
-      : (resolveRequestedFileFromUrl() || latestFile);
+    let fileToLoad = explicitTarget || resolveRequestedFileFromUrl() || latestFile;
 
     // 權限防護：任何未列入該角色允許清單之歷史檔案（包含網址參數指定第 3 個更早賽日）強制回退至最新賽馬日
     if (allowedFiles.size > 0 && !allowedFiles.has(fileToLoad)) {
       fileToLoad = latestFile;
     }
 
+    resolvedFileToLoad = fileToLoad;
+    resolvedTargetDate = fileToDateMap.get(fileToLoad) || extractDateFromPath(fileToLoad) || state.latestLiveDate;
+    isHistoricalTarget = Boolean(resolvedTargetDate && state.latestLiveDate && resolvedTargetDate !== state.latestLiveDate);
+
+    const fetchedDataset = await fetchJsonNoCache(fileToLoad);
+    if (mySeq !== state.loadSeq) return;
+
     state.currentFile = fileToLoad;
-    state.dataset = await fetchJsonNoCache(fileToLoad);
+    state.dataset = fetchedDataset;
+    state.activeViewDate = String(fetchedDataset?.raceday?.date || resolvedTargetDate || "");
     state.lastDataStamp = getDatasetStamp(state.dataset);
     loadedFromStatic = true;
 
@@ -568,6 +666,7 @@ async function loadIndexAndDataset(targetFile = null, { preserveState = false } 
     if (dsDate && needsModeB) {
       try {
         const histMb = await fetchJsonNoCache(`${RTDB_BASE_URL}/history/${dsDate}/mode_b.json`);
+        if (mySeq !== state.loadSeq) return;
         const mbMap = _asRtdbMap(histMb);
         for (const r of state.dataset.races || []) {
           const rnoKey = String(r.race_no);
@@ -579,15 +678,42 @@ async function loadIndexAndDataset(targetFile = null, { preserveState = false } 
         // 歷史快照無資料則安全略過
       }
     }
-  } catch {
-    // 靜態底表讀取失敗時，不顯示紅字錯誤，直接改由 RTDB /live/latest.json 獨立啟動
+
+    // 切回最新賽馬日時，立即套用最新快取的 RTDB 即時快照
+    if (isViewingLatestLiveDay() && state.latestLiveSnapshot) {
+      applyRtdbLivePayload(state.latestLiveSnapshot);
+    }
+  } catch (err) {
+    if (mySeq !== state.loadSeq) return;
+
+    // 切換歷史賽馬日若載入失敗：保留使用者所選日期與錯誤提示，絕不偷偷跳回最新賽馬日
+    if (explicitTarget && isHistoricalTarget) {
+      if (resolvedFileToLoad) state.currentFile = resolvedFileToLoad;
+      if (resolvedTargetDate) state.activeViewDate = resolvedTargetDate;
+      if (liveRacedays.length > 0 || state.indexData) {
+        renderRacedaySelect(liveRacedays.length > 0 ? liveRacedays : null);
+      }
+      syncCountdownTimer();
+      syncAutoRefreshTimer();
+      showBanner(
+        `無法載入 ${resolvedTargetDate || "所選"} 歷史賽事資料（${err?.message || "讀取失敗"}），請稍後重試。`,
+        "error"
+      );
+      return;
+    }
+
+    // 僅於初始啟動或最新賽馬日讀取失敗時，改由 RTDB /live/latest.json 獨立啟動
     try {
       const livePayload = await fetchJsonNoCache(RTDB_LIVE_LATEST_URL);
+      if (mySeq !== state.loadSeq) return;
       const fallback = buildDatasetFromRtdbLive(livePayload);
       if (fallback) {
+        state.latestLiveSnapshot = livePayload;
         state.indexData = fallback.indexData;
         state.dataset = fallback.dataset;
         state.currentFile = RTDB_LIVE_LATEST_URL;
+        state.latestLiveDate = String(fallback.dataset?.raceday?.date || "");
+        state.activeViewDate = state.latestLiveDate;
         state.lastDataStamp = getDatasetStamp(state.dataset);
         liveRacedays = getSortedLiveRacedays(state.indexData);
       }
@@ -595,6 +721,8 @@ async function loadIndexAndDataset(targetFile = null, { preserveState = false } 
       // 保留現有畫面狀態，由 RTDB EventSource 背景重試
     }
   }
+
+  if (mySeq !== state.loadSeq) return;
 
   if (!loadedFromStatic && !state.dataset) {
     renderRacedaySelect([]);
@@ -669,6 +797,7 @@ async function handleInlineReload() {
 
 function renderRacedaySelect(liveRacedays = null) {
   const select = document.getElementById("racedaySelect");
+  if (!select) return;
   let list = liveRacedays || getSortedLiveRacedays(state.indexData);
   const maxDays = getMaxAllowedRacedays();
   if (Number.isFinite(maxDays) && list.length > maxDays) {
@@ -679,19 +808,31 @@ function renderRacedaySelect(liveRacedays = null) {
   if (list.length === 0) {
     const rd = state.dataset?.raceday;
     select.innerHTML = rd
-      ? `<option value="${RTDB_LIVE_LATEST_URL}" selected>${rd.date} ${rd.venue_name}${rd.meeting_type || ""}（${rd.total_races}場）</option>`
+      ? `<option value="${RTDB_LIVE_LATEST_URL}" data-date="${rd.date || ""}" selected>${rd.date} ${rd.venue_name}${rd.meeting_type || ""}（${rd.total_races}場）</option>`
       : `<option value="">暫無已公佈排位之賽馬日</option>`;
     return;
   }
 
+  let matchedValue = "";
   select.innerHTML = list
     .map((item) => {
-      const path = String(item.file || "").startsWith("http") ? item.file : buildDataUrl(item.file);
+      const path = buildDataUrl(item.file);
+      const itemDate = String(item.date || "");
+      const isSelected =
+        (state.activeViewDate && itemDate === state.activeViewDate) ||
+        (!state.activeViewDate && path === state.currentFile);
+      if (isSelected && !matchedValue) matchedValue = path;
       const finInfo = item.finished_races > 0 ? `・已完賽 ${item.finished_races} 場` : "・待開跑";
-      const label = `${item.date} ${item.venue_name}${item.meeting_type || ""}（${item.total_races}場${finInfo}）`;
-      return `<option value="${path}" ${path === state.currentFile ? "selected" : ""}>${label}</option>`;
+      const label = `${itemDate} ${item.venue_name}${item.meeting_type || ""}（${item.total_races}場${finInfo}）`;
+      return `<option value="${path}" data-date="${itemDate}" ${isSelected ? "selected" : ""}>${label}</option>`;
     })
     .join("");
+
+  if (matchedValue) {
+    select.value = matchedValue;
+  } else if (select.options.length > 0) {
+    select.value = select.options[0].value;
+  }
 }
 
 function formatTimeHK(isoStr) {
@@ -2558,6 +2699,8 @@ window.__HKJC_PORTAL_UTILS__ = {
   computeNextRaceCountdown,
   formatCountdownClock,
   isAutoRefreshActive: () => Boolean(state.autoRefreshTimer),
+  getActiveViewDate: () => state.activeViewDate,
+  getLatestLiveDate: () => state.latestLiveDate,
   getSectionsExpanded: () => ({ ...state.sectionsExpanded }),
   simulateAutoRefresh: () => {
     renderHeaderMeta();
@@ -2619,12 +2762,16 @@ initAuthController({
     loadIndexAndDataset(null, { preserveState: false });
   },
   onLoggedOut: () => {
-    stopAutoRefreshTimer();
+    state.loadSeq += 1;
+    stopAutoRefreshTimer({ closeStream: true });
     stopCountdownTimer();
     renderCountdownTick();
     state.caps = getRoleCapabilities("preview");
     state.dataset = null;
     state.indexData = null;
+    state.latestLiveDate = "";
+    state.activeViewDate = "";
+    state.latestLiveSnapshot = null;
     state.lastDataStamp = "";
     state.selectedSaddles.clear();
     state.expandedSaddles.clear();
