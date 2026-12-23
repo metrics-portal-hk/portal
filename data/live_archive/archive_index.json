@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-23T21:12:12+08:00",
+  "updated_at_hkt": "2026-12-23T22:16:08+08:00",
   "total_racedays": 5,
   "racedays": [
     {
@@ -7,14 +7,14 @@
       "venue_code": "HV",
       "season": "2026-27",
       "file": "2026-27/2026-12-23_HV.json.gz",
-      "size_kb": 58.42,
+      "size_kb": 67.61,
       "total_races": 9,
-      "total_snapshots": 102,
-      "t5_covered_races": 3,
+      "total_snapshots": 132,
+      "t5_covered_races": 4,
       "reconciled_races": 0,
       "pre_race_archived": true,
       "post_race_reconciled": false,
-      "last_updated_hkt": "2026-12-23T21:12:12+08:00"
+      "last_updated_hkt": "2026-12-23T22:16:08+08:00"
     },
     {
       "date": "2026-12-20",
