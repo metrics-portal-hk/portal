@@ -1,8 +1,20 @@
 {
-  "updated_at": "2026-12-23T15:19:12.089181+00:00",
+  "updated_at": "2026-12-24T02:55:27.419007+00:00",
   "retention_days": 16,
   "latest_file": "latest_raceday.json",
   "racedays": [
+    {
+      "id": "2026-12-26",
+      "date": "2026-12-26",
+      "venue_code": "ST",
+      "venue_name": "沙田",
+      "meeting_type": "日賽",
+      "total_races": 11,
+      "finished_races": 0,
+      "data_mode": "live",
+      "file": "history/2026-12-26.json",
+      "generated_at": "2026-12-24T02:55:27.142559+00:00"
+    },
     {
       "id": "2026-12-23",
       "date": "2026-12-23",
@@ -50,18 +62,6 @@
       "data_mode": "live",
       "file": "history/2026-12-13.json",
       "generated_at": "2026-12-13T15:30:18.582719+00:00"
-    },
-    {
-      "id": "2026-12-09",
-      "date": "2026-12-09",
-      "venue_code": "HV",
-      "venue_name": "跑馬地",
-      "meeting_type": "夜賽",
-      "total_races": 9,
-      "finished_races": 9,
-      "data_mode": "live",
-      "file": "history/2026-12-09.json",
-      "generated_at": "2026-12-10T02:00:47.319296+00:00"
     }
   ]
 }
