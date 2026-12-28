@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "generated_at": "2026-12-27T02:48:53.322300+00:00",
+  "generated_at": "2026-12-28T02:52:28.846502+00:00",
   "data_mode": "live",
   "raceday": {
     "date": "2026-12-29",
@@ -12,7 +12,7 @@
     "going_category": "fast",
     "total_races": 9,
     "finished_races": 0,
-    "odds_updated_at": "2026-12-27T02:48:53.322281+00:00"
+    "odds_updated_at": "2026-12-28T02:52:28.846483+00:00"
   },
   "races": [
     {
@@ -188,13 +188,24 @@
             "layoff_tooltip": "距上仗 16 日，處於 14–28 天黃金間隔期"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-12-13",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "受阻",
+              "收慢",
+              "擠迫",
+              "受擠"
+            ],
+            "incident_text": "「開心五月」(K016) 接近二百五十米處時在被帶向外跑之際受阻礙。接近二百米處時在受擠迫之際收慢。騎師報告，坐騎出閘迅速，加上沒有其他對手有意領放，坐騎因而能夠在毋須受催策下領放。賽後接受獸醫檢查，並無發現任何明顯異常之處。(268)",
+            "summary_excerpt": "「開心五月」(K016) 接近二百五十米處時在被帶向外跑之際受阻礙。",
+            "tooltip": "上仗競賽事件（2026-12-13）：「開心五月」(K016) 接近二百五十米處時在被帶向外跑之際受阻礙。"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -683,11 +694,11 @@
           "live_win_prob": 0.1053,
           "live_fair_odds": 9.5,
           "live_ev": null,
-          "pre_race_win_prob": 0.1009,
-          "pre_race_fair_odds": 9.91,
+          "pre_race_win_prob": 0.0971,
+          "pre_race_fair_odds": 10.3,
           "pre_race_ev": null,
-          "ortho_score": 1.537,
-          "ortho_rank": 1,
+          "ortho_score": 1.208,
+          "ortho_rank": 2,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -830,13 +841,22 @@
             "layoff_tooltip": "距上仗 27 日，處於 14–28 天黃金間隔期"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-12-02",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "擠迫",
+              "受擠"
+            ],
+            "incident_text": "「無極勇將」(J169) 出閘僅屬一般，其後不久受擠迫。(239)",
+            "summary_excerpt": "「無極勇將」(J169) 出閘僅屬一般，其後不久受擠迫。(239)",
+            "tooltip": "上仗競賽事件（2026-12-02）：「無極勇將」(J169) 出閘僅屬一般，其後不久受擠迫。(239)"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -1329,11 +1349,11 @@
           "live_win_prob": 0.0757,
           "live_fair_odds": 13.22,
           "live_ev": null,
-          "pre_race_win_prob": 0.1086,
-          "pre_race_fair_odds": 9.21,
+          "pre_race_win_prob": 0.119,
+          "pre_race_fair_odds": 8.4,
           "pre_race_ev": null,
-          "ortho_score": -0.674,
-          "ortho_rank": 9,
+          "ortho_score": 0.171,
+          "ortho_rank": 5,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -1488,8 +1508,8 @@
             "prev_run_date": "2026-11-11",
             "badges": [],
             "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
+            "incident_text": "「健康小馬」(L046) 起步時向外斜跑，與一駒互相觸碰。(178)",
+            "summary_excerpt": "「健康小馬」(L046) 起步時向外斜跑，與一駒互相觸碰。(178)",
             "tooltip": ""
           },
           "closing_kick": {
@@ -1981,10 +2001,10 @@
           "live_win_prob": 0.0299,
           "live_fair_odds": 33.42,
           "live_ev": null,
-          "pre_race_win_prob": 0.0549,
-          "pre_race_fair_odds": 18.21,
+          "pre_race_win_prob": 0.0529,
+          "pre_race_fair_odds": 18.91,
           "pre_race_ev": null,
-          "ortho_score": -1.83,
+          "ortho_score": -1.774,
           "ortho_rank": 12,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -2128,13 +2148,23 @@
             "layoff_tooltip": "距上仗 9 日，期間試閘 0 次"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-12-20",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "收慢",
+              "擠迫",
+              "受擠"
+            ],
+            "incident_text": "「勝利君子」(L061) 出閘僅屬一般，其後不久在受擠迫之際收慢。(289)",
+            "summary_excerpt": "「勝利君子」(L061) 出閘僅屬一般，其後不久在受擠迫之際收慢。(289)",
+            "tooltip": "上仗競賽事件（2026-12-20）：「勝利君子」(L061) 出閘僅屬一般，其後不久在受擠迫之際收慢。(289)"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -2617,11 +2647,11 @@
           "live_win_prob": 0.0385,
           "live_fair_odds": 25.99,
           "live_ev": null,
-          "pre_race_win_prob": 0.0926,
-          "pre_race_fair_odds": 10.8,
+          "pre_race_win_prob": 0.0891,
+          "pre_race_fair_odds": 11.22,
           "pre_race_ev": null,
-          "ortho_score": 0.048,
-          "ortho_rank": 6,
+          "ortho_score": -0.111,
+          "ortho_rank": 7,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -2779,13 +2809,21 @@
             "layoff_tooltip": "距上仗 30 日，期間試閘 0 次"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-11-29",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "收慢"
+            ],
+            "incident_text": "「星光快驅」(K215) 接近四百五十米處時在推進至一駒內側之際挨擦內欄。趨近二百米處時收慢，向外移出以繼續望空。賽後接受獸醫檢查，並無發現任何明顯異常之處。(227)",
+            "summary_excerpt": "「星光快驅」(K215) 接近四百五十米處時在推進至一駒內側之際挨擦內欄。趨近二百米處時收慢，向外移出以繼續望空。賽後接受獸醫檢查，並無發現任何明顯異常之處。(227)",
+            "tooltip": "上仗競賽事件（2026-11-29）：「星光快驅」(K215) 接近四百五十米處時在推進至一駒內側之際挨擦內欄。趨近二百米處時收慢，向外移出以繼續望空。賽後接受獸醫檢查，並無發現任何明顯異常之處。(227)"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -3268,11 +3306,11 @@
           "live_win_prob": 0.0975,
           "live_fair_odds": 10.25,
           "live_ev": null,
-          "pre_race_win_prob": 0.0833,
-          "pre_race_fair_odds": 12.01,
+          "pre_race_win_prob": 0.0802,
+          "pre_race_fair_odds": 12.47,
           "pre_race_ev": null,
-          "ortho_score": -0.386,
-          "ortho_rank": 8,
+          "ortho_score": -0.496,
+          "ortho_rank": 9,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -3415,13 +3453,22 @@
             "layoff_tooltip": "距上仗 23 日，處於 14–28 天黃金間隔期"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-12-06",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "收慢",
+              "緊迫競跑"
+            ],
+            "incident_text": "「安定神駒」(L059) 跑了一段短途程後在緊迫競跑之際收慢。(247)",
+            "summary_excerpt": "「安定神駒」(L059) 跑了一段短途程後在緊迫競跑之際收慢。(247)",
+            "tooltip": "上仗競賽事件（2026-12-06）：「安定神駒」(L059) 跑了一段短途程後在緊迫競跑之際收慢。(247)"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -3903,10 +3950,10 @@
           "live_win_prob": 0.067,
           "live_fair_odds": 14.93,
           "live_ev": null,
-          "pre_race_win_prob": 0.0715,
-          "pre_race_fair_odds": 13.98,
+          "pre_race_win_prob": 0.0689,
+          "pre_race_fair_odds": 14.52,
           "pre_race_ev": null,
-          "ortho_score": -0.732,
+          "ortho_score": -0.802,
           "ortho_rank": 10,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -4050,13 +4097,21 @@
             "layoff_tooltip": "距上仗 27 日，處於 14–28 天黃金間隔期"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-12-02",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "受困"
+            ],
+            "incident_text": "「獎星」(H087) 末段在受困之際未能被力策至終點。(239)",
+            "summary_excerpt": "「獎星」(H087) 末段在受困之際未能被力策至終點。(239)",
+            "tooltip": "上仗競賽事件（2026-12-02）：「獎星」(H087) 末段在受困之際未能被力策至終點。(239)"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -4552,21 +4607,23 @@
           "live_win_prob": 0.2039,
           "live_fair_odds": 4.9,
           "live_ev": null,
-          "pre_race_win_prob": 0.1713,
-          "pre_race_fair_odds": 5.84,
+          "pre_race_win_prob": 0.1876,
+          "pre_race_fair_odds": 5.33,
           "pre_race_ev": null,
-          "ortho_score": 1.389,
-          "ortho_rank": 2,
+          "ortho_score": 1.999,
+          "ortho_rank": 1,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [],
-            "label": "--",
+            "roles": [
+              "高賠首選觀望"
+            ],
+            "label": "建議觀望",
             "win_stake": 0,
             "place_stake": 0,
             "total_stake": 0,
-            "note": ""
+            "note": "高賠首選・建議觀望"
           }
         },
         {
@@ -4703,8 +4760,8 @@
             "prev_run_date": "2026-12-23",
             "badges": [],
             "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
+            "incident_text": "「銳一」(J037) 自大外檔出閘後於早段在馬群之後切入。跑過二百米處時急速向外移出以望空。取得第五名，小組無論如何仍提醒騎師，她有責任確保全力催策坐騎至終點。(297)",
+            "summary_excerpt": "「銳一」(J037) 自大外檔出閘後於早段在馬群之後切入。跑過二百米處時急速向外移出以望空。取得第五名，小組無論如何仍提醒騎師，她有責任確保全力催策坐騎至終點。(297)",
             "tooltip": ""
           },
           "closing_kick": {
@@ -5197,23 +5254,21 @@
           "live_win_prob": 0.2406,
           "live_fair_odds": 4.16,
           "live_ev": null,
-          "pre_race_win_prob": 0.1755,
-          "pre_race_fair_odds": 5.7,
+          "pre_race_win_prob": 0.1689,
+          "pre_race_fair_odds": 5.92,
           "pre_race_ev": null,
-          "ortho_score": -1.196,
+          "ortho_score": -1.213,
           "ortho_rank": 11,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
           "p1b_staking": {
-            "roles": [
-              "高賠首選觀望"
-            ],
-            "label": "建議觀望",
+            "roles": [],
+            "label": "--",
             "win_stake": 0,
             "place_stake": 0,
             "total_stake": 0,
-            "note": "高賠首選・建議觀望"
+            "note": ""
           }
         },
         {
@@ -5350,8 +5405,8 @@
             "prev_run_date": "2026-12-06",
             "badges": [],
             "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
+            "incident_text": "「幸運福星」(K073) 出閘笨拙，觸碰閘廂左側及失地。騎師表示，坐騎今仗縮程角逐，早段未能展現足夠前速以佔取更為靠前的位置。賽後被發現口內有血。(247)",
+            "summary_excerpt": "「幸運福星」(K073) 出閘笨拙，觸碰閘廂左側及失地。騎師表示，坐騎今仗縮程角逐，早段未能展現足夠前速以佔取更為靠前的位置。賽後被發現口內有血。(247)",
             "tooltip": ""
           },
           "closing_kick": {
@@ -5842,10 +5897,10 @@
           "live_win_prob": 0.0792,
           "live_fair_odds": 12.63,
           "live_ev": null,
-          "pre_race_win_prob": 0.0425,
-          "pre_race_fair_odds": 23.54,
+          "pre_race_win_prob": 0.0409,
+          "pre_race_fair_odds": 24.45,
           "pre_race_ev": null,
-          "ortho_score": 1.133,
+          "ortho_score": 0.85,
           "ortho_rank": 3,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -6494,10 +6549,10 @@
           "live_win_prob": 0.035,
           "live_fair_odds": 28.59,
           "live_ev": null,
-          "pre_race_win_prob": 0.053,
-          "pre_race_fair_odds": 18.86,
+          "pre_race_win_prob": 0.051,
+          "pre_race_fair_odds": 19.59,
           "pre_race_ev": null,
-          "ortho_score": 0.695,
+          "ortho_score": 0.462,
           "ortho_rank": 4,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -6641,13 +6696,22 @@
             "layoff_tooltip": "距上仗 13 日，期間試閘 0 次"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-12-16",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "受困",
+              "收慢"
+            ],
+            "incident_text": "「揚威四海」(K120) 出閘僅屬一般。跑離二千一百米處趨近首個彎位時收慢。轉直路彎時受困而未能望空。接近三百米處時內閃及收慢。直路上持續內閃。賽後接受獸醫檢查，並無發現任何明顯異常之處。(277)",
+            "summary_excerpt": "轉直路彎時受困而未能望空。",
+            "tooltip": "上仗競賽事件（2026-12-16）：轉直路彎時受困而未能望空。"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -7165,11 +7229,11 @@
           "live_win_prob": 0.0127,
           "live_fair_odds": 78.8,
           "live_ev": null,
-          "pre_race_win_prob": 0.0299,
-          "pre_race_fair_odds": 33.42,
+          "pre_race_win_prob": 0.0288,
+          "pre_race_fair_odds": 34.71,
           "pre_race_ev": null,
-          "ortho_score": 0.108,
-          "ortho_rank": 5,
+          "ortho_score": -0.058,
+          "ortho_rank": 6,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -7327,13 +7391,21 @@
             "layoff_tooltip": "距上仗 30 日，期間試閘 1 次"
           },
           "last_run_incident": {
-            "has_incident": false,
+            "has_incident": true,
             "prev_run_date": "2026-11-29",
-            "badges": [],
-            "matched_keywords": [],
-            "incident_text": "",
-            "summary_excerpt": "",
-            "tooltip": ""
+            "badges": [
+              {
+                "code": "incident_blocked",
+                "label": "上仗受阻",
+                "kind": "blocked"
+              }
+            ],
+            "matched_keywords": [
+              "收慢"
+            ],
+            "incident_text": "「至高心得」(J395) 接近四百五十米處時在窄位競跑之際收慢。(227)",
+            "summary_excerpt": "「至高心得」(J395) 接近四百五十米處時在窄位競跑之際收慢。(227)",
+            "tooltip": "上仗競賽事件（2026-11-29）：「至高心得」(J395) 接近四百五十米處時在窄位競跑之際收慢。(227)"
           },
           "closing_kick": {
             "has_closing_kick": false,
@@ -7826,11 +7898,11 @@
           "live_win_prob": 0.0149,
           "live_fair_odds": 67.33,
           "live_ev": null,
-          "pre_race_win_prob": 0.0161,
-          "pre_race_fair_odds": 62.17,
+          "pre_race_win_prob": 0.0155,
+          "pre_race_fair_odds": 64.57,
           "pre_race_ev": null,
-          "ortho_score": -0.092,
-          "ortho_rank": 7,
+          "ortho_score": -0.236,
+          "ortho_rank": 8,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -16308,7 +16380,7 @@
           "live_fair_odds": 6.97,
           "live_ev": null,
           "pre_race_win_prob": 0.0581,
-          "pre_race_fair_odds": 17.21,
+          "pre_race_fair_odds": 17.2,
           "pre_race_ev": null,
           "ortho_score": -1.419,
           "ortho_rank": 12,
@@ -16829,7 +16901,7 @@
           "live_fair_odds": 22.51,
           "live_ev": null,
           "pre_race_win_prob": 0.0218,
-          "pre_race_fair_odds": 45.92,
+          "pre_race_fair_odds": 45.9,
           "pre_race_ev": null,
           "ortho_score": -0.412,
           "ortho_rank": 8,
@@ -17471,7 +17543,7 @@
           "live_win_prob": 0.1014,
           "live_fair_odds": 9.86,
           "live_ev": null,
-          "pre_race_win_prob": 0.1024,
+          "pre_race_win_prob": 0.1025,
           "pre_race_fair_odds": 9.76,
           "pre_race_ev": null,
           "ortho_score": 0.035,
@@ -17893,7 +17965,7 @@
           "live_fair_odds": 30.09,
           "live_ev": null,
           "pre_race_win_prob": 0.0209,
-          "pre_race_fair_odds": 47.92,
+          "pre_race_fair_odds": 47.89,
           "pre_race_ev": null,
           "ortho_score": -0.946,
           "ortho_rank": 11,
@@ -18263,7 +18335,7 @@
           "live_win_prob": 0.053,
           "live_fair_odds": 18.86,
           "live_ev": null,
-          "pre_race_win_prob": 0.0691,
+          "pre_race_win_prob": 0.0692,
           "pre_race_fair_odds": 14.46,
           "pre_race_ev": null,
           "ortho_score": 0.615,
@@ -18839,6 +18911,14 @@
           ],
           "fast_gallops": [
             {
+              "date": "2026-12-28",
+              "track": "沙田 全天候",
+              "section_times": "33.3 (33.3)",
+              "final_400m_sec": 33.3,
+              "rider": "黃寶妮",
+              "comment": "輕鬆快跳，保持狀態"
+            },
+            {
               "date": "2026-12-24",
               "track": "沙田 全天候",
               "section_times": "28.5 25.1 (53.6)",
@@ -18868,14 +18948,6 @@
               "section_times": "30.7 26.3 (57.0)",
               "final_400m_sec": 26.3,
               "rider": "黃寶妮",
-              "comment": "輕鬆快跳，保持狀態"
-            },
-            {
-              "date": "2026-12-03",
-              "track": "沙田 全天候",
-              "section_times": "32.8 (32.8)",
-              "final_400m_sec": 32.8,
-              "rider": "助手",
               "comment": "輕鬆快跳，保持狀態"
             }
           ],
@@ -19022,17 +19094,17 @@
             "jockey_trainer": {
               "jockey": "黃智弘",
               "trainer": "沈集成",
-              "starts": 30,
+              "starts": 31,
               "wins": 2,
               "seconds": 2,
               "thirds": 2,
               "top3": 6,
-              "win_rate": 6.7,
-              "top3_rate": 20.0,
+              "win_rate": 6.5,
+              "top3_rate": 19.4,
               "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（黃智弘 × 沈集成）共 30 仗：2 冠 2 亞 2 季（勝率 6.7% / 上名率 20.0%）"
+              "tooltip": "騎練合作（黃智弘 × 沈集成）共 31 仗：2 冠 2 亞 2 季（勝率 6.5% / 上名率 19.4%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -19543,8 +19615,8 @@
           "live_win_prob": 0.0896,
           "live_fair_odds": 11.16,
           "live_ev": null,
-          "pre_race_win_prob": 0.1254,
-          "pre_race_fair_odds": 7.97,
+          "pre_race_win_prob": 0.1252,
+          "pre_race_fair_odds": 7.99,
           "pre_race_ev": null,
           "ortho_score": 0.689,
           "ortho_rank": 3,
@@ -20179,7 +20251,7 @@
           "live_fair_odds": 5.72,
           "live_ev": null,
           "pre_race_win_prob": 0.1601,
-          "pre_race_fair_odds": 6.25,
+          "pre_race_fair_odds": 6.24,
           "pre_race_ev": null,
           "ortho_score": -0.848,
           "ortho_rank": 10,
@@ -22740,7 +22812,7 @@
         "pace_shape_code": "solo_lead",
         "pace_code": "slow_pace",
         "leader_count": 1,
-        "stalker_count": 1,
+        "stalker_count": 0,
         "closer_count": 5,
         "leaders": [
           {
@@ -22749,13 +22821,7 @@
             "draw": 7
           }
         ],
-        "stalkers": [
-          {
-            "saddle_no": 6,
-            "horse_name": "凝妙星",
-            "draw": 3
-          }
-        ]
+        "stalkers": []
       },
       "odds_updated_at": null,
       "odds_source": "playwright",
@@ -23361,7 +23427,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 43.6,
+            "rating_score": 43.0,
             "form_score": 64.6,
             "running_sectional_fast_score": 76.0,
             "running_sectional_slow_score": 76.0,
@@ -23375,22 +23441,22 @@
             "draw_distance_score": 63.0
           },
           "ev_snapshot": {
-            "composite_score": 58.99,
-            "model_win_prob": 0.0906,
-            "fair_odds": 11.04,
+            "composite_score": 58.84,
+            "model_win_prob": 0.0964,
+            "fair_odds": 10.37,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0975,
-          "live_fair_odds": 10.26,
+          "live_win_prob": 0.1026,
+          "live_fair_odds": 9.75,
           "live_ev": null,
-          "pre_race_win_prob": 0.0395,
-          "pre_race_fair_odds": 25.3,
+          "pre_race_win_prob": 0.0413,
+          "pre_race_fair_odds": 24.24,
           "pre_race_ev": null,
-          "ortho_score": -1.258,
+          "ortho_score": -1.253,
           "ortho_rank": 11,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -23913,7 +23979,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 58.6,
+            "rating_score": 58.0,
             "form_score": 34.7,
             "running_sectional_fast_score": 52.0,
             "running_sectional_slow_score": 52.0,
@@ -23927,23 +23993,23 @@
             "draw_distance_score": 54.0
           },
           "ev_snapshot": {
-            "composite_score": 45.41,
-            "model_win_prob": 0.0112,
-            "fair_odds": 89.2,
+            "composite_score": 45.26,
+            "model_win_prob": 0.0119,
+            "fair_odds": 83.8,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0226,
-          "live_fair_odds": 44.29,
+          "live_win_prob": 0.0238,
+          "live_fair_odds": 42.09,
           "live_ev": null,
-          "pre_race_win_prob": 0.0282,
-          "pre_race_fair_odds": 35.51,
+          "pre_race_win_prob": 0.0326,
+          "pre_race_fair_odds": 30.64,
           "pre_race_ev": null,
-          "ortho_score": -0.374,
-          "ortho_rank": 7,
+          "ortho_score": -0.375,
+          "ortho_rank": 8,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -24556,7 +24622,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 73.4,
+            "rating_score": 72.8,
             "form_score": 51.8,
             "running_sectional_fast_score": 76.0,
             "running_sectional_slow_score": 76.0,
@@ -24570,22 +24636,22 @@
             "draw_distance_score": 62.0
           },
           "ev_snapshot": {
-            "composite_score": 59.34,
-            "model_win_prob": 0.0956,
-            "fair_odds": 10.46,
+            "composite_score": 59.19,
+            "model_win_prob": 0.1017,
+            "fair_odds": 9.83,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1012,
-          "live_fair_odds": 9.88,
+          "live_win_prob": 0.1065,
+          "live_fair_odds": 9.39,
           "live_ev": null,
-          "pre_race_win_prob": 0.0481,
-          "pre_race_fair_odds": 20.79,
+          "pre_race_win_prob": 0.0493,
+          "pre_race_fair_odds": 20.27,
           "pre_race_ev": null,
-          "ortho_score": -0.411,
+          "ortho_score": -0.409,
           "ortho_rank": 9,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -25200,7 +25266,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 41.5,
+            "rating_score": 40.9,
             "form_score": 92.0,
             "running_sectional_fast_score": 82.0,
             "running_sectional_slow_score": 82.0,
@@ -25214,22 +25280,22 @@
             "draw_distance_score": 61.8
           },
           "ev_snapshot": {
-            "composite_score": 66.91,
-            "model_win_prob": 0.3065,
-            "fair_odds": 3.26,
+            "composite_score": 66.76,
+            "model_win_prob": 0.3263,
+            "fair_odds": 3.06,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.2288,
-          "live_fair_odds": 4.37,
+          "live_win_prob": 0.2408,
+          "live_fair_odds": 4.15,
           "live_ev": null,
-          "pre_race_win_prob": 0.1286,
-          "pre_race_fair_odds": 7.78,
+          "pre_race_win_prob": 0.1092,
+          "pre_race_fair_odds": 9.16,
           "pre_race_ev": null,
-          "ortho_score": -1.572,
+          "ortho_score": -1.595,
           "ortho_rank": 12,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -25761,7 +25827,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 49.3,
+            "rating_score": 48.7,
             "form_score": 68.1,
             "running_sectional_fast_score": 52.0,
             "running_sectional_slow_score": 52.0,
@@ -25775,22 +25841,22 @@
             "draw_distance_score": 61.0
           },
           "ev_snapshot": {
-            "composite_score": 55.52,
-            "model_win_prob": 0.0531,
-            "fair_odds": 18.82,
+            "composite_score": 55.37,
+            "model_win_prob": 0.0566,
+            "fair_odds": 17.68,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0671,
-          "live_fair_odds": 14.9,
+          "live_win_prob": 0.0706,
+          "live_fair_odds": 14.16,
           "live_ev": null,
-          "pre_race_win_prob": 0.055,
-          "pre_race_fair_odds": 18.18,
+          "pre_race_win_prob": 0.0564,
+          "pre_race_fair_odds": 17.73,
           "pre_race_ev": null,
-          "ortho_score": -0.101,
+          "ortho_score": -0.088,
           "ortho_rank": 5,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -25806,61 +25872,61 @@
         },
         {
           "saddle_no": 6,
-          "horse_id": "HK_2024_K444",
-          "horse_name": "凝妙星",
+          "horse_id": "HK_2024_K406",
+          "horse_name": "知道穩勝",
           "draw": 3,
-          "weight_lb": 127,
-          "jockey": "田泰安",
-          "trainer": "大衛希斯",
-          "gear": "V",
+          "weight_lb": 133,
+          "jockey": "潘頓",
+          "trainer": "沈集成",
+          "gear": "TT",
           "gear_changes": {
-            "current_gear": "V",
-            "prev_gear": "V",
+            "current_gear": "TT",
+            "prev_gear": "TT",
             "has_change": false,
             "tags": [],
             "score_bonus": 0.0,
             "history": [
               {
                 "date": "2026-12-09",
-                "gear": "V",
-                "rank": 7,
+                "gear": "TT",
+                "rank": 11,
                 "distance_m": 1650,
                 "going": "好至黏地"
               },
               {
-                "date": "2026-11-11",
-                "gear": "V",
-                "rank": 4,
+                "date": "2026-11-25",
+                "gear": "TT",
+                "rank": 6,
                 "distance_m": 1650,
                 "going": "好地"
               },
               {
-                "date": "2026-10-19",
-                "gear": "V",
+                "date": "2026-11-01",
+                "gear": "TT",
                 "rank": 3,
-                "distance_m": 1800,
-                "going": "好地"
-              },
-              {
-                "date": "2026-09-23",
-                "gear": "V",
-                "rank": 6,
                 "distance_m": 1650,
                 "going": "好地"
               },
               {
-                "date": "2026-09-09",
-                "gear": "B-/V1",
-                "rank": 1,
+                "date": "2026-10-21",
+                "gear": "TT",
+                "rank": 8,
                 "distance_m": 1650,
                 "going": "好地"
               },
               {
-                "date": "2026-06-13",
-                "gear": "B",
-                "rank": 6,
-                "distance_m": 1800,
-                "going": "好至黏地"
+                "date": "2026-05-20",
+                "gear": "TT",
+                "rank": 8,
+                "distance_m": 1650,
+                "going": "好地"
+              },
+              {
+                "date": "2026-04-15",
+                "gear": "TT",
+                "rank": 3,
+                "distance_m": 1650,
+                "going": "好地"
               }
             ]
           },
@@ -25877,43 +25943,43 @@
             "distance_change_label": null
           },
           "connections": {
-            "jockey_clean": "田泰安",
-            "trainer_clean": "大衛希斯",
+            "jockey_clean": "潘頓",
+            "trainer_clean": "沈集成",
             "horse_jockey": {
-              "starts": 2,
-              "wins": 1,
+              "starts": 0,
+              "wins": 0,
               "seconds": 0,
               "thirds": 0,
-              "places": 1,
-              "top3": 1,
-              "win_rate": 50.0,
-              "top3_rate": 50.0,
-              "has_won": true,
+              "places": 0,
+              "top3": 0,
+              "win_rate": 0.0,
+              "top3_rate": 0.0,
+              "has_won": false,
               "has_synergy": false,
-              "badge": "人馬曾勝 (1W 1P)",
-              "badge_kind": "win",
-              "tooltip": "人馬合作（田泰安）過往策騎此駒 2 仗：1 冠 0 亞 0 季（勝率 50.0% / 上名率 50.0%）"
+              "badge": null,
+              "badge_kind": null,
+              "tooltip": "本場騎師 潘頓 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
-              "prev_jockey": "莫雅",
+              "prev_jockey": "何澤堯",
               "badge": null,
               "tooltip": null
             },
             "jockey_trainer": {
-              "jockey": "田泰安",
-              "trainer": "大衛希斯",
-              "starts": 6,
-              "wins": 1,
-              "seconds": 0,
-              "thirds": 0,
-              "top3": 1,
-              "win_rate": 16.7,
-              "top3_rate": 16.7,
+              "jockey": "潘頓",
+              "trainer": "沈集成",
+              "starts": 36,
+              "wins": 9,
+              "seconds": 6,
+              "thirds": 4,
+              "top3": 19,
+              "win_rate": 25.0,
+              "top3_rate": 52.8,
               "source": "observed",
-              "is_ace": false,
-              "badge": null,
-              "tooltip": "騎練合作（田泰安 × 大衛希斯）共 6 仗：1 冠 0 亞 0 季（勝率 16.7% / 上名率 16.7%）"
+              "is_ace": true,
+              "badge": "👑 騎練王牌 25%",
+              "tooltip": "騎練合作（潘頓 × 沈集成）共 36 仗：9 冠 6 亞 4 季（勝率 25.0% / 上名率 52.8%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -25952,12 +26018,12 @@
                 "date": "2026-12-09",
                 "venue": "跑馬地",
                 "distance_m": 1650,
-                "rank": 7,
+                "rank": 11,
                 "running_positions": [
-                  7,
                   8,
-                  10,
-                  7
+                  5,
+                  6,
+                  11
                 ],
                 "last_400m_sec": null,
                 "last_400m_rank": null,
@@ -25966,15 +26032,15 @@
                 "field_size": 12
               },
               {
-                "date": "2026-11-11",
+                "date": "2026-11-25",
                 "venue": "跑馬地",
                 "distance_m": 1650,
-                "rank": 4,
+                "rank": 6,
                 "running_positions": [
-                  7,
-                  6,
-                  7,
-                  4
+                  12,
+                  12,
+                  8,
+                  6
                 ],
                 "last_400m_sec": null,
                 "last_400m_rank": null,
@@ -25983,14 +26049,13 @@
                 "field_size": 12
               },
               {
-                "date": "2026-10-19",
-                "venue": "沙田",
-                "distance_m": 1800,
+                "date": "2026-11-01",
+                "venue": "跑馬地",
+                "distance_m": 1650,
                 "rank": 3,
                 "running_positions": [
-                  3,
-                  4,
-                  5,
+                  11,
+                  10,
                   6,
                   3
                 ],
@@ -25998,27 +26063,27 @@
                 "last_400m_rank": null,
                 "last_200m_sec": null,
                 "last_200m_rank": null,
-                "field_size": 14
+                "field_size": 12
               }
             ]
           },
           "running_sectional": {
-            "profile_code": "stalk_hold",
-            "profile_label": "跟前守好位",
+            "profile_code": "steady_mid",
+            "profile_label": "中游均速推進",
             "badge": null,
             "badge_kind": null,
             "avg_last_400m_diff_sec": null,
-            "fast_score": 65.0,
-            "slow_score": 65.0,
-            "detail": "跟前守好位",
-            "tooltip": "走位結構：跟前守好位（A 欄利末段強衝）",
+            "fast_score": 52.0,
+            "slow_score": 52.0,
+            "detail": "中游均速推進",
+            "tooltip": "走位結構：中游均速推進（A 欄利末段強衝）",
             "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
-              "sire": "Wrote",
-              "dam": "Trissie",
-              "damsire": "Giant's Causeway"
+              "sire": "Written Tycoon",
+              "dam": "Sopraffina",
+              "damsire": "Exceed And Excel"
             },
             "is_roarer": false,
             "has_vet_risk": false,
@@ -26030,13 +26095,13 @@
             "fast_score": 76.0,
             "slow_score": 76.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
-            "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Wrote / 外祖父 Giant's Causeway"
+            "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Written Tycoon / 外祖父 Exceed And Excel"
           },
           "has_change_signal": true,
           "pace_fit": {
-            "level": "good",
-            "rating_label": "有利步速形勢",
-            "reason": "預計單頭領放，跟前守好位不致落後太遠，直路率先發力佔優。"
+            "level": "neutral",
+            "rating_label": "步速中性",
+            "reason": "預計單頭領放，此駒屬「居中」，需視早段能否主動跟前。"
           },
           "scratched": false,
           "win_odds": null,
@@ -26069,52 +26134,52 @@
           },
           "actual_result": null,
           "rating": {
-            "current": 52,
-            "season_start": 44,
-            "rating_change": 0,
-            "last_win_rating": 44,
-            "diff_from_last_win": 8
+            "current": 58,
+            "season_start": 61,
+            "rating_change": -2,
+            "last_win_rating": 53,
+            "diff_from_last_win": 5
           },
           "running_style": {
-            "label": "跟前",
-            "code": "stalker",
-            "avg_early_pos_pct": 0.441,
-            "avg_early_pos": 6.19,
+            "label": "居中",
+            "code": "midfield",
+            "avg_early_pos_pct": 0.452,
+            "avg_early_pos": 6.09,
             "sample_size": 10
           },
           "going_stats": {
-            "specialty_label": "快地專家",
+            "specialty_label": "主跑快地",
             "fast": {
-              "starts": 14,
-              "wins": 1,
+              "starts": 18,
+              "wins": 3,
               "places": 5,
-              "top3_rate": 35.7,
-              "avg_rank": 4.57,
-              "avg_beaten_lengths": 1.75
+              "top3_rate": 27.8,
+              "avg_rank": 6.61,
+              "avg_beaten_lengths": 3.79
             },
             "slow": {
-              "starts": 3,
+              "starts": 1,
               "wins": 0,
               "places": 0,
               "top3_rate": 0.0,
-              "avg_rank": 6.33,
-              "avg_beaten_lengths": 3.33
+              "avg_rank": 11.0,
+              "avg_beaten_lengths": 6.5
             }
           },
           "going_pace_matrix": {
             "fast_going_fast_pace": {
-              "runs": 11,
-              "top3_rate": 36.4,
-              "avg_rank": 4.45,
-              "avg_beaten_lengths": 1.77,
-              "avg_time_diff_sec": -0.59
+              "runs": 16,
+              "top3_rate": 31.2,
+              "avg_rank": 6.81,
+              "avg_beaten_lengths": 3.75,
+              "avg_time_diff_sec": 0.13
             },
             "fast_going_slow_pace": {
-              "runs": 3,
-              "top3_rate": 33.3,
+              "runs": 2,
+              "top3_rate": 0.0,
               "avg_rank": 5.0,
-              "avg_beaten_lengths": 1.67,
-              "avg_time_diff_sec": 0.9
+              "avg_beaten_lengths": 4.12,
+              "avg_time_diff_sec": 1.19
             },
             "slow_going_fast_pace": {
               "runs": 0,
@@ -26124,11 +26189,11 @@
               "avg_time_diff_sec": null
             },
             "slow_going_slow_pace": {
-              "runs": 3,
+              "runs": 1,
               "top3_rate": 0.0,
-              "avg_rank": 6.33,
-              "avg_beaten_lengths": 3.33,
-              "avg_time_diff_sec": 1.41
+              "avg_rank": 11.0,
+              "avg_beaten_lengths": 6.5,
+              "avg_time_diff_sec": 1.31
             }
           },
           "recent_runs": [
@@ -26142,303 +26207,301 @@
               "race_class": "第四班",
               "going": "好至黏地",
               "going_category": "slow",
-              "rating": 52,
-              "draw": 6,
-              "weight_lb": 127,
-              "rank": 7,
+              "rating": 60,
+              "draw": 5,
+              "weight_lb": 135,
+              "rank": 11,
               "field_size": 12,
-              "beaten_lengths": 5.5,
+              "beaten_lengths": 6.5,
               "running_positions": [
-                7,
                 8,
-                10,
-                7
+                5,
+                6,
+                11
               ],
-              "finish_time_sec": 101.54,
-              "win_odds": 10.0,
-              "jockey": "莫雅",
-              "trainer": "大衛希斯",
-              "gear": "V",
-              "race_pace_diff_sec": 0.26,
+              "finish_time_sec": 101.71,
+              "win_odds": 9.7,
+              "jockey": "何澤堯",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": 0.27,
               "standard_time_sec": 100.4,
-              "time_diff_sec": 1.14,
+              "time_diff_sec": 1.31,
               "pace_category": "slow_pace"
             },
             {
-              "date": "2026-11-11",
-              "race_no": 4,
+              "date": "2026-11-25",
+              "race_no": 8,
               "venue": "跑馬地",
               "venue_code": "HV",
               "surface": "草地",
               "distance_m": 1650,
-              "race_class": "第四班",
+              "race_class": "第三班",
               "going": "好地",
               "going_category": "fast",
-              "rating": 52,
-              "draw": 7,
-              "weight_lb": 127,
-              "rank": 4,
+              "rating": 61,
+              "draw": 11,
+              "weight_lb": 120,
+              "rank": 6,
+              "field_size": 12,
+              "beaten_lengths": 2.75,
+              "running_positions": [
+                12,
+                12,
+                8,
+                6
+              ],
+              "finish_time_sec": 99.86,
+              "win_odds": 18.0,
+              "jockey": "潘明輝",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": -0.63,
+              "standard_time_sec": 100.05,
+              "time_diff_sec": -0.19,
+              "pace_category": "fast_pace"
+            },
+            {
+              "date": "2026-11-01",
+              "race_no": 9,
+              "venue": "跑馬地",
+              "venue_code": "HV",
+              "surface": "草地",
+              "distance_m": 1650,
+              "race_class": "第三班",
+              "going": "好地",
+              "going_category": "fast",
+              "rating": 61,
+              "draw": 12,
+              "weight_lb": 116,
+              "rank": 3,
               "field_size": 12,
               "beaten_lengths": 0.75,
               "running_positions": [
-                7,
-                6,
-                7,
-                4
-              ],
-              "finish_time_sec": 100.44,
-              "win_odds": 3.9,
-              "jockey": "潘頓",
-              "trainer": "大衛希斯",
-              "gear": "V",
-              "race_pace_diff_sec": -0.08,
-              "standard_time_sec": 100.4,
-              "time_diff_sec": 0.04,
-              "pace_category": "fast_pace"
-            },
-            {
-              "date": "2026-10-19",
-              "race_no": 3,
-              "venue": "沙田",
-              "venue_code": "ST",
-              "surface": "草地",
-              "distance_m": 1800,
-              "race_class": "第四班",
-              "going": "好地",
-              "going_category": "fast",
-              "rating": 52,
-              "draw": 5,
-              "weight_lb": 128,
-              "rank": 3,
-              "field_size": 14,
-              "beaten_lengths": 3.0,
-              "running_positions": [
-                3,
-                4,
-                5,
+                11,
+                10,
                 6,
                 3
               ],
-              "finish_time_sec": 107.34,
-              "win_odds": 4.3,
-              "jockey": "潘頓",
-              "trainer": "大衛希斯",
-              "gear": "V",
-              "race_pace_diff_sec": -1.49,
-              "standard_time_sec": 108.35,
-              "time_diff_sec": -1.01,
+              "finish_time_sec": 99.55,
+              "win_odds": 39.0,
+              "jockey": "潘明輝",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": -0.62,
+              "standard_time_sec": 100.05,
+              "time_diff_sec": -0.5,
               "pace_category": "fast_pace"
             },
             {
-              "date": "2026-09-23",
-              "race_no": 3,
+              "date": "2026-10-21",
+              "race_no": 9,
               "venue": "跑馬地",
               "venue_code": "HV",
               "surface": "草地",
               "distance_m": 1650,
-              "race_class": "第四班",
+              "race_class": "第三班",
               "going": "好地",
               "going_category": "fast",
-              "rating": 52,
-              "draw": 3,
-              "weight_lb": 128,
-              "rank": 6,
+              "rating": 61,
+              "draw": 5,
+              "weight_lb": 117,
+              "rank": 8,
               "field_size": 12,
-              "beaten_lengths": 2.25,
+              "beaten_lengths": 4.0,
               "running_positions": [
-                4,
-                5,
-                5,
-                6
+                1,
+                1,
+                1,
+                8
               ],
-              "finish_time_sec": 99.89,
-              "win_odds": 2.7,
-              "jockey": "奧爾民",
-              "trainer": "大衛希斯",
-              "gear": "V",
-              "race_pace_diff_sec": -0.87,
-              "standard_time_sec": 100.4,
-              "time_diff_sec": -0.51,
+              "finish_time_sec": 100.49,
+              "win_odds": 12.0,
+              "jockey": "潘明輝",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": -0.2,
+              "standard_time_sec": 100.05,
+              "time_diff_sec": 0.44,
               "pace_category": "fast_pace"
             },
             {
-              "date": "2026-09-09",
-              "race_no": 4,
+              "date": "2026-05-20",
+              "race_no": 7,
               "venue": "跑馬地",
               "venue_code": "HV",
               "surface": "草地",
               "distance_m": 1650,
-              "race_class": "第四班",
+              "race_class": "第三班",
               "going": "好地",
               "going_category": "fast",
-              "rating": 44,
+              "rating": 61,
               "draw": 9,
-              "weight_lb": 120,
-              "rank": 1,
+              "weight_lb": 116,
+              "rank": 8,
               "field_size": 12,
-              "beaten_lengths": 0.0,
+              "beaten_lengths": 4.75,
               "running_positions": [
-                4,
-                4,
-                4,
-                1
+                3,
+                2,
+                2,
+                8
               ],
-              "finish_time_sec": 101.63,
-              "win_odds": 2.9,
-              "jockey": "田泰安",
-              "trainer": "大衛希斯",
-              "gear": "B-/V1",
-              "race_pace_diff_sec": 1.23,
-              "standard_time_sec": 100.4,
-              "time_diff_sec": 1.23,
-              "pace_category": "slow_pace"
+              "finish_time_sec": 100.5,
+              "win_odds": 10.0,
+              "jockey": "希威森",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": -0.31,
+              "standard_time_sec": 100.05,
+              "time_diff_sec": 0.45,
+              "pace_category": "fast_pace"
             },
             {
-              "date": "2026-06-13",
-              "race_no": 4,
-              "venue": "沙田",
-              "venue_code": "ST",
+              "date": "2026-04-15",
+              "race_no": 5,
+              "venue": "跑馬地",
+              "venue_code": "HV",
               "surface": "草地",
-              "distance_m": 1800,
-              "race_class": "第四班",
-              "going": "好至黏地",
-              "going_category": "slow",
-              "rating": 48,
-              "draw": 13,
-              "weight_lb": 126,
-              "rank": 6,
-              "field_size": 14,
-              "beaten_lengths": 3.25,
+              "distance_m": 1650,
+              "race_class": "第三班",
+              "going": "好地",
+              "going_category": "fast",
+              "rating": 60,
+              "draw": 6,
+              "weight_lb": 116,
+              "rank": 3,
+              "field_size": 12,
+              "beaten_lengths": 0.3,
               "running_positions": [
                 1,
                 1,
                 1,
-                1,
-                6
+                3
               ],
-              "finish_time_sec": 109.39,
-              "win_odds": 6.7,
-              "jockey": "田泰安",
-              "trainer": "大衛希斯",
-              "gear": "B",
-              "race_pace_diff_sec": 0.52,
-              "standard_time_sec": 108.35,
-              "time_diff_sec": 1.04,
-              "pace_category": "slow_pace"
+              "finish_time_sec": 99.6,
+              "win_odds": 5.5,
+              "jockey": "希威森",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": -0.5,
+              "standard_time_sec": 100.05,
+              "time_diff_sec": -0.45,
+              "pace_category": "fast_pace"
             }
           ],
           "barrier_trials": [
             {
-              "date": "2026-09-02",
-              "venue": "沙田",
-              "surface": "全天候",
+              "date": "2026-09-21",
+              "venue": "從化",
+              "surface": "草地",
               "distance_m": 1200,
               "going": "好地",
-              "rank": null,
+              "rank": 1,
               "field_size": null,
-              "finish_time": "1.10.91",
-              "jockey": "田泰安",
-              "comment": "第2組 (田泰安) 1200M 頑童 24.5 22.8 23.6 (1.10.91)"
+              "finish_time": "1.11.54",
+              "jockey": "潘明輝",
+              "comment": "試閘率先衝線，走勢吸引"
             },
             {
-              "date": "2026-08-25",
+              "date": "2026-08-31",
               "venue": "從化",
               "surface": "草地",
               "distance_m": 1200,
               "going": "好地",
               "rank": null,
               "field_size": null,
-              "finish_time": "1.12.24",
-              "jockey": "沙霖",
-              "comment": "第4組 (沙霖) 1200M 輕鬆大少 25.5 22.6 24.1 (1.12.24)"
+              "finish_time": "1.10.44",
+              "jockey": "田泰安",
+              "comment": "末段 23.1 秒，試閘貫注"
             },
             {
-              "date": "2026-05-29",
+              "date": "2025-12-30",
               "venue": "從化",
               "surface": "草地",
               "distance_m": 1200,
               "going": "好地",
               "rank": null,
               "field_size": null,
-              "finish_time": "1.10.91",
-              "jockey": "田泰安",
+              "finish_time": "1.11.15",
+              "jockey": "鍾易禮",
               "comment": "末段 23.5 秒，試閘貫注"
             }
           ],
           "fast_gallops": [
             {
               "date": "2026-12-26",
-              "track": "從化 全天候",
-              "section_times": "29.1 27.0 (56.1)",
-              "final_400m_sec": 27.0,
+              "track": "沙田 全天候",
+              "section_times": "26.6 24.6 (51.2)",
+              "final_400m_sec": 24.6,
               "rider": "助手",
-              "comment": "輕鬆快跳，保持狀態"
+              "comment": "均速快跳，步姿穩定"
             },
             {
-              "date": "2026-12-22",
-              "track": "從化 草閘",
-              "section_times": "25.7 23.0 (48.7)",
-              "final_400m_sec": 23.0,
+              "date": "2026-12-21",
+              "track": "沙田 全天候",
+              "section_times": "27.5 24.6 (52.1)",
+              "final_400m_sec": 24.6,
               "rider": "助手",
-              "comment": "拍「太陽先鋒」末段急勁，狀態上佳"
-            },
-            {
-              "date": "2026-12-19",
-              "track": "從化 登山跑道",
-              "section_times": "30.1 28.4 (58.5)",
-              "final_400m_sec": 28.4,
-              "rider": "助手",
-              "comment": "輕鬆快跳，保持狀態"
+              "comment": "均速快跳，步姿穩定"
             },
             {
               "date": "2026-12-16",
-              "track": "從化 登山跑道",
-              "section_times": "29.9 28.1 (58.0)",
-              "final_400m_sec": 28.1,
+              "track": "沙田 全天候",
+              "section_times": "32.6 26.6 25.2 (1.24.4)",
+              "final_400m_sec": 25.2,
               "rider": "助手",
-              "comment": "輕鬆快跳，保持狀態"
+              "comment": "均速快跳，步姿穩定"
             },
             {
-              "date": "2026-12-05",
-              "track": "從化 全天候",
-              "section_times": "33.9 22.9 (56.8)",
-              "final_400m_sec": 22.9,
+              "date": "2026-12-07",
+              "track": "沙田 草地",
+              "section_times": "31.9 25.1 (57.0)",
+              "final_400m_sec": 25.1,
               "rider": "助手",
-              "comment": "末段急勁，狀態上佳"
+              "comment": "拍「有盈勇士」均速快跳，步姿穩定"
+            },
+            {
+              "date": "2026-12-03",
+              "track": "沙田 全天候",
+              "section_times": "30.1 27.6 24.7 (1.22.4)",
+              "final_400m_sec": 24.7,
+              "rider": "助手",
+              "comment": "均速快跳，步姿穩定"
             }
           ],
           "model_features": {
-            "rating_score": 33.6,
-            "form_score": 75.6,
-            "running_sectional_fast_score": 65.0,
-            "running_sectional_slow_score": 65.0,
+            "rating_score": 43.8,
+            "form_score": 59.0,
+            "running_sectional_fast_score": 52.0,
+            "running_sectional_slow_score": 52.0,
             "vet_pedigree_fast_score": 76.0,
             "vet_pedigree_slow_score": 76.0,
-            "going_fast_score": 54.9,
-            "going_slow_score": 39.4,
-            "pace_matrix_fast_going_score": 59.9,
-            "pace_matrix_slow_going_score": 41.9,
-            "trackwork_score": 71.0,
-            "draw_distance_score": 65.6
+            "going_fast_score": 45.0,
+            "going_slow_score": 41.3,
+            "pace_matrix_fast_going_score": 37.3,
+            "pace_matrix_slow_going_score": 32.8,
+            "trackwork_score": 78.0,
+            "draw_distance_score": 76.0
           },
           "ev_snapshot": {
-            "composite_score": 59.69,
-            "model_win_prob": 0.1009,
-            "fair_odds": 9.91,
+            "composite_score": 53.58,
+            "model_win_prob": 0.0429,
+            "fair_odds": 23.3,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1051,
-          "live_fair_odds": 9.52,
+          "live_win_prob": 0.0582,
+          "live_fair_odds": 17.18,
           "live_ev": null,
-          "pre_race_win_prob": 0.0871,
-          "pre_race_fair_odds": 11.48,
+          "pre_race_win_prob": 0.136,
+          "pre_race_fair_odds": 7.35,
           "pre_race_ev": null,
-          "ortho_score": 1.507,
-          "ortho_rank": 2,
+          "ortho_score": 0.997,
+          "ortho_rank": 3,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -26838,7 +26901,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 47.2,
+            "rating_score": 46.6,
             "form_score": 21.9,
             "running_sectional_fast_score": 52.0,
             "running_sectional_slow_score": 52.0,
@@ -26852,22 +26915,22 @@
             "draw_distance_score": 61.0
           },
           "ev_snapshot": {
-            "composite_score": 40.47,
-            "model_win_prob": 0.0052,
-            "fair_odds": 190.73,
+            "composite_score": 40.32,
+            "model_win_prob": 0.0056,
+            "fair_odds": 179.18,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0133,
-          "live_fair_odds": 75.4,
+          "live_win_prob": 0.014,
+          "live_fair_odds": 71.64,
           "live_ev": null,
-          "pre_race_win_prob": 0.0109,
-          "pre_race_fair_odds": 91.69,
+          "pre_race_win_prob": 0.0128,
+          "pre_race_fair_odds": 77.89,
           "pre_race_ev": null,
-          "ortho_score": -0.261,
+          "ortho_score": -0.266,
           "ortho_rank": 6,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -27482,7 +27545,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 32.5,
+            "rating_score": 31.9,
             "form_score": 84.5,
             "running_sectional_fast_score": 70.0,
             "running_sectional_slow_score": 70.0,
@@ -27496,22 +27559,22 @@
             "draw_distance_score": 57.2
           },
           "ev_snapshot": {
-            "composite_score": 58.8,
-            "model_win_prob": 0.088,
-            "fair_odds": 11.36,
+            "composite_score": 58.65,
+            "model_win_prob": 0.0937,
+            "fair_odds": 10.67,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0955,
-          "live_fair_odds": 10.47,
+          "live_win_prob": 0.1005,
+          "live_fair_odds": 9.95,
           "live_ev": null,
-          "pre_race_win_prob": 0.1364,
-          "pre_race_fair_odds": 7.33,
+          "pre_race_win_prob": 0.1392,
+          "pre_race_fair_odds": 7.18,
           "pre_race_ev": null,
-          "ortho_score": 1.825,
+          "ortho_score": 2.04,
           "ortho_rank": 1,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -28126,7 +28189,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 36.6,
+            "rating_score": 36.0,
             "form_score": 84.4,
             "running_sectional_fast_score": 52.0,
             "running_sectional_slow_score": 52.0,
@@ -28140,23 +28203,23 @@
             "draw_distance_score": 58.3
           },
           "ev_snapshot": {
-            "composite_score": 59.11,
-            "model_win_prob": 0.0923,
-            "fair_odds": 10.83,
+            "composite_score": 58.96,
+            "model_win_prob": 0.0983,
+            "fair_odds": 10.17,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0988,
-          "live_fair_odds": 10.12,
+          "live_win_prob": 0.104,
+          "live_fair_odds": 9.62,
           "live_ev": null,
-          "pre_race_win_prob": 0.2092,
-          "pre_race_fair_odds": 4.78,
+          "pre_race_win_prob": 0.1814,
+          "pre_race_fair_odds": 5.51,
           "pre_race_ev": null,
-          "ortho_score": 0.981,
-          "ortho_rank": 3,
+          "ortho_score": 1.121,
+          "ortho_rank": 2,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -28772,7 +28835,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 32.4,
+            "rating_score": 31.8,
             "form_score": 85.8,
             "running_sectional_fast_score": 76.0,
             "running_sectional_slow_score": 76.0,
@@ -28786,22 +28849,22 @@
             "draw_distance_score": 67.7
           },
           "ev_snapshot": {
-            "composite_score": 61.73,
-            "model_win_prob": 0.1382,
-            "fair_odds": 7.24,
+            "composite_score": 61.58,
+            "model_win_prob": 0.1471,
+            "fair_odds": 6.8,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.131,
-          "live_fair_odds": 7.63,
+          "live_win_prob": 0.1378,
+          "live_fair_odds": 7.25,
           "live_ev": null,
-          "pre_race_win_prob": 0.1907,
-          "pre_race_fair_odds": 5.24,
+          "pre_race_win_prob": 0.1731,
+          "pre_race_fair_odds": 5.78,
           "pre_race_ev": null,
-          "ortho_score": 0.675,
+          "ortho_score": 0.778,
           "ortho_rank": 4,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -29372,7 +29435,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 40.9,
+            "rating_score": 40.3,
             "form_score": 48.6,
             "running_sectional_fast_score": 34.0,
             "running_sectional_slow_score": 34.0,
@@ -29386,22 +29449,22 @@
             "draw_distance_score": 44.0
           },
           "ev_snapshot": {
-            "composite_score": 44.01,
-            "model_win_prob": 0.009,
-            "fair_odds": 110.55,
+            "composite_score": 43.87,
+            "model_win_prob": 0.0096,
+            "fair_odds": 103.86,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0194,
-          "live_fair_odds": 51.47,
+          "live_win_prob": 0.0204,
+          "live_fair_odds": 48.91,
           "live_ev": null,
-          "pre_race_win_prob": 0.0399,
-          "pre_race_fair_odds": 25.07,
+          "pre_race_win_prob": 0.0414,
+          "pre_race_fair_odds": 24.17,
           "pre_race_ev": null,
-          "ortho_score": -0.618,
+          "ortho_score": -0.595,
           "ortho_rank": 10,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -30007,7 +30070,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 40.2,
+            "rating_score": 39.6,
             "form_score": 41.1,
             "running_sectional_fast_score": 76.0,
             "running_sectional_slow_score": 76.0,
@@ -30021,23 +30084,23 @@
             "draw_distance_score": 44.0
           },
           "ev_snapshot": {
-            "composite_score": 44.17,
-            "model_win_prob": 0.0093,
-            "fair_odds": 107.95,
+            "composite_score": 44.02,
+            "model_win_prob": 0.0099,
+            "fair_odds": 101.41,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0198,
-          "live_fair_odds": 50.62,
+          "live_win_prob": 0.0208,
+          "live_fair_odds": 48.1,
           "live_ev": null,
-          "pre_race_win_prob": 0.0264,
-          "pre_race_fair_odds": 37.83,
+          "pre_race_win_prob": 0.0272,
+          "pre_race_fair_odds": 36.79,
           "pre_race_ev": null,
-          "ortho_score": -0.393,
-          "ortho_rank": 8,
+          "ortho_score": -0.354,
+          "ortho_rank": 7,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -31998,7 +32061,7 @@
           "live_fair_odds": 12.61,
           "live_ev": null,
           "pre_race_win_prob": 0.0944,
-          "pre_race_fair_odds": 10.6,
+          "pre_race_fair_odds": 10.59,
           "pre_race_ev": null,
           "ortho_score": -0.092,
           "ortho_rank": 7,
@@ -32113,17 +32176,17 @@
             "jockey_trainer": {
               "jockey": "黃智弘",
               "trainer": "沈集成",
-              "starts": 30,
+              "starts": 31,
               "wins": 2,
               "seconds": 2,
               "thirds": 2,
               "top3": 6,
-              "win_rate": 6.7,
-              "top3_rate": 20.0,
+              "win_rate": 6.5,
+              "top3_rate": 19.4,
               "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（黃智弘 × 沈集成）共 30 仗：2 冠 2 亞 2 季（勝率 6.7% / 上名率 20.0%）"
+              "tooltip": "騎練合作（黃智弘 × 沈集成）共 31 仗：2 冠 2 亞 2 季（勝率 6.5% / 上名率 19.4%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -32632,8 +32695,8 @@
           "live_win_prob": 0.0097,
           "live_fair_odds": 102.79,
           "live_ev": null,
-          "pre_race_win_prob": 0.0251,
-          "pre_race_fair_odds": 39.86,
+          "pre_race_win_prob": 0.025,
+          "pre_race_fair_odds": 39.94,
           "pre_race_ev": null,
           "ortho_score": -0.533,
           "ortho_rank": 9,
@@ -33267,8 +33330,8 @@
           "live_win_prob": 0.1485,
           "live_fair_odds": 6.74,
           "live_ev": null,
-          "pre_race_win_prob": 0.1851,
-          "pre_race_fair_odds": 5.4,
+          "pre_race_win_prob": 0.185,
+          "pre_race_fair_odds": 5.41,
           "pre_race_ev": null,
           "ortho_score": 0.19,
           "ortho_rank": 5,
@@ -34538,7 +34601,7 @@
           "live_fair_odds": 32.37,
           "live_ev": null,
           "pre_race_win_prob": 0.0571,
-          "pre_race_fair_odds": 17.52,
+          "pre_race_fair_odds": 17.51,
           "pre_race_ev": null,
           "ortho_score": 0.608,
           "ortho_rank": 4,
@@ -35172,8 +35235,8 @@
           "live_win_prob": 0.0723,
           "live_fair_odds": 13.83,
           "live_ev": null,
-          "pre_race_win_prob": 0.0746,
-          "pre_race_fair_odds": 13.4,
+          "pre_race_win_prob": 0.0747,
+          "pre_race_fair_odds": 13.39,
           "pre_race_ev": null,
           "ortho_score": -0.774,
           "ortho_rank": 10,
@@ -35640,7 +35703,7 @@
           "live_fair_odds": 56.45,
           "live_ev": null,
           "pre_race_win_prob": 0.0338,
-          "pre_race_fair_odds": 29.59,
+          "pre_race_fair_odds": 29.58,
           "pre_race_ev": null,
           "ortho_score": 1.459,
           "ortho_rank": 2,
@@ -36790,7 +36853,7 @@
           "live_win_prob": 0.0401,
           "live_fair_odds": 24.93,
           "live_ev": null,
-          "pre_race_win_prob": 0.1052,
+          "pre_race_win_prob": 0.1053,
           "pre_race_fair_odds": 9.5,
           "pre_race_ev": null,
           "ortho_score": -0.072,
@@ -37425,8 +37488,8 @@
           "live_win_prob": 0.0132,
           "live_fair_odds": 75.78,
           "live_ev": null,
-          "pre_race_win_prob": 0.0333,
-          "pre_race_fair_odds": 29.99,
+          "pre_race_win_prob": 0.0334,
+          "pre_race_fair_odds": 29.98,
           "pre_race_ev": null,
           "ortho_score": -1.259,
           "ortho_rank": 11,
@@ -44946,7 +45009,7 @@
         "pace_shape_code": "even_pace",
         "pace_code": "normal_pace",
         "leader_count": 2,
-        "stalker_count": 2,
+        "stalker_count": 3,
         "closer_count": 2,
         "leaders": [
           {
@@ -44970,6 +45033,11 @@
             "saddle_no": 3,
             "horse_name": "風將",
             "draw": 4
+          },
+          {
+            "saddle_no": 4,
+            "horse_name": "凌登",
+            "draw": 5
           }
         ]
       },
@@ -45587,7 +45655,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 49.7,
+            "rating_score": 48.4,
             "form_score": 65.0,
             "running_sectional_fast_score": 52.0,
             "running_sectional_slow_score": 52.0,
@@ -45601,23 +45669,23 @@
             "draw_distance_score": 72.8
           },
           "ev_snapshot": {
-            "composite_score": 57.21,
-            "model_win_prob": 0.042,
-            "fair_odds": 23.81,
+            "composite_score": 56.89,
+            "model_win_prob": 0.0413,
+            "fair_odds": 24.24,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0563,
-          "live_fair_odds": 17.75,
+          "live_win_prob": 0.0552,
+          "live_fair_odds": 18.11,
           "live_ev": null,
-          "pre_race_win_prob": 0.0543,
-          "pre_race_fair_odds": 18.42,
+          "pre_race_win_prob": 0.0605,
+          "pre_race_fair_odds": 16.52,
           "pre_race_ev": null,
-          "ortho_score": -0.27,
-          "ortho_rank": 9,
+          "ortho_score": -0.116,
+          "ortho_rank": 8,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -46233,7 +46301,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 46.3,
+            "rating_score": 45.0,
             "form_score": 76.9,
             "running_sectional_fast_score": 34.0,
             "running_sectional_slow_score": 34.0,
@@ -46247,22 +46315,22 @@
             "draw_distance_score": 55.7
           },
           "ev_snapshot": {
-            "composite_score": 61.47,
-            "model_win_prob": 0.0808,
-            "fair_odds": 12.37,
+            "composite_score": 61.14,
+            "model_win_prob": 0.0794,
+            "fair_odds": 12.59,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0891,
-          "live_fair_odds": 11.23,
+          "live_win_prob": 0.0873,
+          "live_fair_odds": 11.45,
           "live_ev": null,
-          "pre_race_win_prob": 0.0781,
-          "pre_race_fair_odds": 12.8,
+          "pre_race_win_prob": 0.0804,
+          "pre_race_fair_odds": 12.44,
           "pre_race_ev": null,
-          "ortho_score": -1.046,
+          "ortho_score": -0.95,
           "ortho_rank": 11,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -46856,7 +46924,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 39.3,
+            "rating_score": 38.0,
             "form_score": 82.3,
             "running_sectional_fast_score": 70.0,
             "running_sectional_slow_score": 70.0,
@@ -46870,22 +46938,22 @@
             "draw_distance_score": 68.5
           },
           "ev_snapshot": {
-            "composite_score": 59.5,
-            "model_win_prob": 0.0597,
-            "fair_odds": 16.76,
+            "composite_score": 59.17,
+            "model_win_prob": 0.0586,
+            "fair_odds": 17.05,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.072,
-          "live_fair_odds": 13.88,
+          "live_win_prob": 0.0706,
+          "live_fair_odds": 14.16,
           "live_ev": null,
-          "pre_race_win_prob": 0.1507,
-          "pre_race_fair_odds": 6.63,
+          "pre_race_win_prob": 0.1527,
+          "pre_race_fair_odds": 6.55,
           "pre_race_ev": null,
-          "ortho_score": 1.555,
+          "ortho_score": 1.637,
           "ortho_rank": 1,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -46901,44 +46969,79 @@
         },
         {
           "saddle_no": 4,
-          "horse_id": "HK_2025_L429",
-          "horse_name": "極上芳華",
+          "horse_id": "HK_2025_L151",
+          "horse_name": "凌登",
           "draw": 5,
-          "weight_lb": 122,
-          "jockey": "杜苑欣",
-          "trainer": "羅富全",
-          "gear": "B2",
+          "weight_lb": 135,
+          "jockey": "黎應揚",
+          "trainer": "沈集成",
+          "gear": "TT",
           "gear_changes": {
-            "current_gear": "B2",
-            "prev_gear": "初出",
-            "has_change": true,
-            "tags": [
+            "current_gear": "TT",
+            "prev_gear": "B-/TT",
+            "has_change": false,
+            "tags": [],
+            "score_bonus": 0.0,
+            "history": [
               {
-                "code": "B2",
-                "base": "B",
-                "action": "reapply",
-                "label": "重戴眼罩 (B2)",
-                "kind": "positive"
+                "date": "2026-10-25",
+                "gear": "B-/TT",
+                "rank": 10,
+                "distance_m": 2000,
+                "going": "好至快地"
+              },
+              {
+                "date": "2026-09-23",
+                "gear": "B1/TT",
+                "rank": 12,
+                "distance_m": 1800,
+                "going": "好地"
+              },
+              {
+                "date": "2026-07-08",
+                "gear": "無",
+                "rank": null,
+                "distance_m": 1800,
+                "going": "好地"
+              },
+              {
+                "date": "2026-06-03",
+                "gear": "TT",
+                "rank": 1,
+                "distance_m": 1650,
+                "going": "好至快地"
+              },
+              {
+                "date": "2026-05-24",
+                "gear": "TT",
+                "rank": 2,
+                "distance_m": 1400,
+                "going": "好至快地"
+              },
+              {
+                "date": "2026-03-25",
+                "gear": "TT",
+                "rank": 1,
+                "distance_m": 1650,
+                "going": "好地"
               }
-            ],
-            "score_bonus": 3.5,
-            "history": []
+            ]
           },
           "class_distance_changes": {
             "current_class_label": "第三班",
-            "prev_class_label": null,
+            "prev_class_label": "第三班",
             "is_class_drop": false,
             "class_drop_label": null,
             "class_change_detail": null,
             "class_drop_bonus": 0.0,
-            "prev_distance_m": null,
-            "distance_diff_m": null,
-            "distance_change_type": null,
-            "distance_change_label": null
+            "prev_distance_m": 2000,
+            "distance_diff_m": -350,
+            "distance_change_type": "step_down",
+            "distance_change_label": "縮程 (-350m)"
           },
           "connections": {
-            "jockey_clean": "杜苑欣",
-            "trainer_clean": "羅富全",
+            "jockey_clean": "黎應揚",
+            "trainer_clean": "沈集成",
             "horse_jockey": {
               "starts": 0,
               "wins": 0,
@@ -46952,28 +47055,28 @@
               "has_synergy": false,
               "badge": null,
               "badge_kind": null,
-              "tooltip": "本場騎師 杜苑欣 首次策騎此駒出賽"
+              "tooltip": "本場騎師 黎應揚 首次策騎此駒出賽"
             },
             "jockey_upgrade": {
               "is_upgrade": false,
-              "prev_jockey": null,
+              "prev_jockey": "黃智弘",
               "badge": null,
               "tooltip": null
             },
             "jockey_trainer": {
-              "jockey": "杜苑欣",
-              "trainer": "羅富全",
-              "starts": 12,
-              "wins": 2,
+              "jockey": "黎應揚",
+              "trainer": "沈集成",
+              "starts": 3,
+              "wins": 1,
               "seconds": 0,
-              "thirds": 1,
-              "top3": 3,
-              "win_rate": 16.7,
-              "top3_rate": 25.0,
+              "thirds": 0,
+              "top3": 1,
+              "win_rate": 33.3,
+              "top3_rate": 33.3,
               "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（杜苑欣 × 羅富全）共 12 仗：2 冠 0 亞 1 季（勝率 16.7% / 上名率 25.0%）"
+              "tooltip": "騎練合作（黎應揚 × 沈集成）共 3 仗：1 冠 0 亞 0 季（勝率 33.3% / 上名率 33.3%）"
             },
             "score_bonus": 0.0,
             "has_connection_signal": false
@@ -46985,17 +47088,17 @@
             "rail_badge": null,
             "rail_tooltip": null,
             "rail_draw_bonus": 0.0,
-            "days_off": null,
-            "trials_since_last_run": 0,
+            "days_off": 65,
+            "trials_since_last_run": 2,
             "is_long_layoff_warn": false,
             "is_golden_window": false,
             "layoff_badge": null,
-            "layoff_status": "初出／無上仗紀錄",
-            "layoff_tooltip": "暫無上仗日期紀錄"
+            "layoff_status": "距上仗 65 日",
+            "layoff_tooltip": "距上仗 65 日，期間試閘 2 次"
           },
           "last_run_incident": {
             "has_incident": false,
-            "prev_run_date": null,
+            "prev_run_date": "2026-10-25",
             "badges": [],
             "matched_keywords": [],
             "incident_text": "",
@@ -47007,25 +47110,62 @@
             "badge": null,
             "detail": "",
             "tooltip": "",
-            "recent_splits": []
+            "recent_splits": [
+              {
+                "date": "2026-10-25",
+                "venue": "沙田",
+                "distance_m": 2000,
+                "rank": 10,
+                "running_positions": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  10
+                ],
+                "last_400m_sec": null,
+                "last_400m_rank": null,
+                "last_200m_sec": null,
+                "last_200m_rank": null,
+                "field_size": 14
+              },
+              {
+                "date": "2026-09-23",
+                "venue": "跑馬地",
+                "distance_m": 1800,
+                "rank": 12,
+                "running_positions": [
+                  8,
+                  10,
+                  11,
+                  12,
+                  12
+                ],
+                "last_400m_sec": null,
+                "last_400m_rank": null,
+                "last_200m_sec": null,
+                "last_200m_rank": null,
+                "field_size": 12
+              }
+            ]
           },
           "running_sectional": {
-            "profile_code": "steady_mid",
-            "profile_label": "中游均速推進",
-            "badge": null,
-            "badge_kind": null,
+            "profile_code": "early_burnout",
+            "profile_label": "早段搶放透支",
+            "badge": "搶放透支",
+            "badge_kind": "burnout",
             "avg_last_400m_diff_sec": null,
-            "fast_score": 52.0,
-            "slow_score": 52.0,
-            "detail": "中游均速推進",
-            "tooltip": "走位結構：中游均速推進（A 欄利末段強衝）",
+            "fast_score": 34.0,
+            "slow_score": 34.0,
+            "detail": "早段搶放透支",
+            "tooltip": "走位結構：早段搶放透支（A 欄利末段強衝）",
             "recent_splits": []
           },
           "vet_pedigree": {
             "pedigree": {
-              "sire": "Contributer",
-              "dam": "Jagersfontein",
-              "damsire": "Volksraad"
+              "sire": "Brutal",
+              "dam": "Command More",
+              "damsire": "More Than Ready"
             },
             "is_roarer": false,
             "has_vet_risk": false,
@@ -47035,15 +47175,15 @@
             "pedigree_tags": [],
             "badges": [],
             "fast_score": 76.0,
-            "slow_score": 76.0,
+            "slow_score": 85.0,
             "health_summary": "近 180 天無重大傷患或喘鳴紀錄",
-            "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Contributer / 外祖父 Volksraad"
+            "tooltip": "健康與血統：近 180 天無重大傷患或喘鳴紀錄｜父系 Brutal / 外祖父 More Than Ready"
           },
           "has_change_signal": true,
           "pace_fit": {
-            "level": "neutral",
-            "rating_label": "步速均勢",
-            "reason": "預計正常步速均勢，此駒屬「資料不足」，勝負回歸本身實力與檔位發揮。"
+            "level": "good",
+            "rating_label": "走位主動",
+            "reason": "預計正常步速均勢，此駒屬「跟前」，容易佔據有利位置。"
           },
           "scratched": false,
           "win_odds": null,
@@ -47076,28 +47216,28 @@
           },
           "actual_result": null,
           "rating": {
-            "current": 67,
-            "season_start": 67,
-            "rating_change": null,
-            "last_win_rating": null,
-            "diff_from_last_win": null
+            "current": 80,
+            "season_start": 80,
+            "rating_change": 0,
+            "last_win_rating": 74,
+            "diff_from_last_win": 6
           },
           "running_style": {
-            "label": "資料不足",
-            "code": "unknown",
-            "avg_early_pos_pct": null,
-            "avg_early_pos": null,
-            "sample_size": 0
+            "label": "跟前",
+            "code": "stalker",
+            "avg_early_pos_pct": 0.366,
+            "avg_early_pos": 5.31,
+            "sample_size": 9
           },
           "going_stats": {
-            "specialty_label": "樣本不足",
+            "specialty_label": "快地專家",
             "fast": {
-              "starts": 0,
-              "wins": 0,
-              "places": 0,
-              "top3_rate": null,
-              "avg_rank": null,
-              "avg_beaten_lengths": null
+              "starts": 9,
+              "wins": 2,
+              "places": 5,
+              "top3_rate": 55.6,
+              "avg_rank": 4.22,
+              "avg_beaten_lengths": 4.83
             },
             "slow": {
               "starts": 0,
@@ -47110,18 +47250,18 @@
           },
           "going_pace_matrix": {
             "fast_going_fast_pace": {
-              "runs": 0,
-              "top3_rate": null,
-              "avg_rank": null,
-              "avg_beaten_lengths": null,
-              "avg_time_diff_sec": null
+              "runs": 6,
+              "top3_rate": 33.3,
+              "avg_rank": 5.5,
+              "avg_beaten_lengths": 6.71,
+              "avg_time_diff_sec": 0.29
             },
             "fast_going_slow_pace": {
-              "runs": 0,
-              "top3_rate": null,
-              "avg_rank": null,
-              "avg_beaten_lengths": null,
-              "avg_time_diff_sec": null
+              "runs": 3,
+              "top3_rate": 100.0,
+              "avg_rank": 1.67,
+              "avg_beaten_lengths": 1.08,
+              "avg_time_diff_sec": 0.46
             },
             "slow_going_fast_pace": {
               "runs": 0,
@@ -47138,119 +47278,309 @@
               "avg_time_diff_sec": null
             }
           },
-          "recent_runs": [],
+          "recent_runs": [
+            {
+              "date": "2026-10-25",
+              "race_no": 4,
+              "venue": "沙田",
+              "venue_code": "ST",
+              "surface": "草地",
+              "distance_m": 2000,
+              "race_class": "第三班",
+              "going": "好至快地",
+              "going_category": "fast",
+              "rating": 80,
+              "draw": 10,
+              "weight_lb": 132,
+              "rank": 10,
+              "field_size": 14,
+              "beaten_lengths": 18.25,
+              "running_positions": [
+                1,
+                1,
+                1,
+                2,
+                10
+              ],
+              "finish_time_sec": 123.97,
+              "win_odds": 34.0,
+              "jockey": "黃智弘",
+              "trainer": "沈集成",
+              "gear": "B-/TT",
+              "race_pace_diff_sec": -0.8,
+              "standard_time_sec": 121.85,
+              "time_diff_sec": 2.12,
+              "pace_category": "fast_pace"
+            },
+            {
+              "date": "2026-09-23",
+              "race_no": 9,
+              "venue": "跑馬地",
+              "venue_code": "HV",
+              "surface": "草地",
+              "distance_m": 1800,
+              "race_class": "第三班",
+              "going": "好地",
+              "going_category": "fast",
+              "rating": 80,
+              "draw": 7,
+              "weight_lb": 135,
+              "rank": 12,
+              "field_size": 12,
+              "beaten_lengths": 17.5,
+              "running_positions": [
+                8,
+                10,
+                11,
+                12,
+                12
+              ],
+              "finish_time_sec": 110.84,
+              "win_odds": 14.0,
+              "jockey": "奧爾民",
+              "trainer": "沈集成",
+              "gear": "B1/TT",
+              "race_pace_diff_sec": -1.56,
+              "standard_time_sec": 109.6,
+              "time_diff_sec": 1.24,
+              "pace_category": "fast_pace"
+            },
+            {
+              "date": "2026-07-08",
+              "race_no": 8,
+              "venue": "跑馬地",
+              "venue_code": "HV",
+              "surface": "草地",
+              "distance_m": 1800,
+              "race_class": "第二班",
+              "going": "好地",
+              "going_category": "fast",
+              "rating": 80,
+              "draw": null,
+              "weight_lb": 125,
+              "rank": null,
+              "field_size": 12,
+              "beaten_lengths": null,
+              "running_positions": [],
+              "finish_time_sec": null,
+              "win_odds": null,
+              "jockey": "周俊樂",
+              "trainer": "沈集成",
+              "gear": "",
+              "race_pace_diff_sec": null,
+              "standard_time_sec": 109.25,
+              "time_diff_sec": null,
+              "pace_category": "unknown"
+            },
+            {
+              "date": "2026-06-03",
+              "race_no": 9,
+              "venue": "跑馬地",
+              "venue_code": "HV",
+              "surface": "草地",
+              "distance_m": 1650,
+              "race_class": "第三班",
+              "going": "好至快地",
+              "going_category": "fast",
+              "rating": 74,
+              "draw": 11,
+              "weight_lb": 128,
+              "rank": 1,
+              "field_size": 12,
+              "beaten_lengths": 0.0,
+              "running_positions": [
+                6,
+                6,
+                5,
+                1
+              ],
+              "finish_time_sec": 99.18,
+              "win_odds": 3.9,
+              "jockey": "周俊樂",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": -0.87,
+              "standard_time_sec": 100.05,
+              "time_diff_sec": -0.87,
+              "pace_category": "fast_pace"
+            },
+            {
+              "date": "2026-05-24",
+              "race_no": 11,
+              "venue": "沙田",
+              "venue_code": "ST",
+              "surface": "草地",
+              "distance_m": 1400,
+              "race_class": "第三班",
+              "going": "好至快地",
+              "going_category": "fast",
+              "rating": 73,
+              "draw": 2,
+              "weight_lb": 129,
+              "rank": 2,
+              "field_size": 14,
+              "beaten_lengths": 1.25,
+              "running_positions": [
+                6,
+                6,
+                6,
+                2
+              ],
+              "finish_time_sec": 82.03,
+              "win_odds": 6.0,
+              "jockey": "麥道朗",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": 0.03,
+              "standard_time_sec": 81.8,
+              "time_diff_sec": 0.23,
+              "pace_category": "slow_pace"
+            },
+            {
+              "date": "2026-03-25",
+              "race_no": 8,
+              "venue": "跑馬地",
+              "venue_code": "HV",
+              "surface": "草地",
+              "distance_m": 1650,
+              "race_class": "第三班",
+              "going": "好地",
+              "going_category": "fast",
+              "rating": 67,
+              "draw": 12,
+              "weight_lb": 122,
+              "rank": 1,
+              "field_size": 12,
+              "beaten_lengths": 0.0,
+              "running_positions": [
+                10,
+                3,
+                1,
+                1
+              ],
+              "finish_time_sec": 100.37,
+              "win_odds": 5.9,
+              "jockey": "周俊樂",
+              "trainer": "沈集成",
+              "gear": "TT",
+              "race_pace_diff_sec": 0.32,
+              "standard_time_sec": 100.05,
+              "time_diff_sec": 0.32,
+              "pace_category": "slow_pace"
+            }
+          ],
           "barrier_trials": [
             {
-              "date": "2026-12-17",
-              "venue": "沙田",
-              "surface": "全天候",
+              "date": "2026-12-18",
+              "venue": "從化",
+              "surface": "草地",
+              "distance_m": 1600,
+              "going": "好地",
+              "rank": 1,
+              "field_size": null,
+              "finish_time": "1.39.09",
+              "jockey": "陳源勇",
+              "comment": "試閘率先衝線，走勢吸引"
+            },
+            {
+              "date": "2026-11-27",
+              "venue": "從化",
+              "surface": "草地",
+              "distance_m": 1600,
+              "going": "好地",
+              "rank": null,
+              "field_size": null,
+              "finish_time": "1.37.25",
+              "jockey": "金誠剛",
+              "comment": "第5組 (金誠剛) 1600M 喜蓮勇感 26.1 23.4 23.8 23.9 (1.37.25)"
+            },
+            {
+              "date": "2026-10-12",
+              "venue": "從化",
+              "surface": "草地",
               "distance_m": 1200,
               "going": "好地",
               "rank": null,
               "field_size": null,
-              "finish_time": "1.09.83",
-              "jockey": "杜苑欣",
-              "comment": "第2組 (杜苑欣) 1200M 御鼎臻皇 24.2 22.0 23.6 (1.09.83)"
-            },
-            {
-              "date": "2026-11-06",
-              "venue": "從化",
-              "surface": "草地",
-              "distance_m": 1600,
-              "going": "好地",
-              "rank": null,
-              "field_size": null,
-              "finish_time": "1.36.83",
+              "finish_time": "1.10.99",
               "jockey": "周俊樂",
-              "comment": "末段 23.0 秒，試閘貫注"
-            },
-            {
-              "date": "2026-10-23",
-              "venue": "從化",
-              "surface": "草地",
-              "distance_m": 1600,
-              "going": "好地",
-              "rank": null,
-              "field_size": null,
-              "finish_time": "1.36.96",
-              "jockey": "周俊樂",
-              "comment": "第5組 (周俊樂) 1600M 安帝 25.5 23.0 24.0 24.4 (1.36.96)"
+              "comment": "第7組 (周俊樂) 1200M 手到快來 24.3 23.0 23.6 (1.10.99)"
             }
           ],
           "fast_gallops": [
             {
               "date": "2026-12-24",
-              "track": "沙田 全天候",
-              "section_times": "32.1 25.3 (57.4)",
-              "final_400m_sec": 25.3,
-              "rider": "杜苑欣",
-              "comment": "拍「獎星」均速快跳，步姿穩定"
+              "track": "從化 全天候",
+              "section_times": "29.5 26.1 (55.6)",
+              "final_400m_sec": 26.1,
+              "rider": "副練馬師",
+              "comment": "均速快跳，步姿穩定"
             },
             {
-              "date": "2026-12-14",
-              "track": "沙田 全天候",
-              "section_times": "31.1 26.6 (57.7)",
-              "final_400m_sec": 26.6,
-              "rider": "杜苑欣",
+              "date": "2026-12-13",
+              "track": "從化 全天候",
+              "section_times": "28.2 25.5 (53.7)",
+              "final_400m_sec": 25.5,
+              "rider": "副練馬師",
+              "comment": "均速快跳，步姿穩定"
+            },
+            {
+              "date": "2026-12-10",
+              "track": "從化 全天候",
+              "section_times": "29.2 25.5 (54.7)",
+              "final_400m_sec": 25.5,
+              "rider": "副練馬師",
+              "comment": "均速快跳，步姿穩定"
+            },
+            {
+              "date": "2026-12-06",
+              "track": "從化 全天候",
+              "section_times": "29.5 26.8 (56.3)",
+              "final_400m_sec": 26.8,
+              "rider": "助手",
               "comment": "輕鬆快跳，保持狀態"
             },
             {
-              "date": "2026-12-11",
-              "track": "沙田 全天候",
-              "section_times": "31.1 25.7 (56.8)",
-              "final_400m_sec": 25.7,
-              "rider": "奧璇璧",
-              "comment": "均速快跳，步姿穩定"
-            },
-            {
-              "date": "2026-12-08",
-              "track": "沙田 草地",
-              "section_times": "30.4 30.1 25.2 (1.25.7)",
-              "final_400m_sec": 25.2,
-              "rider": "副練馬師",
-              "comment": "拍「紫荊盛勢」均速快跳，步姿穩定"
-            },
-            {
-              "date": "2026-12-04",
-              "track": "沙田 全天候",
-              "section_times": "30.4 26.0 (56.4)",
-              "final_400m_sec": 26.0,
-              "rider": "副練馬師",
-              "comment": "均速快跳，步姿穩定"
+              "date": "2026-11-22",
+              "track": "從化 全天候",
+              "section_times": "28.0 26.6 (54.6)",
+              "final_400m_sec": 26.6,
+              "rider": "助手",
+              "comment": "輕鬆快跳，保持狀態"
             }
           ],
           "model_features": {
-            "rating_score": 48.4,
-            "form_score": 45.0,
-            "running_sectional_fast_score": 52.0,
-            "running_sectional_slow_score": 52.0,
+            "rating_score": 47.0,
+            "form_score": 57.7,
+            "running_sectional_fast_score": 34.0,
+            "running_sectional_slow_score": 34.0,
             "vet_pedigree_fast_score": 76.0,
-            "vet_pedigree_slow_score": 76.0,
-            "going_fast_score": 48.0,
+            "vet_pedigree_slow_score": 85.0,
+            "going_fast_score": 54.6,
             "going_slow_score": 48.0,
-            "pace_matrix_fast_going_score": 50.0,
-            "pace_matrix_slow_going_score": 50.0,
-            "trackwork_score": 65.5,
-            "draw_distance_score": 52.0
+            "pace_matrix_fast_going_score": 60.5,
+            "pace_matrix_slow_going_score": 54.0,
+            "trackwork_score": 74.0,
+            "draw_distance_score": 74.0
           },
           "ev_snapshot": {
-            "composite_score": 50.28,
-            "model_win_prob": 0.0144,
-            "fair_odds": 69.26,
+            "composite_score": 55.17,
+            "model_win_prob": 0.0317,
+            "fair_odds": 31.58,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0267,
-          "live_fair_odds": 37.49,
+          "live_win_prob": 0.0459,
+          "live_fair_odds": 21.8,
           "live_ev": null,
-          "pre_race_win_prob": 0.0705,
-          "pre_race_fair_odds": 14.19,
+          "pre_race_win_prob": 0.0355,
+          "pre_race_fair_odds": 28.19,
           "pre_race_ev": null,
-          "ortho_score": 0.43,
-          "ortho_rank": 4,
+          "ortho_score": -0.035,
+          "ortho_rank": 6,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -47865,7 +48195,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 43.6,
+            "rating_score": 42.3,
             "form_score": 76.9,
             "running_sectional_fast_score": 82.0,
             "running_sectional_slow_score": 82.0,
@@ -47879,23 +48209,23 @@
             "draw_distance_score": 60.2
           },
           "ev_snapshot": {
-            "composite_score": 66.01,
-            "model_win_prob": 0.1625,
-            "fair_odds": 6.15,
+            "composite_score": 65.69,
+            "model_win_prob": 0.1596,
+            "fair_odds": 6.26,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1452,
-          "live_fair_odds": 6.89,
+          "live_win_prob": 0.1424,
+          "live_fair_odds": 7.02,
           "live_ev": null,
-          "pre_race_win_prob": 0.0804,
-          "pre_race_fair_odds": 12.44,
+          "pre_race_win_prob": 0.0842,
+          "pre_race_fair_odds": 11.88,
           "pre_race_ev": null,
-          "ortho_score": 0.107,
-          "ortho_rank": 5,
+          "ortho_score": 0.114,
+          "ortho_rank": 4,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -48509,7 +48839,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 34.1,
+            "rating_score": 32.8,
             "form_score": 73.6,
             "running_sectional_fast_score": 65.0,
             "running_sectional_slow_score": 65.0,
@@ -48523,23 +48853,23 @@
             "draw_distance_score": 63.0
           },
           "ev_snapshot": {
-            "composite_score": 58.17,
-            "model_win_prob": 0.0487,
-            "fair_odds": 20.54,
+            "composite_score": 57.85,
+            "model_win_prob": 0.0478,
+            "fair_odds": 20.91,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0625,
-          "live_fair_odds": 16.01,
+          "live_win_prob": 0.0612,
+          "live_fair_odds": 16.33,
           "live_ev": null,
-          "pre_race_win_prob": 0.0765,
-          "pre_race_fair_odds": 13.07,
+          "pre_race_win_prob": 0.0801,
+          "pre_race_fair_odds": 12.49,
           "pre_race_ev": null,
-          "ortho_score": 0.014,
-          "ortho_rank": 6,
+          "ortho_score": 0.046,
+          "ortho_rank": 5,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -49116,7 +49446,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 47.7,
+            "rating_score": 46.4,
             "form_score": 88.2,
             "running_sectional_fast_score": 76.0,
             "running_sectional_slow_score": 76.0,
@@ -49130,22 +49460,22 @@
             "draw_distance_score": 73.0
           },
           "ev_snapshot": {
-            "composite_score": 69.84,
-            "model_win_prob": 0.2927,
-            "fair_odds": 3.42,
+            "composite_score": 69.51,
+            "model_win_prob": 0.2876,
+            "fair_odds": 3.48,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.2193,
-          "live_fair_odds": 4.56,
+          "live_win_prob": 0.2149,
+          "live_fair_odds": 4.65,
           "live_ev": null,
-          "pre_race_win_prob": 0.2568,
+          "pre_race_win_prob": 0.257,
           "pre_race_fair_odds": 3.89,
           "pre_race_ev": null,
-          "ortho_score": -0.036,
+          "ortho_score": -0.044,
           "ortho_rank": 7,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -49671,7 +50001,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 47.7,
+            "rating_score": 46.4,
             "form_score": 59.0,
             "running_sectional_fast_score": 70.0,
             "running_sectional_slow_score": 70.0,
@@ -49685,22 +50015,22 @@
             "draw_distance_score": 59.0
           },
           "ev_snapshot": {
-            "composite_score": 55.66,
-            "model_win_prob": 0.0331,
-            "fair_odds": 30.23,
+            "composite_score": 55.34,
+            "model_win_prob": 0.0325,
+            "fair_odds": 30.76,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0477,
-          "live_fair_odds": 20.98,
+          "live_win_prob": 0.0467,
+          "live_fair_odds": 21.4,
           "live_ev": null,
-          "pre_race_win_prob": 0.0414,
-          "pre_race_fair_odds": 24.18,
+          "pre_race_win_prob": 0.0436,
+          "pre_race_fair_odds": 22.96,
           "pre_race_ev": null,
-          "ortho_score": 1.135,
+          "ortho_score": 1.218,
           "ortho_rank": 2,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -50315,7 +50645,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 40.0,
+            "rating_score": 38.7,
             "form_score": 67.8,
             "running_sectional_fast_score": 70.0,
             "running_sectional_slow_score": 70.0,
@@ -50329,22 +50659,22 @@
             "draw_distance_score": 59.0
           },
           "ev_snapshot": {
-            "composite_score": 58.74,
-            "model_win_prob": 0.0531,
-            "fair_odds": 18.83,
+            "composite_score": 58.41,
+            "model_win_prob": 0.0522,
+            "fair_odds": 19.17,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0664,
-          "live_fair_odds": 15.07,
+          "live_win_prob": 0.0651,
+          "live_fair_odds": 15.37,
           "live_ev": null,
-          "pre_race_win_prob": 0.0511,
-          "pre_race_fair_odds": 19.57,
+          "pre_race_win_prob": 0.0554,
+          "pre_race_fair_odds": 18.05,
           "pre_race_ev": null,
-          "ortho_score": 0.948,
+          "ortho_score": 1.015,
           "ortho_rank": 3,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -50963,7 +51293,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 44.4,
+            "rating_score": 43.1,
             "form_score": 67.7,
             "running_sectional_fast_score": 52.0,
             "running_sectional_slow_score": 52.0,
@@ -50977,22 +51307,22 @@
             "draw_distance_score": 47.2
           },
           "ev_snapshot": {
-            "composite_score": 55.46,
-            "model_win_prob": 0.0321,
-            "fair_odds": 31.19,
+            "composite_score": 55.14,
+            "model_win_prob": 0.0315,
+            "fair_odds": 31.75,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0466,
-          "live_fair_odds": 21.45,
+          "live_win_prob": 0.0457,
+          "live_fair_odds": 21.88,
           "live_ev": null,
-          "pre_race_win_prob": 0.0398,
-          "pre_race_fair_odds": 25.13,
+          "pre_race_win_prob": 0.0416,
+          "pre_race_fair_odds": 24.01,
           "pre_race_ev": null,
-          "ortho_score": -2.435,
+          "ortho_score": -2.394,
           "ortho_rank": 12,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -51432,7 +51762,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 45.6,
+            "rating_score": 44.3,
             "form_score": 39.9,
             "running_sectional_fast_score": 52.0,
             "running_sectional_slow_score": 52.0,
@@ -51446,23 +51776,23 @@
             "draw_distance_score": 61.0
           },
           "ev_snapshot": {
-            "composite_score": 45.44,
-            "model_win_prob": 0.0069,
-            "fair_odds": 145.73,
+            "composite_score": 45.11,
+            "model_win_prob": 0.0067,
+            "fair_odds": 148.33,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.0158,
-          "live_fair_odds": 63.1,
+          "live_win_prob": 0.0155,
+          "live_fair_odds": 64.37,
           "live_ev": null,
-          "pre_race_win_prob": 0.014,
-          "pre_race_fair_odds": 71.39,
+          "pre_race_win_prob": 0.0172,
+          "pre_race_fair_odds": 58.3,
           "pre_race_ev": null,
-          "ortho_score": -0.098,
-          "ortho_rank": 8,
+          "ortho_score": -0.138,
+          "ortho_rank": 9,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
           "risk_flags": [],
@@ -52069,7 +52399,7 @@
             }
           ],
           "model_features": {
-            "rating_score": 33.5,
+            "rating_score": 32.2,
             "form_score": 88.9,
             "running_sectional_fast_score": 82.0,
             "running_sectional_slow_score": 82.0,
@@ -52083,22 +52413,22 @@
             "draw_distance_score": 81.2
           },
           "ev_snapshot": {
-            "composite_score": 66.46,
-            "model_win_prob": 0.1741,
-            "fair_odds": 5.74,
+            "composite_score": 66.14,
+            "model_win_prob": 0.1711,
+            "fair_odds": 5.84,
             "expected_value": null,
             "is_positive_ev": false,
             "is_top_positive_ev": false,
             "is_strong_value": false,
             "is_longshot_value": false
           },
-          "live_win_prob": 0.1524,
-          "live_fair_odds": 6.56,
+          "live_win_prob": 0.1494,
+          "live_fair_odds": 6.69,
           "live_ev": null,
-          "pre_race_win_prob": 0.0865,
-          "pre_race_fair_odds": 11.57,
+          "pre_race_win_prob": 0.092,
+          "pre_race_fair_odds": 10.87,
           "pre_race_ev": null,
-          "ortho_score": -0.304,
+          "ortho_score": -0.353,
           "ortho_rank": 10,
           "has_vet_red_90d": false,
           "vet_red_90d_reasons": [],
@@ -52119,10 +52449,10 @@
         "is_priority_tab": false,
         "has_win_soft_spot": false,
         "leader_count": 2,
-        "debut_count": 1,
+        "debut_count": 0,
         "field_size": 12
       },
-      "race_missing_form_pct": 0.0833,
+      "race_missing_form_pct": 0.0,
       "missing_form_warning": false,
       "mode_b": {
         "status": "SKIP_NO_VALUE",
@@ -59357,7 +59687,7 @@
         ]
       },
       "odds_updated_at": null,
-      "odds_source": "playwright",
+      "odds_source": "none",
       "win_pool_investment": null,
       "place_pool_investment": null,
       "is_finished": false,
@@ -59981,8 +60311,8 @@
           "live_win_prob": 0.1931,
           "live_fair_odds": 5.18,
           "live_ev": null,
-          "pre_race_win_prob": 0.0886,
-          "pre_race_fair_odds": 11.28,
+          "pre_race_win_prob": 0.0885,
+          "pre_race_fair_odds": 11.3,
           "pre_race_ev": null,
           "ortho_score": -1.352,
           "ortho_rank": 11,
@@ -60616,8 +60946,8 @@
           "live_win_prob": 0.2253,
           "live_fair_odds": 4.44,
           "live_ev": null,
-          "pre_race_win_prob": 0.1034,
-          "pre_race_fair_odds": 9.67,
+          "pre_race_win_prob": 0.1033,
+          "pre_race_fair_odds": 9.68,
           "pre_race_ev": null,
           "ortho_score": -1.059,
           "ortho_rank": 10,
@@ -61664,8 +61994,8 @@
           "live_win_prob": 0.0958,
           "live_fair_odds": 10.44,
           "live_ev": null,
-          "pre_race_win_prob": 0.0899,
-          "pre_race_fair_odds": 11.12,
+          "pre_race_win_prob": 0.0898,
+          "pre_race_fair_odds": 11.13,
           "pre_race_ev": null,
           "ortho_score": -0.726,
           "ortho_rank": 9,
@@ -62300,8 +62630,8 @@
           "live_win_prob": 0.0537,
           "live_fair_odds": 18.63,
           "live_ev": null,
-          "pre_race_win_prob": 0.1083,
-          "pre_race_fair_odds": 9.23,
+          "pre_race_win_prob": 0.1082,
+          "pre_race_fair_odds": 9.24,
           "pre_race_ev": null,
           "ortho_score": 1.081,
           "ortho_rank": 3,
@@ -62968,12 +63298,20 @@
           "weight_lb": 126,
           "jockey": "鍾易禮 (-2)",
           "trainer": "告東尼",
-          "gear": "B/TT",
+          "gear": "B/TT-",
           "gear_changes": {
-            "current_gear": "B/TT",
+            "current_gear": "B/TT-",
             "prev_gear": "B/TT",
-            "has_change": false,
-            "tags": [],
+            "has_change": true,
+            "tags": [
+              {
+                "code": "TT-",
+                "base": "TT",
+                "action": "remove",
+                "label": "除舌帶 (TT-)",
+                "kind": "remove"
+              }
+            ],
             "score_bonus": 0.0,
             "history": [
               {
@@ -63578,8 +63916,8 @@
           "live_win_prob": 0.076,
           "live_fair_odds": 13.15,
           "live_ev": null,
-          "pre_race_win_prob": 0.0388,
-          "pre_race_fair_odds": 25.79,
+          "pre_race_win_prob": 0.0387,
+          "pre_race_fair_odds": 25.82,
           "pre_race_ev": null,
           "ortho_score": -0.43,
           "ortho_rank": 8,
@@ -64217,8 +64555,8 @@
           "live_win_prob": 0.1551,
           "live_fair_odds": 6.45,
           "live_ev": null,
-          "pre_race_win_prob": 0.1836,
-          "pre_race_fair_odds": 5.45,
+          "pre_race_win_prob": 0.1837,
+          "pre_race_fair_odds": 5.44,
           "pre_race_ev": null,
           "ortho_score": 0.171,
           "ortho_rank": 5,
@@ -64590,8 +64928,8 @@
           "live_win_prob": 0.0343,
           "live_fair_odds": 29.14,
           "live_ev": null,
-          "pre_race_win_prob": 0.0793,
-          "pre_race_fair_odds": 12.61,
+          "pre_race_win_prob": 0.0792,
+          "pre_race_fair_odds": 12.62,
           "pre_race_ev": null,
           "ortho_score": 0.77,
           "ortho_rank": 4,
@@ -64706,17 +65044,17 @@
             "jockey_trainer": {
               "jockey": "巫顯東",
               "trainer": "沈集成",
-              "starts": 7,
+              "starts": 9,
               "wins": 1,
-              "seconds": 0,
+              "seconds": 1,
               "thirds": 0,
-              "top3": 1,
-              "win_rate": 14.3,
-              "top3_rate": 14.3,
+              "top3": 2,
+              "win_rate": 11.1,
+              "top3_rate": 22.2,
               "source": "observed",
               "is_ace": false,
               "badge": null,
-              "tooltip": "騎練合作（巫顯東 × 沈集成）共 7 仗：1 冠 0 亞 0 季（勝率 14.3% / 上名率 14.3%）"
+              "tooltip": "騎練合作（巫顯東 × 沈集成）共 9 仗：1 冠 1 亞 0 季（勝率 11.1% / 上名率 22.2%）"
             },
             "score_bonus": 3.0,
             "has_connection_signal": true
@@ -65225,8 +65563,8 @@
           "live_win_prob": 0.0395,
           "live_fair_odds": 25.35,
           "live_ev": null,
-          "pre_race_win_prob": 0.0761,
-          "pre_race_fair_odds": 13.15,
+          "pre_race_win_prob": 0.0765,
+          "pre_race_fair_odds": 13.07,
           "pre_race_ev": null,
           "ortho_score": 1.428,
           "ortho_rank": 2,
@@ -65863,7 +66201,7 @@
           "live_fair_odds": 20.37,
           "live_ev": null,
           "pre_race_win_prob": 0.0487,
-          "pre_race_fair_odds": 20.52,
+          "pre_race_fair_odds": 20.53,
           "pre_race_ev": null,
           "ortho_score": -0.095,
           "ortho_rank": 7,
@@ -66421,8 +66759,8 @@
           "live_win_prob": 0.0102,
           "live_fair_odds": 98.24,
           "live_ev": null,
-          "pre_race_win_prob": 0.0372,
-          "pre_race_fair_odds": 26.89,
+          "pre_race_win_prob": 0.0371,
+          "pre_race_fair_odds": 26.93,
           "pre_race_ev": null,
           "ortho_score": 1.623,
           "ortho_rank": 1,
